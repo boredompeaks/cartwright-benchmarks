@@ -2713,8 +2713,171 @@ function addressInputFor(address) {
   return seedAddressInput(0, 0);
 }
 
-function writeHandleManifest(manifest) {
-  const out = process.env.BENCH_HANDLES_OUT;
+/**
+ * Gather the handle-manifest inputs from an already-seeded database with
+ * read-only GraphQL lookups. A snapshot restores rows only; ids, identity pools
+ * and coupon codes are derived values, so they must be rebuilt after every
+ * restore instead of trusted from a stale fixtures/handles.json (handles.sh).
+ *
+ * Nothing here creates or updates data: products/customers/vouchers/shipping
+ * methods/orders are looked up by their natural keys and skipped when absent,
+ * so a caller can assert the canonical entries exist before writing.
+ */
+async function collectHandleRefs(config, ctx, session, log, dataset = CANONICAL_DATASET) {
+  const env = ctx.env || process.env;
+  const tags = (operation, step) =>
+    tagRequest(ctx, { family: 'setup', operation, route: 'graphql:handles', step });
+
+  // Products in canonical 1-based seed order. Each batch is looked up by slug,
+  // exactly like the seed, so the pool is the snapshot's catalogue order.
+  const products = [];
+  const productWanted = Math.min(productPoolSize(env), Math.max(0, Number(dataset.products) || 0));
+  for (const batch of chunk([...Array(productWanted).keys()], 100)) {
+    const slugs = batch.map(productSlug);
+    const data = await gql(config, ctx, session, {
+      query: Q.PRODUCTS,
+      variables: { first: batch.length, after: null, channel: config.channel, search: null, slugs },
+      tags: tags('handles.products', 'lookup'),
+    });
+    const existing = new Map(data.products.edges.map((edge) => [edge.node.slug, edge.node]));
+    for (const index of batch) {
+      const found = existing.get(productSlug(index));
+      if (found) products.push({ id: found.id, slug: found.slug, variants: found.variants });
+    }
+  }
+  log.info('handle products resolved', { found: products.length, wanted: productWanted });
+
+  // Customers are one-per-VU identities; the first one also contributes the
+  // shared guest-checkout address (with its full AddressInput).
+  const customers = [];
+  const customerWanted = Math.min(customerPoolSize(env), Math.max(0, Number(dataset.customers) || 0));
+  await pool([...Array(customerWanted).keys()], config.seedConcurrency, async (index) => {
+    const email = customerEmail(index);
+    const lookup = await gql(config, ctx, session, {
+      query: Q.CUSTOMERS,
+      variables: { first: 1, after: null, search: email },
+      tags: tags('handles.customers', 'lookup'),
+    });
+    const customer = lookup.customers.edges.map((edge) => edge.node).find((node) => node.email === email);
+    if (!customer) return;
+    let addresses = [];
+    if (index === 0) {
+      const data = await gql(config, ctx, session, {
+        query: Q.CUSTOMER_ADDRESSES,
+        variables: { id: customer.id },
+        tags: tags('handles.address', 'lookup'),
+      });
+      addresses = [...((data.user && data.user.addresses) || [])];
+    }
+    customers[index] = { id: customer.id, email, addresses };
+  });
+  const customerPool = customers.filter(Boolean);
+  log.info('handle customers resolved', { found: customerPool.length, wanted: customerWanted });
+
+  // Every voucher page: the canonical single-use and percentage coupons can be
+  // anywhere in the 102-row list, so a first:100 window is not enough.
+  const vouchers = [];
+  let after = null;
+  for (;;) {
+    const data = await gql(config, ctx, session, {
+      query: Q.VOUCHERS,
+      variables: { first: 100, after },
+      tags: tags('handles.vouchers', 'lookup'),
+    });
+    for (const edge of data.vouchers.edges) {
+      const node = edge.node;
+      vouchers.push({ id: node.id, code: node.code, singleUse: node.singleUse, usageLimit: node.usageLimit, endDate: node.endDate });
+    }
+    if (!data.vouchers.pageInfo?.hasNextPage) break;
+    after = data.vouchers.pageInfo.endCursor;
+  }
+  log.info('handle vouchers resolved', { found: vouchers.length });
+
+  // Shipping methods live on the zone; keep the canonical Standard first so it
+  // is the manifest's shippingMethod handle.
+  const zoneData = await gql(config, ctx, session, {
+    query: Q.SHIPPING_ZONES,
+    variables: { first: 50 },
+    tags: tags('handles.shippingMethods', 'lookup'),
+  });
+  const zoneMethods = zoneData.shippingZones.edges
+    .flatMap((edge) => edge.node.shippingMethods || []);
+  const uniqueMethods = [...new Map(zoneMethods.map((method) => [method.id, method])).values()];
+  const shippingMethods = [
+    ...uniqueMethods.filter((method) => method.name === 'Bench Standard'),
+    ...uniqueMethods.filter((method) => method.name !== 'Bench Standard'),
+  ];
+  log.info('handle shipping methods resolved', { found: shippingMethods.length });
+
+  // The first historical order is the canonical order handle.
+  const orderData = await gql(config, ctx, session, {
+    query: Q.ORDER_BY_EXTERNAL_REFERENCE,
+    variables: { externalReference: 'ORD-2024-00000001' },
+    tags: tags('handles.order', 'lookup'),
+  });
+
+  return {
+    dataset,
+    products,
+    customers: customerPool,
+    shippingMethods,
+    vouchers,
+    orders: { firstOrder: orderData.order || null },
+  };
+}
+
+/**
+ * Rebuild fixtures/handles.json from the current database (handles.sh calls
+ * this after a snapshot restore). Fails loudly instead of writing a manifest
+ * the harness would reject: every required canonical handle must resolve.
+ */
+async function handles(ctx) {
+  const config = resolveConfig(ctx);
+  const { dataset, datasetHash: hash, source: datasetSource } = resolveDataset(ctx);
+  const log = makeLogger(ctx);
+  requireConfig(config, ['adminEmail', 'adminPassword'], 'handle regeneration (SALEOR_ADMIN_EMAIL/SALEOR_ADMIN_PASSWORD)');
+  const session = await login({ ...ctx, family: 'setup' }, { user: { admin: true } });
+  const refs = await collectHandleRefs(config, ctx, session, log, dataset);
+
+  const missing = [];
+  if (!refs.products.length) missing.push('product');
+  if (!refs.customers.length) missing.push('customer');
+  if (!refs.customers[0]?.addresses?.length) missing.push('address');
+  if (!refs.shippingMethods.length) missing.push('shippingMethod');
+  if (!refs.vouchers.length) missing.push('coupon');
+  if (!refs.orders.firstOrder) missing.push('order');
+  if (missing.length) {
+    throw new PlatformError(
+      'HANDLES_INCOMPLETE',
+      `restored dataset is missing canonical handles: ${missing.join(', ')}; run the dataset seed or rebuild the snapshot`,
+    );
+  }
+
+  const manifest = buildHandleManifest(refs, refs.orders);
+  const out = writeHandleManifest(
+    manifest,
+    process.env.BENCH_HANDLES_OUT || path.join(__dirname, 'fixtures', 'handles.json'),
+  );
+  log.info('handle manifest regenerated', {
+    out,
+    products: refs.products.length,
+    customers: refs.customers.length,
+    vouchers: refs.vouchers.length,
+  });
+  return {
+    platform: PLATFORM,
+    datasetHash: hash,
+    datasetSource,
+    out,
+    handles: manifest.handles,
+    productPool: manifest.productPool.length,
+    customerPool: manifest.customerPool.length,
+    staffIdentities: manifest.staffIdentities.length,
+  };
+}
+
+function writeHandleManifest(manifest, destination = process.env.BENCH_HANDLES_OUT) {
+  const out = destination;
   if (!out) return null;
   // Compact JSON: the manifest crosses an exec/env boundary with a 128 KiB
   // limit, and indentation only inflates it. Fail loudly instead of writing a
@@ -4213,6 +4376,11 @@ async function main(argv) {
       console.log(JSON.stringify({ source: resolved.source, dataset: resolved.dataset, datasetHash: resolved.datasetHash }, null, 2));
       break;
     }
+    case 'handles': {
+      const result = await handles(ctx);
+      console.log(JSON.stringify(result, null, 2));
+      break;
+    }
     case 'reset': {
       const result = await reset(ctx);
       console.log(JSON.stringify(result, null, 2));
@@ -4225,7 +4393,7 @@ async function main(argv) {
     }
     case 'help':
     default:
-      console.log('usage: node adapter.js <seed|invariants|ping|capabilities|dataset|reset|snapshot>');
+      console.log('usage: node adapter.js <seed|invariants|ping|capabilities|dataset|handles|reset|snapshot>');
       if (command !== 'help') process.exitCode = 2;
   }
 }
@@ -4277,6 +4445,8 @@ module.exports = {
   canonicalDataset,
   datasetHash,
   buildHandleManifest,
+  collectHandleRefs,
+  handles,
   customerPoolSize,
   DEFAULT_CUSTOMER_POOL_SIZE,
   productPoolSize,

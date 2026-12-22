@@ -83,7 +83,10 @@ print(f"admin {email} {state}")
 
 log "seeding dataset"
 node "$ADAPTER_DIR/adapter.js" dataset
-BENCH_HANDLES_OUT="$FIXTURES_DIR/handles.json" node "$ADAPTER_DIR/adapter.js" seed
+node "$ADAPTER_DIR/adapter.js" seed
+
+log "writing the handle manifest from the seeded database"
+"$FIXTURES_DIR/handles.sh"
 
 log "creating the canonical per-VU staff identity pool"
 compose exec -T \

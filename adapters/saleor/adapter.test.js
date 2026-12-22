@@ -115,11 +115,65 @@ function makeHandler(state) {
             },
           });
         }
+        const slugs = Array.isArray(variables.slugs) ? variables.slugs : null;
         return ok({
           products: {
             totalCount: 10000,
             pageInfo: { hasNextPage: true, endCursor: 'cursor-2' },
-            edges: [{ node: { id: 'UHJvZHVjdDox', name: 'Bench Product', slug: 'bench-product-00000' } }],
+            edges: (slugs || ['bench-product-00000']).map((slug, index) => ({
+              node: { id: `UHJvZHVjdDp${index + 1}`, name: `Bench Product ${slug}`, slug },
+            })),
+          },
+        });
+      }
+      if (query.includes('query BenchOrderByReference')) {
+        return ok({ order: variables.externalReference === 'ORD-2024-00000001' ? { id: 'order-1', number: '1' } : null });
+      }
+      if (query.includes('query BenchShippingZones')) {
+        return ok({
+          shippingZones: {
+            edges: [{
+              node: {
+                id: 'zone-1',
+                name: 'Bench Shipping',
+                channels: [{ id: 'channel-1' }],
+                shippingMethods: [
+                  { id: 'ship-1', name: 'Bench Standard', channelListings: [] },
+                  { id: 'ship-2', name: 'Bench Express', channelListings: [] },
+                ],
+              },
+            }],
+          },
+        });
+      }
+      if (query.includes('query BenchCustomers')) {
+        const email = variables.search;
+        return ok({
+          customers: {
+            totalCount: 1,
+            pageInfo: { hasNextPage: false, endCursor: null },
+            edges: [{ node: { id: `VXNlcj:${email}`, email, firstName: 'Bench', lastName: 'Customer' } }],
+          },
+        });
+      }
+      if (query.includes('query BenchCustomerAddresses')) {
+        return ok({
+          user: {
+            id: variables.id,
+            email: 'bench-customer-00001@example.invalid',
+            addresses: state.noAddresses ? [] : [ADDRESS],
+          },
+        });
+      }
+      if (query.includes('query BenchVouchers')) {
+        return ok({
+          vouchers: {
+            totalCount: 2,
+            pageInfo: { hasNextPage: false, endCursor: null },
+            edges: [
+              { node: { id: 'voucher-1', code: 'BENCH-ONCE-01', singleUse: true, usageLimit: 1, endDate: null, channelListings: [] } },
+              { node: { id: 'voucher-2', code: 'BENCH-PCT10-01', singleUse: false, usageLimit: null, endDate: null, channelListings: [] } },
+            ],
           },
         });
       }
@@ -527,6 +581,78 @@ test('product pool defaults to 1000, dedupes, and is accepted by the harness par
   assert.equal(state.productIds.length, 1000);
   assert.equal(state.productPoolSource, 'manifest');
   assert.equal(state.productIds[0], products[0].id);
+});
+
+test('handles rebuilds the manifest from a restored snapshot with read-only lookups', async () => {
+  const fs = require('node:fs');
+  const os = require('node:os');
+  const path = require('node:path');
+  await withServer(async (apiUrl, state) => {
+    const ctx = makeCtx(apiUrl);
+    ctx.env = { BENCH_PRODUCT_POOL_SIZE: '2', SALEOR_CUSTOMER_POOL_SIZE: '2' };
+    ctx.config = {
+      ...ctx.config,
+      adminEmail: 'bench-admin@example.invalid',
+      adminPassword: 'admin-test-password',
+    };
+    const out = path.join(os.tmpdir(), `saleor-handles-${process.pid}-${Date.now()}.json`);
+    const previous = process.env.BENCH_HANDLES_OUT;
+    process.env.BENCH_HANDLES_OUT = out;
+    try {
+      const result = await adapter.handles(ctx);
+      const manifest = JSON.parse(fs.readFileSync(out, 'utf8'));
+      assert.equal(manifest.platform, 'saleor');
+      assert.equal(manifest.handles.product.slug, 'bench-product-00001');
+      assert.equal(manifest.handles.order.number, '1');
+      assert.equal(manifest.handles.shippingMethod.name, 'Bench Standard');
+      assert.equal(manifest.handles.address.address.country, 'US');
+      assert.equal(manifest.handles.coupon.handle, 'BENCH-ONCE-01');
+      assert.equal(manifest.handles.couponPercent.handle, 'BENCH-PCT10-01');
+      assert.equal(manifest.customerPool.length, 2);
+      assert.equal(manifest.productPool.length, 2);
+      assert.equal(result.productPool, 2);
+      assert.equal(fs.statSync(out).mode & 0o777, 0o600);
+      // Only the admin login may mutate; the handle rebuild itself is read-only.
+      const mutations = state.requests.filter((entry) => /mutation/.test(entry.query));
+      assert.ok(mutations.every((entry) => entry.query.includes('BenchTokenCreate')), 'handle rebuild issued a mutation');
+    } finally {
+      if (previous === undefined) delete process.env.BENCH_HANDLES_OUT;
+      else process.env.BENCH_HANDLES_OUT = previous;
+      fs.rmSync(out, { force: true });
+    }
+  });
+});
+
+test('handles fails loudly when the restored dataset lacks a canonical handle', async () => {
+  const fs = require('node:fs');
+  const os = require('node:os');
+  const path = require('node:path');
+  await withServer(async (apiUrl, state) => {
+    const ctx = makeCtx(apiUrl);
+    ctx.env = { BENCH_PRODUCT_POOL_SIZE: '1', SALEOR_CUSTOMER_POOL_SIZE: '1' };
+    ctx.config = {
+      ...ctx.config,
+      adminEmail: 'bench-admin@example.invalid',
+      adminPassword: 'admin-test-password',
+    };
+    const out = path.join(os.tmpdir(), `saleor-handles-missing-${process.pid}.json`);
+    const previous = process.env.BENCH_HANDLES_OUT;
+    process.env.BENCH_HANDLES_OUT = out;
+    // A restored snapshot without the address row must not produce a partial
+    // manifest that the harness would silently accept.
+    state.noAddresses = true;
+    try {
+      await assert.rejects(
+        () => adapter.handles(ctx),
+        (error) => error.code === 'HANDLES_INCOMPLETE' && /address/.test(error.message),
+      );
+      assert.equal(fs.existsSync(out), false, 'a partial manifest was written');
+    } finally {
+      if (previous === undefined) delete process.env.BENCH_HANDLES_OUT;
+      else process.env.BENCH_HANDLES_OUT = previous;
+      fs.rmSync(out, { force: true });
+    }
+  });
 });
 
 test('oracles proposal derives missing semantics with views and records every omitted key', () => {

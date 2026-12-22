@@ -363,7 +363,8 @@ compose.throttle-off.yml  benchmark-only query-cost/XFF overlay
 .env.example        configuration names and non-secret defaults
 fixtures/common.sh  shared fixture helpers (env, compose, PG* parsing)
 fixtures/seed.sh    migrations, admin, dataset, customer passwords (snapshot build only)
-fixtures/reset.sh   checksum verify + snapshot restore + Redis flush
+fixtures/handles.sh rebuild fixtures/handles.json from the live database (read-only)
+fixtures/reset.sh   checksum verify + snapshot restore + handles rebuild + Redis flush
 fixtures/snapshot.sh pg_dump + media archive + checksums
 invariants.sql      canonical correctness probes
 tuning.md           oob vs tuned changes and effort log (not an equality claim)
@@ -376,7 +377,12 @@ and telemetry is disabled.
 
 ## Handle manifest
 
-`fixtures/seed.sh` writes `fixtures/handles.json` (mode 0600) from the seed.
+`fixtures/handles.sh` writes `fixtures/handles.json` (mode 0600) by resolving the
+handles from the live database through read-only Admin GraphQL lookups. Both
+`fixtures/seed.sh` and `fixtures/reset.sh` call it: a snapshot restores rows
+only, so a restore must rebuild the manifest instead of trusting a stale file.
+It fails loudly when a canonical handle (product, customer, address, shipping
+method, coupon or order) is missing.
 Canonical `bench-product-00001` maps to Saleor's first product (slug
 `bench-product-00001`, 1-based per dataset.yaml v2); the single-use coupon is
 `BENCH-ONCE-01` (percentage: `BENCH-PCT10-01`). Legacy handles `BENCH-ONCE`,

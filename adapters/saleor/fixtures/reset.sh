@@ -115,4 +115,17 @@ if [ "$stopped" = "1" ]; then
 fi
 restore
 
+# The EXIT trap is the failure path; on success start the services explicitly
+# so the handle regeneration below runs against a live API.
+if [ "$stopped" = "1" ]; then
+  trap - EXIT
+  log "starting api/worker/scheduler"
+  compose start api worker scheduler >/dev/null || die "could not start api/worker/scheduler after restore"
+fi
+
+# A snapshot restores rows only: handles (ids, identity pools, coupon codes)
+# are derived, so rebuild the manifest instead of trusting a stale file.
+log "regenerating the handle manifest from the restored database"
+"$FIXTURES_DIR/handles.sh"
+
 log "reset complete"
