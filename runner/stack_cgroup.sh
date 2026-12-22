@@ -609,12 +609,13 @@ enable_ctrl() {
   d="\$1"
   [ -d "\$d" ] || return 0
   avail="\$(cat "\$d/cgroup.controllers" 2>/dev/null || true)"
-  have="\$(cat "\$d/cgroup.subtree_control" 2>/dev/null || true)"
+  # subtree_control lists enabled controllers with a '+' prefix.
+  have="\$(cat "\$d/cgroup.subtree_control" 2>/dev/null | tr -d '+' || true)"
   add=""
   for c in cpu memory pids; do
     case " \$avail " in *" \$c "*)
       case " \$have " in *" \$c "*) ;;
-        *) add="\$add\$c " ;;
+        *) add="\$add+\$c " ;;
       esac ;;
     esac
   done
@@ -624,6 +625,17 @@ enable_ctrl() {
 }
 mkdir -p "\$sut" "\$gen"
 if [ '$LAYOUT' = "nested" ]; then mkdir -p "\$nested"; enable_ctrl "\$nested"; fi
+# systemd only owns slices under the real host mount. A --root test hook (or any
+# other cgroup tree) has no unit to update, and nsenter needs privileges this
+# path must not require just to configure the files.
+# Apply the unit properties BEFORE enabling controllers: systemd re-applies a
+# slice's configuration (pruning cgroup.subtree_control when Delegate=no) on
+# set-property, so controllers enabled first would be silently dropped.
+if [ '$LAYOUT' = "slice" ] && [ "\$root" = "/sys/fs/cgroup" ]; then
+  nsenter -t 1 -m -p -u -i -n -- systemctl set-property '$sut_unit' \
+    "CPUQuota=${cpu_quota}%" "MemoryMax=$SUT_MEMORY_MAX" "MemorySwapMax=$SUT_SWAP_MAX"
+  echo "systemctl set-property $sut_unit CPUQuota=${cpu_quota}% MemoryMax=$SUT_MEMORY_MAX MemorySwapMax=$SUT_SWAP_MAX"
+fi
 enable_ctrl "\$root"
 enable_ctrl "\$sut"
 enable_ctrl "\$gen"
@@ -642,14 +654,6 @@ set_val "\$sut/memory.swap.max" "$SUT_SWAP_MAX"
 set_val "\$gen/cpu.max" "$GENERATOR_CPU_MAX"
 set_val "\$gen/memory.max" "$GENERATOR_MEMORY"
 set_val "\$gen/memory.swap.max" "$GENERATOR_SWAP_MAX"
-# systemd only owns slices under the real host mount. A --root test hook (or any
-# other cgroup tree) has no unit to update, and nsenter needs privileges this
-# path must not require just to configure the files.
-if [ '$LAYOUT' = "slice" ] && [ "\$root" = "/sys/fs/cgroup" ]; then
-  nsenter -t 1 -m -p -u -i -n -- systemctl set-property '$sut_unit' \
-    "CPUQuota=${cpu_quota}%" "MemoryMax=$SUT_MEMORY_MAX" "MemorySwapMax=$SUT_SWAP_MAX"
-  echo "systemctl set-property $sut_unit CPUQuota=${cpu_quota}% MemoryMax=$SUT_MEMORY_MAX MemorySwapMax=$SUT_SWAP_MAX"
-fi
 SCRIPT
 }
 

@@ -31,6 +31,7 @@
  *               --phase NAME [--families a,b] [--k6-script FILE]
  *               [--plan FILE] [--seed N] [--run-profile NAME] [--label LABEL]
  *               [--db-before FILE] [--cgroup-verify FILE]
+ *               [--snapshot-metadata PLATFORM=FILE]
  *               [--dry-run] [--no-digests]
  *   manifest.js status --run-dir DIR --spec FILE|- [--reset]
  *
@@ -62,7 +63,7 @@ function usage() {
 }
 
 function parseArgs(argv) {
-  const opts = { families: [], dryRun: false, digests: true };
+  const opts = { families: [], dryRun: false, digests: true, snapshotMetadata: {} };
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
     const next = () => {
@@ -83,6 +84,13 @@ function parseArgs(argv) {
       case '--label': opts.label = next(); break;
       case '--db-before': opts.dbBefore = path.resolve(next()); break;
       case '--cgroup-verify': opts.cgroupVerify = path.resolve(next()); break;
+      case '--snapshot-metadata': {
+        const value = next();
+        const match = /^([^=]+)=(.+)$/.exec(value);
+        if (!match) throw new Error(`--snapshot-metadata must be platform=FILE, got ${JSON.stringify(value)}`);
+        opts.snapshotMetadata[match[1]] = path.resolve(match[2]);
+        break;
+      }
       case '--dry-run': opts.dryRun = true; break;
       case '--no-digests': opts.digests = false; break;
       case '-h': case '--help': usage(); process.exit(0); break;
@@ -563,6 +571,49 @@ function inputFilesFor(platform, k6Script, opts = {}) {
 /* snapshot provenance                                                       */
 /* ------------------------------------------------------------------------- */
 
+// Snapshot directory environment variables each adapter's fixture scripts
+// actually read (adapters/<engine>/fixtures/*.sh and .env.example). A missing
+// entry here silently selected the wrong snapshot for that engine.
+const SNAPSHOT_ENV_KEYS = {
+  cartwright: ['CARTWRIGHT_SNAPSHOT_DIR'],
+  evershop: ['SNAPSHOT_DIR'],
+  medusa: ['MEDUSA_SNAPSHOT_DIR', 'SNAPSHOT_DIR'],
+  saleor: ['SALEOR_SNAPSHOT_DIR'],
+  vendure: ['VENDURE_SNAPSHOT_DIR'],
+  woocommerce: ['SNAPSHOT_DIR'],
+};
+
+function resolveSnapshotDir(adapterDir, raw) {
+  const value = String(raw);
+  return path.isAbsolute(value) ? value : path.resolve(adapterDir, value);
+}
+
+// A snapshot metadata file (manifest.txt, snapshot.json, ...) lives inside the
+// snapshot directory it describes, so its directory is the snapshot. This is
+// how --snapshot-metadata and the plan's recorded seeded-metadata source are
+// turned back into a path.
+function snapshotDirFromMetadataFile(file) {
+  return file ? path.dirname(path.resolve(String(file))) : null;
+}
+
+// plan.js records the seeded metadata it actually used as
+// "snapshot:<repo-relative file>:<key>" under inputs.dataset_seeded.<platform>.
+// Honour it when no env var names a snapshot, so a plan and its manifest agree.
+function planSnapshotMetadataFile(planFile, platform) {
+  if (!planFile || !bench.fileExists(planFile)) return null;
+  try {
+    const plan = bench.readJson(planFile);
+    const seeded = plan?.inputs?.dataset_seeded?.[platform];
+    if (!seeded || seeded.available !== true) return null;
+    const match = /^snapshot:(.+):[A-Za-z0-9_]+$/.exec(String(seeded.source || ''));
+    if (!match) return null;
+    const file = path.isAbsolute(match[1]) ? match[1] : path.resolve(bench.REPO_ROOT, match[1]);
+    return bench.fileExists(file) ? file : null;
+  } catch {
+    return null;
+  }
+}
+
 function snapshotDirFor(platform, opts = {}) {
   const env = opts.env || process.env;
   const adapterDir = opts.adapterDir || bench.adapterDir(platform);
@@ -583,31 +634,42 @@ function snapshotDirFor(platform, opts = {}) {
   }
   let selected = null;
   let source = null;
-  const envKey = {
-    cartwright: 'CARTWRIGHT_SNAPSHOT_DIR',
-    saleor: 'SALEOR_SNAPSHOT_DIR',
-    medusa: 'MEDUSA_SNAPSHOT_DIR',
-    woocommerce: 'SNAPSHOT_DIR',
-  }[platform];
-  if (envKey && env[envKey]) {
-    const raw = String(env[envKey]);
-    selected = path.isAbsolute(raw) ? raw : path.resolve(adapterDir, raw);
+  const envKeys = SNAPSHOT_ENV_KEYS[platform] || [];
+  const envKey = envKeys.find((key) => env[key]);
+  const explicitMetadata = (opts.snapshotMetadata || {})[platform];
+  const planMetadata = planSnapshotMetadataFile(opts.plan, platform);
+  if (explicitMetadata) {
+    selected = snapshotDirFromMetadataFile(explicitMetadata);
+    source = 'cli:--snapshot-metadata';
+  } else if (envKey) {
+    selected = resolveSnapshotDir(adapterDir, env[envKey]);
     source = `env:${envKey}`;
-  } else if (platform === 'medusa') {
-    const seedId = env.BENCH_SEED_ID || 'bench-v1';
-    selected = path.join(fixtures, '.snapshots', seedId);
-    source = 'default:MEDUSA_SNAPSHOT_DIR/BENCH_SEED_ID';
-  } else if (platform === 'woocommerce') {
-    if (bench.fileExists(path.join(fixtures, 'snapshot', 'db.sql.gz'))) {
-      selected = path.join(fixtures, 'snapshot');
-      source = 'default:fixtures/snapshot';
-    } else {
-      selected = path.join(fixtures, '.snapshot-ci');
-      source = 'default:fixtures/.snapshot-ci';
-    }
+  } else if (planMetadata) {
+    selected = snapshotDirFromMetadataFile(planMetadata);
+    source = 'plan:inputs.dataset_seeded';
   } else {
-    selected = path.join(fixtures, '.snapshot');
-    source = 'default:fixtures/.snapshot';
+    const ciSnapshot = path.join(fixtures, '.snapshot-ci');
+    // The CI snapshot is the tracked-in-spirit artifact for every engine; when
+    // the platform default is absent, use it instead of a nonexistent path.
+    const withCiFallback = (dir, label) => {
+      if (!bench.dirExists(dir) && bench.dirExists(ciSnapshot)) {
+        return { dir: ciSnapshot, source: `default:fixtures/.snapshot-ci (fallback: ${label} absent)` };
+      }
+      return { dir, source: `default:${label}` };
+    };
+    let fallback;
+    if (platform === 'medusa') {
+      const seedId = env.BENCH_SEED_ID || 'bench-v1';
+      fallback = withCiFallback(path.join(fixtures, '.snapshots', seedId), `fixtures/.snapshots/${seedId}`);
+    } else if (platform === 'woocommerce' && bench.fileExists(path.join(fixtures, 'snapshot', 'db.sql.gz'))) {
+      fallback = { dir: path.join(fixtures, 'snapshot'), source: 'default:fixtures/snapshot' };
+    } else if (platform === 'woocommerce') {
+      fallback = { dir: ciSnapshot, source: 'default:fixtures/.snapshot-ci' };
+    } else {
+      fallback = withCiFallback(path.join(fixtures, '.snapshot'), 'fixtures/.snapshot');
+    }
+    selected = fallback.dir;
+    source = fallback.source;
   }
   return {
     selected: path.resolve(selected),
@@ -1317,6 +1379,7 @@ function buildManifest(opts) {
   const inputs = opts.inputFiles || inputFilesFor(opts.platform, opts.k6Script, { repoRoot, adapterDir, runnerDir });
   const snapshot = opts.snapshot || snapshotInfo(opts.platform, {
     env, adapterDir, seed: opts.seed, dbBefore: opts.dbBefore,
+    plan: opts.plan, snapshotMetadata: opts.snapshotMetadata,
   });
   const cgroup = opts.cgroup || cgroupInfo(opts.platform, {
     cgroupVerify: opts.cgroupVerify, dryRun: opts.dryRun, env, runnerDir,

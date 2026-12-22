@@ -8,6 +8,7 @@ const path = require('node:path');
 const { spawnSync } = require('node:child_process');
 
 const bench = require('../lib/bench');
+const yaml = require('js-yaml');
 const SCRIPT = path.join(bench.RUNNER_DIR, 'stack_cgroup.sh');
 
 function tmpDir(t) {
@@ -30,15 +31,16 @@ function writeSlice(root, name, { cpu, mem, swap, controllers, subtree, exists =
 
 function makeRoot(t, { sut = {}, gen = {} } = {}) {
   const root = tmpDir(t);
+  // Real cgroup.subtree_control files list enabled controllers as "+cpu".
   fs.writeFileSync(path.join(root, 'cgroup.controllers'), 'cpu memory pids io\n');
-  fs.writeFileSync(path.join(root, 'cgroup.subtree_control'), 'cpu memory pids io\n');
+  fs.writeFileSync(path.join(root, 'cgroup.subtree_control'), '+cpu +memory +pids +io\n');
   writeSlice(root, 'bench.slice', {
     cpu: '200000 100000', mem: '4294967296', swap: '0',
-    controllers: 'cpu memory pids io', subtree: 'cpu memory pids io', ...sut,
+    controllers: 'cpu memory pids io', subtree: '+cpu +memory +pids +io', ...sut,
   });
   writeSlice(root, 'benchgen.slice', {
     cpu: '200000 100000', mem: '2147483648', swap: 'max',
-    controllers: 'cpu memory pids io', subtree: 'cpu memory pids', ...gen,
+    controllers: 'cpu memory pids io', subtree: '+cpu +memory +pids', ...gen,
   });
   return root;
 }
@@ -124,7 +126,9 @@ test('ensure configures writable cgroups idempotently and re-verifies the actual
   assert.equal(fs.readFileSync(path.join(root, 'bench.slice', 'cpu.max'), 'utf8').trim(), '200000 100000');
   assert.equal(fs.readFileSync(path.join(root, 'benchgen.slice', 'memory.max'), 'utf8').trim(), '2147483648');
   const subtree = fs.readFileSync(path.join(root, 'bench.slice', 'cgroup.subtree_control'), 'utf8');
-  for (const ctrl of ['cpu', 'memory', 'pids']) assert.match(subtree, new RegExp(ctrl));
+  // The kernel only accepts controller names with a '+' prefix; writing
+  // "cpu memory pids" fails with EINVAL/rc=1.
+  assert.deepEqual(subtree.trim().split(/\s+/).sort(), ['+cpu', '+memory', '+pids']);
   const second = runCgroup(['ensure', 'cartwright', '--root', root, '--layout', 'slice', '--json']);
   assert.equal(second.status, 0, second.stderr);
   const secondJson = JSON.parse(second.stdout);
@@ -434,6 +438,32 @@ test('the runner refuses a non-slice SUT cgroup parent before deploying', () => 
   `], { encoding: 'utf8', timeout: 20000, env: { ...process.env, BENCH_CGROUP_LAYOUT: 'slice' } });
   assert.notEqual(res.status, 0);
   assert.match(res.stderr, /not a systemd slice/);
+});
+
+test('app_upstream names a real compose service and its container port for every adapter', () => {
+  const compose = path.join(bench.RUNNER_DIR, 'lib', 'compose.sh');
+  const baseEnv = { ...process.env };
+  delete baseEnv.BENCH_APP_UPSTREAM;
+  let checked = 0;
+  for (const platform of bench.PLATFORMS) {
+    const file = path.join(bench.adapterDir(platform), 'compose.yml');
+    if (!fs.existsSync(file)) continue;
+    const res = spawnSync('bash', ['-c', `. "${compose}"; app_upstream ${platform}`], {
+      encoding: 'utf8', timeout: 20000, env: baseEnv,
+    });
+    assert.equal(res.status, 0, `${platform}: ${res.stderr}`);
+    const upstream = res.stdout.trim();
+    const [service, port] = upstream.split(':');
+    const doc = yaml.load(fs.readFileSync(file, 'utf8'));
+    assert.ok(doc.services?.[service], `${platform}: upstream service '${service}' exists in compose.yml (got ${upstream})`);
+    const ports = (doc.services[service].ports || []).map(String);
+    assert.ok(
+      ports.some((entry) => entry.split(':').pop() === port),
+      `${platform}: '${service}' exposes container port ${port} (ports: ${ports.join(', ') || 'none'})`,
+    );
+    checked += 1;
+  }
+  assert.ok(checked >= 2, 'checked the adapters that are present');
 });
 
 test('throttle-off is refused for comparative runs unless explicitly allowed and recorded', () => {

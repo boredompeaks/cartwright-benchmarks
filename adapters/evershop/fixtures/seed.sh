@@ -140,26 +140,7 @@ else
 fi
 
 echo "==> Writing fixtures/handles.json"
-tmp_handles="$(mktemp)"
-trap 'rm -f "$tmp_handles"' EXIT
-psql_run -t -A \
-  -v product_pool="$PRODUCT_POOL" \
-  -v customer_pool="$CUSTOMER_POOL" \
-  -v staff_pool="$STAFF_POOL" \
-  -v hot_products="$HOT_PRODUCTS" \
-  < fixtures/handles.sql > "$tmp_handles"
-# shellcheck disable=SC2016 # the JS is single-quoted on purpose
-node -e '
-const fs = require("fs");
-const text = fs.readFileSync(process.argv[1], "utf8").trim();
-const manifest = JSON.parse(text);
-if (manifest.platform !== "evershop") throw new Error("handle manifest platform mismatch");
-for (const key of ["product","order","address","shippingMethod","coupon"]) {
-  if (!manifest.handles?.[key]) throw new Error(`handle manifest is missing ${key}`);
-}
-process.stdout.write(JSON.stringify(manifest) + "\n");
-' "$tmp_handles" > fixtures/handles.json
-chmod 600 fixtures/handles.json
+./fixtures/handles.sh
 
 echo "==> Seed complete"
 echo "    products=$PRODUCTS variants/product=$VARIANTS customers=$CUSTOMERS orders=$HISTORICAL_ORDERS"

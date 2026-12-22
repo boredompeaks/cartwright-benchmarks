@@ -113,7 +113,7 @@ test("the payment extension is benchmark-only and registers bench_mock", () => {
 });
 
 test("fixture scripts are executable and snapshot-first", () => {
-  for (const name of ["seed.sh", "snapshot.sh", "reset.sh"]) {
+  for (const name of ["seed.sh", "snapshot.sh", "reset.sh", "handles.sh"]) {
     const path = new URL(`fixtures/${name}`, here);
     assert.ok(existsSync(path), `${name} exists`);
     assert.ok(statSync(path).mode & 0o111, `${name} is executable`);
@@ -126,6 +126,15 @@ test("fixture scripts are executable and snapshot-first", () => {
   assert.match(reset, /refusing an unverifiable snapshot/);
   assert.match(reset, /silent reseed/i);
   assert.match(reset, /BENCH_SNAPSHOT_METADATA=/);
+  // Handles are derived, not snapshotted: reset and seed both rebuild them.
+  assert.match(reset, /fixtures\/handles\.sh/);
+  assert.match(seed, /fixtures\/handles\.sh/);
+  // The handle regeneration reads the restored rows only; it never seeds.
+  const handles = read("fixtures/handles.sh");
+  assert.match(handles, /handles\.sql/);
+  assert.match(handles, /fixtures\/handles\.json/);
+  assert.match(handles, /chmod 600/);
+  assert.doesNotMatch(handles, /seed\.sql/);
 });
 
 test("seed.sql reads canonical counts from psql variables, not hardcoded totals", () => {

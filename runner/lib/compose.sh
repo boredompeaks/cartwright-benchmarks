@@ -22,12 +22,14 @@ app_upstream() {
     printf '%s' "$BENCH_APP_UPSTREAM"
     return 0
   fi
+  # Service names must match adapters/<engine>/compose.yml exactly; a wrong
+  # name makes Nginx fail at startup with "host not found in upstream".
   case "$1" in
     cartwright)  printf 'backend:8000' ;;
     saleor)      printf 'api:8000' ;;
     medusa)      printf 'medusa-api:9000' ;;
-    vendure)     printf 'server:3000' ;;
-    evershop)    printf 'web:3000' ;;
+    vendure)     printf 'vendure-server:3000' ;;
+    evershop)    printf 'evershop:3000' ;;
     woocommerce) printf 'web:80' ;;
     *)           return 1 ;;
   esac

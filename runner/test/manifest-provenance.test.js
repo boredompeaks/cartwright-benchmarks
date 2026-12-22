@@ -657,6 +657,111 @@ test('seed_id is a snapshot identifier and never satisfies the seed requirement'
   assert.ok(doc.provenance.missing.some((item) => item.startsWith('snapshot:seed')));
 });
 
+const SNAPSHOT_ENV_CASES = [
+  ['cartwright', 'CARTWRIGHT_SNAPSHOT_DIR'],
+  ['evershop', 'SNAPSHOT_DIR'],
+  ['medusa', 'MEDUSA_SNAPSHOT_DIR'],
+  ['saleor', 'SALEOR_SNAPSHOT_DIR'],
+  ['vendure', 'VENDURE_SNAPSHOT_DIR'],
+  ['woocommerce', 'SNAPSHOT_DIR'],
+];
+
+test('snapshotInfo honours every engine snapshot-dir env var', () => {
+  for (const [platform, key] of SNAPSHOT_ENV_CASES) {
+    const adapterDir = tmpDir();
+    const info = manifest.snapshotInfo(platform, {
+      adapterDir, env: { [key]: 'fixtures/custom-snapshot' },
+    });
+    assert.equal(info.selected, path.join(adapterDir, 'fixtures', 'custom-snapshot'), platform);
+    assert.equal(info.selected_source, `env:${key}`, platform);
+  }
+  // A generic SNAPSHOT_DIR alias is also honoured for engines that read it.
+  const adapterDir = tmpDir();
+  const medusa = manifest.snapshotInfo('medusa', { adapterDir, env: { SNAPSHOT_DIR: 'fixtures/alias' } });
+  assert.equal(medusa.selected, path.join(adapterDir, 'fixtures', 'alias'));
+  assert.equal(medusa.selected_source, 'env:SNAPSHOT_DIR');
+});
+
+test('snapshotInfo falls back to .snapshot-ci for every engine when the default is absent', () => {
+  for (const [platform] of SNAPSHOT_ENV_CASES) {
+    const adapterDir = tmpDir();
+    fs.mkdirSync(path.join(adapterDir, 'fixtures', '.snapshot-ci'), { recursive: true });
+    const info = manifest.snapshotInfo(platform, { adapterDir, env: {} });
+    assert.equal(info.selected, path.join(adapterDir, 'fixtures', '.snapshot-ci'), platform);
+    assert.match(info.selected_source, /\.snapshot-ci/, platform);
+  }
+  // An existing platform default still wins over the CI snapshot.
+  const adapterDir = tmpDir();
+  fs.mkdirSync(path.join(adapterDir, 'fixtures', '.snapshot'), { recursive: true });
+  fs.mkdirSync(path.join(adapterDir, 'fixtures', '.snapshot-ci'), { recursive: true });
+  const info = manifest.snapshotInfo('evershop', { adapterDir, env: {} });
+  assert.equal(info.selected, path.join(adapterDir, 'fixtures', '.snapshot'));
+  assert.equal(info.selected_source, 'default:fixtures/.snapshot');
+});
+
+test('snapshotInfo honours explicit --snapshot-metadata and plan seeded metadata', () => {
+  const adapterDir = tmpDir();
+  const metadataFile = path.join(adapterDir, 'fixtures', '.snapshot-ci', 'manifest.txt');
+  fs.mkdirSync(path.dirname(metadataFile), { recursive: true });
+  fs.writeFileSync(metadataFile, 'bench_profile=profile-neutral\n');
+  const explicit = manifest.snapshotInfo('evershop', {
+    adapterDir, env: {}, snapshotMetadata: { evershop: metadataFile },
+  });
+  assert.equal(explicit.selected, path.dirname(metadataFile));
+  assert.equal(explicit.selected_source, 'cli:--snapshot-metadata');
+
+  const planFile = path.join(adapterDir, 'plan.json');
+  fs.writeFileSync(planFile, JSON.stringify({
+    inputs: {
+      dataset_seeded: {
+        evershop: {
+          available: true,
+          source: `snapshot:${path.relative(bench.REPO_ROOT, metadataFile)}:dataset_spec_sha256`,
+        },
+      },
+    },
+  }));
+  const fromPlan = manifest.snapshotInfo('evershop', { adapterDir, env: {}, plan: planFile });
+  assert.equal(fromPlan.selected, path.dirname(metadataFile));
+  assert.equal(fromPlan.selected_source, 'plan:inputs.dataset_seeded');
+
+  // The env var describes what the fixture scripts actually restored, so it
+  // wins over plan metadata; an explicit CLI value wins over both.
+  const fromEnv = manifest.snapshotInfo('evershop', {
+    adapterDir, env: { SNAPSHOT_DIR: 'fixtures/.snapshot-restored' }, plan: planFile,
+  });
+  assert.equal(fromEnv.selected, path.join(adapterDir, 'fixtures', '.snapshot-restored'));
+  const cliWins = manifest.snapshotInfo('evershop', {
+    adapterDir, env: { SNAPSHOT_DIR: 'fixtures/.snapshot-restored' }, plan: planFile,
+    snapshotMetadata: { evershop: metadataFile },
+  });
+  assert.equal(cliWins.selected, path.dirname(metadataFile));
+});
+
+test('manifest CLI accepts --snapshot-metadata and records the selected snapshot', () => {
+  const dir = tmpDir();
+  const metadataFile = path.join(dir, 'snap', 'manifest.txt');
+  fs.mkdirSync(path.dirname(metadataFile), { recursive: true });
+  fs.writeFileSync(metadataFile, 'bench_profile=profile-neutral\n');
+  const cgroupFile = path.join(dir, 'cgroup.json');
+  fs.writeFileSync(cgroupFile, JSON.stringify({
+    schema: 'commerce-bench/cgroup-verify/1', ok: true, root: '/sys/fs/cgroup',
+    slices: [], containers: { checked: true, ok: true, items: [], failures: [] },
+  }));
+  const res = spawnSync('node', [
+    path.join(bench.RUNNER_DIR, 'manifest.js'),
+    '--run-dir', path.join(dir, 'run'),
+    '--platform', 'evershop', '--profile', 'oob', '--phase', 'combined_full',
+    '--seed', '42', '--cgroup-verify', cgroupFile,
+    '--snapshot-metadata', `evershop=${metadataFile}`,
+    '--dry-run', '--no-digests',
+  ], { encoding: 'utf8', timeout: 60000, env: process.env });
+  assert.equal(res.status, 0, res.stderr);
+  const doc = JSON.parse(res.stdout);
+  assert.equal(doc.snapshot.selected, path.dirname(metadataFile));
+  assert.equal(doc.snapshot.selected_source, 'cli:--snapshot-metadata');
+});
+
 test('snapshot metadata from another adapter platform is refused', () => {
   const adapterDir = tmpDir();
   writeSnapshotFiles(adapterDir, {

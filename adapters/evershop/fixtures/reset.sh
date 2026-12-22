@@ -170,6 +170,11 @@ echo "==> Restoring the media volume"
   -c 'rm -rf /app/media/* && tar -xzf - -C /app' \
   < "$SNAP_DIR/media.tar.gz"
 
+# Handles are derived from the restored rows, never stored in the snapshot:
+# rebuilding them here keeps a restore from leaving a stale manifest behind.
+echo "==> Regenerating the handle manifest from the restored database"
+./fixtures/handles.sh
+
 METADATA="$(node -e '
 const fs = require("fs");
 const manifest = Object.fromEntries(
