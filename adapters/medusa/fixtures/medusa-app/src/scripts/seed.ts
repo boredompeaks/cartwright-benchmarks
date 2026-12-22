@@ -42,10 +42,11 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs"
 import { createHash } from "node:crypto"
 
 const SEED_ID = process.env.BENCH_SEED_ID || "bench-v1"
-// Canonical defaults are the benchmark profile. Point BENCH_DATASET_FILE at the
-// shared dataset.yaml (e.g. /bench/dataset.yaml) to let that file drive counts;
+// dataset.yaml is the single source of truth for the logical dataset. Compose
+// mounts it at /bench/dataset.yaml; BENCH_DATASET_FILE can point elsewhere and
 // BENCH_* overrides always win.
-const DATASET_FILE = process.env.BENCH_DATASET_FILE || process.env.DATASET_FILE || ""
+const DATASET_FILE =
+  process.env.BENCH_DATASET_FILE || process.env.DATASET_FILE || "/bench/dataset.yaml"
 const CUSTOMER_PASSWORD = process.env.BENCH_CUSTOMER_PASSWORD || "bench-customer-password"
 const RESULT_FILE = process.env.BENCH_SEED_RESULT_FILE || "/app/.bench/seed.json"
 const FORCE = process.env.FORCE_SEED === "1"
@@ -325,10 +326,13 @@ export default async function seed({ container }: ExecArgs) {
     }
   }
 
-  const datasetText = DATASET_FILE && existsSync(DATASET_FILE) ? readFileSync(DATASET_FILE, "utf8") : ""
+  if (!existsSync(DATASET_FILE)) {
+    throw new Error(`canonical dataset file not found: ${DATASET_FILE} (mount dataset.yaml or set BENCH_DATASET_FILE)`)
+  }
+  const datasetText = readFileSync(DATASET_FILE, "utf8")
   const ds = parseDataset(datasetText)
   const dsHash = datasetHash(ds)
-  const dsSpecHash = createHash("sha256").update(datasetText || "defaults").digest("hex")
+  const dsSpecHash = createHash("sha256").update(datasetText).digest("hex")
   const rand = mulberry32(ds.seed)
   logger.info(`[bench-seed] parsed dataset: ${JSON.stringify(ds)} seed=${ds.seed} hash=${dsHash} spec=${dsSpecHash}`)
 

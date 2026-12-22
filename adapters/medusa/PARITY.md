@@ -199,10 +199,10 @@ make a run pass.
 
 ## Dataset shape (canonical benchmark, aligned with harness/src/dataset.js)
 
-- The canonical profile (mirroring `harness/src/dataset.js`) is the default.
-  `BENCH_DATASET_FILE=/bench/dataset.yaml` opts into the shared
-  `dataset.yaml` (schema commerce-bench/dataset/2) when it declares the same
-  generation; `BENCH_*` overrides: `BENCH_PRODUCT_COUNT`, `BENCH_VARIANTS_PER_PRODUCT`,
+- The shared `dataset.yaml` (schema commerce-bench/dataset/2) mounted at
+  `/bench/dataset.yaml` is the default source; `BENCH_DATASET_FILE` may point
+  at another copy and a missing file is a hard error. `BENCH_*` overrides:
+  `BENCH_PRODUCT_COUNT`, `BENCH_VARIANTS_PER_PRODUCT`,
   `BENCH_CATEGORY_COUNT`, `BENCH_CUSTOMER_COUNT`,
   `BENCH_ADDRESSES_PER_CUSTOMER`, `BENCH_HISTORICAL_ORDER_COUNT`,
   `BENCH_STAFF_POOL_SIZE`, `BENCH_HOT_PRODUCT_COUNT`, `BENCH_COUPON_COUNT`,

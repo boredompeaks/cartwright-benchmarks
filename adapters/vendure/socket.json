@@ -51,7 +51,7 @@
     "snapshot_command": "fixtures/snapshot.sh",
     "restore": "fixtures/reset.sh",
     "provenance": "fixtures/.snapshots/bench-v1/snapshot.json",
-    "dataset_source": "task-brief/METHODOLOGY profile by default; BENCH_DATASET_FILE=../../dataset.yaml switches to the shared file; BENCH_* overrides always win",
+    "dataset_source": "canonical dataset.yaml by default; BENCH_DATASET_FILE may point at another copy; BENCH_* overrides always win; a missing dataset file is a hard error",
     "restore_semantics": "snapshot-only and fail-fast: validates dataset hash/seed/profile and SHA256SUMS, recreates the database, pg_restores, ANALYZEs, flushes Redis, restarts the app; never re-seeds"
   },
   "invariants": {

@@ -97,15 +97,15 @@ An existing `.env` is left untouched unless `CI_FORCE_ENV=1`.
 
 ## Dataset profile
 
-The adapter's baked default follows the task brief and
-`docs/METHODOLOGY.md`: **seed 42, 2,000 products × 5 variants, 50 categories,
-5,000 customers, 50,000 historical orders, 100 active + 2 expired coupons**.
+The shared `dataset.yaml` at the repository root is the single source of
+truth: **seed 42, 2,000 products × 5 variants, 50 categories, 5,000 customers,
+50,000 historical orders, 100 active + 2 expired coupons**. The adapter reads
+it by default; `BENCH_DATASET_FILE` may point at another copy and `BENCH_*`
+overrides always win.
 
-The shared `dataset.yaml` is owned by the orchestrator and changes over time.
-Set `BENCH_DATASET_FILE=../../dataset.yaml` to use its counts; `BENCH_*`
-overrides always win. The effective counts, source and hash are written to
-`fixtures/.seed.json` and `snapshot.json`, and `reset.sh` refuses a snapshot
-from a different profile, so the two sources are never mixed silently.
+A missing dataset file is a hard error, never a silent fallback. The effective
+counts, source and hash are written to `fixtures/.seed.json` and
+`snapshot.json`, and `reset.sh` refuses a snapshot from a different profile.
 
 ## Adapter context
 

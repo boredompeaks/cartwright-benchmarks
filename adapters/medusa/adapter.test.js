@@ -2,6 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import http from 'node:http'
 import { readFileSync } from 'node:fs'
+import { createHash } from 'node:crypto'
 
 import * as adapter from './adapter.js'
 import { capabilities } from './adapter.js'
@@ -11,6 +12,9 @@ import {
 } from '../../harness/src/handles.js'
 
 const ADAPTER_SOURCE = readFileSync(new URL('./adapter.js', import.meta.url), 'utf8')
+const DATASET_YAML_URL = new URL('../../dataset.yaml', import.meta.url)
+const DATASET_YAML = readFileSync(DATASET_YAML_URL, 'utf8')
+const CANONICAL_SPEC_HASH = createHash('sha256').update(DATASET_YAML).digest('hex')
 
 const CANONICAL_JOURNEY_OPERATIONS = [
   'catalogList', 'productDetail', 'search', 'login', 'refresh', 'logout',
@@ -838,6 +842,7 @@ test('snapshot metadata validates dataset identity/profile and fails on missing/
     fs.writeFileSync(path.join(dir, 'publishable_key'), 'pk_test')
     const built = meta.buildSnapshotMetadata(dir, { env: {} })
     assert.match(built.dataset_hash, /^[0-9a-f]{64}$/)
+    assert.equal(built.dataset_spec_hash, CANONICAL_SPEC_HASH)
     assert.equal(built.profile, 'shared')
     const ok = meta.validateSnapshotMetadata(dir, { env: { BENCH_PROFILE: 'oob' } })
     assert.equal(ok.ok, true, ok.errors.join('; '))
@@ -866,7 +871,6 @@ test('dataset resolution uses the canonical BENCH_* env names and proportional h
       BENCH_STAFF_POOL_SIZE: '4',
       BENCH_DATASET_SEED: '42',
     },
-    datasetFile: '/nonexistent/dataset.yaml',
   })
   assert.equal(resolved.dataset.products, 500)
   // Canonical hot share is 200/2000 = 10%.
@@ -896,9 +900,13 @@ test('adapter canonical dataset matches the benchmark canonical (seed 42)', asyn
   assert.equal(canonical.hotProducts, 200)
   assert.equal(canonical.productPoolSize, 1000)
   assert.equal(canonical.customerPoolSize, 512)
-  // Resolving with no dataset file and no overrides must return the canonical.
-  const resolved = meta.resolveDataset({ env: {}, datasetFile: '/nonexistent/dataset.yaml' })
+  // Resolving with no overrides reads the canonical dataset.yaml.
+  const resolved = meta.resolveDataset({ env: {} })
   assert.deepEqual(resolved.dataset, { ...canonical })
+  assert.equal(resolved.datasetSpecHash, CANONICAL_SPEC_HASH)
+  assert.notEqual(resolved.datasetSpecHash, createHash('sha256').update('defaults').digest('hex'))
+  // A missing dataset file is a hard error, never a silent fallback.
+  assert.throws(() => meta.resolveDataset({ env: {}, datasetFile: '/nonexistent/dataset.yaml' }), /dataset file not found/)
 })
 
 test('oracle SQL renders for Medusa and keeps payment_event_applied_twice/payment-gateway oracles honest N/A', async () => {

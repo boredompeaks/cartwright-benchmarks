@@ -14,8 +14,11 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const http = require('node:http');
 const crypto = require('node:crypto');
+const fs = require('node:fs');
+const path = require('node:path');
 
 const adapter = require('./adapter.js');
+const DATASET_YAML = path.join(__dirname, '..', '..', 'dataset.yaml');
 
 const PLATFORM = 'vendure';
 
@@ -743,11 +746,12 @@ test('money conversion is exact integer minor units, never floats', () => {
   assert.throws(() => adapter.toMinorUnits('1.2.3'));
 });
 
-test('dataset resolves the task profile by default and honours BENCH_* overrides', () => {
+test('dataset resolves canonical dataset.yaml by default and honours BENCH_* overrides', () => {
   const original = process.env.BENCH_PRODUCT_COUNT;
   delete process.env.BENCH_PRODUCT_COUNT;
   try {
     const resolved = adapter.resolveDataset({ env: {} });
+    assert.equal(resolved.source, DATASET_YAML);
     assert.equal(resolved.dataset.seed, 42);
     assert.equal(resolved.dataset.products, 2000);
     assert.equal(resolved.dataset.variantsPerProduct, 5);
@@ -755,9 +759,16 @@ test('dataset resolves the task profile by default and honours BENCH_* overrides
     assert.equal(resolved.dataset.historicalOrders, 50000);
     assert.equal(resolved.dataset.coupons, 100);
     assert.equal(resolved.dataset.expiredCoupons, 2);
+    const canonicalSpecHash = crypto.createHash('sha256').update(fs.readFileSync(DATASET_YAML)).digest('hex');
+    assert.equal(resolved.datasetSpecHash, canonicalSpecHash);
+    assert.notEqual(resolved.datasetSpecHash, crypto.createHash('sha256').update('vendure-task-profile').digest('hex'));
     const overridden = adapter.resolveDataset({ env: { BENCH_PRODUCT_COUNT: '12', BENCH_SEED: '99' } });
     assert.equal(overridden.dataset.products, 12);
     assert.equal(overridden.dataset.seed, 99);
+    assert.throws(
+      () => adapter.resolveDataset({ env: {}, datasetFile: '/nonexistent/dataset.yaml' }),
+      /cannot read dataset file/,
+    );
   } finally {
     if (original !== undefined) process.env.BENCH_PRODUCT_COUNT = original;
   }

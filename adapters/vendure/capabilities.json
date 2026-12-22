@@ -256,9 +256,9 @@
   ],
   "dataset": {
     "spec": "commerce-bench/dataset/2",
-    "default_profile": "task-brief/METHODOLOGY profile baked into the adapter: seed 42, 2000 products x 5 variants, 50 categories, 5000 customers, 50000 historical orders, 100 active + 2 expired coupons",
-    "override": "BENCH_DATASET_FILE=../../dataset.yaml switches to the shared dataset.yaml counts; BENCH_* environment overrides always win.",
+    "default_profile": "canonical dataset.yaml: seed 42, 2000 products x 5 variants, 50 categories, 5000 customers, 50000 historical orders, 100 active + 2 expired coupons",
+    "override": "BENCH_DATASET_FILE may point at another dataset.yaml copy; BENCH_* environment overrides always win. A missing dataset file is a hard error.",
     "currency": "INR",
-    "reconciliation": "dataset.yaml is a shared orchestrator-owned file that changes over time. The adapter records the effective counts, source and hash in seed/snapshot provenance; BENCH_DATASET_FILE selects the file profile and BENCH_* overrides always win. Snapshots are refused when the dataset hash does not match, so profiles are never mixed silently."
+    "reconciliation": "dataset.yaml is the shared source of truth. The adapter records the effective counts, source and dataset.yaml spec hash in seed/snapshot provenance; BENCH_* overrides always win. Snapshots are refused when the dataset hash does not match, so profiles are never mixed silently."
   }
 }

@@ -230,11 +230,19 @@ test('every JavaScript and shell file parses', () => {
   }
 });
 
-test('the dataset profile conflict is documented rather than hidden', () => {
-  const text = `${read('capabilities.json')}\n${read('socket.json')}`;
+test('dataset.yaml is documented as the canonical source, not a conflicting profile', () => {
+  const text = `${read('capabilities.json')}\n${read('socket.json')}\n${read('README.md')}`;
   assert.match(text, /dataset\.yaml/);
-  assert.match(text, /METHODOLOGY/);
   assert.match(text, /BENCH_DATASET_FILE/);
+  assert.match(text, /canonical/);
+  assert.doesNotMatch(text, /task brief and\s+`docs\/METHODOLOGY\.md`/);
+  // The adapter resolves the repository dataset.yaml when no override is set,
+  // and the seeder/snapshot metadata share that resolver.
+  const adapterSource = read('adapter.js');
+  assert.match(adapterSource, /const DATASET_YAML_PATH = path\.join\(__dirname, '\.\.', '\.\.', 'dataset\.yaml'\)/);
+  assert.match(adapterSource, /env\.BENCH_DATASET_FILE \|\| DATASET_YAML_PATH/);
+  assert.match(read('fixtures/seed.js'), /adapter\.resolveDataset\(\{ env \}\)/);
+  assert.match(read('fixtures/snapshot-meta.js'), /adapter\.resolveDataset\(\{ env \}\)/);
 });
 
 test('documents required by the socket deliverable exist', () => {

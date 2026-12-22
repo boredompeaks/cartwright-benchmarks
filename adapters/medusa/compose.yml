@@ -124,10 +124,9 @@ services:
       BENCH_STOCK_LOCATION: ${BENCH_STOCK_LOCATION:-Bench Warehouse}
       # Empty means the seeder discovers the registered mock-gateway provider.
       BENCH_PAYMENT_PROVIDER: ${BENCH_PAYMENT_PROVIDER:-}
-      # Canonical dataset source/overrides. Empty BENCH_DATASET_FILE means the
-      # canonical profile; point it at /bench/dataset.yaml when that shared file
-      # declares the same generation. BENCH_* overrides always win.
-      BENCH_DATASET_FILE: ${BENCH_DATASET_FILE:-}
+      # Canonical dataset source/overrides. dataset.yaml is mounted below at
+      # /bench/dataset.yaml and is the default source of truth; BENCH_* wins.
+      BENCH_DATASET_FILE: ${BENCH_DATASET_FILE:-/bench/dataset.yaml}
       BENCH_DATASET_SEED: ${BENCH_DATASET_SEED:-}
       BENCH_PRODUCT_COUNT: ${BENCH_PRODUCT_COUNT:-}
       BENCH_VARIANTS_PER_PRODUCT: ${BENCH_VARIANTS_PER_PRODUCT:-}

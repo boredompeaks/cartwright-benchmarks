@@ -22,9 +22,11 @@ export const PLATFORM = 'medusa'
 export const DEFAULT_DATASET_SEED = 42
 
 const FIXTURES_DIR = dirname(fileURLToPath(import.meta.url))
-// Canonical defaults are the benchmark profile; BENCH_DATASET_FILE opts into
-// the shared dataset.yaml when it declares the same generation.
-const DATASET_PATH = process.env.BENCH_DATASET_FILE || ''
+// dataset.yaml is the single source of truth. The seeder runs in the container
+// where compose mounts it at /bench/dataset.yaml; host-side metadata reads the
+// repository copy unless BENCH_DATASET_FILE names a readable file.
+const REPO_DATASET_PATH = resolve(FIXTURES_DIR, '..', '..', '..', 'dataset.yaml')
+const DATASET_PATH = process.env.BENCH_DATASET_FILE || REPO_DATASET_PATH
 
 // Mirrors harness/src/dataset.js CANONICAL_DATASET for the canonical benchmark:
 // 2000 products x 5 variants, 50 categories, 5000 customers, 50000 historical
@@ -134,10 +136,11 @@ export function validateDataset(dataset) {
 export function resolveDataset({ env = process.env, datasetFile = DATASET_PATH } = {}) {
   let fromFile = {}
   let rawText = ''
-  if (existsSync(datasetFile)) {
-    rawText = readFileSync(datasetFile, 'utf8')
-    fromFile = parseDatasetYaml(rawText)
+  if (!existsSync(datasetFile)) {
+    throw new Error(`canonical dataset file not found: ${datasetFile} (set BENCH_DATASET_FILE to a readable dataset.yaml)`)
   }
+  rawText = readFileSync(datasetFile, 'utf8')
+  fromFile = parseDatasetYaml(rawText)
   const overrides = {}
   for (const [key, names] of Object.entries(DATASET_ENV_KEYS)) {
     for (const name of names) {
@@ -167,8 +170,8 @@ export function resolveDataset({ env = process.env, datasetFile = DATASET_PATH }
   const dataset = {}
   for (const key of Object.keys(CANONICAL_DATASET)) dataset[key] = merged[key]
   const datasetHash = createHash('sha256').update(JSON.stringify(dataset)).digest('hex')
-  const datasetSpecHash = createHash('sha256').update(rawText || 'defaults').digest('hex')
-  return { dataset, datasetHash, datasetSpecHash, source: existsSync(datasetFile) ? datasetFile : 'defaults' }
+  const datasetSpecHash = createHash('sha256').update(rawText).digest('hex')
+  return { dataset, datasetHash, datasetSpecHash, source: datasetFile }
 }
 
 /**

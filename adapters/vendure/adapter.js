@@ -404,16 +404,16 @@ function datasetEnvOverrides(env = {}) {
 
 function resolveDataset(ctx = {}) {
   const env = ctx.env || process.env;
-  const datasetFile = ctx.datasetFile || env.BENCH_DATASET_FILE || null;
+  // dataset.yaml is the single source of truth; BENCH_DATASET_FILE may point at
+  // another copy but a missing file is a hard error, never a silent fallback.
+  const datasetFile = ctx.datasetFile || env.BENCH_DATASET_FILE || DATASET_YAML_PATH;
   let fromFile = {};
   let rawText = '';
-  if (datasetFile) {
-    try {
-      rawText = fs.readFileSync(datasetFile, 'utf8');
-      fromFile = parseDatasetYaml(rawText);
-    } catch (error) {
-      throw new ConfigurationError(`cannot read dataset file ${datasetFile}: ${error.message}`);
-    }
+  try {
+    rawText = fs.readFileSync(datasetFile, 'utf8');
+    fromFile = parseDatasetYaml(rawText);
+  } catch (error) {
+    throw new ConfigurationError(`cannot read dataset file ${datasetFile}: ${error.message}`);
   }
   const envOverrides = datasetEnvOverrides(env);
   const ctxOverrides = ctx.dataset || {};
@@ -430,8 +430,8 @@ function resolveDataset(ctx = {}) {
   return {
     dataset: merged,
     datasetHash: crypto.createHash('sha256').update(JSON.stringify(merged)).digest('hex'),
-    datasetSpecHash: crypto.createHash('sha256').update(rawText || 'vendure-task-profile').digest('hex'),
-    source: datasetFile || 'vendure-task-profile',
+    datasetSpecHash: crypto.createHash('sha256').update(rawText).digest('hex'),
+    source: datasetFile,
   };
 }
 

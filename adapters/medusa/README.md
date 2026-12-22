@@ -109,9 +109,9 @@ channel, stock location, shipping option ids, payment provider id, dataset
 hash/counts. `FORCE_SEED=1 ./fixtures/seed.sh` re-runs the seed (the script is
 idempotent by store metadata `bench_seed_id`).
 
-Seed contents follow the canonical profile mirrored from
-`harness/src/dataset.js` (set `BENCH_DATASET_FILE=/bench/dataset.yaml` to let
-the shared file drive counts) plus `BENCH_*` overrides (same names as every
+Seed contents follow the canonical `dataset.yaml` mounted at
+`/bench/dataset.yaml` (`BENCH_DATASET_FILE` may point at another copy; a
+missing file is a hard error) plus `BENCH_*` overrides (same names as every
 adapter): 50 categories, 2,000 products × 5 variants, 200 hot
 SKUs, 5,000 login-capable customers × 2 addresses, 102 promotions (100 active:
 10 single-use `BENCH-ONCE-01..10`, 80 `BENCH-PCT10-01..80`, 10

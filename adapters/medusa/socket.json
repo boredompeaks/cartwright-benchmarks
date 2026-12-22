@@ -79,7 +79,7 @@
         "BENCH-FIXED100": "BENCH-FIXED100-01"
       }
     },
-    "dataset_source": "canonical profile by default; BENCH_DATASET_FILE=/bench/dataset.yaml opts into the shared file when it declares the same generation; BENCH_* overrides always win",
+    "dataset_source": "canonical dataset.yaml mounted at /bench/dataset.yaml by default; BENCH_DATASET_FILE may point at another copy; BENCH_* overrides always win; a missing dataset file is a hard error",
     "env_overrides": [
       "BENCH_DATASET_FILE",
       "BENCH_SEED",
