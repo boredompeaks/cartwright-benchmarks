@@ -7,6 +7,7 @@ import {
 import { AssetServerPlugin } from '@vendure/asset-server-plugin';
 
 import { mockGatewayPaymentHandler } from './payment/mock-gateway-payment-handler';
+import { InitialSchema1797920965146 } from './migrations/1797920965146-initial-schema';
 
 const port = Number(process.env.PORT || 3000);
 
@@ -45,6 +46,7 @@ export const config: VendureConfig = {
     database: process.env.DB_NAME || 'vendure',
     schema: process.env.DB_SCHEMA || 'public',
     synchronize: false,
+    migrations: [InitialSchema1797920965146],
     extra: {
       max: Number(process.env.DB_POOL_SIZE || 10),
     },
