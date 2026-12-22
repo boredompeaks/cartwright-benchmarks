@@ -76,6 +76,11 @@ docker compose -f compose.yml -f compose.tier-a.yml \
   -f ../../runner/compose/nginx.compose.yml up -d nginx
 ```
 
+For CI seeding (`make seed-ci ENGINE=evershop`), `fixtures/ci-setup.sh`
+generates an ephemeral `.env` from `.env.example` with fresh hex secrets before
+the stack starts. It is a no-op when `.env` already exists; set `CI_FORCE_ENV=1`
+to regenerate it, or `CI_ENV_PATH=<path>` to write somewhere else.
+
 ## Dataset
 
 `dataset.yaml` at the repository root is authoritative; the adapter reads its

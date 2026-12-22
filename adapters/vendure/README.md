@@ -86,6 +86,15 @@ plan and the generated SQL without touching the stack.
 `docker compose exec postgres psql`. `seed.sh` selects it automatically when
 `VENDURE_DATABASE_URL` is not set (the compose stack does not publish 5432).
 
+## CI seeding
+
+`make seed-ci ENGINE=vendure` (used by the seed-snapshots workflow) relies on
+`fixtures/ci-setup.sh` running first. It derives `.env` from `.env.example`,
+replaces every placeholder with a fresh hex secret, points `VENDURE_URL` at the
+published app port, leaves `VENDURE_DATABASE_URL` unset so psql runs through
+`docker compose exec`, and writes the snapshot to `fixtures/.snapshot-ci`.
+An existing `.env` is left untouched unless `CI_FORCE_ENV=1`.
+
 ## Dataset profile
 
 The adapter's baked default follows the task brief and

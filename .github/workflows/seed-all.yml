@@ -1,0 +1,31 @@
+name: Seed all benchmark snapshots
+
+# Manual one-shot fan-out: seeds every engine in parallel by calling the same
+# reusable workflow the per-engine workflows use. The per-engine workflows
+# (seed-<engine>.yml) remain the primary entry points and own the schedules;
+# this workflow is dispatch-only so it never duplicates a scheduled run.
+#
+# Download an artifact afterwards with:
+#   gh run download <run-id> -n <engine>-seed-snapshot \
+#     -D adapters/<engine>/fixtures/.snapshot-ci
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: seed-all
+  cancel-in-progress: false
+
+jobs:
+  seed:
+    name: seed ${{ matrix.engine }}
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [cartwright, saleor, medusa, vendure, evershop, woocommerce]
+    uses: ./.github/workflows/_seed-engine.yml
+    with:
+      engine: ${{ matrix.engine }}

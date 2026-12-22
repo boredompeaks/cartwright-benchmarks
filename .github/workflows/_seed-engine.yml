@@ -1,0 +1,85 @@
+name: _Seed one engine
+
+# Reusable seed-only workflow: bring one engine stack up, seed the canonical
+# dataset, snapshot the database/uploads and upload the snapshot artifact.
+# It never runs k6 and never measures anything.
+#
+# Called by the per-engine workflows (seed-<engine>.yml) and by seed-all.yml.
+#
+# Adapter expectations (adapters/<engine>/):
+#   compose.yml              required; `make seed-ci` reports N/A (exit 3) without it
+#   fixtures/seed.sh         canonical dataset seeder
+#   fixtures/snapshot.sh     writes the verified snapshot (honors SNAPSHOT_DIR)
+#   fixtures/ci-setup.sh     optional: generate ephemeral .env secrets
+#   .env.example             fallback env template when ci-setup.sh is absent
+#
+# Download the artifact afterwards with:
+#   gh run download <run-id> -n <engine>-seed-snapshot \
+#     -D adapters/<engine>/fixtures/.snapshot-ci
+
+on:
+  workflow_call:
+    inputs:
+      engine:
+        description: Engine to seed (adapter directory name)
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+env:
+  # CI is seeding only, not measurement: let Docker manage its own cgroups and
+  # use the single tier the snapshots are built for.
+  BENCH_CGROUP_PARENT: system.slice
+  BENCH_TIER: A
+
+jobs:
+  seed:
+    name: seed ${{ inputs.engine }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Checkout pinned Cartwright source
+        if: inputs.engine == 'cartwright'
+        uses: actions/checkout@v4
+        with:
+          repository: boredompeaks/cartwright
+          ref: 6668a35b6c29d76542b5b7f183f6b84d90624ad2
+          path: cartwright-src
+
+      - name: Prepare adapter environment
+        working-directory: adapters/${{ inputs.engine }}
+        shell: bash
+        env:
+          CARTWRIGHT_SOURCE_DIR: ${{ github.workspace }}/cartwright-src
+        run: |
+          set -euo pipefail
+          if [ -x fixtures/ci-setup.sh ]; then
+            ./fixtures/ci-setup.sh
+          elif [ -f .env.example ] && [ ! -f .env ]; then
+            cp .env.example .env
+            chmod 600 .env
+          fi
+
+      - name: Seed and snapshot
+        shell: bash
+        run: make seed-ci ENGINE=${{ inputs.engine }}
+
+      - name: Upload snapshot artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ inputs.engine }}-seed-snapshot
+          path: adapters/${{ inputs.engine }}/fixtures/.snapshot-ci/
+          retention-days: 3
+          if-no-files-found: error
+          compression-level: 0
+          include-hidden-files: true
+
+      - name: Tear down stack
+        if: always()
+        working-directory: adapters/${{ inputs.engine }}
+        shell: bash
+        run: docker compose -f compose.yml down -v --remove-orphans || true

@@ -108,6 +108,8 @@ through `wp-login.php` (cookie session).
 cp .env.example .env
 # fill MYSQL_*, WOO_ADMIN_PASSWORD, BENCH_CUSTOMER_PASSWORD,
 # WOO_CONSUMER_KEY, WOO_CONSUMER_SECRET
+# CI instead runs fixtures/ci-setup.sh, which fills those with ephemeral hex
+# secrets (idempotent; CI_FORCE_ENV=1 regenerates, CI_ENV_PATH redirects).
 
 # Parent cgroup/slice (runner creates the shared guidelines). Example:
 sudo mkdir -p /sys/fs/cgroup/bench-woocommerce

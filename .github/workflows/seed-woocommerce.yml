@@ -1,0 +1,26 @@
+name: Seed woocommerce snapshot
+
+# Seed-only CI for the woocommerce engine. Independent from the other engines so
+# each one can seed in parallel.
+# Download the artifact afterwards with:
+#   gh run download <run-id> -n woocommerce-seed-snapshot \
+#     -D adapters/woocommerce/fixtures/.snapshot-ci
+
+on:
+  workflow_dispatch:
+  # Weekly refresh, distinct minute per engine so they do not all fire at once.
+  schedule:
+    - cron: "57 3 * * 0"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: seed-woocommerce
+  cancel-in-progress: false
+
+jobs:
+  seed:
+    uses: ./.github/workflows/_seed-engine.yml
+    with:
+      engine: woocommerce

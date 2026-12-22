@@ -1,0 +1,26 @@
+name: Seed vendure snapshot
+
+# Seed-only CI for the vendure engine. Independent from the other engines so
+# each one can seed in parallel.
+# Download the artifact afterwards with:
+#   gh run download <run-id> -n vendure-seed-snapshot \
+#     -D adapters/vendure/fixtures/.snapshot-ci
+
+on:
+  workflow_dispatch:
+  # Weekly refresh, distinct minute per engine so they do not all fire at once.
+  schedule:
+    - cron: "37 3 * * 0"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: seed-vendure
+  cancel-in-progress: false
+
+jobs:
+  seed:
+    uses: ./.github/workflows/_seed-engine.yml
+    with:
+      engine: vendure
