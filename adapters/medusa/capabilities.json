@@ -72,7 +72,7 @@
     },
     "pay": {
       "status": "partial",
-      "reason": "Customer/storefront path only. COD returns captured:false + naReason offline_cash_on_delivery with no transaction. Prepaid: capture runs through the benchmark-only storefront seam POST /bench/payments/{id}/capture (official capturePaymentWorkflow + mock-gateway payment provider), never admin credentials. The stock 2.24 Store API has no capture endpoint, so without the seam/provider pay raises a typed capability gap. captured:true is returned only after the order re-read shows Medusa capture evidence; a gateway fault surfaces as a failure."
+      "reason": "Customer/storefront path only. COD returns captured:false + naReason offline_cash_on_delivery with no transaction. Prepaid: Medusa's API layer strips every payment_collection field path, so a completed order never exposes a payment id; capture runs through the benchmark-only storefront seam POST /bench/orders/{id}/capture, which resolves the order's payment server-side with query.graph and runs the official capturePaymentWorkflow with the mock-gateway payment provider (POST /bench/payments/{id}/capture is used when a payment id is available). Admin credentials are never used. captured:true is returned only after the order re-read shows Medusa capture evidence; a gateway fault surfaces as a failure."
     },
     "orderRead": {
       "status": "partial",
@@ -182,7 +182,7 @@
   "payment": {
     "provider": "pp_mock-gateway_gateway (benchmark mock gateway); pp_system_default remains the fallback",
     "plugin": "fixtures/medusa-app/src/modules/mock-gateway (registered in medusa-config.ts)",
-    "capture_seam": "fixtures/medusa-app/src/api/bench/payments/[id]/capture/route.ts (benchmark-only storefront route running capturePaymentWorkflow; token-guarded by BENCH_PAYMENT_SEAM_TOKEN)",
+    "capture_seam": "fixtures/medusa-app/src/api/bench/orders/[id]/capture/route.ts (order id -> payment server-side, official capturePaymentWorkflow) and fixtures/medusa-app/src/api/bench/payments/[id]/capture/route.ts (payment id, same workflow); both token-guarded by BENCH_PAYMENT_SEAM_TOKEN",
     "external_effects": "local mock gateway only (deterministic latency + 3% confirm faults); no real PSP and no money movement",
     "customer_path": "COD supported as unpaid order (captured:false, no transaction). Prepaid capture goes through the benchmark-only storefront seam with the mock-gateway provider; captured:true is reported only after the order re-read shows capture evidence.",
     "admin_credentials_in_pay": false,

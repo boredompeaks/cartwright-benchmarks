@@ -508,6 +508,133 @@ test('prepaid pay never reports captured when the seam fails or shows no capture
   }, handler)
 })
 
+test('prepaid pay resolves a hidden payment through the order capture seam', async () => {
+  let reads = 0
+  const handler = (req, res) => {
+    const url = new URL(req.url, 'http://medusa.test')
+    if (req.method === 'GET' && url.pathname === '/store/orders/order_hidden') {
+      reads += 1
+      // Stock Medusa strips payment_collection from every response; only the
+      // order-level payment_status is visible.
+      return sendJson(res, 200, {
+        order: { id: 'order_hidden', display_id: 7, payment_status: reads > 1 ? 'captured' : 'authorized' },
+      })
+    }
+    if (req.method === 'POST' && url.pathname === '/bench/orders/order_hidden/capture') {
+      assert.equal(req.headers['x-bench-payment-seam'], 'seam-token')
+      return sendJson(res, 200, {
+        payment: { id: 'pay_hidden', provider_id: 'pp_mock-gateway_gateway', captured_at: '2026-01-01T00:00:00Z' },
+        already_captured: false,
+      })
+    }
+    return defaultHandler(req, res)
+  }
+  await withServer(async (apiUrl, requests) => {
+    const ctx = makeCtx(apiUrl)
+    ctx.config.paymentSeamToken = 'seam-token'
+    const result = await adapter.pay(ctx, { orderId: 'order_hidden' }, {})
+    assert.equal(result.captured, true)
+    assert.equal(result.verified, true)
+    assert.equal(result.paymentId, 'pay_hidden')
+    assert.equal(result.alreadyCaptured, false)
+    assert.equal(result.createdTransaction, true)
+    assert.equal(result.paymentFaultInjection.status, 'supported')
+    assert.equal(reads, 2, 'the order is re-read before reporting captured')
+    assert.ok(findRequest(requests, 'POST', '/bench/orders/order_hidden/capture'))
+    assert.equal(findRequest(requests, 'POST', '/admin/payments/pay_hidden/capture'), undefined)
+    assert.equal(findRequest(requests, 'POST', '/auth/user/emailpass'), undefined)
+  }, handler)
+})
+
+test('prepaid order seam is idempotent for an already-captured payment', async () => {
+  const handler = (req, res) => {
+    const url = new URL(req.url, 'http://medusa.test')
+    if (req.method === 'GET' && url.pathname === '/store/orders/order_hidden') {
+      return sendJson(res, 200, { order: { id: 'order_hidden', display_id: 7, payment_status: 'captured' } })
+    }
+    if (req.method === 'POST' && url.pathname === '/bench/orders/order_hidden/capture') {
+      return sendJson(res, 200, {
+        payment: { id: 'pay_hidden', provider_id: 'pp_mock-gateway_gateway', captured_at: '2026-01-01T00:00:00Z' },
+        already_captured: true,
+      })
+    }
+    return defaultHandler(req, res)
+  }
+  await withServer(async (apiUrl) => {
+    const ctx = makeCtx(apiUrl)
+    ctx.config.paymentSeamToken = 'seam-token'
+    const result = await adapter.pay(ctx, { orderId: 'order_hidden' }, {})
+    assert.equal(result.captured, true)
+    assert.equal(result.alreadyCaptured, true)
+    assert.equal(result.replayed, true)
+    assert.equal(result.createdTransaction, false)
+  }, handler)
+})
+
+test('a hidden payment without the order seam token is a capability gap, not a fake capture', async () => {
+  const handler = (req, res) => {
+    const url = new URL(req.url, 'http://medusa.test')
+    if (req.method === 'GET' && url.pathname === '/store/orders/order_hidden') {
+      return sendJson(res, 200, { order: { id: 'order_hidden', display_id: 7, payment_status: 'authorized' } })
+    }
+    return defaultHandler(req, res)
+  }
+  await withServer(async (apiUrl, requests) => {
+    const ctx = makeCtx(apiUrl)
+    await assert.rejects(
+      () => adapter.pay(ctx, { orderId: 'order_hidden' }, {}),
+      (error) => error.code === 'CAPABILITY_GAP' && /payment id|seam token/i.test(error.reason),
+    )
+    assert.equal(findRequest(requests, 'POST', '/bench/orders/order_hidden/capture'), undefined)
+    assert.equal(findRequest(requests, 'POST', '/auth/user/emailpass'), undefined)
+  }, handler)
+})
+
+test('an absent order capture seam is a typed capability gap', async () => {
+  const handler = (req, res) => {
+    const url = new URL(req.url, 'http://medusa.test')
+    if (req.method === 'GET' && url.pathname === '/store/orders/order_hidden') {
+      return sendJson(res, 200, { order: { id: 'order_hidden', display_id: 7, payment_status: 'authorized' } })
+    }
+    if (req.method === 'POST' && url.pathname === '/bench/orders/order_hidden/capture') {
+      return sendJson(res, 404, { message: 'order capture seam not deployed' })
+    }
+    return defaultHandler(req, res)
+  }
+  await withServer(async (apiUrl) => {
+    const ctx = makeCtx(apiUrl)
+    ctx.config.paymentSeamToken = 'seam-token'
+    await assert.rejects(
+      () => adapter.pay(ctx, { orderId: 'order_hidden' }, {}),
+      (error) => error.code === 'CAPABILITY_GAP' && /order capture seam/i.test(error.reason),
+    )
+  }, handler)
+})
+
+test('the order seam cannot make pay report captured without Medusa evidence', async () => {
+  const handler = (req, res) => {
+    const url = new URL(req.url, 'http://medusa.test')
+    if (req.method === 'GET' && url.pathname === '/store/orders/order_hidden') {
+      return sendJson(res, 200, { order: { id: 'order_hidden', display_id: 7, payment_status: 'authorized' } })
+    }
+    if (req.method === 'POST' && url.pathname === '/bench/orders/order_hidden/capture') {
+      return sendJson(res, 200, {
+        payment: { id: 'pay_hidden', provider_id: 'pp_mock-gateway_gateway', captured_at: '2026-01-01T00:00:00Z' },
+        already_captured: false,
+      })
+    }
+    return defaultHandler(req, res)
+  }
+  await withServer(async (apiUrl) => {
+    const ctx = makeCtx(apiUrl)
+    ctx.config.paymentSeamToken = 'seam-token'
+    await assert.rejects(
+      () => adapter.pay(ctx, { orderId: 'order_hidden' }, {}),
+      (error) => error.code === 'UNEXPECTED_RESPONSE' && /does not show it|captured payment/i.test(error.message),
+    )
+  }, handler)
+})
+
 test('unknown orderId/addressId/productId/lineId are typed expected negatives', async () => {
   await withServer(async (apiUrl) => {
     const ctx = makeCtx(apiUrl, { addresses: { cuaddr_1: ADDRESS } })

@@ -194,7 +194,7 @@ Cart state is stored on the mutable session object.
 | `cartUpdate` / `cartRemove` | `POST` / `DELETE /store/carts/{id}/line-items/{line_id}` |
 | `couponApply` | `POST /store/carts/{id}/promotions` |
 | `checkout` | `POST /store/carts/{id}` → shipping method → `POST /store/payment-collections` → payment session → `POST /store/carts/{id}/complete` |
-| `pay` | customer/storefront only: `GET /store/orders/{id}`; COD returns `captured:false` + `naReason offline_cash_on_delivery`; prepaid is a typed capability gap unless the payment was already captured (admin capture is never used) |
+| `pay` | customer/storefront only: `GET /store/orders/{id}`; COD returns `captured:false` + `naReason offline_cash_on_delivery`; prepaid captures through the benchmark order/payment seam (the Store API never exposes a payment id) and reports `captured:true` only with capture evidence (admin capture is never used) |
 | `orderRead` | `GET /store/orders/{id}` (signed-in customer); guest is a typed gap |
 | `adminRead` | `GET /admin/{resource}[/{id}]` |
 | `adminMutate` | allow-listed admin routes, plus composite `order.refund` and `order.fulfill` |
@@ -241,20 +241,29 @@ intent, `authorizePayment` reads its real status without confirming, and
 and contacts only the local gateway.
 
 Because the stock Medusa Store API has no capture endpoint (the core route is
-the Admin API `POST /admin/payments/{id}/capture`), the app also ships a
-benchmark-only storefront seam,
-`POST /bench/payments/{id}/capture` (token `BENCH_PAYMENT_SEAM_TOKEN`), which
-runs the official `capturePaymentWorkflow` inside Medusa. It is not an admin
-API, and it never fabricates a capture.
+the Admin API `POST /admin/payments/{id}/capture`) and its API layer strips every
+`payment_collection` field path (so a completed order never exposes a payment
+id), the app also ships benchmark-only storefront seams (token
+`BENCH_PAYMENT_SEAM_TOKEN`) which run the official `capturePaymentWorkflow`
+inside Medusa:
+
+- `POST /bench/orders/{id}/capture` resolves the order's payment server-side
+  with `query.graph` (no admin credentials) and captures it; it returns an
+  already-captured payment idempotently instead of capturing twice.
+- `POST /bench/payments/{id}/capture` is the payment-id variant used when a
+  payment id is available.
+
+Neither is an admin API, and neither fabricates a capture: Medusa writes the
+capture row only after the provider confirm succeeds.
 
 - **COD** (`payment_method: cod`): checkout completes the order; `pay` reads the
   order, returns `captured:false`, `verified:true`, `naReason: offline_cash_on_delivery`
   and creates no transaction/capture row.
-- **Prepaid**: `pay` reads the order/payment. If Medusa already shows a
-  captured payment (`captured_at` set) it reports `captured:true,
-  alreadyCaptured:true, replayed:true`. Otherwise it calls the capture seam,
-  re-reads the order, and reports `captured:true` only when the capture evidence
-  is present; a gateway fault/timeout is a real failure.
+- **Prepaid**: `pay` reads the order. If a deployment exposes a captured payment
+  (`captured_at` set) it reports `captured:true, alreadyCaptured:true,
+  replayed:true`. Otherwise it calls the order capture seam, re-reads the order,
+  and reports `captured:true` only when the seam returned a captured payment and
+  the order shows capture evidence; a gateway fault/timeout is a real failure.
 - **Guest contact**: checkout uses an explicit email, then the customer session
   email, then one documented synthetic per-VU guest email
   (`bench-guest-<uuid>@bench.invalid`). It never reuses a shared

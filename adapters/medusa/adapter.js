@@ -1163,16 +1163,120 @@ export async function checkout(ctx, session, { addressId, shippingMethod, email,
   }
 }
 
+function gatewayFaultInjection(providerId) {
+  return String(providerId || '').includes('mock-gateway')
+    ? {
+        status: 'supported',
+        source: 'mock-gateway',
+        reason: 'the mock gateway applies its deterministic fault schedule to confirms (default 3%); a failed or timed-out confirm surfaces as a real capture failure and never marks the payment captured',
+      }
+    : {
+        status: 'N/A',
+        reason: 'the configured Medusa payment provider has no adapter-visible fault seam; the mock-gateway provider is required for fault injection',
+      }
+}
+
+/**
+ * Capture an order whose payment id the Store API does not expose.
+ *
+ * Medusa strips every `payment_collection` field path from API responses, so a
+ * completed order can never hand the customer a payment id. The benchmark-only
+ * seam POST /bench/orders/{id}/capture resolves the order's payment server-side
+ * (query.graph, no admin credentials) and runs the official
+ * capturePaymentWorkflow. It never fabricates a capture: the gateway confirm
+ * must succeed before Medusa writes the capture row.
+ */
+async function captureViaOrderSeam(ctx, session, { orderId, orderNumber, seamToken }) {
+  let seam
+  try {
+    seam = await request(ctx, session, {
+      method: 'POST',
+      path: `/bench/orders/${encodeURIComponent(orderId)}/capture`,
+      headers: { 'x-bench-payment-seam': seamToken },
+      operation: 'pay',
+      family: ctx.family || 'checkout',
+      route: 'POST /bench/orders/{id}/capture',
+      step: 'capture_order_via_gateway',
+      auth: 'none',
+      publishable: false,
+      expectedStatus: [200],
+      negativeStatus: [401, 403, 404, 409, 503],
+      timeoutMs: Number(setting(ctx, 'paymentTimeoutMs', ['BENCH_PAYMENT_TIMEOUT_MS']) || 30_000),
+    })
+  } catch (error) {
+    if (error instanceof ExpectedNegativeResponse) {
+      throw new CapabilityGapError(
+        'pay',
+        `order capture seam returned ${error.status}: ${truncate(error.body?.message || error.message, 300)}`,
+        { orderId },
+      )
+    }
+    throw error
+  }
+  const seamPayment = seam.body?.payment
+  if (!seamPayment?.id || !seamPayment?.captured_at) {
+    throw new UnexpectedResponseError(
+      'order capture seam returned 200 without a captured payment; refusing to report captured',
+      { status: 200, route: 'POST /bench/orders/{id}/capture', body: seam.body },
+    )
+  }
+
+  // Never trust the seam's 200 alone: the order must also show Medusa's
+  // captured payment status (or the captured payment row when a deployment
+  // does expose it).
+  const verified = await request(ctx, session, {
+    method: 'GET',
+    path: `/store/orders/${encodeURIComponent(orderId)}`,
+    operation: 'pay',
+    family: ctx.family || 'checkout',
+    route: 'GET /store/orders/{id}',
+    step: 'verify_capture',
+    auth: 'optional',
+    expectedStatus: [200],
+  })
+  const verifiedOrder = verified.body?.order ?? verified.body
+  const verifiedPayments = verifiedOrder?.payment_collection?.payments || []
+  const capturedRow = verifiedPayments.find((row) => row.captured_at && row.id === seamPayment.id)
+  const paymentStatus = String(verifiedOrder?.payment_status || '').toLowerCase()
+  if (!capturedRow && paymentStatus !== 'captured') {
+    throw new UnexpectedResponseError(
+      'order capture seam returned a captured payment but the order does not show it; refusing to report captured',
+      { status: 200, route: 'GET /store/orders/{id}', body: verified.body },
+    )
+  }
+
+  const alreadyCaptured = Boolean(seam.body?.already_captured)
+  return {
+    orderId,
+    orderNumber,
+    paymentMethod: 'prepaid',
+    intent: true,
+    paymentId: seamPayment.id,
+    providerId: seamPayment.provider_id ?? null,
+    captured: true,
+    verified: true,
+    alreadyCaptured,
+    replayed: alreadyCaptured,
+    createdTransaction: !alreadyCaptured,
+    payment: seamPayment,
+    seam: seam.body,
+    paymentFaultInjection: gatewayFaultInjection(seamPayment.provider_id),
+  }
+}
+
 /**
  * Customer/storefront payment path only.
  *
  *   COD      no charge, no transaction row; returns captured:false with an
  *            explicit cash_on_delivery N/A and verifies the order exists.
- *   prepaid  Capture through the benchmark-only storefront seam
- *            POST /bench/payments/{id}/capture, which runs Medusa's official
- *            capturePaymentWorkflow with the mock-gateway provider. Admin
- *            credentials are never used for a customer payment, and captured
- *            is reported only after the order shows real capture evidence.
+ *   prepaid  Capture through a benchmark-only storefront seam that runs
+ *            Medusa's official capturePaymentWorkflow with the mock-gateway
+ *            provider. When the Store API exposes a payment id the seam is
+ *            POST /bench/payments/{id}/capture; when it does not (always, in a
+ *            stock Medusa because payment_collection fields are stripped) the
+ *            seam is POST /bench/orders/{id}/capture. Admin credentials are
+ *            never used for a customer payment, and captured is reported only
+ *            after the order shows real capture evidence.
  */
 export async function pay(ctx, session, { orderId, paymentMethod, payment_method } = {}) {
   const id = orderId || session?.orderId || ctx?.state?.orderId
@@ -1187,7 +1291,6 @@ export async function pay(ctx, session, { orderId, paymentMethod, payment_method
   const { body } = await request(ctx, session, {
     method: 'GET',
     path: `/store/orders/${encodeURIComponent(id)}`,
-    query: { fields: '+payment_collection.payments.*' },
     operation: 'pay',
     family: ctx.family || 'checkout',
     route: 'GET /store/orders/{id}',
@@ -1202,19 +1305,14 @@ export async function pay(ctx, session, { orderId, paymentMethod, payment_method
   }
   const orderNumber = order.display_id ?? order.displayId ?? null
   const payments = order?.payment_collection?.payments || []
-  const payment = payments[0]
+  // Prefer an uncaptured gateway payment, then any uncaptured payment. In a
+  // stock Medusa this list is always empty (payment_collection is stripped).
+  const payment = payments.find((row) => !row.captured_at && String(row.provider_id || '').includes('mock-gateway'))
+    || payments.find((row) => !row.captured_at)
+    || payments[0]
   const providerId = payment?.provider_id ?? null
   const gatewayProvider = String(providerId || '').includes('mock-gateway')
-  const paymentFaultInjection = gatewayProvider
-    ? {
-        status: 'supported',
-        source: 'mock-gateway',
-        reason: 'the mock gateway applies its deterministic fault schedule to confirms (default 3%); a failed or timed-out confirm surfaces as a real capture failure and never marks the payment captured',
-      }
-    : {
-        status: 'N/A',
-        reason: 'the configured Medusa payment provider has no adapter-visible fault seam; the mock-gateway provider is required for fault injection',
-      }
+  const paymentFaultInjection = gatewayFaultInjection(providerId)
 
   if (method === 'cod') {
     return {
@@ -1258,8 +1356,23 @@ export async function pay(ctx, session, { orderId, paymentMethod, payment_method
     }
   }
 
+  const seamToken = setting(ctx, 'paymentSeamToken', ['BENCH_PAYMENT_SEAM_TOKEN'])
   if (!payment?.id) {
-    throw new CapabilityGapError('pay', `order ${id} has no payment to capture`, { orderId: id })
+    // Stock Medusa never exposes a payment id through the Store API: the API
+    // layer strips every payment_collection field path. Use the order-level
+    // benchmark seam instead of inventing an id or using admin credentials.
+    if (!seamToken) {
+      throw new CapabilityGapError(
+        'pay',
+        `order ${id} exposes no payment id through the Store API (Medusa strips payment_collection fields) and the benchmark capture seam token is not configured (ctx.paymentSeamToken / BENCH_PAYMENT_SEAM_TOKEN)`,
+        { orderId: id },
+      )
+    }
+    return captureViaOrderSeam(ctx, session, {
+      orderId: id,
+      orderNumber: orderNumber === null || orderNumber === undefined ? null : String(orderNumber),
+      seamToken,
+    })
   }
   if (!gatewayProvider) {
     throw new CapabilityGapError(
@@ -1268,7 +1381,6 @@ export async function pay(ctx, session, { orderId, paymentMethod, payment_method
       { orderId: id, paymentId: payment.id, providerId },
     )
   }
-  const seamToken = setting(ctx, 'paymentSeamToken', ['BENCH_PAYMENT_SEAM_TOKEN'])
   if (!seamToken) {
     throw new CapabilityGapError(
       'pay',
@@ -1310,7 +1422,6 @@ export async function pay(ctx, session, { orderId, paymentMethod, payment_method
   const verified = await request(ctx, session, {
     method: 'GET',
     path: `/store/orders/${encodeURIComponent(id)}`,
-    query: { fields: '+payment_collection.payments.*' },
     operation: 'pay',
     family: ctx.family || 'checkout',
     route: 'GET /store/orders/{id}',

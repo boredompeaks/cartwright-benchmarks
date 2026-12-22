@@ -45,7 +45,7 @@
     "gateway_contract": "docs/GATEWAY-CONTRACT.md",
     "gateway_env": "MOCK_GATEWAY_URL",
     "gateway_default": "http://host.docker.internal:9099",
-    "capture_seam": "adapters/medusa/fixtures/medusa-app/src/api/bench/payments/[id]/capture/route.ts",
+    "capture_seam": "adapters/medusa/fixtures/medusa-app/src/api/bench/orders/[id]/capture/route.ts (resolves the order payment server-side; official capturePaymentWorkflow) + adapters/medusa/fixtures/medusa-app/src/api/bench/payments/[id]/capture/route.ts (payment id variant)",
     "fallback": {
       "mode": "typed-gap",
       "active": false,
