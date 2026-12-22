@@ -172,6 +172,7 @@ const G = {
     createTaxCategory(input: $input) { id name }
   }`,
   SHIPPING_METHODS: `query SeedShippingMethods { shippingMethods(options: { take: 50 }) { items { id code name } } }`,
+  FULFILLMENT_HANDLERS: `query SeedFulfillmentHandlers { fulfillmentHandlers { code } }`,
   CREATE_SHIPPING_METHOD: `mutation SeedCreateShippingMethod($input: CreateShippingMethodInput!) {
     createShippingMethod(input: $input) { id code name }
   }`,
@@ -197,6 +198,9 @@ const G = {
   CREATE_PRODUCT: `mutation SeedCreateProduct($input: CreateProductInput!) {
     createProduct(input: $input) { id name slug }
   }`,
+  ADD_OPTION_GROUP_TO_PRODUCT: `mutation SeedAddOptionGroupToProduct($productId: ID!, $optionGroupId: ID!) {
+    addOptionGroupToProduct(productId: $productId, optionGroupId: $optionGroupId) { id }
+  }`,
   CREATE_VARIANTS: `mutation SeedCreateVariants($input: [CreateProductVariantInput!]!) {
     createProductVariants(input: $input) { id sku price stockOnHand }
   }`,
@@ -204,7 +208,10 @@ const G = {
     customers(options: $options) { totalItems items { id emailAddress } }
   }`,
   CREATE_CUSTOMER: `mutation SeedCreateCustomer($input: CreateCustomerInput!, $password: String) {
-    createCustomer(input: $input, password: $password) { id emailAddress firstName lastName }
+    createCustomer(input: $input, password: $password) {
+      ... on Customer { id emailAddress firstName lastName }
+      ... on ErrorResult { errorCode message }
+    }
   }`,
   ROLES: `query SeedRoles { roles(options: { take: 100 }) { items { id code description } } }`,
   CREATE_ADMINISTRATOR: `mutation SeedCreateAdministrator($input: CreateAdministratorInput!) {
@@ -214,7 +221,10 @@ const G = {
     promotions(options: $options) { totalItems items { id name couponCode enabled usageLimit } }
   }`,
   CREATE_PROMOTION: `mutation SeedCreatePromotion($input: CreatePromotionInput!) {
-    createPromotion(input: $input) { id name couponCode enabled usageLimit }
+    createPromotion(input: $input) {
+      ... on Promotion { id name couponCode enabled usageLimit }
+      ... on ErrorResult { errorCode message }
+    }
   }`,
 };
 
@@ -272,9 +282,11 @@ async function ensureShippingMethod() {
   const data = await gql(G.SHIPPING_METHODS, {}, { operation: 'shippingMethods' });
   if ((data.shippingMethods.items || []).length) return data.shippingMethods.items[0];
   try {
+    const handlers = (await gql(G.FULFILLMENT_HANDLERS, {}, { operation: 'fulfillmentHandlers' })).fulfillmentHandlers;
     const created = await gql(G.CREATE_SHIPPING_METHOD, {
       input: {
         code: 'bench-standard',
+        fulfillmentHandler: handlers[0].code,
         translations: [{ languageCode: 'en', name: 'Bench Standard', description: 'Flat benchmark shipping' }],
         checker: { code: 'default-shipping-eligibility-checker', arguments: [] },
         calculator: {
@@ -399,10 +411,13 @@ async function seedProducts(collections, taxCategoryId) {
           slug,
           description: `Canonical benchmark product ${index}`,
         }],
-        optionGroupIds: [optionGroup.id],
       },
     }, { operation: 'createProduct' });
     const product = productData.createProduct;
+    await gql(G.ADD_OPTION_GROUP_TO_PRODUCT, {
+      productId: product.id,
+      optionGroupId: optionGroup.id,
+    }, { operation: 'addOptionGroupToProduct' });
     await gql(G.CREATE_VARIANTS, {
       input: slots.map((entry) => ({
         productId: product.id,
@@ -444,7 +459,7 @@ async function seedCustomers() {
       skipped += 1;
       return;
     }
-    await gql(G.CREATE_CUSTOMER, {
+    const data = await gql(G.CREATE_CUSTOMER, {
       input: {
         emailAddress: email,
         firstName: 'Bench',
@@ -453,6 +468,14 @@ async function seedCustomers() {
       },
       password: customerPassword,
     }, { operation: 'createCustomer' });
+    const result = data.createCustomer;
+    if (result.errorCode) {
+      if (result.errorCode === 'EMAIL_ADDRESS_CONFLICT') {
+        skipped += 1;
+        return;
+      }
+      throw new SeedError(`createCustomer: ${result.errorCode} ${result.message}`);
+    }
     created += 1;
     if (created % 500 === 0) log('customers seeded', { created, skipped });
   });
@@ -566,21 +589,24 @@ async function seedPromotions() {
       skipped += 1;
       continue;
     }
-    await gql(G.CREATE_PROMOTION, {
+    const data = await gql(G.CREATE_PROMOTION, {
       input: {
         enabled: true,
-        name: coupon.name,
+        translations: [{ languageCode: 'en', name: coupon.name, description: coupon.name }],
         couponCode: coupon.code,
         startsAt: '2020-01-01T00:00:00.000Z',
         endsAt: coupon.expired ? '2020-01-02T00:00:00.000Z' : null,
         usageLimit: coupon.usageLimit,
         perCustomerUsageLimit: null,
+        conditions: [],
         actions: [{
           code: coupon.percentage ? 'order_percentage_discount' : 'order_fixed_discount',
           arguments: [{ name: 'discount', value: coupon.discount }],
         }],
       },
     }, { operation: 'createPromotion' });
+    const result = data.createPromotion;
+    if (result.errorCode) throw new SeedError(`createPromotion: ${result.errorCode} ${result.message}`);
     created += 1;
   }
   summary.counts.promotionsCreated = created;
@@ -743,7 +769,7 @@ WHERE src.o.code LIKE 'ORD-2024-%'
   const paymentMapping = {
     id: `nextval(pg_get_serial_sequence('payment', 'id'))`,
     orderId: `src.o.id`,
-    amount: `src.o."totalWithTax"`,
+    amount: `(src.o."subTotalWithTax" + src.o."shippingWithTax")`,
     state: `'Settled'`,
     method: `'${config.paymentMethodCode}'`,
     transactionId: `'bench_hist_' || src.o.code`,
@@ -766,7 +792,10 @@ CREATE TABLE IF NOT EXISTS bench_stock_baseline (
   initial_stock bigint NOT NULL
 );
 INSERT INTO bench_stock_baseline (variant_id, initial_stock)
-SELECT id, COALESCE(("stockOnHand")::bigint, 0) FROM product_variant
+SELECT pv.id, COALESCE(SUM(sl."stockOnHand"), 0)::bigint
+FROM product_variant pv
+LEFT JOIN stock_level sl ON sl."productVariantId" = pv.id
+GROUP BY pv.id
 ON CONFLICT (variant_id) DO NOTHING;`;
 
   const sql = ['BEGIN;', orderInsert + ';', lineInsert + ';', paymentInsert + ';', baseline, 'COMMIT;'].join('\n');

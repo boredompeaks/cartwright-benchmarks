@@ -214,6 +214,9 @@ test('fixtures cover seed, snapshot and restore without a reseed fallback', () =
   assert.match(seed, /information_schema\.columns/);
   assert.match(seed, /Refusing to fabricate a value/);
   assert.match(seed, /options\.session \|\| \(api === 'admin' \? adminSession : null\)/, 'admin API calls must reuse the login session');
+  assert.match(seed, /addOptionGroupToProduct/, 'Vendure 3.x links option groups to products with addOptionGroupToProduct');
+  assert.doesNotMatch(seed, /optionGroupIds:/, 'CreateProductInput has no optionGroupIds field');
+  assert.match(seed, /fulfillmentHandler:/, 'CreateShippingMethodInput requires a fulfillmentHandler');
 });
 
 test('every JavaScript and shell file parses', () => {
