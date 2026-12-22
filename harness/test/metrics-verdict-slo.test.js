@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createMemoryRegistry, recordOperation, METRIC_NAMES, summarizeHttpStatuses } from '../src/metrics.js';
+import { createMemoryRegistry, recordOperation, recordHttpStatus, METRIC_NAMES, summarizeHttpStatuses } from '../src/metrics.js';
 import { buildVerdict, validateVerdict, boundedJson, emptyInvariants } from '../src/verdict.js';
 import { analyzeSteps, evaluateStep } from '../src/slo.js';
 
@@ -196,4 +196,34 @@ test('platform status summary keeps expected negatives out of the failure rate',
   assert.equal(summary.unexpected, 500);
   assert.equal(summary.unexpected_rate, 500 / 5000);
   assert.equal(summarizeHttpStatuses({}).unexpected_rate, null, 'no statuses is unknown, not zero');
+});
+
+test('scalar summary rates are untagged and classify statuses like the SLO', () => {
+  const registry = createMemoryRegistry();
+  for (const status of [200, 302, 404, 429, 503, 408]) {
+    recordHttpStatus(registry, {
+      platform: 'p', phase: 'x', family: 'cart', operation: 'cartAdd', route: 'r', status,
+    });
+  }
+  const rates = Object.values(registry.snapshot().rates);
+  const unexpected = rates.find((entry) => entry.name === METRIC_NAMES.HTTP_UNEXPECTED_RATE);
+  const limited = rates.find((entry) => entry.name === METRIC_NAMES.RATE_LIMITED_429_RATE);
+  assert.deepEqual(unexpected.tags, {}, 'the summary rate has no tags');
+  assert.equal(unexpected.count, 6);
+  // 429, 503 and 408 are unexpected; 404 is an expected negative and 200/302 are ok.
+  assert.equal(unexpected.ones, 3);
+  assert.equal(unexpected.rate, 0.5);
+  assert.deepEqual(limited.tags, {});
+  assert.equal(limited.count, 6);
+  assert.equal(limited.ones, 1);
+  assert.equal(limited.rate, 1 / 6);
+
+  // Setup traffic never enters workload rates.
+  recordHttpStatus(registry, {
+    platform: 'p', phase: 'x', family: 'setup', operation: 'init', route: 'init', status: 503,
+  });
+  const after = Object.values(registry.snapshot().rates)
+    .find((entry) => entry.name === METRIC_NAMES.HTTP_UNEXPECTED_RATE);
+  assert.equal(after.count, 6);
+  assert.equal(after.ones, 3);
 });

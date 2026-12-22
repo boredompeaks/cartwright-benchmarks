@@ -60,6 +60,14 @@ export const METRIC_NAMES = Object.freeze({
   FAMILY_OUTCOME: 'bench_family_outcome',
   ITERATION: 'bench_iteration',
   HTTP_STATUS: 'bench_http_status',
+  // Untagged (scalar) quality rates so the k6 summary export has top-level
+  // values, not only per-family submetrics:
+  //   bench_http_unexpected_rate = share of bench_http_status whose
+  //     classifyHttpStatus outcome is unexpected (expected-negative 4xx
+  //     excluded; auth/429/timeout/5xx included)
+  //   bench_rate_limited_429_rate = share of bench_http_status that is 429
+  HTTP_UNEXPECTED_RATE: 'bench_http_unexpected_rate',
+  RATE_LIMITED_429_RATE: 'bench_rate_limited_429_rate',
   UNEXPECTED_ERROR_RATE: 'bench_unexpected_error_rate',
   HTTP_5XX_RATE: 'bench_http_5xx_rate',
   ORDERS_COMPLETED: 'bench_orders_completed',
@@ -319,6 +327,18 @@ export function recordOperation(registry, {
   return tags;
 }
 
+/**
+ * Scalar HTTP quality rates, emitted with no tags so the k6 summary export
+ * carries one top-level value per run (tagged per-family values stay on the
+ * existing metrics). Called for every recorded platform status, so both the
+ * direct k6 bridge and driver-replayed adapter statuses contribute.
+ */
+export function recordHttpScalarRates(registry, status) {
+  const outcome = classifyHttpStatus(status);
+  registry.rate(METRIC_NAMES.HTTP_UNEXPECTED_RATE, isUnexpected(outcome) ? 1 : 0);
+  registry.rate(METRIC_NAMES.RATE_LIMITED_429_RATE, Number(status) === 429 ? 1 : 0);
+}
+
 export function recordHttpStatus(registry, { platform, phase, family, operation, route, status }) {
   // Setup/meta/lifecycle/platform init traffic is not workload and must not
   // feed the status counts used by the 5xx SLO.
@@ -327,6 +347,7 @@ export function recordHttpStatus(registry, { platform, phase, family, operation,
     platform, phase, family, operation, route, status: String(status),
   });
   registry.rate(METRIC_NAMES.HTTP_5XX_RATE, Number(status) >= 500 ? 1 : 0, { platform, phase, family });
+  recordHttpScalarRates(registry, status);
 }
 
 /**

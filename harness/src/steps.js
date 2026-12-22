@@ -79,6 +79,44 @@ function bucketIndex(time, startTime, bucketMs) {
 }
 
 /**
+ * The measured part of the schedule: everything after warm-up and before
+ * cool-down, i.e. [warmup, warmup + ramp + soak].
+ *
+ * `shape.phaseSeconds` is authoritative when present. The runner's steps shape
+ * only forwards segments, so phases are derived from segment.phase as a
+ * fallback. With no phase information at all every step stays measured (the
+ * historical, backward-compatible behavior) rather than guessing a window.
+ */
+function measuredWindow(shape) {
+  if (!shape || typeof shape !== 'object') return null;
+  const phases = shape.phaseSeconds && typeof shape.phaseSeconds === 'object'
+    ? shape.phaseSeconds : null;
+  let warmup = null;
+  let ramp = null;
+  let soak = null;
+  if (phases) {
+    warmup = Number(phases.warmup || 0);
+    ramp = Number(phases.ramp || 0);
+    soak = Number(phases.soak || 0);
+  } else if (Array.isArray(shape.segments) && shape.segments.some((segment) => segment?.phase)) {
+    warmup = 0;
+    ramp = 0;
+    soak = 0;
+    for (const segment of shape.segments) {
+      const seconds = Number(segment?.endSecond) - Number(segment?.startSecond);
+      if (!Number.isFinite(seconds) || seconds <= 0) continue;
+      if (segment.phase === 'warmup') warmup += seconds;
+      else if (segment.phase === 'ramp') ramp += seconds;
+      else if (segment.phase === 'soak') soak += seconds;
+    }
+  } else {
+    return null;
+  }
+  if (![warmup, ramp, soak].every(Number.isFinite)) return null;
+  return { start: warmup, end: warmup + ramp + soak };
+}
+
+/**
  * Bucket samples into steps.
  * @param {Array} samples output of parseK6JsonLines
  * @param {{bucketSeconds?:number,startTime?:number,shape?:object,resources?:Array,maxBuckets?:number}} options
@@ -140,11 +178,13 @@ export function collectSteps(samples, options = {}) {
 
   const resources = bucketResources(options.resources || [], startTime, bucketMs, maxBuckets);
   const sorted = [...buckets.values()].sort((a, b) => a.index - b.index);
+  const measured = measuredWindow(options.shape);
   return sorted.map((bucket) => {
     const durations = sortNumeric(bucket.durations);
     const requests = Object.values(bucket.outcomes).reduce((sum, count) => sum + count, 0);
     const resource = resources.get(bucket.index) || {};
     const startSecond = (bucket.start_ms - startTime) / 1000;
+    const endSecond = startSecond + bucketSeconds;
     // No latency samples means the percentiles are UNKNOWN (null), never 0:
     // a zero would read as a passing p95 and feed a false knee/SLO pass.
     const hasLatency = durations.length > 0;
@@ -152,11 +192,20 @@ export function collectSteps(samples, options = {}) {
       index: bucket.index,
       window_start: new Date(bucket.start_ms).toISOString(),
       window_seconds: bucketSeconds,
+      // Warm-up/cooldown windows are visible but excluded from the plateau
+      // knee analysis (slo.js analyzePlateaus). Without phase data they stay
+      // measured for backward compatibility.
+      measured: measured ? (startSecond >= measured.start && endSecond <= measured.end) : true,
       offered_rps: options.shape ? averageScheduledRate(options.shape, startSecond, startSecond + bucketSeconds) : round(bucket.iterations / bucketSeconds),
       achieved_rps: round(bucket.iterations / bucketSeconds),
+      iterations: bucket.iterations,
       p50_ms: hasLatency ? round(quantileSorted(durations, 0.5)) : null,
       p95_ms: hasLatency ? round(quantileSorted(durations, 0.95)) : null,
       p99_ms: hasLatency ? round(quantileSorted(durations, 0.99)) : null,
+      // Exact latency samples for the plateau analysis: merging windows is the
+      // only way to compute a p95/p99 over the whole 5-minute plateau instead
+      // of averaging per-step percentiles.
+      durations_ms: durations,
       requests,
       errors: Object.fromEntries(Object.entries(bucket.outcomes).sort(([a], [b]) => a.localeCompare(b))),
       status_counts: { ...bucket.statusCounts },

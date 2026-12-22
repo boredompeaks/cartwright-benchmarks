@@ -33,8 +33,37 @@ test('normalizes the real matrix and validates it', () => {
   assert.equal(matrix.profiles.full_ramp.cooldown.durationSeconds, 60);
   assert.equal(matrix.profiles.full_ramp.ramp.stepSeconds, 30);
   assert.equal(matrix.profiles.focused_ramp.ramp.toRps, 8);
-  assert.equal(matrix.slo.p95Ms, 1000);
+  // The locked capacity-knee SLO survives normalization under the names
+  // harness/src/slo.js analyzePlateaus reads.
+  assert.equal(matrix.slo.p95Ms, 500);
+  assert.equal(matrix.slo.p99Ms, 1500);
+  assert.equal(matrix.slo.fiveXxTimeoutRate, 0.005);
+  assert.equal(matrix.slo.maxDroppedIterationsFraction, 0.01);
   assert.equal(matrix.runOrder[0].profile, 'full_ramp');
+});
+
+test('SLO normalization accepts both spellings, locked defaults and rejects bad values', () => {
+  const snake = loadMatrix('slo:\n  p95_ms: 250\n  p99_ms: 900\n  five_xx_timeout_rate: 0.002\n  max_dropped_iterations_fraction: 0.02\n');
+  assert.deepEqual(
+    [snake.slo.p95Ms, snake.slo.p99Ms, snake.slo.fiveXxTimeoutRate, snake.slo.maxDroppedIterationsFraction],
+    [250, 900, 0.002, 0.02],
+  );
+  const camel = loadMatrix('slo:\n  p95Ms: 300\n  p99Ms: 1000\n  fiveXxTimeoutRate: 0.004\n  maxDroppedIterationsFraction: 0.03\n');
+  assert.deepEqual(
+    [camel.slo.p95Ms, camel.slo.p99Ms, camel.slo.fiveXxTimeoutRate, camel.slo.maxDroppedIterationsFraction],
+    [300, 1000, 0.004, 0.03],
+  );
+  // Absent document: the locked methodology values, not the legacy 1000ms p95.
+  const empty = loadMatrix('');
+  assert.deepEqual(
+    [empty.slo.p95Ms, empty.slo.p99Ms, empty.slo.fiveXxTimeoutRate, empty.slo.maxDroppedIterationsFraction],
+    [500, 1500, 0.005, 0.01],
+  );
+  const invalid = loadMatrix('slo:\n  p95_ms: 0\n  p99_ms: -1\n  five_xx_timeout_rate: 2\n');
+  const { errors } = validateMatrix(invalid);
+  assert.ok(errors.some((error) => error.includes('slo.p95Ms')));
+  assert.ok(errors.some((error) => error.includes('slo.p99Ms')));
+  assert.ok(errors.some((error) => error.includes('slo.fiveXxTimeoutRate')));
 });
 
 test('run_profiles derive durations from their ramp profile and validate', () => {

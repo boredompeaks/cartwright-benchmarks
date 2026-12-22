@@ -28,6 +28,16 @@ export function parseRate(value) {
   return match ? Number(match[1]) : null;
 }
 
+/**
+ * Numeric config value: absent or empty uses the fallback, while a malformed
+ * value stays NaN so validateMatrix reports it instead of silently defaulting.
+ */
+function numberOr(value, fallback) {
+  if (value === null || value === undefined || value === '') return fallback;
+  const parsed = Number(value);
+  return Number.isFinite(parsed) ? parsed : NaN;
+}
+
 function toPairs(value) {
   return Array.isArray(value) ? value.map((entry) => String(entry).trim()).filter(Boolean) : [];
 }
@@ -281,7 +291,7 @@ export function normalizeMatrix(raw, options = {}) {
     rawProfiles,
     Object.keys(families),
   );
-  const slo = raw.slo || {};
+  const slo = raw.slo && typeof raw.slo === 'object' && !Array.isArray(raw.slo) ? raw.slo : {};
   const rawPlan = raw.plan && typeof raw.plan === 'object' && !Array.isArray(raw.plan) ? raw.plan : {};
   const rawRamp = raw.ramp && typeof raw.ramp === 'object' && !Array.isArray(raw.ramp) ? raw.ramp : {};
   const planSeed = rawPlan.seed ?? raw.seed ?? null;
@@ -291,10 +301,19 @@ export function normalizeMatrix(raw, options = {}) {
     families,
     runProfiles: runProfileResult.profiles,
     runProfileIssues: { errors: runProfileResult.errors, warnings: runProfileResult.warnings },
+    // Both spellings are accepted: matrix.yaml uses snake_case, while callers
+    // and the harness SLO analysis use camelCase. The plateau limits are the
+    // locked methodology defaults (docs/METHODOLOGY.md), so an absent key
+    // normalizes to the same value analyzePlateaus would use.
     slo: {
-      p95Ms: Number(slo.p95_ms ?? slo.p95Ms ?? 1000),
-      unexpectedErrorRate: Number(slo.unexpected_error_rate ?? slo.unexpectedErrorRate ?? 0.01),
-      sustained5xx: Number(slo.sustained_5xx ?? slo.sustained5xx ?? 0),
+      p95Ms: numberOr(slo.p95_ms ?? slo.p95Ms, 500),
+      p99Ms: numberOr(slo.p99_ms ?? slo.p99Ms, 1500),
+      fiveXxTimeoutRate: numberOr(slo.five_xx_timeout_rate ?? slo.fiveXxTimeoutRate, 0.005),
+      maxDroppedIterationsFraction: numberOr(
+        slo.max_dropped_iterations_fraction ?? slo.maxDroppedIterationsFraction, 0.01,
+      ),
+      unexpectedErrorRate: numberOr(slo.unexpected_error_rate ?? slo.unexpectedErrorRate, 0.01),
+      sustained5xx: numberOr(slo.sustained_5xx ?? slo.sustained5xx, 0),
     },
     // Planner defaults. Legacy `ramp.repeats`/`ramp.randomize_order` are read
     // only as a fallback for old documents; `ramp.step_seconds` is dead and
@@ -367,6 +386,19 @@ export function validateMatrix(matrix) {
       if (!['knee', 'defense'].includes(mode)) {
         errors.push(`matrix.yaml plan.modes has unknown mode ${mode} (expected knee or defense)`);
       }
+    }
+  }
+  // The capacity-knee limits are normalized to numbers; reject unusable
+  // values instead of silently analyzing against them.
+  const slo = matrix.slo && typeof matrix.slo === 'object' ? matrix.slo : {};
+  for (const key of ['p95Ms', 'p99Ms']) {
+    if (!Number.isFinite(slo[key]) || slo[key] <= 0) {
+      errors.push(`matrix.yaml slo.${key} must be a positive number`);
+    }
+  }
+  for (const key of ['fiveXxTimeoutRate', 'maxDroppedIterationsFraction']) {
+    if (!Number.isFinite(slo[key]) || slo[key] < 0 || slo[key] > 1) {
+      errors.push(`matrix.yaml slo.${key} must be a rate in [0,1]`);
     }
   }
   for (const [name, family] of Object.entries(matrix.families)) {

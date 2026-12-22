@@ -18,7 +18,7 @@ import {
 } from '../../src/scenarios.js';
 import { createDispatcher } from '../../src/dispatch.js';
 import {
-  METRIC_NAMES, recordOperation, recordHttpStatus, recordThinkTime, recordScheduleRps,
+  METRIC_NAMES, recordOperation, recordHttpStatus, recordHttpScalarRates, recordThinkTime, recordScheduleRps,
   recordOrderCompletedOnce,
   recordAdapterHttpStatuses, recordAdapterRetry, isSetupFamily,
   recordSessionStarted, recordSessionCompleted, recordSessionAbandoned, recordFunnelStage,
@@ -134,6 +134,10 @@ function createK6Registry() {
   get(counters, METRIC_NAMES.ADAPTER_RETRY, Counter);
   get(rates, METRIC_NAMES.UNEXPECTED_ERROR_RATE, Rate);
   get(rates, METRIC_NAMES.HTTP_5XX_RATE, Rate);
+  // Scalar (untagged) summary rates: created here because k6 only allows
+  // metric creation in the init context.
+  get(rates, METRIC_NAMES.HTTP_UNEXPECTED_RATE, Rate);
+  get(rates, METRIC_NAMES.RATE_LIMITED_429_RATE, Rate);
   get(gauges, METRIC_NAMES.SCHEDULE_RPS, Gauge);
   // Journey metrics are created here because k6 only allows metric creation
   // in the init context, never from VU code.
@@ -207,6 +211,7 @@ export function createTaggedHttp({ platform, phase, family, operation, route, st
     if (!isSetupFamily(effectiveFamily)) {
       registry.counter(METRIC_NAMES.HTTP_STATUS, 1, { ...tags, status: String(res.status) });
       registry.rate(METRIC_NAMES.HTTP_5XX_RATE, Number(res.status) >= 500 ? 1 : 0, { platform, phase, family: effectiveFamily });
+      recordHttpScalarRates(registry, res.status);
     }
     const get = headerGetter(res.headers);
     return {

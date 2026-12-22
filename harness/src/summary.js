@@ -57,6 +57,31 @@ export function collectMetricSummary(metrics, names) {
   return out;
 }
 
+/**
+ * Scalar HTTP quality rates from a k6 summary.
+ *
+ * `bench_http_unexpected_rate` is the share of recorded platform HTTP
+ * statuses whose classifyHttpStatus outcome is unexpected (auth, 429,
+ * timeout, 5xx); expected-negative 4xx are excluded. `bench_rate_limited_429_rate`
+ * is the share of recorded statuses that are 429. metrics.js
+ * recordHttpScalarRates emits both without tags, so they appear as top-level
+ * (non-submetric) keys in the k6 summary export and in
+ * `collectMetricSummary(metrics, Object.values(METRIC_NAMES))`.
+ */
+export function summarizeHttpRates(metrics) {
+  const read = (name) => {
+    const entry = metrics?.[name];
+    if (!entry || typeof entry !== 'object') return null;
+    const values = entry.values && typeof entry.values === 'object' ? entry.values : entry;
+    const rate = Number(values.rate ?? values.value);
+    return Number.isFinite(rate) ? rate : null;
+  };
+  return {
+    http_unexpected_rate: read(METRIC_NAMES.HTTP_UNEXPECTED_RATE),
+    rate_limited_429_rate: read(METRIC_NAMES.RATE_LIMITED_429_RATE),
+  };
+}
+
 function addCount(map, key, count) {
   if (!key) return;
   map[key] = (map[key] || 0) + count;
@@ -343,11 +368,16 @@ export function summarizeHeadline({
   const achieved = iterations !== null && Number.isFinite(scheduleSeconds) && scheduleSeconds > 0
     ? Math.round((iterations / scheduleSeconds) * 1000) / 1000
     : null;
+  const httpRates = summarizeHttpRates(metrics);
   return {
     offered_rps: offered,
     scheduled_arrivals_per_s: offered,
     achieved_rps: achieved,
     iterations,
+    // Untagged scalar rates (see summarizeHttpRates): null when not emitted,
+    // never a fabricated zero.
+    http_unexpected_rate: httpRates.http_unexpected_rate,
+    rate_limited_429_rate: httpRates.rate_limited_429_rate,
     orders_completed: orders && Number.isFinite(Number(orders.total)) ? Number(orders.total) : null,
     journey_sessions: funnel && funnel.sessions ? {
       started: funnel.sessions.started,

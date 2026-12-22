@@ -254,8 +254,17 @@ families:
     operations: [malformed, wrongMethod, boundary, injectionClasses]
     mix: [40, 20, 20, 20]
 
+# Capacity-knee SLO (docs/METHODOLOGY.md): over a 5-minute plateau,
+#   p95(internal) <= 500 ms, p99(internal) <= 1500 ms,
+#   true 5xx-or-timeout rate < 0.5%, dropped iterations < 1%.
+# p95_ms/unexpected_error_rate/sustained_5xx stay for the per-step gate and
+# k6 threshold generation; the plateau keys are read by harness/src/slo.js
+# analyzePlateaus (and the runner's raw matrix reader).
 slo:
-  p95_ms: 1000
+  p95_ms: 500
+  p99_ms: 1500
+  five_xx_timeout_rate: 0.005
+  max_dropped_iterations_fraction: 0.01
   unexpected_error_rate: 0.01
   sustained_5xx: 0
 

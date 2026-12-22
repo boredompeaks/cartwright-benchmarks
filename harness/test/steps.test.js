@@ -83,3 +83,50 @@ test('resource samples are bucketed and averaged', () => {
   assert.equal(steps[0].mem_pct, 45);
   assert.deepEqual(steps[0].db, { qps: 5 });
 });
+
+test('steps carry sorted duration samples and iteration counts', () => {
+  const start = Date.parse('2026-01-01T00:00:00Z');
+  const lines = [
+    point('bench_op_duration_ms', start + 1000, 30, { family: 'cart' }),
+    point('bench_op_duration_ms', start + 1000, 10, { family: 'cart' }),
+    point('bench_family_duration_ms', start + 1000, 20, { family: 'cart' }),
+    point('bench_iteration', start + 1000, 1, { family: 'cart' }),
+    point('bench_iteration', start + 2000, 1, { family: 'cart' }),
+  ].join('\n');
+  const [step] = collectSteps(parseK6JsonLines(lines), { bucketSeconds: 30, startTime: start });
+  assert.deepEqual(step.durations_ms, [10, 20, 30]);
+  assert.equal(step.iterations, 2);
+  assert.equal(step.p95_ms, 29);
+  // No shape: the measured window is unknown, so nothing is excluded.
+  assert.equal(step.measured, true);
+});
+
+test('measured marks only ramp+soak windows when the shape has phases', () => {
+  const start = Date.parse('2026-01-01T00:00:00Z');
+  const shape = buildLoadShape(matrix.profiles.full_ramp, {
+    seed: 1, matrix, families: ['cart'],
+  });
+  // full_ramp: warmup 120s, ramp 480s, soak 180s, cooldown 60s.
+  const lines = [
+    point('bench_iteration', start + 1000, 1, {}), // bucket 0: warm-up
+    point('bench_iteration', start + 125000, 1, {}), // bucket 4: ramp
+    point('bench_iteration', start + 779000, 1, {}), // bucket 25: soak end
+    point('bench_iteration', start + 790000, 1, {}), // bucket 26: cool-down
+  ].join('\n');
+  const steps = collectSteps(parseK6JsonLines(lines), { bucketSeconds: 30, startTime: start, shape });
+  const byIndex = Object.fromEntries(steps.map((step) => [step.index, step.measured]));
+  assert.equal(byIndex[0], false);
+  assert.equal(byIndex[4], true);
+  assert.equal(byIndex[25], true);
+  assert.equal(byIndex[26], false);
+
+  // Runner shape forwards segments only: phase totals are derived from them.
+  const segmentsOnly = { totalSeconds: shape.totalSeconds, segments: shape.segments };
+  const derived = collectSteps(parseK6JsonLines(lines), {
+    bucketSeconds: 30, startTime: start, shape: segmentsOnly,
+  });
+  assert.deepEqual(
+    derived.map((step) => step.measured),
+    steps.map((step) => step.measured),
+  );
+});

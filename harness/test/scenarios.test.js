@@ -44,8 +44,8 @@ test('thresholds reference the SLO and every requested family', () => {
   const thresholds = buildThresholds({ slo: matrix.slo, families: ['checkout', 'admin'] });
   assert.deepEqual(thresholds['bench_unexpected_error_rate'], ['rate<0.01']);
   assert.deepEqual(thresholds['bench_http_5xx_rate'], ['rate<=0']);
-  assert.deepEqual(thresholds['bench_family_duration_ms{family:checkout}'], ['p(95)<1000']);
-  assert.deepEqual(thresholds['bench_family_duration_ms{family:admin}'], ['p(95)<1000']);
+  assert.deepEqual(thresholds['bench_family_duration_ms{family:checkout}'], ['p(95)<500']);
+  assert.deepEqual(thresholds['bench_family_duration_ms{family:admin}'], ['p(95)<500']);
   assert.equal(thresholds['bench_family_duration_ms{family:cart}'], undefined);
 });
 
@@ -75,7 +75,7 @@ test('abort_on_slo emits k6 thresholds with abortOnFail; off keeps string thresh
     assert.equal(typeof entries[0].threshold, 'string', key);
   }
   assert.equal(on['bench_unexpected_error_rate'][0].threshold, 'rate<0.01');
-  assert.equal(on['bench_family_duration_ms{family:checkout}'][0].threshold, 'p(95)<1000');
+  assert.equal(on['bench_family_duration_ms{family:checkout}'][0].threshold, 'p(95)<500');
 
   const options = buildOptions({
     scenarios: { probe: { executor: 'constant-vus', vus: 1, duration: '1s' } },

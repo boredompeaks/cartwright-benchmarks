@@ -7,7 +7,7 @@ import { createRequire } from 'node:module';
 import {
   parseMetricKey, collectMetricSummary, summarizeJourneyFunnel, summarizeOrders,
   reconcileOrderCounts, arrivalCorrectionFromMetrics, resolveRunWindow, assertRunWindowMatches,
-  parseDurationSeconds, summarizeHeadline,
+  parseDurationSeconds, summarizeHeadline, summarizeHttpRates,
 } from '../src/summary.js';
 import { buildLoadShape } from '../src/schedule.js';
 import { loadMatrix } from '../src/matrix.js';
@@ -36,6 +36,24 @@ test('collectMetricSummary keeps tagged submetrics whose base name is known', ()
   const summary = collectMetricSummary(metrics, Object.values(METRIC_NAMES));
   assert.equal(Object.keys(summary).length, 2);
   assert.equal(summary['bench_orders_completed{family:checkout,id_source:missing}'].values.count, 1);
+});
+
+test('scalar HTTP rates appear as untagged summary metrics', () => {
+  const metrics = {
+    'bench_http_unexpected_rate': { type: 'rate', values: { rate: 0.25, passes: 75, fails: 25 } },
+    'bench_rate_limited_429_rate': { type: 'rate', values: { rate: 0.1, passes: 90, fails: 10 } },
+    // Tagged variants are separate submetrics and must not be confused with
+    // the scalar value.
+    'bench_http_unexpected_rate{family:checkout}': { type: 'rate', values: { rate: 0.5 } },
+  };
+  const rates = summarizeHttpRates(metrics);
+  assert.deepEqual(rates, { http_unexpected_rate: 0.25, rate_limited_429_rate: 0.1 });
+  const summary = collectMetricSummary(metrics, Object.values(METRIC_NAMES));
+  assert.equal(summary['bench_http_unexpected_rate'].values.rate, 0.25);
+  assert.equal(summary['bench_rate_limited_429_rate'].values.rate, 0.1);
+  assert.equal(summary['bench_http_unexpected_rate{family:checkout}'].values.rate, 0.5);
+  // Absent rates stay null (unknown), never a fabricated zero.
+  assert.deepEqual(summarizeHttpRates({}), { http_unexpected_rate: null, rate_limited_429_rate: null });
 });
 
 test('arrival correction fires on a realistic k6 summary shape (no Trend count)', () => {
@@ -168,6 +186,7 @@ test('headline fields carry offered (scheduled) rate, iterations, orders and cor
     'bench_corrected_duration_ms': { type: 'trend', values: { 'p(95)': 300, 'p(99)': 500, max: 900 } },
     'bench_corrected_samples': { type: 'counter', values: { count: 100 } },
     'dropped_iterations': { type: 'counter', values: { count: 10 } },
+    'bench_http_unexpected_rate': { type: 'rate', values: { rate: 0.02 } },
     'bench_orders_completed{family:checkout,id_source:result,phase:x,platform:p}': { type: 'counter', values: { count: 7 } },
   };
   const duration = resolveRunWindow({ shape, env: { BENCH_STEP_DURATION: '240' }, elapsedMs: 240000 });
@@ -184,6 +203,8 @@ test('headline fields carry offered (scheduled) rate, iterations, orders and cor
   assert.equal(headline.journey_sessions, null);
   assert.equal(headline.corrected_p95_ms, correction.corrected_p95_ms);
   assert.equal(headline.corrected_p95_method, 'window_p95_upper_bound');
+  assert.equal(headline.http_unexpected_rate, 0.02);
+  assert.equal(headline.rate_limited_429_rate, null);
   // Missing signals stay null, never zero.
   const empty = summarizeHeadline({ metrics: {}, shape: null, duration: { schedule_seconds: 0 } });
   assert.equal(empty.offered_rps, null);
@@ -191,6 +212,8 @@ test('headline fields carry offered (scheduled) rate, iterations, orders and cor
   assert.equal(empty.iterations, null);
   assert.equal(empty.orders_completed, null);
   assert.equal(empty.corrected_p95_ms, null);
+  assert.equal(empty.http_unexpected_rate, null);
+  assert.equal(empty.rate_limited_429_rate, null);
 });
 
 function shapeMetadataAverage(shape) {
