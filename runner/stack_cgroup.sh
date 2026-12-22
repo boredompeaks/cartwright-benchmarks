@@ -642,7 +642,10 @@ set_val "\$sut/memory.swap.max" "$SUT_SWAP_MAX"
 set_val "\$gen/cpu.max" "$GENERATOR_CPU_MAX"
 set_val "\$gen/memory.max" "$GENERATOR_MEMORY"
 set_val "\$gen/memory.swap.max" "$GENERATOR_SWAP_MAX"
-if [ '$LAYOUT' = "slice" ]; then
+# systemd only owns slices under the real host mount. A --root test hook (or any
+# other cgroup tree) has no unit to update, and nsenter needs privileges this
+# path must not require just to configure the files.
+if [ '$LAYOUT' = "slice" ] && [ "\$root" = "/sys/fs/cgroup" ]; then
   nsenter -t 1 -m -p -u -i -n -- systemctl set-property '$sut_unit' \
     "CPUQuota=${cpu_quota}%" "MemoryMax=$SUT_MEMORY_MAX" "MemorySwapMax=$SUT_SWAP_MAX"
   echo "systemctl set-property $sut_unit CPUQuota=${cpu_quota}% MemoryMax=$SUT_MEMORY_MAX MemorySwapMax=$SUT_SWAP_MAX"
