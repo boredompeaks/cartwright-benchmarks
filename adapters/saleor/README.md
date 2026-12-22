@@ -100,7 +100,8 @@ natural keys (product slug, customer email, shipping method name, voucher code),
 records the dataset hash/counts in channel metadata, creates 64 staff
 identities, and writes a handle manifest with the customer/product pools, the
 manifest AddressInput and the staff identity evidence. Historical orders are
-created with `stockUpdatePolicy=SKIP`, one line qty 1, FULFILLED state,
+created with `stockUpdatePolicy=SKIP`, one line qty 1, UNFULFILLED state
+(Saleor rejects FULFILLED without fulfillment objects, which are not seeded),
 externalReference `ORD-2024-{index:08X}`, total 68.99 INR and no payment rows
 (declared normalisation gap), and are skipped when the first historical order
 exists.

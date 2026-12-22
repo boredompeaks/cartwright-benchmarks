@@ -240,15 +240,16 @@ Still unsupported, with reasons in `oracles.json`:
   `BENCH-ONCE`, `BENCH-PCT10`, `BENCH-FIXED100` are aliases for the first code
   of their group (no duplicate voucher rows). The platform code is the handle;
   role/type/value follow dataset.yaml.
-- Historical orders: 50000 (or override), one line item qty 1, status FULFILLED
-  (Saleor state for delivered/fulfilled), externalReference
-  `ORD-2024-{index:08X}` (1-based), total 68.99 INR (19.99 base + 49.00
-  standard shipping carried on the single line). **Normalisation gap:**
+- Historical orders: 50000 (or override), one line item qty 1, status
+  UNFULFILLED (Saleor rejects FULFILLED without fulfillment objects, which are
+  not seeded), externalReference `ORD-2024-{index:08X}` (1-based), total 68.99
+  INR (19.99 base + 49.00 standard shipping carried on the single line).
+  **Normalisation gap:** the canonical fixture is delivered/fulfilled, but
   `orderBulkCreate` does not create TransactionItem/TransactionEvent or
-  fulfillment objects, so historical payment evidence (applied capture event +
-  gateway id) and fulfillment rows are NOT seeded; the order is unpaid in
-  Saleor's payment tables. Declared here and in capabilities.json rather than
-  fabricated.
+  fulfillment objects here, so both the fulfilled state and historical payment
+  evidence (applied capture event + gateway id) are NOT seeded; the order is
+  unpaid in Saleor's payment tables. Declared here and in capabilities.json
+  rather than fabricated.
 - Hot/cold: first `hotProducts` (200 canonical, 10% of products and scaled
   proportionally when products is downscaled) get 100,000 stock per variant;
   the rest 1,000,000 per variant.

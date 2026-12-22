@@ -2496,6 +2496,20 @@ async function ensureVouchers(config, ctx, session, log, channelId, dataset = CA
   return vouchers;
 }
 
+/**
+ * Saleor validates OrderBulkCreateInput.status against the fulfillment lines
+ * carried by the same input (order_bulk_create.py validate_order_status):
+ * FULFILLED or PARTIALLY_FULFILLED with no fulfillment lines is rejected with
+ * "Invalid order status." Historical orders are seeded without fulfillment
+ * objects, so they must stay UNFULFILLED even though the canonical fixture is
+ * delivered.
+ */
+function bulkOrderStatus({ orderQuantity = 1, fulfillmentQuantity = 0 } = {}) {
+  if (fulfillmentQuantity <= 0) return 'UNFULFILLED';
+  if (fulfillmentQuantity < orderQuantity) return 'PARTIALLY_FULFILLED';
+  return 'FULFILLED';
+}
+
 async function ensureHistoricalOrders(config, ctx, session, log, dataset, refs) {
   const tags = (step) => tagRequest(ctx, { family: 'setup', operation: 'seed.orders', route: 'graphql:orderBulkCreate', step });
   // dataset.yaml historical_order_rule: product index = ((order-1) mod products)+1,
@@ -2532,11 +2546,11 @@ async function ensureHistoricalOrders(config, ctx, session, log, dataset, refs) 
         channel: config.channel,
         createdAt,
         // Canonical historical order fixture (dataset.yaml v2): one line item
-        // quantity 1, total 68.99 (19.99 base + 49.00 standard shipping),
-        // fulfilled/delivered state. Saleor orderBulkCreate does not create a
-        // payment/TransactionItem row here; historical payment evidence is a
-        // declared normalisation gap in PARITY.md.
-        status: 'FULFILLED',
+        // quantity 1, total 68.99 (19.99 base + 49.00 standard shipping).
+        // No fulfillment objects are seeded, so the status must not claim a
+        // fulfillment Saleor cannot see; historical payment evidence remains
+        // a declared normalisation gap in PARITY.md.
+        status: bulkOrderStatus({ orderQuantity: 1, fulfillmentQuantity: 0 }),
         user: { email: customer.email },
         billingAddress: seedAddress(index, 0),
         shippingAddress: seedAddress(index, 1),
@@ -4270,6 +4284,7 @@ module.exports = {
   DEFAULT_DATASET_SEED,
   CANONICAL_DATASET,
   voucherSpecs,
+  bulkOrderStatus,
   couponGroupCounts,
   COUPON_ALIASES,
   resolveCouponAlias,

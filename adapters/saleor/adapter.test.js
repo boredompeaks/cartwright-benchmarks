@@ -1140,6 +1140,14 @@ test('canonical coupon groups are 10/80/10 plus 2 expired with legacy aliases', 
   assert.equal(adapter.resolveCouponAlias('BENCH-PCT10-07'), 'BENCH-PCT10-07');
 });
 
+test('bulk order status never claims more fulfillment than the order input carries', () => {
+  // Saleor 3.23 rejects FULFILLED/PARTIALLY_FULFILLED with no fulfillment
+  // lines ("Invalid order status."); historical orders are seeded without any.
+  assert.equal(adapter.bulkOrderStatus({ orderQuantity: 1, fulfillmentQuantity: 0 }), 'UNFULFILLED');
+  assert.equal(adapter.bulkOrderStatus({ orderQuantity: 2, fulfillmentQuantity: 1 }), 'PARTIALLY_FULFILLED');
+  assert.equal(adapter.bulkOrderStatus({ orderQuantity: 2, fulfillmentQuantity: 2 }), 'FULFILLED');
+});
+
 test('invariant parser keeps N/A as text instead of coercing it to zero', () => {
   const parsed = adapter.parseInvariantRows([
     'negative_stock|0',

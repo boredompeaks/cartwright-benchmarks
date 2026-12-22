@@ -125,7 +125,7 @@
     },
     {
       "id": "historical-payment-evidence",
-      "detail": "Historical orders are FULFILLED without TransactionItem/fulfillment evidence (orderBulkCreate limit), a declared normalisation gap."
+      "detail": "Historical orders are UNFULFILLED because orderBulkCreate creates no fulfillment objects (Saleor rejects FULFILLED without them); TransactionItem/payment evidence is a declared normalisation gap."
     }
   ]
 }

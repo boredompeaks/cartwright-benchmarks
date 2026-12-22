@@ -373,7 +373,7 @@
     "Staff pool is seeded (64 identities) but staffPool is not emitted because the shared harness validator requires a TOTP secret; admin-auth is excluded from comparative scoring.",
     "Admin family is excluded from comparative scoring: staff identities are not comparable across adapters (Saleor publishes 64 staffIdentities only, WooCommerce has one administrator, Bagisto one shared admin). Admin results measure identity topology, not the same workload.",
     "Throttle-off is removed from the comparative protocol: this adapter has a throttle-off overlay, but Bagisto has hardcoded limits with no equivalent overlay and Medusa/WooCommerce have no app throttles at all, so BENCH_THROTTLES=off cannot mean the same thing on all five. The overlay stays diagnostic-only.",
-    "Historical order fixtures seed one line qty 1 at 68.99 INR (base+standard shipping) with FULFILLED state, but orderBulkCreate creates no TransactionItem/TransactionEvent or fulfillment objects: historical payment evidence (applied capture + gateway id) is a declared normalisation gap."
+    "Historical order fixtures seed one line qty 1 at 68.99 INR (base+standard shipping) as UNFULFILLED: orderBulkCreate creates no fulfillment objects, and Saleor rejects FULFILLED without them. Historical payment evidence (applied capture + gateway id) is a declared normalisation gap."
   ],
   "dataset": {
     "spec": "dataset.yaml schema commerce-bench/dataset/2",
