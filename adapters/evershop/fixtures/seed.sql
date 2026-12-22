@@ -131,9 +131,10 @@ FROM generate_series(1, :products) i;
 
 -- Inventory lives in product_inventory since EverShop 1.0.3 (the old
 -- product.qty/manage_stock/stock_availability columns were dropped).
+-- product.category_id replaced the product_category junction in 1.0.2.
 INSERT INTO product
   (uuid, type, variant_group_id, visibility, group_id, sku, price, weight,
-   tax_class, status, package_id)
+   tax_class, status, package_id, category_id)
 SELECT md5('bench-product:' || i || ':' || slot)::uuid,
        'simple',
        vg.variant_group_id,
@@ -145,7 +146,9 @@ SELECT md5('bench-product:' || i || ':' || slot)::uuid,
        0.5,
        NULL,
        true,
-       (SELECT package_id FROM package WHERE is_default LIMIT 1)
+       (SELECT package_id FROM package WHERE is_default LIMIT 1),
+       (SELECT category_id FROM category
+         WHERE uuid = md5('bench-category:' || (((i - 1) % :categories) + 1))::uuid)
 FROM generate_series(1, :products) i
 CROSS JOIN generate_series(1, :variants) slot
 JOIN variant_group vg ON vg.uuid = md5('bench-variant-group:' || i)::uuid;
@@ -180,15 +183,6 @@ SELECT m.product_id,
        true,
        true
 FROM bench_product_map m;
-
-INSERT INTO product_category (category_id, product_id)
-SELECT c.category_id,
-       m.product_id
-FROM bench_product_map m
-JOIN category c
-  ON c.uuid = md5(
-       'bench-category:' || (((m.product_index - 1) % :categories) + 1)
-     )::uuid;
 
 INSERT INTO product_image
   (product_image_product_id, origin_image, thumb_image, listing_image, single_image, is_main)
@@ -230,9 +224,12 @@ SELECT md5('bench-customer:' || i)::uuid,
 FROM generate_series(1, :customers) i
 CROSS JOIN bench_secrets s;
 
+-- EverShop 2.4's address columns are the canonical postal shape
+-- (recipient/address_line_1/locality/administrative_area), not the legacy
+-- full_name/address_1/city/province names.
 INSERT INTO customer_address
-  (uuid, customer_id, full_name, telephone, address_1, address_2, postcode,
-   city, province, country, is_default)
+  (uuid, customer_id, recipient, telephone, address_line_1, address_line_2,
+   postal_code, locality, administrative_area, country, is_default)
 SELECT md5('bench-address:' || i || ':' || slot)::uuid,
        c.customer_id,
        'Bench Customer ' || lpad(i::text, 5, '0'),
@@ -241,9 +238,10 @@ SELECT md5('bench-address:' || i || ':' || slot)::uuid,
        CASE slot WHEN 1 THEN '' ELSE 'Apt ' || (slot + 1) END,
        '400001',
        'Mumbai',
-       'Maharashtra',
+       -- EverShop region keys are ISO 3166-2 style (lib/address/data/regions).
+       'IN-MH',
        'IN',
-       CASE slot WHEN 1 THEN 1 ELSE 0 END
+       CASE slot WHEN 1 THEN true ELSE false END
 FROM generate_series(1, :customers) i
 CROSS JOIN generate_series(1, :addresses) slot
 JOIN customer c ON c.email = 'bench-customer-' || lpad(i::text, 5, '0') || '@example.invalid';
@@ -269,10 +267,13 @@ ON CONFLICT (email) DO UPDATE SET password = EXCLUDED.password, status = true;
 -- Canonical coupon scheme (dataset.yaml coupon_scheme): 100 active plus 2
 -- expired. Legacy handles (BENCH-ONCE, BENCH-PCT10, BENCH-FIXED100) alias the
 -- first coupon of their group and are not separate rows.
+-- condition/user_condition must be JSON objects: EverShop's validators read
+-- fields off them, and NULL makes validation throw (the coupon then silently
+-- fails to apply).
 INSERT INTO coupon
   (uuid, status, description, discount_amount, free_shipping, discount_type,
    coupon, used_time, max_uses_time_per_coupon, max_uses_time_per_customer,
-   start_date, end_date)
+   condition, user_condition, start_date, end_date)
 SELECT md5('bench-coupon:' || code)::uuid,
        active,
        'Bench coupon ' || code,
@@ -283,6 +284,8 @@ SELECT md5('bench-coupon:' || code)::uuid,
        0,
        usage_limit,
        NULL,
+       '{}'::jsonb,
+       '{}'::jsonb,
        now() - interval '30 days',
        CASE WHEN active THEN now() + interval '365 days' ELSE now() - interval '1 day' END
 FROM (
@@ -425,13 +428,14 @@ FROM bench_order_map om
 JOIN "order" o ON o.uuid = om.order_uuid;
 
 INSERT INTO order_address
-  (uuid, full_name, postcode, telephone, country, province, city, address_1, address_2)
+  (uuid, recipient, postal_code, telephone, country, administrative_area,
+   locality, address_line_1, address_line_2)
 SELECT om.address_uuid,
        c.full_name,
        '400001',
        '9876543210',
        'IN',
-       'Maharashtra',
+       'IN-MH',
        'Mumbai',
        'Bench Customer Bench Street',
        ''

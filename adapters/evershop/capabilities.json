@@ -16,12 +16,12 @@
   "operations": {
     "init": {
       "status": "supported",
-      "route": "/graphql",
+      "route": "/api/graphql",
       "notes": "Probes the storefront GraphQL schema with `{ hello }` and reports the admin GraphQL path. It does not log in."
     },
     "home": {
       "status": "supported",
-      "route": "/graphql",
+      "route": "/api/graphql",
       "notes": "First catalog page plus storefront probe; config fallback is allowed by the socket."
     },
     "seed": {
@@ -52,7 +52,7 @@
     },
     "profile": {
       "status": "supported",
-      "routes": ["/graphql currentCustomer", "/api/customers/me"],
+      "routes": ["/api/graphql currentCustomer", "/api/customers/me"],
       "notes": "Reads the current customer; PATCH updates the profile when fields are supplied."
     },
     "register": {
@@ -66,22 +66,22 @@
     },
     "catalogList": {
       "status": "supported",
-      "route": "/graphql products(filters)",
+      "route": "/api/graphql products(filters)",
       "notes": "Page and limit are canonical EverShop collection filters."
     },
     "productDetail": {
       "status": "supported",
-      "route": "/graphql product(id) or products(sku filter)",
+      "route": "/api/graphql product(id) or products(sku filter)",
       "notes": "A numeric handle is read by product id; a SKU handle is resolved through the sku filter. Includes the variant group."
     },
     "search": {
       "status": "supported",
-      "route": "/graphql products(keyword filter)",
+      "route": "/api/graphql products(keyword filter)",
       "notes": "Uses EverShop's full-text keyword filter backed by PRODUCT_SEARCH_INDEX."
     },
     "cartGet": {
       "status": "supported",
-      "route": "/graphql cart(id)",
+      "route": "/api/graphql cart(id)",
       "notes": "The cart handle is the cart UUID returned by the REST cart API."
     },
     "cartAdd": {
@@ -114,7 +114,7 @@
     },
     "orderRead": {
       "status": "partial",
-      "route": "/graphql order(uuid)",
+      "route": "/api/graphql order(uuid)",
       "reason": "Customer-owned orders are readable with a customer token. A guest order needs EverShop's tracking token, which checkout does not return as a plain order key, so guest orderRead is a typed capability gap rather than an admin proxy."
     },
     "webhook": {
@@ -124,11 +124,12 @@
     },
     "adminRead": {
       "status": "supported",
-      "route": "/admin/graphql",
-      "resources": ["orders", "products", "customers", "coupons", "adminUsers"],
+      "route": "/api/admin/graphql",
+      "resources": ["orders", "products", "customers", "adminUsers"],
       "gap": {
         "dashboard": "EverShop has no dashboard GraphQL resource in this schema",
-        "auditLog": "EverShop has no audit-log GraphQL resource"
+        "auditLog": "EverShop has no audit-log GraphQL resource",
+        "coupons": "The admin GraphQL coupons resolver needs a session-cookie context.user; with bearer-token auth it errors on non-null CouponCollection.total. No admin coupon list REST endpoint exists."
       }
     },
     "adminMutate": {
@@ -149,7 +150,7 @@
     },
     "adminOrdersPage": {
       "status": "supported",
-      "route": "/admin/graphql orders(filters)",
+      "route": "/api/admin/graphql orders(filters)",
       "notes": "Uses EverShop's admin order collection with canonical page/limit filters."
     },
     "adminExportCsv": {
@@ -238,7 +239,7 @@
     "The seed writes directly to PostgreSQL. It is deterministic and snapshot-first, but it bypasses application-level validation; unit/static checks only in this adapter change.",
     "The mock gateway is outside the SUT network, so the EverShop extension cannot call it directly; adapter.js does.",
     "EverShop's per-IP rate limiter is hardcoded (300/min pages, 120/min API, 8/15min auth). Fair load requires per-VU client IPs: BENCH_TRUST_CLIENT_XFF=1 on the shared Nginx plus TRUST_PROXY_HOPS=1 in the app. Without that, one load-generator IP is capped at 2 API req/s and auth is capped at 8 per 15 minutes.",
-    "No live stack was started and no request was sent to EverShop in this adapter change."
+    "A local stack was started for seeding and API smoke only; no load was generated, and pay/webhook were not exercised against a running mock gateway."
   ],
-  "verification": "unit tests with a fake fetch + static checks of manifests, compose files and fixture scripts; no live verification"
+  "verification": "unit tests with a fake fetch + static checks + a local EverShop 2.4.0/PostgreSQL 17 seed, snapshot, reset and API smoke; no load was generated"
 }

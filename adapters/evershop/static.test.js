@@ -31,7 +31,7 @@ test("socket.json is a complete socket manifest", () => {
   assert.equal(socket.seed.restore, "fixtures/reset.sh");
   assert.equal(socket.invariants, "invariants.sql");
   assert.ok(Array.isArray(socket.known_gaps) && socket.known_gaps.length > 0);
-  assert.match(socket.verification, /static-only/);
+  assert.match(socket.verification, /no load was generated/);
 });
 
 test("compose pins EverShop, PostgreSQL 17 and no floating tags", () => {
@@ -53,6 +53,9 @@ test("compose pins EverShop, PostgreSQL 17 and no floating tags", () => {
 
 test("adapter.js uses only Node built-ins and relative imports", () => {
   const source = read("adapter.js");
+  // API routes are mounted under /api (verified against the live 2.4.0 stack).
+  assert.match(source, /STOREFRONT_GRAPHQL: "\/api\/graphql"/);
+  assert.match(source, /ADMIN_GRAPHQL: "\/api\/admin\/graphql"/);
   const specifiers = [...source.matchAll(/from\s+["']([^"']+)["']/g)].map((m) => m[1]);
   assert.ok(specifiers.length > 0);
   for (const specifier of specifiers) {
@@ -82,7 +85,7 @@ test("capabilities cover the socket operation set with valid statuses", () => {
   assert.equal(caps.operations.adminExportCsv.status, "na");
   assert.equal(caps.operations.fuzz.status, "na");
   assert.equal(caps.payment.admin_credentials_in_pay, false);
-  assert.match(caps.verification, /no live verification/);
+  assert.match(caps.verification, /no load was generated/);
 });
 
 test("invariants.sql declares the canonical counters and N/A sentinels", () => {
@@ -132,6 +135,10 @@ test("seed.sql reads canonical counts from psql variables, not hardcoded totals"
   }
   assert.match(sql, /evershop\.importing/);
   assert.match(sql, /bench_dataset_meta/);
+  // EverShop 1.0.2 dropped product_category and moved the link to
+  // product.category_id; a regression here broke a CI seed run.
+  assert.doesNotMatch(sql, /INSERT\s+INTO\s+product_category/i);
+  assert.match(sql, /category_id/);
   assert.match(read("fixtures/handles.sql"), /customerPool/);
   assert.match(read("fixtures/handles.sql"), /staffPool/);
 });

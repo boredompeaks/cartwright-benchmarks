@@ -91,14 +91,14 @@ test("capabilities manifest declares every socket operation", () => {
 
 test("init probes the storefront GraphQL schema and tags the request", async () => {
   const { ctx, requests } = makeCtx((url, init) => {
-    assert.equal(url.pathname, "/graphql");
+    assert.equal(url.pathname, "/api/graphql");
     assert.equal(init.method, "POST");
     assert.match(bodyOf({ init }).query, /hello/);
     return jsonResponse({ data: { hello: "world" } });
   });
   const result = await init(ctx);
   assert.equal(result.hello, "world");
-  assert.equal(result.adminGraphql, "/admin/graphql");
+  assert.equal(result.adminGraphql, "/api/admin/graphql");
   assert.equal(requests[0].platform, "evershop");
   assert.equal(requests[0].operation, "init");
   assert.equal(requests[0].family, "platform");
@@ -126,7 +126,7 @@ test("catalogList shapes products and sends page/limit filters", async () => {
   assert.equal(result.items[0].sku, "bench-product-00001-s");
   assert.equal(result.total, 21);
   assert.deepEqual(result.cursor, { page: 2, perPage: 10 });
-  const graphqlCall = calls.find((call) => call.url.endsWith("/graphql?page=2&limit=10"));
+  const graphqlCall = calls.find((call) => call.url.endsWith("/api/graphql?page=2&limit=10"));
   assert.ok(graphqlCall, "page and limit are on the GraphQL URL");
   const filters = bodyOf(graphqlCall).variables.filters;
   assert.deepEqual(filters, [
@@ -253,7 +253,7 @@ test("adminRead logs in with the admin token endpoint and uses the bearer token"
     if (url.pathname === "/api/user/tokens") {
       return jsonResponse({ data: { accessToken: "admin-token", refreshToken: "admin-refresh" } });
     }
-    if (url.pathname === "/admin/graphql") {
+    if (url.pathname === "/api/admin/graphql") {
       return jsonResponse({
         data: { orders: { items: [{ orderId: 1, uuid: "o-1", orderNumber: "ORD-1" }], currentPage: 1, total: 1 } },
       });
@@ -263,7 +263,7 @@ test("adminRead logs in with the admin token endpoint and uses the bearer token"
 
   const result = await adminRead(ctx, null, { resource: "orders", page: 1, pageSize: 10 });
   assert.equal(result.items.length, 1);
-  const adminGraphql = calls.find((call) => call.url.includes("/admin/graphql"));
+  const adminGraphql = calls.find((call) => call.url.includes("/api/admin/graphql"));
   assert.equal(adminGraphql.init.headers.authorization, "Bearer admin-token");
 });
 

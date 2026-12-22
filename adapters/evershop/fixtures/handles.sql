@@ -25,11 +25,11 @@ SELECT json_build_object(
         'address', json_build_object(
           'first_name', 'Bench',
           'last_name', 'Customer 00001',
-          'address_1', ca.address_1,
-          'address_2', ca.address_2,
-          'city', ca.city,
-          'state', ca.province,
-          'postcode', ca.postcode,
+          'address_1', ca.address_line_1,
+          'address_2', ca.address_line_2,
+          'city', ca.locality,
+          'state', ca.administrative_area,
+          'postcode', ca.postal_code,
           'country', ca.country,
           'phone', ca.telephone,
           'email', c.email
@@ -38,7 +38,7 @@ SELECT json_build_object(
       FROM customer_address ca
       JOIN customer c ON c.customer_id = ca.customer_id
       WHERE c.email = 'bench-customer-00001@example.invalid'
-        AND ca.is_default = 1
+        AND ca.is_default = true
       ORDER BY ca.customer_address_id
       LIMIT 1
     ),

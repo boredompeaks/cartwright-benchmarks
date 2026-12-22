@@ -2,8 +2,9 @@
 
 Scope: EverShop 2.4.0 in this adapter's stack. Parity means **equally
 evidenced**, not equally capable: every operation is really supported or an
-explicit, reasoned gap. Nothing here was produced by starting a stack or
-sending load; the verification is static-only.
+explicit, reasoned gap. Verification: unit/static tests plus a local
+seed/snapshot/reset and API smoke against EverShop 2.4.0 + PostgreSQL 17; no
+load was sent.
 
 ## Socket operations
 
@@ -31,7 +32,7 @@ sending load; the verification is static-only.
 | `pay` | **partial** | Adapter-mediated mock-gateway fallback: create intent, confirm, read the order back. EverShop has no customer capture endpoint; admin capture is opt-in only (`ctx.config.adminCapture`). Gateway capture and order payment state are reported separately. |
 | `orderRead` | **partial** | `order(uuid)` works for a customer-owned order. Guest orders need EverShop's tracking token, which checkout does not return as an order key; the adapter never proxies through admin credentials. |
 | `webhook` | **partial** | EverShop has outbound webhooks (`webhook`, `webhook_delivery`) but no inbound payment-webhook endpoint. The adapter reads gateway events, verifies their HMAC, optionally delivers them to a caller URL, and reports `engineReconciled:false`. |
-| `adminRead` | supported | Admin GraphQL `orders`, `products`, `customers`, `coupons`, `adminUsers`. `dashboard` and `auditLog` have no resource and are typed gaps. |
+| `adminRead` | supported | Admin GraphQL `orders`, `products`, `customers`, `adminUsers`. `dashboard` and `auditLog` have no resource; `coupons` is a typed gap because its resolver needs a session-cookie `context.user` and bearer auth leaves it unset. |
 | `adminMutate` | partial | Allow-listed: `order.cancel`, `order.refund`, `product.update`, `product.update_stock`, `coupon.create`. `order.capture` is a typed gap (bench_mock has no capture handler); no status-transition endpoint → declared gap. |
 | `adminBulkPrice` | **partial** | No bulk endpoint; per-product `PATCH /api/products/:id` loop, partial counts on failure. |
 | `adminBulkStock` | **partial** | Same loop with `{qty, manage_stock, stock_availability}`. |

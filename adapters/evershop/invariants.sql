@@ -61,7 +61,7 @@ FROM (
   GROUP BY transaction_id
   HAVING COUNT(DISTINCT order_id) > 1
   UNION
-  SELECT order_id
+  SELECT order_id::text
   FROM captures
   GROUP BY order_id
   HAVING COUNT(DISTINCT transaction_id) > 1

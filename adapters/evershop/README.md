@@ -4,10 +4,12 @@ EverShop 2.4.0 for the commerce benchmark socket. EverShop is a
 TypeScript-first Node.js commerce platform (Express, React, GraphQL,
 PostgreSQL).
 
-**Verification status: static-only.** This adapter was validated with unit
+**Verification status: unit/static plus a local smoke.** The adapter has unit
 tests against a fake transport and static checks of its manifests, compose
-files and fixture scripts. No EverShop stack was started and no load was sent
-in this change.
+files and fixture scripts. A local EverShop 2.4.0 + PostgreSQL 17 stack was
+also seeded, snapshotted, reset and exercised through the storefront/admin API
+(catalog, cart, coupon, checkout, order read, admin bulk). No load was
+generated.
 
 ## Version pinning
 

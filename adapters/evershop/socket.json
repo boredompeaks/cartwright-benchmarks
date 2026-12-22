@@ -50,5 +50,5 @@
     "invariants: EverShop has no stock-reservation ledger; orphan-reservation and stock-movement checks are N/A (-1) with reasons",
     "native per-IP rate limiter is hardcoded; fair load requires per-VU X-Forwarded-For (BENCH_TRUST_CLIENT_XFF=1) and TRUST_PROXY_HOPS=1"
   ],
-  "verification": "static-only: unit tests with a fake transport; no live stack was started and no load was sent"
+  "verification": "unit tests plus a local EverShop 2.4.0 + PostgreSQL 17 stack: seed, snapshot, reset and API smoke (catalog, cart, coupon, checkout, orderRead, admin reads/bulk) were exercised; no load was generated"
 }

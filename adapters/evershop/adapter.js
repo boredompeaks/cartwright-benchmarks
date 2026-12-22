@@ -4,8 +4,8 @@
  * Target: EverShop 2.4.0 (Node.js 20 / TypeScript / Express / React / GraphQL /
  * PostgreSQL). The adapter talks only to EverShop's HTTP surfaces:
  *
- *   storefront GraphQL   POST /graphql
- *   admin GraphQL        POST /admin/graphql
+ *   storefront GraphQL   POST /api/graphql
+ *   admin GraphQL        POST /api/admin/graphql
  *   storefront REST      /api/carts, /api/cart/:cart_id/items, /api/carts/:id/...
  *   customer auth        /api/customer/tokens, /api/customer/token/refresh,
  *                        /api/customers/me
@@ -43,8 +43,8 @@ export const capabilities = Object.freeze(
 
 /** EverShop 2.4.0 routes used by this adapter. */
 export const ROUTES = Object.freeze({
-  STOREFRONT_GRAPHQL: "/graphql",
-  ADMIN_GRAPHQL: "/admin/graphql",
+  STOREFRONT_GRAPHQL: "/api/graphql",
+  ADMIN_GRAPHQL: "/api/admin/graphql",
   CARTS: "/api/carts",
   CART_ITEMS: (cartId) => `/api/cart/${encodeURIComponent(cartId)}/items`,
   CART_ITEM: (cartId, itemId) =>
@@ -215,6 +215,19 @@ function setting(ctx, key, envNames = []) {
 function isUuid(value) {
   return typeof value === "string"
     && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(value);
+}
+
+/**
+ * EverShop's cart REST responses expose the cart UUID without hyphens
+ * (registerCartBaseFields' uuid resolver), while getCartByUUID() validates the
+ * canonical hyphenated form. Normalize at the boundary.
+ */
+function normalizeUuid(value) {
+  const text = String(value ?? "").trim();
+  if (/^[0-9a-f]{32}$/i.test(text)) {
+    return `${text.slice(0, 8)}-${text.slice(8, 12)}-${text.slice(12, 16)}-${text.slice(16, 20)}-${text.slice(20)}`;
+  }
+  return text;
 }
 
 function isNumericId(value) {
@@ -391,8 +404,8 @@ async function request(ctx, meta, options = {}) {
 }
 
 /**
- * One tagged GraphQL call. EverShop serves the storefront schema at /graphql
- * and the admin schema at /admin/graphql.
+ * One tagged GraphQL call. EverShop serves the storefront schema at
+ * /api/graphql and the admin schema at /api/admin/graphql.
  */
 async function graphql(ctx, {
   session,
@@ -481,7 +494,6 @@ const PRODUCTS_QUERY = `
   query Products($filters: [FilterInput]) {
     products(filters: $filters) {
       items { ${PRODUCT_FIELDS} }
-      currentPage
       total
     }
   }
@@ -556,14 +568,14 @@ const ORDER_FIELDS = `
   orderId
   uuid
   orderNumber
-  status
-  paymentStatus
-  shipmentStatus
+  status { code name }
+  paymentStatus { code name }
+  shipmentStatus { code name }
   currency
   paymentMethod
   grandTotal { value currency }
-  placedAt
-  createdAt
+  placedAt { value }
+  createdAt { value }
   items { orderItemId productSku qty }
 `;
 
@@ -577,7 +589,6 @@ const ADMIN_ORDERS_QUERY = `
   query AdminOrders($filters: [FilterInput]) {
     orders(filters: $filters) {
       items { ${ORDER_FIELDS} }
-      currentPage
       total
     }
   }
@@ -587,7 +598,6 @@ const ADMIN_PRODUCTS_QUERY = `
   query AdminProducts($filters: [FilterInput]) {
     products(filters: $filters) {
       items { ${PRODUCT_FIELDS} }
-      currentPage
       total
     }
   }
@@ -649,21 +659,36 @@ function shapeCart(cart) {
   };
 }
 
+function statusCode(value) {
+  if (value === undefined || value === null) return null;
+  if (typeof value === "object") return value.code ?? value.name ?? null;
+  return value;
+}
+
+function dateValue(value) {
+  if (value === undefined || value === null) return null;
+  if (typeof value === "object") return value.value ?? value.text ?? null;
+  return value;
+}
+
 function shapeOrder(order) {
   if (!order || typeof order !== "object") return order;
+  // GraphQL returns camelCase; the checkout REST response is a raw DB row with
+  // snake_case columns. Accept both.
+  const status = statusCode(order.status);
   return {
     orderId: order.uuid,
     uuid: order.uuid,
-    orderNumber: order.orderNumber,
-    status: order.status,
-    state: order.status ?? null,
-    paymentStatus: order.paymentStatus,
-    shipmentStatus: order.shipmentStatus,
-    paymentMethod: order.paymentMethod,
-    total: order.grandTotal?.value,
-    currency: order.grandTotal?.currency ?? order.currency,
-    placedAt: order.placedAt,
-    createdAt: order.createdAt,
+    orderNumber: firstDefined(order.orderNumber, order.order_number),
+    status,
+    state: status,
+    paymentStatus: statusCode(firstDefined(order.paymentStatus, order.payment_status)),
+    shipmentStatus: statusCode(firstDefined(order.shipmentStatus, order.shipment_status)),
+    paymentMethod: firstDefined(order.paymentMethod, order.payment_method),
+    total: firstDefined(order.grandTotal?.value, order.grand_total),
+    currency: firstDefined(order.grandTotal?.currency, order.currency),
+    placedAt: dateValue(firstDefined(order.placedAt, order.placed_at)),
+    createdAt: dateValue(firstDefined(order.createdAt, order.created_at)),
     items: order.items,
   };
 }
@@ -797,9 +822,16 @@ function passwordFor(ctx, user, kind) {
   const env = ctx.env || {};
   if (kind === "admin") {
     // The per-VU staff pool has no password in the manifest; the shared
-    // fixture secret comes from the environment. A customer password carried
-    // by the generic auth descriptor must never be used for an admin login.
-    return firstDefined(env.BENCH_STAFF_PASSWORD, env.BENCH_ADMIN_PASSWORD, user?.password);
+    // fixture secret comes from the environment. The root admin account and
+    // the staff pool have different fixture passwords, so pick by identity.
+    // A customer password carried by the generic auth descriptor is never
+    // used for an admin login.
+    const email = String(emailFor(user) || "").toLowerCase();
+    const rootAdmin = email && env.BENCH_ADMIN_EMAIL
+      && email === String(env.BENCH_ADMIN_EMAIL).toLowerCase();
+    return rootAdmin
+      ? firstDefined(env.BENCH_ADMIN_PASSWORD, user?.password)
+      : firstDefined(env.BENCH_STAFF_PASSWORD, env.BENCH_ADMIN_PASSWORD, user?.password);
   }
   return firstDefined(user?.password, env.BENCH_CUSTOMER_PASSWORD);
 }
@@ -1051,7 +1083,7 @@ export async function catalogList(ctx, session, { cursor, page, pageSize } = {})
     cursor: { page: pageNo, perPage: limit },
     nextCursor: items.length ? { page: pageNo + 1, perPage: limit } : null,
     total: Number(collection.total || 0),
-    currentPage: Number(collection.currentPage || pageNo),
+    currentPage: pageNo,
   };
 }
 
@@ -1085,7 +1117,9 @@ async function productBySku(ctx, session, sku, { detail = false } = {}) {
   const data = await graphql(ctx, {
     session,
     query: PRODUCTS_QUERY,
-    variables: { filters: [{ key: "sku", operation: "eq", value: String(sku) }] },
+    // The sku filter supports like/in only; `eq` is silently ignored and
+    // would return an unrelated default product.
+    variables: { filters: [{ key: "sku", operation: "in", value: String(sku) }] },
     operation: detail ? "productDetail" : "cartAdd",
     family: detail ? "catalog_reads" : "cart",
     step: detail ? "read-by-sku" : "resolve-sku",
@@ -1133,7 +1167,7 @@ export async function productDetail(ctx, session, { productId } = {}) {
 
 export async function cartGet(ctx, session, { cartId } = {}) {
   hydrateSession(session);
-  const uuid = cartId || session?.cartUuid;
+  const uuid = normalizeUuid(cartId || session?.cartUuid);
   if (!uuid) return { ...shapeCart(null), reason: "no cart in this session yet" };
   const data = await graphql(ctx, {
     session,
@@ -1185,8 +1219,8 @@ export async function cartAdd(ctx, session, { productId, qty = 1 } = {}) {
       },
     );
     const data = res.data?.data || {};
-    session.cartUuid = data.cartId || null;
-    session.cartId = data.cartId || null;
+    session.cartUuid = data.cartId ? normalizeUuid(data.cartId) : null;
+    session.cartId = session.cartUuid;
     const item = Array.isArray(data.items) ? data.items[0] : null;
     if (!item) {
       throw new ExpectedNegative("EverShop created a cart but returned no item", {
@@ -1876,7 +1910,7 @@ export async function adminOrdersPage(ctx, session, { page, pageSize, cursor } =
   return {
     items: (collection.items || []).map(shapeOrder),
     total: Number(collection.total || 0),
-    currentPage: Number(collection.currentPage || pageNo),
+    currentPage: pageNo,
     cursor: { page: pageNo, perPage: limit },
   };
 }
@@ -1885,15 +1919,11 @@ const ADMIN_RESOURCE_QUERIES = Object.freeze({
   orders: { query: ADMIN_ORDERS_QUERY, collection: "orders" },
   products: { query: ADMIN_PRODUCTS_QUERY, collection: "products" },
   customers: {
-    query: `query AdminCustomers($filters:[FilterInput]) { customers(filters:$filters) { items { customerId uuid email fullName status createdAt } currentPage total } }`,
+    query: `query AdminCustomers($filters:[FilterInput]) { customers(filters:$filters) { items { customerId uuid email fullName status createdAt } total } }`,
     collection: "customers",
   },
-  coupons: {
-    query: `query AdminCoupons($filters:[FilterInput]) { coupons(filters:$filters) { items { couponId uuid coupon status description discountAmount discountType usedTime maxUsesTimePerCoupon startDate endDate } currentPage total } }`,
-    collection: "coupons",
-  },
   adminUsers: {
-    query: `query AdminUsers($filters:[FilterInput]) { adminUsers(filters:$filters) { items { adminUserId uuid email fullName status } currentPage total } }`,
+    query: `query AdminUsers($filters:[FilterInput]) { adminUsers(filters:$filters) { items { adminUserId uuid email fullName status } total } }`,
     collection: "adminUsers",
   },
 });
@@ -1904,6 +1934,12 @@ export async function adminRead(ctx, session, { resource, query, page, pageSize,
   const alias = name === "dashboard" ? "dashboard" : name === "auditlog" || name === "audit_log" ? "auditLog" : name;
   if (alias === "dashboard" || alias === "auditLog") {
     throw new CapabilityGap("adminRead", `EverShop 2.4 has no '${alias}' admin GraphQL resource`);
+  }
+  if (alias === "coupons") {
+    throw new CapabilityGap(
+      "adminRead",
+      "EverShop's admin GraphQL coupons resolver returns an empty list unless context.user is set by a session cookie; bearer-token auth leaves it unset and the query errors on non-null CouponCollection.total. There is no admin coupon list REST endpoint.",
+    );
   }
   const spec = ADMIN_RESOURCE_QUERIES[alias];
   if (!spec) throw new CapabilityGap("adminRead", `unsupported admin resource '${resource}'`);
@@ -1924,7 +1960,7 @@ export async function adminRead(ctx, session, { resource, query, page, pageSize,
     resource: alias,
     items: collection.items || [],
     total: Number(collection.total || 0),
-    currentPage: Number(collection.currentPage || pageNo),
+    currentPage: pageNo,
     data: collection,
     ...(query ? { query } : {}),
   };
@@ -1996,7 +2032,8 @@ export async function adminMutate(ctx, session, { action, targetId, payload } = 
         { family: "admin", operation: "adminMutate", route: "/api/products/:id", step: action },
         {
           method: "PATCH",
-          path: ROUTES.PRODUCT(product.id),
+          // The admin product route takes the product UUID, not the numeric id.
+          path: ROUTES.PRODUCT(product.uuid),
           body: update,
           session: admin,
           auth: "admin",
@@ -2043,7 +2080,8 @@ async function bulkProductPatch(ctx, session, { handles, patch, operation }) {
         { family: "admin", operation, route: "/api/products/:id", step: "patch" },
         {
           method: "PATCH",
-          path: ROUTES.PRODUCT(product.id),
+          // The admin product route takes the product UUID, not the numeric id.
+          path: ROUTES.PRODUCT(product.uuid),
           body: patch,
           session: admin,
           auth: "admin",
@@ -2051,7 +2089,7 @@ async function bulkProductPatch(ctx, session, { handles, patch, operation }) {
           negative: [400, 404],
         },
       );
-      updated.push({ handle, productId: product.id, status: res.status });
+      updated.push({ handle, productId: product.id, productUuid: product.uuid, status: res.status });
     } catch (error) {
       failed.push({ handle, code: error.code, status: error.status, message: error.message });
     }
