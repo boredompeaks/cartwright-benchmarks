@@ -77,6 +77,10 @@ set_var BENCH_STAFF_POOL_SIZE "64"
 set_var BENCH_CUSTOMER_POOL_SIZE "512"
 set_var BENCH_PRODUCT_POOL_SIZE "1000"
 set_var SALEOR_API_URL "http://127.0.0.1:8000/graphql/"
+# CI seeding attaches the shared media URL via productMediaCreate(mediaUrl),
+# which Saleor's SSRF guard rejects for localhost/private URLs. Skip media in
+# seeding; the benchmark parity table records the media gap explicitly.
+set_var SALEOR_SEED_IMAGES "${SALEOR_SEED_IMAGES:-false}"
 
 chmod 600 "$TMP_ENV"
 mv "$TMP_ENV" "$ENV_PATH"
