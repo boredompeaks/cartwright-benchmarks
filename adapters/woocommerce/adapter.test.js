@@ -770,6 +770,11 @@ test("seeder bulk-writes historical orders instead of one WC_Order save per orde
   assert.match(seed, /BENCH_SEED_BULK_CUSTOMERS/);
   assert.match(seed, /START TRANSACTION/);
   assert.match(seed, /COMMIT/);
+  // wc_orders is keyed by id; the satellite tables link through order_id.
+  // Looking the prototype up by order_id in wc_orders is a SQL error.
+  assert.match(seed, /'orders'\s*=> 'id'/);
+  assert.match(seed, /'operational'\s*=> 'order_id'/);
+  assert.match(seed, /WHERE \{\$bench_lookup_key\} = %d/);
   assert.match(seed, /wc_order_operational_data/);
   assert.match(seed, /woocommerce_order_itemmeta/);
   assert.match(seed, /set_status\( 'completed', false \)/);

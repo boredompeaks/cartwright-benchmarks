@@ -902,9 +902,20 @@ if ( $bench_bulk_orders && $bench_prototype ) {
 		'meta'        => $wpdb->prefix . 'wc_orders_meta',
 		'items'       => $wpdb->prefix . 'woocommerce_order_items',
 	);
+	// HPOS keeps the order id in wc_orders.id; every satellite table links back
+	// through order_id. Looking the prototype up by order_id in wc_orders fails
+	// with "Unknown column 'order_id'".
+	$proto_lookup_keys   = array(
+		'orders'      => 'id',
+		'operational' => 'order_id',
+		'addresses'   => 'order_id',
+		'meta'        => 'order_id',
+		'items'       => 'order_id',
+	);
 	$proto = array();
 	foreach ( $proto_tables as $bench_key => $bench_table ) {
-		$proto[ $bench_key ] = $wpdb->get_results( $wpdb->prepare( "SELECT * FROM {$bench_table} WHERE order_id = %d", $proto_id ), ARRAY_A );
+		$bench_lookup_key    = $proto_lookup_keys[ $bench_key ];
+		$proto[ $bench_key ] = $wpdb->get_results( $wpdb->prepare( "SELECT * FROM {$bench_table} WHERE {$bench_lookup_key} = %d", $proto_id ), ARRAY_A );
 	}
 	if ( ! empty( $proto['items'] ) ) {
 		$bench_item_ids    = array_map( 'intval', wp_list_pluck( $proto['items'], 'order_item_id' ) );
