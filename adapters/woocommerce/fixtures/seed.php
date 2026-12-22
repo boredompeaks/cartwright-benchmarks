@@ -46,6 +46,35 @@ function bench_env( $name, $default = '', $legacy = '' ) {
 	return false === $value || '' === $value ? $default : $value;
 }
 
+/**
+ * Drop per-object caches so a long seed does not grow without bound.
+ *
+ * The WP-CLI container is capped at 384 MiB (compose.yml) and a canonical seed
+ * creates 10k variations, 5k customers and 50k orders. WooCommerce caches every
+ * order/product/user object it touches, so without this the process is
+ * OOM-killed (exit 137) part-way through the historical-order loop.
+ */
+function bench_release_memory() {
+	global $wp_object_cache;
+	if ( function_exists( 'wp_cache_flush_runtime' ) && is_object( $wp_object_cache ) && method_exists( $wp_object_cache, 'flush_runtime' ) ) {
+		wp_cache_flush_runtime();
+	} else {
+		wp_cache_flush();
+	}
+	if ( function_exists( 'gc_collect_cycles' ) ) {
+		gc_collect_cycles();
+	}
+}
+
+// The cli service only mounts mail.ini, so bench.ini's 256M does not apply.
+// Raise a lower PHP CLI default; the cgroup limit stays the outer guard.
+$bench_memory_limit = ini_get( 'memory_limit' );
+if ( '-1' !== $bench_memory_limit
+	&& function_exists( 'wp_convert_hr_to_bytes' )
+	&& wp_convert_hr_to_bytes( $bench_memory_limit ) < 256 * 1024 * 1024 ) {
+	ini_set( 'memory_limit', '256M' );
+}
+
 // Canonical dataset.yaml names win; the older adapter-local names stay as
 // aliases so existing snapshots/scripts keep working. One seed env name is
 // shared by every adapter: BENCH_SEED (canonical seed 42).
@@ -352,9 +381,11 @@ for ( $i = 1; $i <= $product_count; $i++ ) {
 	}
 
 	WC_Product_Variable::sync( $product_id );
+	unset( $product, $variation );
 
 	if ( 0 === $i % 500 ) {
 		bench_log( "Products: {$i}/{$product_count}" );
+		bench_release_memory();
 	}
 }
 
@@ -421,6 +452,7 @@ for ( $i = 1; $i <= $counts['customers']; $i++ ) {
 	}
 	if ( 0 === $i % 1000 ) {
 		bench_log( "Customers: {$i}/{$counts['customers']}" );
+		bench_release_memory();
 	}
 }
 
@@ -612,10 +644,15 @@ for ( $i = 1; $i <= $counts['orders']; $i++ ) {
 	$order->set_status( 'completed' );
 	$order->save();
 	$order_ids[] = $order->get_id();
+	unset( $order, $variation, $shipping_item );
+	if ( 0 === $i % 500 ) {
+		bench_release_memory();
+	}
 	if ( 0 === $i % 1000 ) {
 		bench_log( "Orders: {$i}/{$counts['orders']}" );
 	}
 }
+bench_release_memory();
 
 /* ------------------------------------------------------------------ */
 /* Store settings                                                      */
