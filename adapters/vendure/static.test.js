@@ -217,6 +217,8 @@ test('fixtures cover seed, snapshot and restore without a reseed fallback', () =
   assert.match(seed, /addOptionGroupToProduct/, 'Vendure 3.x links option groups to products with addOptionGroupToProduct');
   assert.doesNotMatch(seed, /optionGroupIds:/, 'CreateProductInput has no optionGroupIds field');
   assert.match(seed, /fulfillmentHandler:/, 'CreateShippingMethodInput requires a fulfillmentHandler');
+  assert.match(seed, /defaultTaxZoneId/, 'the seed must assign a tax zone to the bootstrap channel (error.no-active-tax-zone)');
+  assert.match(seed, /createTaxRate/, 'the seed must create the 0% tax rate for its zone and tax category');
 });
 
 test('every JavaScript and shell file parses', () => {

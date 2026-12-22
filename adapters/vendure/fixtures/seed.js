@@ -166,7 +166,22 @@ const G = {
       ... on ErrorResult { errorCode message }
     }
   }`,
-  CHANNELS: `query SeedChannels { channels { items { id code token currencyCode } } }`,
+  CHANNELS: `query SeedChannels { channels { items { id code token currencyCode pricesIncludeTax
+    defaultTaxZone { id name } defaultShippingZone { id name } } } }`,
+  ZONES: `query SeedZones { zones { items { id name } } }`,
+  CREATE_ZONE: `mutation SeedCreateZone($input: CreateZoneInput!) {
+    createZone(input: $input) { id name }
+  }`,
+  TAX_RATES: `query SeedTaxRates { taxRates { items { id name value enabled zone { id } category { id } } } }`,
+  CREATE_TAX_RATE: `mutation SeedCreateTaxRate($input: CreateTaxRateInput!) {
+    createTaxRate(input: $input) { id name value }
+  }`,
+  UPDATE_CHANNEL: `mutation SeedUpdateChannel($input: UpdateChannelInput!) {
+    updateChannel(input: $input) {
+      ... on Channel { id code defaultTaxZone { id name } defaultShippingZone { id name } }
+      ... on ErrorResult { errorCode message }
+    }
+  }`,
   TAX_CATEGORIES: `query SeedTaxCategories { taxCategories { items { id name isDefault } } }`,
   CREATE_TAX_CATEGORY: `mutation SeedCreateTaxCategory($input: CreateTaxCategoryInput!) {
     createTaxCategory(input: $input) { id name }
@@ -276,6 +291,48 @@ async function ensureTaxCategory() {
     input: { name: 'Bench Standard', isDefault: true },
   }, { operation: 'createTaxCategory' });
   return created.createTaxCategory.id;
+}
+
+/**
+ * Vendure's bootstrap creates a bare default channel without a tax zone, and
+ * creating a product variant fails with error.no-active-tax-zone unless the
+ * channel has one. Ensure a zone exists, give it an explicit 0% rate for the
+ * benchmark tax category, and assign it to the channel for tax and shipping.
+ */
+async function ensureTaxZone(channel, taxCategoryId) {
+  const zoneData = await gql(G.ZONES, {}, { operation: 'zones' });
+  const zones = zoneData.zones?.items || [];
+  let zone = channel.defaultTaxZone || zones.find((entry) => entry.name === 'Bench Zone') || zones[0];
+  if (!zone) {
+    const created = await gql(G.CREATE_ZONE, { input: { name: 'Bench Zone' } }, { operation: 'createZone' });
+    zone = created.createZone;
+    log('tax zone created', { id: zone.id, name: zone.name });
+  }
+
+  const rateData = await gql(G.TAX_RATES, {}, { operation: 'taxRates' });
+  const rates = rateData.taxRates?.items || [];
+  const hasRate = rates.some((rate) => rate.zone?.id === zone.id && rate.category?.id === taxCategoryId);
+  if (!hasRate) {
+    const created = await gql(G.CREATE_TAX_RATE, {
+      input: { name: 'Bench Zero Tax', enabled: true, value: 0, categoryId: taxCategoryId, zoneId: zone.id },
+    }, { operation: 'createTaxRate' });
+    log('tax rate created', { id: created.createTaxRate.id, value: created.createTaxRate.value });
+  }
+
+  const missing = {};
+  if (!channel.defaultTaxZone) missing.defaultTaxZoneId = zone.id;
+  if (!channel.defaultShippingZone) missing.defaultShippingZoneId = zone.id;
+  if (Object.keys(missing).length) {
+    const result = await gql(G.UPDATE_CHANNEL, { input: { id: channel.id, ...missing } }, { operation: 'updateChannel' });
+    const payload = result.updateChannel;
+    if (payload.errorCode) throw new SeedError(`updateChannel: ${payload.errorCode} ${payload.message}`);
+    log('channel zones assigned', {
+      zone: zone.name,
+      defaultTaxZone: payload.defaultTaxZone?.name,
+      defaultShippingZone: payload.defaultShippingZone?.name,
+    });
+  }
+  return zone;
 }
 
 async function ensureShippingMethod() {
@@ -867,8 +924,9 @@ async function main() {
 
   if (scope === 'all' || scope === 'api') {
     await loginAdmin();
-    await selectChannel();
+    const channel = await selectChannel();
     const taxCategoryId = await ensureTaxCategory();
+    await ensureTaxZone(channel, taxCategoryId);
     await ensureShippingMethod();
     await ensurePaymentMethod();
     const collections = await ensureCollections();
