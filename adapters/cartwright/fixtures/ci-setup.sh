@@ -29,10 +29,6 @@ command -v openssl >/dev/null 2>&1 || {
   log "ERROR: openssl is required to generate secrets"
   exit 1
 }
-command -v python3 >/dev/null 2>&1 || {
-  log "ERROR: python3 is required to generate keys"
-  exit 1
-}
 
 umask 077
 mkdir -p "$(dirname "$ENV_FILE")"
@@ -59,14 +55,23 @@ done <"$EXAMPLE"
 
 rand_hex() { openssl rand -hex "$1"; }
 
+# Runtime secrets stay random per CI run: they are never baked into seeded
+# rows or the handle manifest.
 postgres_password="$(rand_hex 16)"
 django_secret="$(rand_hex 32)"
-staff_password="$(rand_hex 16)"
-customer_password="$(rand_hex 16)"
-# Fernet key = urlsafe-base64 of exactly 32 random bytes.
-totp_encryption_key="$(python3 -c 'import base64,secrets; print(base64.urlsafe_b64encode(secrets.token_bytes(32)).decode())')"
-# RFC 6238 secret: base32 of 20 random bytes, no padding.
-staff_totp_secret="$(python3 -c 'import base64,secrets; print(base64.b32encode(secrets.token_bytes(20)).decode().rstrip("="))')"
+
+# Fixture identities ARE baked into the seeded DB (password hashes, encrypted
+# TOTP devices) and the handle manifest. They must be identical between CI and
+# local runs, otherwise a CI snapshot restored locally cannot log in. These are
+# the canonical values from the local adapters/cartwright/.env; keep them in
+# sync with it instead of randomizing per run.
+staff_password="9233cc2f3e94b58dc717ad5e"
+customer_password="83103af7a7dfd3659ecd1a01"
+# RFC 6238 root secret (base32). Per-staff secrets are derived from it.
+staff_totp_secret="RLVORKIVXKCLZHJDPOVY6KJW7AWUZQKZ"
+# Fernet key that encrypts the seeded TOTP device secrets: a snapshot restored
+# under a different key cannot verify staff logins.
+totp_encryption_key="arwAMMfCFS_MICx5oqr0bpVwN_cE5ljImSlwU2nEZGU="
 
 defaults[POSTGRES_PASSWORD]="$postgres_password"
 defaults[DJANGO_SECRET_KEY]="$django_secret"

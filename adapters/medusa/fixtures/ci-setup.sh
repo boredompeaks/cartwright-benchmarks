@@ -38,13 +38,24 @@ rand_hex() {
   fi
 }
 
+# Fixture identities are baked into the seeded DB (password hashes) and the
+# handle manifest. They must match the local adapters/medusa/.env values so a
+# CI snapshot restored locally can log in; only runtime secrets are random.
+# The local .env has no BENCH_STAFF_PASSWORD, so seed.sh falls back to
+# BENCH_ADMIN_PASSWORD; emit that same value explicitly.
+FIXED_ADMIN_PASSWORD="cada9128923252da2b3eb5fbcc0008a1c63f3b2a"
+FIXED_STAFF_PASSWORD="cada9128923252da2b3eb5fbcc0008a1c63f3b2a"
+FIXED_CUSTOMER_PASSWORD="620c6fa286939d85db1eb6ea906b51be8aa134f8"
+
 # Distinct secret per placeholder; passwords stay hex so no shell quoting or
 # Medusa password-policy surprises.
 secret_for() {
   case "$1" in
     POSTGRES_PASSWORD) rand_hex 24 ;;
     JWT_SECRET | COOKIE_SECRET | BENCH_PAYMENT_SEAM_TOKEN) rand_hex 32 ;;
-    BENCH_ADMIN_PASSWORD | BENCH_STAFF_PASSWORD | BENCH_CUSTOMER_PASSWORD) rand_hex 16 ;;
+    BENCH_ADMIN_PASSWORD) printf '%s' "$FIXED_ADMIN_PASSWORD" ;;
+    BENCH_STAFF_PASSWORD) printf '%s' "$FIXED_STAFF_PASSWORD" ;;
+    BENCH_CUSTOMER_PASSWORD) printf '%s' "$FIXED_CUSTOMER_PASSWORD" ;;
     *) rand_hex 32 ;;
   esac
 }

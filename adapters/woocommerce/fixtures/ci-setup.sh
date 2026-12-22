@@ -42,14 +42,20 @@ hex() {
 
 # 48-hex-char passwords match the local .env convention. WooCommerce consumer
 # keys are ck_/cs_ plus 40 hex chars (the 43-char shape WC_Auth creates).
+# MySQL credentials are runtime secrets and stay random. The WordPress
+# admin/customer/staff passwords and the REST consumer key/secret are written
+# into the seeded DB, so they must equal the local adapters/woocommerce/.env
+# values or a CI snapshot restored locally cannot authenticate. The local .env
+# has no BENCH_STAFF_PASSWORD, so seed.php uses BENCH_CUSTOMER_PASSWORD for the
+# staff pool; emit that same value explicitly.
 declare -A generated=(
 	[MYSQL_ROOT_PASSWORD]="$(hex 24)"
 	[MYSQL_PASSWORD]="$(hex 24)"
-	[WOO_ADMIN_PASSWORD]="$(hex 24)"
-	[BENCH_CUSTOMER_PASSWORD]="$(hex 24)"
-	[BENCH_STAFF_PASSWORD]="$(hex 24)"
-	[WOO_CONSUMER_KEY]="ck_$(hex 20)"
-	[WOO_CONSUMER_SECRET]="cs_$(hex 20)"
+	[WOO_ADMIN_PASSWORD]="e204f2b8567fa63433ac3308f9980984b42d9ca8b5e25706"
+	[BENCH_CUSTOMER_PASSWORD]="083c137f0d97086a4de476cb8cd35b8bf87d5507bbd52f99"
+	[BENCH_STAFF_PASSWORD]="083c137f0d97086a4de476cb8cd35b8bf87d5507bbd52f99"
+	[WOO_CONSUMER_KEY]="ck_68b6e736455ed24a3c9e34687d04c6180160e0d4"
+	[WOO_CONSUMER_SECRET]="cs_a73330d589ae37496f34b5fae9604ecdddd526c6"
 )
 # seed.sh installs the pinned WooCommerce/redis-cache plugins from
 # WordPress.org on a fresh checkout; the bench-tools mu-plugin blocks

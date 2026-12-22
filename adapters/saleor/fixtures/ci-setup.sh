@@ -48,11 +48,18 @@ set_var() {
 }
 
 # Hex-only secrets: safe in URLs and shell without quoting/encoding surprises.
+# Runtime secrets stay random per CI run: they are never baked into seeded rows
+# or the handle manifest.
 SECRET_KEY="$(openssl rand -hex 32)"
 DB_PASSWORD="$(openssl rand -hex 16)"
-ADMIN_PASSWORD="$(openssl rand -hex 16)"
-CUSTOMER_PASSWORD="$(openssl rand -hex 16)"
-STAFF_PASSWORD="$(openssl rand -hex 16)"
+
+# Fixture identities are baked into the seeded DB (password hashes) and the
+# handle manifest, so CI and local runs must use the same values or a CI
+# snapshot restored locally cannot log in. Canonical values come from the
+# local adapters/saleor/.env; keep them in sync with it.
+ADMIN_PASSWORD="262e5226ffb6631fdf0fd60820e43213"
+CUSTOMER_PASSWORD="7a3b5fd4c9c005028bba531b91d4efcf"
+STAFF_PASSWORD="0c337c2b9e8706669b292f0a"
 
 # 2048-bit RSA JWT signing key. compose.yml needs it on one line: store the
 # PEM with \n escapes inside double quotes, which Compose expands back to

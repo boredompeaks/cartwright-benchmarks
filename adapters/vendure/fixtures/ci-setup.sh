@@ -41,12 +41,21 @@ hex() {
   fi
 }
 
+# Runtime secrets stay random per CI run: they are never baked into seeded
+# rows or the handle manifest.
 POSTGRES_PASSWORD="$(hex 24)"
 COOKIE_SECRET="$(hex 32)"
-SUPERADMIN_PASSWORD="$(hex 16)"
-STAFF_PASSWORD="$(hex 16)"
-CUSTOMER_PASSWORD="$(hex 16)"
-WEBHOOK_SECRET="$(hex 24)"
+
+# Fixture identities are baked into the seeded DB (password hashes) and the
+# handle manifest; CI and local runs must use identical values or a CI
+# snapshot restored locally cannot log in. These deterministic values also
+# live in .env.example for local setup without ci-setup.
+SUPERADMIN_PASSWORD="d4c9b2e6f1a83705c2e9b4d7a0f63185"
+STAFF_PASSWORD="8a2f5c1e9d4b7063f2a8c5e1d9b40736"
+CUSTOMER_PASSWORD="6e1b9d3f7a2c5408b9e3f6a1d4c87205"
+# The payment method row stores this secret, so a restored snapshot must see
+# the same value as the local mock gateway/template default.
+WEBHOOK_SECRET="mock-gateway-secret"
 
 # The bootstrap superadmin is created from SUPERADMIN_USERNAME, so the seeder
 # must log in as the same identifier (BENCH_ADMIN_USERNAME) with the same
