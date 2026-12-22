@@ -36,6 +36,8 @@ test('normalizes the real matrix and validates it', () => {
   assert.equal(matrix.profiles.full_ramp.soak.durationSeconds, 180);
   assert.equal(matrix.profiles.full_ramp.cooldown.durationSeconds, 60);
   assert.equal(matrix.profiles.full_ramp.ramp.stepSeconds, 30);
+  assert.equal(matrix.profiles.full_ramp.rampMode, 'exponential');
+  assert.equal(matrix.profiles.focused_ramp.rampMode, 'step');
   assert.equal(matrix.profiles.focused_ramp.ramp.toRps, 8);
   // The locked capacity-knee SLO survives normalization under the names
   // harness/src/slo.js analyzePlateaus reads.

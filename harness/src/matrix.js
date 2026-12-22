@@ -42,6 +42,18 @@ function toPairs(value) {
   return Array.isArray(value) ? value.map((entry) => String(entry).trim()).filter(Boolean) : [];
 }
 
+/** Ramp curve modes. `step` and `linear` are the historical behaviour. */
+export const RAMP_MODES = Object.freeze(['step', 'linear', 'exponential']);
+
+/**
+ * Normalize a ramp mode from matrix.yaml. Unknown values are kept (lowercased)
+ * so validateMatrix can name them instead of silently falling back to step.
+ */
+export function normalizeRampMode(value, fallback = 'step') {
+  if (value === undefined || value === null || value === '') return fallback;
+  return String(value).trim().toLowerCase();
+}
+
 function normalizeRandomization(raw = {}) {
   const weights = raw.family_weights || raw.familyWeights || {};
   const burst = raw.burst || {};
@@ -89,8 +101,15 @@ export function normalizeProfile(name, raw = {}) {
   const fromRps = Number(warmup.from_rps ?? ramp.from_rps ?? 1);
   const midRps = Number(warmup.to_rps ?? ramp.from_rps ?? fromRps);
   const toRps = Number(ramp.to_rps ?? midRps);
+  // `mode` is the canonical key; `curve`/`ramp_mode` are accepted aliases so
+  // older documents keep working. It is normalized onto the profile (not into
+  // `ramp`) so a profile that never sets it hashes exactly as before.
+  const rampMode = normalizeRampMode(
+    ramp.mode ?? ramp.curve ?? ramp.ramp_mode ?? raw.ramp_mode ?? raw.rampMode ?? raw.curve,
+  );
   return {
     name,
+    rampMode,
     warmup: { durationSeconds: parseDuration(warmup.duration) ?? 0, fromRps, toRps: midRps },
     ramp: {
       durationSeconds: parseDuration(ramp.duration) ?? 0,
@@ -429,6 +448,12 @@ export function validateMatrix(matrix) {
     }
     if (ramp.stepSeconds <= 0) errors.push(`profile ${name} ramp step must be positive`);
     if (ramp.fromRps < 0 || ramp.toRps <= 0) errors.push(`profile ${name} ramp rates must be positive`);
+    if (!RAMP_MODES.includes(profile.rampMode)) {
+      errors.push(`profile ${name} ramp mode ${JSON.stringify(profile.rampMode)} must be one of ${RAMP_MODES.join(', ')}`);
+    }
+    if (profile.rampMode === 'exponential' && ramp.fromRps <= 0) {
+      errors.push(`profile ${name} exponential ramp needs a positive from_rps`);
+    }
     const weights = randomization.familyWeights;
     if (weights.minWeight < 0 || weights.maxWeight <= 0 || weights.minWeight > weights.maxWeight) {
       errors.push(`profile ${name} family weight range is invalid`);

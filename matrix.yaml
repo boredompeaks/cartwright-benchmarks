@@ -21,10 +21,13 @@ run_order:
 
 profiles:
   full_ramp:
-    # Start the ramp at 1 RPS so early 5-minute plateaus sit below slow-engine
-    # capacity (Cartwright Tier A is ~12 RPS) while still reaching 32 RPS.
+    # Exponential (geometric) ramp: slow early so the first 5-minute plateau
+    # windows stay below a slow engine's capacity (Cartwright Tier A is
+    # ~12-15 RPS), then fast late so the 8-minute ramp still reaches 32 RPS.
+    # Stage i targets 1 * 32^((i+1)/16) with 30s stages: ~1.2, 1.5, ... RPS
+    # early, ~11 RPS at 5 minutes (linear would already be ~20), 32 RPS at 8m.
     warmup:   {duration: 2m, from_rps: 1, to_rps: 1}
-    ramp:     {duration: 8m, from_rps: 1, to_rps: 32, step: 30s}
+    ramp:     {duration: 8m, from_rps: 1, to_rps: 32, step: 30s, mode: exponential}
     soak:     {duration: 3m}
     cooldown: {duration: 1m}
     randomization:

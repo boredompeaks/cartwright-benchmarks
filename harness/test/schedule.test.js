@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { loadMatrix } from '../src/matrix.js';
+import { loadMatrix, validateMatrix } from '../src/matrix.js';
 import {
   buildLoadShape, selectIteration, buildK6Stages, buildRampStages, shapeMetadata, rateAt, weightWindowAt,
   flashEventAt, FLASH_MAX_MULTIPLIER, FLASH_MAX_DURATION_SECONDS, FLASH_MAX_FAMILY_BIAS,
@@ -34,6 +34,85 @@ test('full_ramp warm-up holds 1 RPS and the ramp starts at 1 RPS', () => {
   assert.equal(buildK6Stages(shape).startRate, 1);
   const ramp = shape.segments.filter((segment) => segment.phase === 'ramp');
   assert.equal(ramp[ramp.length - 1].rps, 32);
+});
+
+const QUIET = { BENCH_BURST_PROB: '0', BENCH_LULL_PROB: '0' };
+
+test('exponential full_ramp is geometric, monotonic and ends at to_rps', () => {
+  const shape = build({}, QUIET);
+  assert.equal(shape.rampMode, 'exponential');
+  const rampRates = shape.baseRates.slice(120, 120 + 480);
+  assert.equal(rampRates.length, 480);
+  let previous = 0;
+  for (const rate of rampRates) {
+    assert.ok(rate >= previous - 1e-9, `ramp went backwards: ${rate} after ${previous}`);
+    previous = rate;
+  }
+  // 16 stages of 30s: stage i targets 32^((i+1)/16).
+  for (const stage of [0, 7, 10, 15]) {
+    const expected = Math.pow(32, (stage + 1) / 16);
+    assert.ok(Math.abs(rampRates[stage * 30] - expected) < 0.01, `stage ${stage}: ${rampRates[stage * 30]} vs ${expected}`);
+  }
+  assert.equal(rampRates[479], 32, 'the final ramp stage lands exactly on to_rps');
+});
+
+test('exponential ramp is materially slower than linear at 5 minutes', () => {
+  const exponential = build({}, QUIET);
+  const linear = buildLoadShape(
+    { ...profile, rampMode: 'linear' },
+    { seed: 20261217, matrix, families: Object.keys(matrix.families), env: QUIET },
+  );
+  const at5m = rateAt(exponential, 120 + 300);
+  const linearAt5m = rateAt(linear, 120 + 300);
+  assert.ok(at5m <= 12, `exponential at 5m is ${at5m} RPS`);
+  assert.ok(linearAt5m >= 19, `linear at 5m is ${linearAt5m} RPS`);
+  assert.ok(at5m < linearAt5m * 0.7);
+  // The whole first 5-minute window averages below capacity too, which is why
+  // a rolling 5-minute plateau can now fit before saturation.
+  const firstFiveMinutes = exponential.baseRates.slice(120, 120 + 300);
+  const mean = firstFiveMinutes.reduce((sum, rate) => sum + rate, 0) / firstFiveMinutes.length;
+  assert.ok(mean <= 12, `first 5m mean is ${mean} RPS`);
+});
+
+test('exponential ramp keeps the 2m+8m+3m+1m envelope and soak', () => {
+  const shape = build({}, QUIET);
+  assert.equal(shape.totalSeconds, 840);
+  assert.deepEqual(shape.phaseSeconds, { warmup: 120, ramp: 480, soak: 180, cooldown: 60 });
+  const { stages } = buildK6Stages(shape);
+  assert.equal(stages.reduce((total, stage) => total + Number.parseInt(stage.duration, 10), 0), 840);
+  assert.ok(shape.baseRates.slice(600, 780).every((rate) => rate === 32), 'soak holds 32 RPS');
+});
+
+test('ramp mode normalizes from YAML and unknown modes are validation errors', () => {
+  for (const key of ['mode', 'curve', 'ramp_mode']) {
+    const parsed = loadMatrix(
+      `profiles:\n  p:\n    ramp: {duration: 1m, from_rps: 1, to_rps: 10, step: 30s, ${key}: exponential}\n`,
+    );
+    assert.equal(parsed.profiles.p.rampMode, 'exponential', key);
+  }
+  const absent = loadMatrix('profiles:\n  p:\n    ramp: {duration: 1m, from_rps: 1, to_rps: 10}\n');
+  assert.equal(absent.profiles.p.rampMode, 'step');
+  const bad = loadMatrix('profiles:\n  p:\n    ramp: {duration: 1m, from_rps: 1, to_rps: 10, mode: zigzag}\n');
+  assert.equal(bad.profiles.p.rampMode, 'zigzag');
+  assert.ok(validateMatrix(bad).errors.some((error) => /ramp mode/.test(error)));
+  assert.equal(matrix.profiles.full_ramp.rampMode, 'exponential');
+  assert.equal(matrix.profiles.scaled.rampMode, 'step', 'profiles without a mode keep the historical step ramp');
+});
+
+test('BENCH_RAMP_MODE overrides the YAML mode in both directions', () => {
+  const yamlExponential = build({}, QUIET);
+  const overriddenLinear = build({}, { ...QUIET, BENCH_RAMP_MODE: 'linear' });
+  assert.equal(overriddenLinear.rampMode, 'linear');
+  assert.notEqual(overriddenLinear.scheduleHash, yamlExponential.scheduleHash);
+  const stepProfile = { ...profile, rampMode: 'step' };
+  const overriddenExponential = buildLoadShape(stepProfile, {
+    seed: 20261217,
+    matrix,
+    families: Object.keys(matrix.families),
+    env: { ...QUIET, BENCH_RAMP_MODE: 'exponential' },
+  });
+  assert.equal(overriddenExponential.rampMode, 'exponential');
+  assert.equal(overriddenExponential.scheduleHash, yamlExponential.scheduleHash);
 });
 
 test('segments are contiguous, integral and cover the whole run', () => {
@@ -186,6 +265,11 @@ test('generic ramp stages', () => {
   assert.equal(stages[stages.length - 1].target, 10);
   const linear = buildRampStages({ fromRps: 1, toRps: 10, durationSeconds: 300, mode: 'linear' });
   assert.equal(linear.length, 2);
+  const exponential = buildRampStages({
+    fromRps: 1, toRps: 16, durationSeconds: 240, stepSeconds: 60, mode: 'exponential',
+  });
+  assert.deepEqual(exponential.map((stage) => stage.target), [2, 4, 8, 16]);
+  assert.deepEqual(exponential.map((stage) => stage.duration), ['60s', '60s', '60s', '60s']);
 });
 
 // --- Flash-sale events ---------------------------------------------------

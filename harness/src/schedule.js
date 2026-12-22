@@ -97,7 +97,7 @@ export function resolveProfileEnv(profile, env = {}) {
   resolved.ramp.stepSeconds = envNumber(env, 'BENCH_RAMP_STEP', profile.ramp.stepSeconds);
   resolved.soak.durationSeconds = envNumber(env, 'BENCH_SOAK_DURATION', profile.soak.durationSeconds);
   resolved.cooldown.durationSeconds = envNumber(env, 'BENCH_COOLDOWN_DURATION', profile.cooldown.durationSeconds);
-  resolved.rampMode = env.BENCH_RAMP_MODE || 'step';
+  resolved.rampMode = env.BENCH_RAMP_MODE || profile.rampMode || profile.ramp?.mode || 'step';
   resolved.randomization.familyWeights.minWeight = envNumber(
     env, 'BENCH_WEIGHT_MIN', profile.randomization.familyWeights.minWeight,
   );
@@ -168,9 +168,23 @@ function baseEnvelope(profile) {
   const rampSeconds = Math.max(0, Math.round(ramp.durationSeconds));
   const step = Math.max(1, Math.round(ramp.stepSeconds));
   const stageCount = Math.max(1, Math.ceil(rampSeconds / step));
+  const rampFrom = Math.max(0, Number(ramp.fromRps) || 0);
+  const rampTo = Math.max(0, Number(ramp.toRps) || 0);
+  // Geometric ramps need a positive base. A degenerate from_rps=0 is floored
+  // at 1 (or the target, when it is smaller) so every stage stays positive;
+  // validateMatrix rejects that combination for matrix profiles.
+  const geometricFrom = rampFrom > 0 ? rampFrom : Math.min(1, rampTo) || 1;
   for (let second = 0; second < rampSeconds; second += 1) {
     if (profile.rampMode === 'linear') {
       push(ramp.fromRps + (ramp.toRps - ramp.fromRps) * (second / Math.max(1, rampSeconds)), 'ramp');
+    } else if (profile.rampMode === 'exponential') {
+      // Stepwise geometric progression: stage i targets
+      // from * (to/from)^((i+1)/stageCount), so the last stage is exactly to.
+      const stage = Math.min(stageCount - 1, Math.floor(second / step));
+      const target = rampTo > 0
+        ? geometricFrom * Math.pow(rampTo / geometricFrom, (stage + 1) / stageCount)
+        : 0;
+      push(Number.isFinite(target) ? target : rampTo, 'ramp');
     } else {
       const stage = Math.min(stageCount - 1, Math.floor(second / step));
       const target = ramp.fromRps + ((ramp.toRps - ramp.fromRps) * (stage + 1)) / stageCount;
@@ -498,7 +512,7 @@ export function buildK6Stages(shape) {
   return { startRate, timeUnit: `${timeUnitSeconds}s`, stages, preAllocatedVUs, maxVUs };
 }
 
-/** Generic ramp support for the `ramp` phase (one family, linear or step). */
+/** Generic ramp support for the `ramp` phase (one family, step, linear or exponential). */
 export function buildRampStages({ fromRps = 1, toRps = 10, durationSeconds = 300, stepSeconds = 60, mode = 'step' } = {}) {
   const stages = [];
   if (mode === 'linear') {
@@ -507,6 +521,20 @@ export function buildRampStages({ fromRps = 1, toRps = 10, durationSeconds = 300
     return stages;
   }
   const steps = Math.max(1, Math.ceil(durationSeconds / stepSeconds));
+  if (mode === 'exponential') {
+    const from = fromRps > 0 ? fromRps : Math.min(1, Math.max(0, toRps)) || 1;
+    for (let index = 0; index < steps; index += 1) {
+      // Same geometric progression as the schedule envelope: the final stage
+      // lands on toRps.
+      const target = toRps > 0 ? from * Math.pow(toRps / from, (index + 1) / steps) : 0;
+      const remaining = durationSeconds - index * stepSeconds;
+      stages.push({
+        target: Math.max(0, Math.round(target)),
+        duration: `${Math.round(Math.min(stepSeconds, remaining))}s`,
+      });
+    }
+    return stages;
+  }
   for (let index = 0; index < steps; index += 1) {
     const target = fromRps + ((toRps - fromRps) * (index + 1)) / steps;
     const remaining = durationSeconds - index * stepSeconds;

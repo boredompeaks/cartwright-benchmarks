@@ -296,6 +296,7 @@ test('warm-up and cool-down derive from the selected ramp profile, not a 60s def
   assert.equal(full.cooldown_seconds, 60);
   assert.equal(full.warmup_seconds_by_ramp_profile.full_ramp, 120);
   assert.equal(full.warmup_cooldown_source, 'ramp-profile');
+  assert.equal(full.steps[0].ramp.ramp.mode, 'exponential', 'full_ramp uses the geometric curve');
   assert.ok(full.steps.every((step) => step.warmup_seconds === 120 && step.cooldown_seconds === 60));
 
   const correctness = plan({

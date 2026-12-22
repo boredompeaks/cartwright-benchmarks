@@ -48,6 +48,7 @@ test('parses the real matrix.yaml despite its prose preamble', () => {
   assert.equal(matrix.profiles.full_ramp.ramp.from_rps, 1);
   assert.equal(matrix.profiles.full_ramp.ramp.to_rps, 32);
   assert.equal(matrix.profiles.full_ramp.ramp.step, '30s');
+  assert.equal(matrix.profiles.full_ramp.ramp.mode, 'exponential');
   assert.equal(matrix.profiles.full_ramp.randomization.burst.multiplier[1], 3.0);
   // Final teardown policy runs the tuned profile only (docs/FAIRNESS.md:29).
   assert.deepEqual(matrix.profiles_enabled, ['tuned']);
