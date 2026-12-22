@@ -46,9 +46,9 @@ smoke:
 	node harness/cli/validate-config.js
 	node runner/plan.js --platform $(ENGINE) --repeats 1
 
-# Aggregate results/<run>/verdict.json into the Markdown/HTML report.
+# Aggregate raw results/<run> evidence into Tables A-E (scripts/report.py).
 report:
-	node runner/report.js --results $(RESULTS) --out-dir $(RESULTS)/report
+	python3 scripts/report.py --results $(RESULTS) --out $(RESULTS)/report
 
 # CI seeding for one engine: bring the stack up, seed the canonical dataset,
 # snapshot it, then tear it down. Adapters without compose.yml are N/A (exit 3)

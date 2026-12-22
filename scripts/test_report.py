@@ -182,7 +182,8 @@ class ReportTablesTest(unittest.TestCase):
             (run / 'db-after.json').write_text(json.dumps(after) + '\n')
             (run / 'invariants.json').write_text(json.dumps({'counters': {
                 'negative_stock_rows': 0, 'oversold': 1, 'duplicate_capture': 0,
-                'coupon_overburns': 0}}) + '\n')
+                'coupon_over_burn': 1, 'orphan_active_reservations': 0,
+                'ledger_stock_mismatch': 0}}) + '\n')
             (run / 'verdict.json').write_text(json.dumps({
                 'run_id': 'alias-1', 'platform': 'saleor',
                 'status': {'state': 'complete', 'reason': None}}) + '\n')
@@ -199,10 +200,68 @@ class ReportTablesTest(unittest.TestCase):
             d = {item['row']: item['metrics'] for item in result['tables']['D']['rows']}
             self.assertEqual(d['Negative stock rows']['negative_stock.status']['label'], 'pass')
             self.assertEqual(d['Oversold units']['oversold_units.status']['label'], 'fail')
+            self.assertEqual(d['Coupon over-burns']['coupon_overburns.status']['label'], 'fail')
+            self.assertEqual(d['Orphan active reservations']['orphan_reservations.status']['label'], 'pass')
+            self.assertEqual(d['Ledger/stock-movement mismatch']['ledger_stock_mismatch.status']['label'], 'pass')
             e = result['table_e']['rows'][0]
             self.assertEqual(e['git_shas'], ['ff00'])
             self.assertEqual(e['image_digests'], ['saleor:1 @ sha256:9'])
             self.assertEqual(e['host_modes'], ['linux/x64'])
+
+
+    def test_knee_fields_and_unknown_optionals(self):
+        with tempfile.TemporaryDirectory() as temp:
+            copied = Path(temp) / 'results'
+            shutil.copytree(FIXTURES, copied)
+
+            first = copied / 'run-001' / 'verdict.json'
+            document = json.loads(first.read_text())
+            document['knee'] = {
+                'available': True, 'status': 'determined', 'rps': 12.5,
+                'failure_rps': 15, 'plateau_seconds': 300, 'p95_ms': 420,
+                'five_xx_timeout_rate': 0.004,
+                'dropped_fraction': 0.002, 'reason': None, 'missing_signals': [],
+                # Unknown future fields (objects, lists) must be ignored.
+                'new_optional': {'nested': [1, 2]},
+            }
+            first.write_text(json.dumps(document) + '\n')
+
+            second = copied / 'run-002' / 'verdict.json'
+            document = json.loads(second.read_text())
+            document['knee'] = {
+                'available': False, 'status': 'N/A', 'rps': None,
+                'plateau_seconds': '150', 'p95_ms': -1,
+            }
+            second.write_text(json.dumps(document) + '\n')
+
+            third = copied / 'run-003' / 'verdict.json'
+            document = json.loads(third.read_text())
+            document['knee'] = 'not-an-object'
+            third.write_text(json.dumps(document) + '\n')
+
+            result = build(copied)
+            self.assertEqual(metric(result, 'A', 'Aggregate', 'knee_rps')['median'], 12.5)
+            self.assertEqual(metric(result, 'A', 'Aggregate', 'knee_failure_rps')['median'], 15.0)
+            # 300 and the string '150' aggregate; the -1 sentinel is N/A.
+            self.assertEqual(metric(result, 'A', 'Aggregate', 'knee_plateau_s')['median'], 225.0)
+            self.assertAlmostEqual(
+                metric(result, 'A', 'Aggregate', 'knee_5xx_timeout_pct')['median'], 0.4)
+            self.assertAlmostEqual(
+                metric(result, 'A', 'Aggregate', 'knee_dropped_pct')['median'], 0.2)
+            self.assertIsNone(metric(result, 'A', 'Aggregate', 'knee_p99_ms')['median'])
+            # The group shows the worst status across trials.
+            self.assertEqual(metric(result, 'A', 'Aggregate', 'knee_status')['label'], 'N/A')
+
+            out = Path(temp) / 'report'
+            self.assertEqual(report.main(['--results', str(copied), '--out', str(out)]), 0)
+            rendered = (out / 'report.md').read_text()
+            self.assertIn('Knee (from `verdict.json`)', rendered)
+            self.assertIn('12.50', rendered)
+
+    def test_knee_absent_is_na(self):
+        result = build()
+        self.assertIsNone(metric(result, 'A', 'Aggregate', 'knee_rps')['median'])
+        self.assertIsNone(metric(result, 'A', 'Aggregate', 'knee_status').get('label'))
 
 
 if __name__ == '__main__':

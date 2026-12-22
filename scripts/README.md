@@ -31,7 +31,7 @@ Canonical files and accepted aliases (first present wins):
 | `containers.jsonl` | `containers.jsonl` | optional per-container rows: `{"ts","service" or "name","cpu_pct","mem_used_bytes"}` |
 | `db-before.json`, `db-after.json` | same | `{"status":"ok","engine":"postgres|mysql","data":{...}}`; PostgreSQL `data.db.*`, `data.tables[]` (`n_tup_ins/upd/del`, `n_dead_tup`, `seq_scan`, `idx_scan`), `data.wal.wal_bytes`, `data.order_count` |
 | `invariants.json` | `invariants.json` | `{"status","counters":{...}}` (top-level counters accepted) |
-| `verdict.json` | `verdict.json` | lifecycle `status.state`; non-complete runs are excluded from Tables A-D and listed in Table E |
+| `verdict.json` | `verdict.json` | lifecycle `status.state`; non-complete runs are excluded from Tables A-D and listed in Table E. The run-level `knee` object feeds Table A's Knee sub-table |
 | `gateway.json` | `gateway.json` | optional mock-gateway evidence (`faults_injected`, `faults_reconciled`, ...) |
 | `pg-capacity.json` | `pg-capacity.json` | optional: `sections.connections.used`, `sections.locks[]`, `sections.statements[]` |
 
@@ -54,6 +54,11 @@ JSON is reported, never treated as zero. Numeric `-1` (the runner sentinel) is
   A 503 with `Retry-After` cannot be told apart from a plain 503 in raw k6
   tags, so it counts as a true failure unless an outcome tag says otherwise.
   The Aggregate row uses the k6 summary first, raw samples for p99.9.
+  A Knee sub-table reads `verdict.json`'s run-level `knee` object: RPS, failure
+  RPS, plateau seconds, p95/p99 ms, 5xx+timeout %, dropped %, and status.
+  `five_xx_timeout_rate`/`dropped_fraction` are converted to percent (a value
+  already above 1 is treated as a percentage); absent fields, `-1` sentinels and
+  unknown future knee fields are `N/A`, never a crash or a zero.
 - **B - Unit economics**: idle RAM, peak RSS (total and per service), average/
   peak CPU cores and % of tier vCPU, PostgreSQL connections, WAL bytes per 1000
   orders, orders/min per GB peak RAM, monthly infra cost, cost per 100k orders.
@@ -97,6 +102,7 @@ and orders/min exist.
 - `report.py --self-test` builds three synthetic trials in a temp directory and
   checks median/min-max, percentile interpolation and thresholds, WAL/orders,
   orders/min/GB, cost per 100k orders, invariant worst-case and N/A handling.
-- `test_report.py` runs 10 unittest cases against `fixtures/results/run-001..003`
+- `test_report.py` runs 13 unittest cases against `fixtures/results/run-001..003`
   (3 trials, 120 raw samples per browse trial, one missing `resources.jsonl` and
-  `invariants.json` to prove N/A tolerance).
+  `invariants.json` to prove N/A tolerance, plus knee optionals and adapter
+  counter aliases).

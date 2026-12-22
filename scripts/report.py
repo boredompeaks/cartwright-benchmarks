@@ -90,6 +90,24 @@ A_METRICS = [
 ]
 A_METRIC_NAMES = [item[0] for item in A_METRICS]
 
+# Knee metrics are run-level facts from verdict.json's `knee` object, not
+# endpoint measurements. They ride on Table A's Aggregate row so RPS, latency
+# and error rates stay next to the throughput they qualify, and the markdown
+# renders them as a focused sub-table instead of widening every endpoint row.
+# Rates are fractions in the verdict; the report converts them to percent.
+A_KNEE_METRICS = [
+    ('knee_rps', 'knee RPS', 2),
+    ('knee_failure_rps', 'knee failure RPS', 2),
+    ('knee_plateau_s', 'knee plateau s', 0),
+    ('knee_p95_ms', 'knee p95 ms', 1),
+    ('knee_p99_ms', 'knee p99 ms', 1),
+    ('knee_5xx_timeout_pct', 'knee 5xx/timeout %', 3),
+    ('knee_dropped_pct', 'knee dropped %', 2),
+]
+A_KNEE_TEXT_METRICS = [('knee_status', 'knee status')]
+A_KNEE_NAMES = [item[0] for item in A_KNEE_METRICS] + [item[0] for item in A_KNEE_TEXT_METRICS]
+A_TABLE_METRIC_NAMES = A_METRIC_NAMES + A_KNEE_NAMES
+
 B_METRICS = [
     ('idle_ram_mib', 'idle RAM MiB', 1),
     ('peak_rss_mib', 'peak RSS MiB', 1),
@@ -132,14 +150,21 @@ INVARIANTS = [
      ['oversold_orders', 'oversold_units', 'oversold'], 'count'),
     ('duplicate_captures', 'Duplicate captures',
      ['duplicate_captures', 'duplicate_capture'], 'count'),
+    # Adapters emit the same check under several historical names
+    # (coupon_over_burn from Cartwright's SQL, coupon_overburn from Saleor/
+    # Vendure, coupon_over_burns from WooCommerce, coupon_reuse everywhere).
     ('coupon_overburns', 'Coupon over-burns',
-     ['coupon_reuse', 'coupon_overburns', 'coupon_over_burns'], 'count'),
+     ['coupon_over_burn', 'coupon_overburn', 'coupon_overburns',
+      'coupon_over_burns', 'coupon_reuse'], 'count'),
     ('orphan_reservations', 'Orphan active reservations',
-     ['orphan_reservations', 'orphan_active_reservations', 'orphan_reservation'], 'count'),
+     ['orphan_active_reservations', 'orphan_reservations',
+      'orphan_active_reservation', 'orphan_reservation'], 'count'),
     ('ledger_stock_mismatch', 'Ledger/stock-movement mismatch',
-     ['ledger_mismatch', 'ledger_stock_mismatch', 'stock_movement_mismatch'], 'count'),
+     ['ledger_stock_mismatch', 'ledger_mismatch', 'stock_movement_mismatch',
+      'stock_ledger_mismatch'], 'count'),
     ('webhook_recovery', 'Webhook/notification recovery %',
-     ['webhook_recovery_rate', 'webhook_recovery', 'notification_recovery_rate', 'recovered_rate'], 'rate'),
+     ['webhook_recovery_rate', 'webhook_recovery', 'notification_recovery_rate',
+      'payment_webhook_recovery', 'recovered_rate'], 'rate'),
 ]
 INVARIANT_LABELS = {item[0]: item[1] for item in INVARIANTS}
 
@@ -215,6 +240,14 @@ def safe_div(numerator, denominator):
     if numerator is None or denominator is None or denominator == 0:
         return None
     return numerator / denominator
+
+
+def rate_pct(value):
+    """A 0..1 rate as percent; a value already above 1 is left as percent."""
+    rate = measurement(value)
+    if rate is None:
+        return None
+    return rate * 100.0 if rate <= 1.0 else rate
 
 
 def delta(before, after, path):
@@ -771,6 +804,38 @@ class Run:
             return None, None
         return float(value), 'meta.json'
 
+    # -- knee --------------------------------------------------------------
+
+    def knee_metrics(self):
+        """Normalize verdict.knee, ignoring unknown/new optional fields.
+
+        Only the documented keys are read, so a knee object that grows more
+        fields (or carries a nested object where a number was expected) can
+        never crash the report; anything unreadable is N/A.
+        """
+        if 'knee' in self._cache:
+            return self._cache['knee']
+        doc = as_dict(as_dict(self.verdict).get('knee'))
+        if not doc:
+            self._cache['knee'] = None
+            return None
+        status = doc.get('status')
+        status = status.strip() if isinstance(status, str) and status.strip() else None
+        values = {
+            'status': status,
+            'rps': measurement(doc.get('rps')),
+            'failure_rps': measurement(doc.get('failure_rps')),
+            'plateau_s': measurement(doc.get('plateau_seconds')),
+            'p95_ms': measurement(doc.get('p95_ms')),
+            'p99_ms': measurement(doc.get('p99_ms')),
+            'five_xx_timeout_pct': rate_pct(doc.get('five_xx_timeout_rate')),
+            'dropped_pct': rate_pct(doc.get('dropped_fraction')),
+        }
+        if all(value is None for value in values.values()):
+            values = None
+        self._cache['knee'] = values
+        return values
+
     # -- k6 summary helpers ------------------------------------------------
 
     def _k6_metric(self, names, keys):
@@ -970,6 +1035,16 @@ class Run:
             for key, value in rates.items():
                 if aggregate.get(key) is None:
                     aggregate[key] = value
+        knee = self.knee_metrics()
+        if knee:
+            for key, field in (
+                    ('knee_rps', 'rps'), ('knee_failure_rps', 'failure_rps'),
+                    ('knee_plateau_s', 'plateau_s'), ('knee_p95_ms', 'p95_ms'),
+                    ('knee_p99_ms', 'p99_ms'),
+                    ('knee_5xx_timeout_pct', 'five_xx_timeout_pct'),
+                    ('knee_dropped_pct', 'dropped_pct')):
+                aggregate[key] = knee.get(field)
+            aggregate['knee_status'] = knee.get('status')
         rows['Aggregate'] = aggregate
 
         for name in ENDPOINT_CLASSES[:-1]:
@@ -1546,6 +1621,8 @@ def methodology_payload(runs, results_dir, groups):
             'aggregate': 'median across trials with min-max range; n is the trials contributing',
             'percentiles': 'linear interpolation on sorted samples, index=(n-1)*q',
             'percentile_min_samples': {str(q): n for q, n in PERCENTILE_MIN_SAMPLES.items()},
+            'knee': 'verdict.knee is the highest sustained arrival rate whose plateau held the p95/p99/5xx-timeout/dropped limits; the Knee sub-table reads rps, failure_rps, plateau_seconds, p95_ms, p99_ms, five_xx_timeout_rate and dropped_fraction from verdict.json and shows N/A when a field or knee is absent',
+            'knee_rates': 'five_xx_timeout_rate and dropped_fraction are fractions; the report multiplies them by 100 (a value already above 1 is treated as a percentage)',
             'endpoint_classes': ENDPOINT_CLASSES,
             'browse_cache_rule': 'Browse Cached only on positive cache evidence; unknown cache state counts as Browse Uncached',
             'expected_reject_pct': 'expected-negative operations / attempted operations (capability gaps excluded)',
@@ -1613,6 +1690,31 @@ def render_table_a(payload):
             row['engine'], row['tier'], row['mode'], row['row'],
         ] + [fmt_agg(row['metrics'].get(key), digits) for key, _label, digits in A_METRICS])
     return md_table(headers, rows)
+
+
+def render_table_a_knee(payload):
+    """Focused sub-table for run-level knee fields carried by Aggregate."""
+    rows = []
+    for row in payload['rows']:
+        if row['row'] != 'Aggregate':
+            continue
+        metrics = row['metrics']
+        status = metrics.get('knee_status', {}).get('label')
+        measured = any(metrics.get(name, {}).get('median') is not None
+                       for name in A_KNEE_NAMES if name != 'knee_status')
+        if status or measured:
+            rows.append(row)
+    if not rows:
+        return []
+    headers = ['Engine', 'Tier', 'Mode'] + [item[1] for item in A_KNEE_METRICS] + ['Knee status']
+    body = []
+    for row in rows:
+        metrics = row['metrics']
+        cells = [row['engine'], row['tier'], row['mode']]
+        cells += [fmt_agg(metrics.get(key), digits) for key, _label, digits in A_KNEE_METRICS]
+        cells.append(metrics.get('knee_status', {}).get('label', NA))
+        body.append(cells)
+    return ['', 'Knee (from `verdict.json`):', ''] + md_table(headers, body)
 
 
 def render_table_d(payload):
@@ -1718,7 +1820,8 @@ def build_all(runs, results_dir, monthly_cost=None):
     ]
 
     table_a = Table('A', 'Throughput and latency by endpoint class', 'endpoint_class',
-                    A_METRIC_NAMES, row_order=ENDPOINT_CLASSES)
+                    A_TABLE_METRIC_NAMES, row_order=ENDPOINT_CLASSES,
+                    label_order={'knee_status': ['invalid', 'fail', 'N/A', 'pass', 'determined']})
     table_b = Table('B', 'Unit economics and resource use', 'row', B_METRIC_NAMES)
     table_c = Table('C', 'Database health from before/after snapshots', 'row', C_METRIC_NAMES)
     table_d = Table('D', 'Correctness invariants', 'invariant', D_METRIC_NAMES,
@@ -1799,6 +1902,7 @@ def render_report(result):
     lines.append('')
     if result['tables']['A']['rows']:
         lines.extend(render_table_a(result['tables']['A']))
+        lines.extend(render_table_a_knee(result['tables']['A']))
     else:
         lines.append(f'No evidence runs; all values {NA}.')
     lines.append('')
@@ -2022,8 +2126,19 @@ def _self_test_run(root, index):
         counters['oversold_orders'] = 2
         counters['webhook_recovery_rate'] = 0.9
     dump('invariants.json', {'status': 'ok', 'counters': counters})
-    dump('verdict.json', {'run_id': run_dir.name, 'platform': 'cartwright',
-                          'status': {'state': 'complete', 'reason': None}})
+    dump('verdict.json', {
+        'run_id': run_dir.name, 'platform': 'cartwright',
+        'status': {'state': 'complete', 'reason': None},
+        'knee': {
+            'available': True, 'status': 'determined',
+            'rps': 10 * (index + 1), 'failure_rps': 10 * (index + 1) + 5,
+            'plateau_seconds': 300, 'p95_ms': 40 * (index + 1),
+            'p99_ms': 120 * (index + 1), 'five_xx_timeout_rate': 0.001,
+            'dropped_fraction': 0.002, 'reason': None, 'missing_signals': [],
+            # A future optional field must be ignored, never crash the report.
+            'future_optional': {'nested': [1, 2]},
+        },
+    })
     return run_dir
 
 
@@ -2070,6 +2185,15 @@ def self_test():
               f'A browse p50: {browse}')
         check(metric('A', 'Browse Uncached', 'p99_9_ms')['median'] is None,
               'A p99.9 must be N/A with 101 samples')
+        knee_rps = metric('A', 'Aggregate', 'knee_rps')
+        check(knee_rps['median'] == 20 and knee_rps['min'] == 10 and knee_rps['max'] == 30,
+              f'A knee RPS: {knee_rps}')
+        check(metric('A', 'Aggregate', 'knee_plateau_s')['median'] == 300, 'A knee plateau')
+        check(_approx(metric('A', 'Aggregate', 'knee_5xx_timeout_pct')['median'], 0.1),
+              'A knee 5xx/timeout % is computed from the rate')
+        check(_approx(metric('A', 'Aggregate', 'knee_dropped_pct')['median'], 0.2),
+              'A knee dropped % is computed from the fraction')
+        check(metric('A', 'Aggregate', 'knee_status')['label'] == 'determined', 'A knee status')
 
         b = result['tables']['B']['rows'][0]['metrics']
         check(_approx(b['wal_bytes_per_1000_orders']['median'], 100000 / 3.0, 1e-6),
