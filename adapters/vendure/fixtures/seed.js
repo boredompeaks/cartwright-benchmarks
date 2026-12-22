@@ -728,7 +728,7 @@ function fallbackFor(column) {
  * Build a parameterised INSERT ... SELECT over generate_series.
  *
  * mapping values are SQL expressions; they may reference `src.g` (the series
- * value) for order rows, or `src.o` for rows derived from existing orders.
+ * value) for order rows, or `src.<column>` for rows derived from existing orders.
  */
 function buildInsert({ table, columns, mapping, from, label }) {
   const insertColumns = [];
@@ -803,8 +803,8 @@ WHERE NOT EXISTS (SELECT 1 FROM "order" o WHERE o.code LIKE 'ORD-2024-%')`,
 
   const lineMapping = {
     id: `nextval(pg_get_serial_sequence('order_line', 'id'))`,
-    orderId: `src.o.id`,
-    productVariantId: `(SELECT id FROM product_variant ORDER BY id LIMIT 1 OFFSET ((src.o.id) % GREATEST((SELECT count(*) FROM product_variant), 1)))`,
+    orderId: `src.id`,
+    productVariantId: `(SELECT id FROM product_variant ORDER BY id LIMIT 1 OFFSET ((src.id) % GREATEST((SELECT count(*) FROM product_variant), 1)))`,
     quantity: `1`,
     listPrice: String(basePrice),
     listPriceIncludesTax: `true`,
@@ -817,19 +817,19 @@ WHERE NOT EXISTS (SELECT 1 FROM "order" o WHERE o.code LIKE 'ORD-2024-%')`,
     table: 'order_line',
     columns: lineColumns,
     mapping: lineMapping,
-    from: `FROM "order" src(o)
-WHERE src.o.code LIKE 'ORD-2024-%'
-  AND NOT EXISTS (SELECT 1 FROM order_line ol WHERE ol."orderId" = src.o.id)`,
+    from: `FROM "order" src
+WHERE src.code LIKE 'ORD-2024-%'
+  AND NOT EXISTS (SELECT 1 FROM order_line ol WHERE ol."orderId" = src.id)`,
     label: 'historical order lines',
   });
 
   const paymentMapping = {
     id: `nextval(pg_get_serial_sequence('payment', 'id'))`,
-    orderId: `src.o.id`,
-    amount: `(src.o."subTotalWithTax" + src.o."shippingWithTax")`,
+    orderId: `src.id`,
+    amount: `(src."subTotalWithTax" + src."shippingWithTax")`,
     state: `'Settled'`,
     method: `'${config.paymentMethodCode}'`,
-    transactionId: `'bench_hist_' || src.o.code`,
+    transactionId: `'bench_hist_' || src.code`,
     metadata: `'{"bench":"historical"}'`,
     errorMessage: `NULL`,
   };
@@ -837,9 +837,9 @@ WHERE src.o.code LIKE 'ORD-2024-%'
     table: 'payment',
     columns: paymentColumns,
     mapping: paymentMapping,
-    from: `FROM "order" src(o)
-WHERE src.o.code LIKE 'ORD-2024-%'
-  AND NOT EXISTS (SELECT 1 FROM payment p WHERE p."orderId" = src.o.id)`,
+    from: `FROM "order" src
+WHERE src.code LIKE 'ORD-2024-%'
+  AND NOT EXISTS (SELECT 1 FROM payment p WHERE p."orderId" = src.id)`,
     label: 'historical payments',
   });
 
