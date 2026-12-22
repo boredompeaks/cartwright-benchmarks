@@ -614,7 +614,7 @@ enable_ctrl() {
   for c in cpu memory pids; do
     case " \$avail " in *" \$c "*)
       case " \$have " in *" \$c "*) ;;
-        *) add="\$add +\$c" ;;
+        *) add="\$add\$c " ;;
       esac ;;
     esac
   done
