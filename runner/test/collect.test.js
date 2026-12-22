@@ -26,7 +26,15 @@ const {
   redisSummary,
   parseMySqlStatus,
   validateOrdersTable,
+  resolveOrdersTable,
+  deriveOrdersTableFromTables,
+  ordersCountViews,
   buildOrdersCountSql,
+  buildMySqlOrdersExistsSql,
+  buildMySqlOrdersCountSql,
+  parseMySqlScalar,
+  attachOrdersEvidence,
+  snapshotOrderCountReason,
   parseOrdersCountOutput,
   parseCgroupStat,
   parseIoStat,
@@ -291,6 +299,104 @@ test('a missing orders table yields a null count with a reason', () => {
   const empty = parseOrdersCountOutput('');
   assert.equal(empty.order_count, null);
   assert.match(empty.order_count_reason, /no JSON/);
+});
+
+test('resolves the orders table from the adapter mapping with an env override', () => {
+  const mapped = resolveOrdersTable('cartwright', { env: {} });
+  assert.equal(mapped.table, 'orders_order');
+  assert.match(mapped.source, /oracles\.json/);
+  assert.equal(mapped.reason, null);
+
+  const override = resolveOrdersTable('cartwright', { env: { BENCH_ORDERS_TABLE: 'custom_orders' } });
+  assert.equal(override.table, 'custom_orders');
+  assert.equal(override.source, 'BENCH_ORDERS_TABLE');
+
+  assert.throws(
+    () => resolveOrdersTable('cartwright', { env: { BENCH_ORDERS_TABLE: 'x; drop' } }),
+    /invalid BENCH_ORDERS_TABLE/,
+  );
+
+  const unmapped = resolveOrdersTable('no-such-platform', { env: {} });
+  assert.equal(unmapped.table, null);
+  assert.match(unmapped.reason, /no orders_table mapping/);
+});
+
+test('derives an unambiguous orders table from the DB table list', () => {
+  const unique = deriveOrdersTableFromTables([
+    'orders_order', 'orders_orderitem', 'orders_paymentevent', 'orders_refund',
+  ]);
+  assert.deepEqual(unique, { table: 'orders_order', source: 'db table list', reason: null });
+
+  const ambiguous = deriveOrdersTableFromTables(['orders_order', 'saleor_order']);
+  assert.equal(ambiguous.table, null);
+  assert.match(ambiguous.reason, /ambiguous/);
+
+  const none = deriveOrdersTableFromTables(['product', 'customer']);
+  assert.equal(none.table, null);
+  assert.match(none.reason, /no table ending in order/);
+});
+
+test('orders count for a mapped compatibility view is wrapped in the adapter CTE', () => {
+  const cte = '"bench_orders" AS (SELECT 1 AS id)';
+  const sql = buildOrdersCountSql('bench_orders', { cte, assumeExists: true });
+  assert.match(sql, /^\\set orders_table bench_orders$/m);
+  assert.ok(sql.includes('WITH "bench_orders" AS'));
+  assert.ok(!sql.includes('to_regclass'), 'a CTE has no catalog entry to probe');
+  assert.ok(sql.includes('\\gset'));
+});
+
+test('builds MySQL orders existence and count probes safely', () => {
+  assert.match(
+    buildMySqlOrdersExistsSql('wp_wc_orders'),
+    /table_name = 'wp_wc_orders'/,
+  );
+  assert.equal(buildMySqlOrdersCountSql('wp_wc_orders'), 'SELECT COUNT(*) FROM `wp_wc_orders`;');
+  assert.match(
+    buildMySqlOrdersCountSql('bench_orders', { cte: '`bench_orders` AS (SELECT 1)' }),
+    /^WITH `bench_orders`/,
+  );
+  assert.throws(() => buildMySqlOrdersCountSql('x; DROP TABLE y'), /invalid BENCH_ORDERS_TABLE/);
+  assert.equal(parseMySqlScalar('0\n'), 0);
+  assert.equal(parseMySqlScalar('42\n'), 42);
+  assert.equal(parseMySqlScalar(''), null);
+});
+
+test('db snapshot falls back to the table list and records a specific N/A reason', () => {
+  const derived = { status: 'ok', data: { tables: [{ relname: 'orders_order' }] } };
+  attachOrdersEvidence(
+    derived,
+    { table: null, source: null, config: null, reason: 'no orders_table mapping' },
+    { engine: 'postgres', countOrders: (table) => ({ order_count: table === 'orders_order' ? 5000 : null }) },
+  );
+  assert.equal(derived.data.orders_table, 'orders_order');
+  assert.equal(derived.data.orders_table_source, 'db table list');
+  assert.equal(derived.data.order_count, 5000);
+  assert.equal(derived.data.order_count_reason, undefined);
+
+  const unavailable = { status: 'ok', data: { tables: [] } };
+  attachOrdersEvidence(
+    unavailable,
+    { table: null, source: null, config: null, reason: 'no orders_table mapping' },
+    { engine: 'postgres', countOrders: () => ({ order_count: 3 }) },
+  );
+  assert.equal(unavailable.data.order_count, null);
+  assert.match(unavailable.data.order_count_reason, /no orders_table mapping/);
+});
+
+test('orders reconciliation N/A names why each snapshot has no order_count', () => {
+  const rec = reconcileOrderCounts({ orders_completed: 977 }, {
+    before: { status: 'ok', data: { orders_table: 'orders_order', order_count_reason: 'table "orders_order" not found' } },
+    after: { status: 'error', reason: 'psql failed' },
+  });
+  assert.equal(rec.k6_orders, 977);
+  assert.equal(rec.db_exact_orders, null);
+  assert.equal(rec.status, 'N/A');
+  assert.match(rec.reason, /db-before: table "orders_order" not found/);
+  assert.match(rec.reason, /db-after status error: psql failed/);
+  assert.match(
+    snapshotOrderCountReason({ status: 'ok', data: { order_count: 'not-a-number' } }, 'db-before'),
+    /db-before order_count is not a non-negative number/,
+  );
 });
 
 test('log capture arguments are explicit and bounded', () => {

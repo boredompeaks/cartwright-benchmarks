@@ -707,20 +707,139 @@ function validateOrdersTable(value) {
 }
 
 /**
+ * Resolve the orders table for the DB collectors.
+ *
+ * BENCH_ORDERS_TABLE is an explicit operator override. Otherwise the adapter's
+ * own oracle binding is used: adapters/<platform>/oracles.json
+ * mapping.orders_table (matrix.yaml oracles.platforms is the legacy fallback
+ * inside loadOracleConfig). This is the same declaration the correctness
+ * oracles use, so the exact DB count can never drift from the table the
+ * adapter calls orders.
+ */
+function resolveOrdersTable(platform, { env = process.env, adapterDir } = {}) {
+  const explicit = env.BENCH_ORDERS_TABLE;
+  if (explicit !== undefined && String(explicit).trim() !== '') {
+    // An explicit override is still validated (and rejected) before any SQL.
+    return { table: validateOrdersTable(explicit), source: 'BENCH_ORDERS_TABLE', config: null, reason: null };
+  }
+  let config = null;
+  let configError = null;
+  try {
+    config = loadOracleConfig({}, platform, adapterDir || bench.adapterDir(platform));
+  } catch (error) {
+    configError = error.message;
+  }
+  if (configError) {
+    return { table: null, source: null, config: null, reason: `adapter oracle mapping is invalid: ${configError}` };
+  }
+  const mapped = config && config.mapping ? config.mapping.orders_table : undefined;
+  if (mapped === undefined || mapped === null || mapped === '') {
+    return {
+      table: null,
+      source: null,
+      config,
+      reason: `no orders_table mapping for ${platform} (adapters/${platform}/oracles.json or matrix.yaml) and BENCH_ORDERS_TABLE is unset`,
+    };
+  }
+  try {
+    return {
+      table: validateOrdersTable(mapped),
+      source: config.source || 'adapter oracle mapping',
+      config,
+      reason: null,
+    };
+  } catch (error) {
+    return { table: null, source: null, config, reason: `adapter orders_table mapping is unusable: ${error.message}` };
+  }
+}
+
+/**
+ * Fallback when no adapter mapping exists: the DB's own table list. Only an
+ * unambiguous table whose name ends in order/orders is accepted; zero or
+ * several candidates stay N/A instead of guessing.
+ */
+function deriveOrdersTableFromTables(names) {
+  const matches = [...new Set((names || [])
+    .map((name) => String(name || '').replace(/^.*\./, ''))
+    .filter((name) => /(?:^|_)(?:order|orders)$/i.test(name)))];
+  if (matches.length === 1) return { table: matches[0], source: 'db table list', reason: null };
+  if (!matches.length) return { table: null, source: null, reason: 'no table ending in order/orders in the DB table list' };
+  return { table: null, source: null, reason: `ambiguous orders table in DB table list: ${matches.join(', ')}` };
+}
+
+function tableNamesFromSnapshot(snapshot) {
+  if (!snapshot || snapshot.status !== 'ok' || !snapshot.data) return [];
+  const tables = Array.isArray(snapshot.data.tables) ? snapshot.data.tables : [];
+  return tables
+    .map((row) => (typeof row === 'string' ? row : row && (row.relname || row.table || row.table_name)))
+    .filter(Boolean)
+    .map(String);
+}
+
+/** Keep the adapter mapping authoritative, else derive from the captured table list. */
+function ordersTableForSnapshot(resolved, snapshot) {
+  if (resolved && resolved.table) return resolved;
+  const derived = deriveOrdersTableFromTables(tableNamesFromSnapshot(snapshot));
+  if (derived.table) return { ...resolved, table: derived.table, source: derived.source, reason: null };
+  return {
+    ...resolved,
+    reason: [resolved && resolved.reason, derived.reason].filter(Boolean).join('; '),
+  };
+}
+
+/**
+ * Compatibility views needed to address the orders table.
+ *
+ * Some adapters map orders_table to a view the oracle collector renders as a
+ * CTE (for example WooCommerce's bench_orders over wp_wc_orders). Counting the
+ * bare name would fail, so the same views are injected into the count.
+ */
+function ordersCountViews(resolved, dialect) {
+  const config = resolved && resolved.config;
+  const table = resolved && resolved.table;
+  if (!config || !table) return { cte: '', isView: false, reason: null };
+  const isView = Array.isArray(config.views) && config.views.some((view) => view && view.name === table);
+  if (!isView) return { cte: '', isView: false, reason: null };
+  try {
+    return {
+      cte: renderOracleViews(config.views, {
+        dialect: config.dialect || dialect,
+        mapping: config.mapping || {},
+        unsupported: config.unsupported || {},
+      }),
+      isView: true,
+      reason: null,
+    };
+  } catch (error) {
+    return { cte: '', isView: true, reason: `could not render adapter views for ${table}: ${error.message}` };
+  }
+}
+
+/**
  * Exact row count for the orders table. The identifier is validated, then
  * quoted by psql (`:"orders_table"`); existence and SELECT privilege are
  * checked first so a missing/unreadable table returns null plus a reason
- * instead of aborting the whole db snapshot.
+ * instead of aborting the whole db snapshot. `assumeExists` is for a mapped
+ * compatibility view: the CTE defines it, so there is no catalog entry to
+ * probe.
  */
-function buildOrdersCountSql(table) {
+function buildOrdersCountSql(table, { cte = '', assumeExists = false } = {}) {
   const name = validateOrdersTable(table);
+  const countSql = injectOracleViews(cte, 'SELECT count(*) AS order_count FROM :"orders_table"');
+  if (assumeExists) {
+    return [
+      `\\set orders_table ${name}`,
+      `${countSql} \\gset`,
+      "SELECT json_build_object('order_count', :order_count);",
+    ].join('\n');
+  }
   return [
     `\\set orders_table ${name}`,
     "SELECT to_regclass(quote_ident(:'orders_table')) IS NOT NULL AS has_orders \\gset",
     '\\if :has_orders',
     "SELECT has_table_privilege(quote_ident(:'orders_table'), 'SELECT') AS can_orders \\gset",
     '\\if :can_orders',
-    'SELECT count(*) AS order_count FROM :"orders_table" \\gset',
+    `${countSql} \\gset`,
     "SELECT json_build_object('order_count', :order_count);",
     '\\else',
     "SELECT json_build_object('order_count', NULL, 'order_count_reason', format('no SELECT privilege on table %I', :'orders_table'));",
@@ -729,6 +848,37 @@ function buildOrdersCountSql(table) {
     "SELECT json_build_object('order_count', NULL, 'order_count_reason', format('table %I not found', :'orders_table'));",
     '\\endif',
   ].join('\n');
+}
+
+/** MySQL metadata probe: does the mapped table/view exist in this database? */
+function buildMySqlOrdersExistsSql(table) {
+  const name = validateOrdersTable(table);
+  // The identifier is restricted to [A-Za-z_][A-Za-z0-9_]*, so it is safe
+  // inside the string literal.
+  return `SELECT COUNT(*) FROM information_schema.tables WHERE table_schema = DATABASE() AND table_name = '${name}';`;
+}
+
+function buildMySqlOrdersCountSql(table, { cte = '' } = {}) {
+  const name = validateOrdersTable(table);
+  return injectOracleViews(cte, `SELECT COUNT(*) FROM \`${name}\`;`);
+}
+
+/** First bare integer line from `mysql -N -B` output. */
+function parseMySqlScalar(text) {
+  for (const line of String(text || '').split(/\r?\n/)) {
+    const trimmed = line.trim();
+    if (/^-?\d+$/.test(trimmed)) return Number(trimmed);
+  }
+  return null;
+}
+
+function mysqlFailureReason(res, fallback) {
+  const stderr = String((res && res.stderr) || '')
+    .split(/\r?\n/)
+    .filter((line) => line.trim() && !/Using a password on the command line interface can be insecure/i.test(line))
+    .join('\n')
+    .trim();
+  return (stderr || (res && res.error && res.error.message) || fallback).slice(0, 500);
 }
 
 function parseOrdersCountOutput(text) {
@@ -755,6 +905,42 @@ function parseOrdersCountOutput(text) {
   return { order_count: null, order_count_reason: 'order-count query returned no JSON' };
 }
 
+/**
+ * Record the exact orders evidence on an ok snapshot. A mapped compatibility
+ * view is counted through its adapter CTE, a mapped real table directly, and
+ * with no mapping at all the captured table list may name one unambiguous
+ * orders table. Whenever a count cannot be produced, order_count_reason says
+ * exactly which of those steps failed.
+ */
+function attachOrdersEvidence(snapshot, resolved, { engine, countOrders } = {}) {
+  if (!snapshot || snapshot.status !== 'ok' || !snapshot.data || typeof snapshot.data !== 'object') return;
+  const orders = ordersTableForSnapshot(resolved, snapshot);
+  const views = ordersCountViews(orders, engine);
+  snapshot.data.orders_table = orders.table || null;
+  snapshot.data.orders_table_source = orders.source || null;
+  if (!orders.table) {
+    snapshot.data.order_count = null;
+    snapshot.data.order_count_reason = orders.reason || 'orders table unavailable';
+    return;
+  }
+  if (views.reason) {
+    snapshot.data.order_count = null;
+    snapshot.data.order_count_reason = views.reason;
+    return;
+  }
+  let counted = null;
+  try {
+    counted = countOrders ? countOrders(orders.table, views) : null;
+  } catch (error) {
+    counted = { order_count: null, order_count_reason: error.message };
+  }
+  const count = counted && counted.order_count;
+  snapshot.data.order_count = Number.isInteger(count) && count >= 0 ? count : null;
+  if (snapshot.data.order_count === null) {
+    snapshot.data.order_count_reason = (counted && counted.order_count_reason) || 'order count unavailable';
+  }
+}
+
 async function cmdDb(opts) {
   const runDir = path.resolve(opts['run-dir']);
   const platform = opts.platform;
@@ -762,11 +948,10 @@ async function cmdDb(opts) {
   if (!platform || !['before', 'after'].includes(label)) {
     throw new Error('--platform and --label before|after are required');
   }
-  const ordersTable = process.env.BENCH_ORDERS_TABLE
-    ? validateOrdersTable(process.env.BENCH_ORDERS_TABLE)
-    : null;
+  const orders = resolveOrdersTable(platform);
   const target = findDbContainer(platform);
   const outFile = path.join(runDir, `db-${label}.json`);
+  const mysqlShell = 'mysql -N -B -u"$MYSQL_USER" -p"$MYSQL_PASSWORD" "$MYSQL_DATABASE"';
   if (flag(opts, 'dry-run')) {
     const shape = target
       ? (target.engine === 'postgres'
@@ -774,12 +959,10 @@ async function cmdDb(opts) {
         : `docker exec -i ${target.name} sh -lc 'mysql -N -B -u"$MYSQL_USER" -p"$MYSQL_PASSWORD" "$MYSQL_DATABASE"' < mysql-snapshot.sql`)
       : 'no database container found -> N/A';
     process.stdout.write(`[dry-run] ${shape} -> ${outFile}\n`);
-    if (target?.engine === 'postgres' && ordersTable) {
-      process.stdout.write(
-        `[dry-run] docker exec -i ${target.name} sh -lc 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -X -q -A -t -v ON_ERROR_STOP=0 -f -' ` +
-          `< orders-count.sql (BENCH_ORDERS_TABLE=${ordersTable}) -> ${outFile}\n`,
-      );
-    }
+    process.stdout.write(
+      `[dry-run] exact orders count from ${orders.table || '<no orders table mapping>'}`
+        + `${orders.source ? ` (${orders.source})` : ''}${orders.reason ? ` [${orders.reason}]` : ''} -> ${outFile}\n`,
+    );
     return;
   }
   bench.ensureDir(runDir);
@@ -818,29 +1001,28 @@ async function cmdDb(opts) {
         snapshot.reason = `could not parse psql JSON: ${error.message}`;
       }
     }
-    if (snapshot.status === 'ok' && ordersTable && snapshot.data && typeof snapshot.data === 'object') {
-      const countRes = dockerExecInput(
-        target.name,
-        'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -X -q -A -t -v ON_ERROR_STOP=0 -f -',
-        buildOrdersCountSql(ordersTable),
-      );
-      const counted = parseOrdersCountOutput(countRes.stdout);
-      snapshot.data.order_count = counted.order_count;
-      if (counted.order_count_reason) {
-        snapshot.data.order_count_reason = counted.order_count_reason;
-      }
-      if (snapshot.data.order_count === null && countRes.status !== 0) {
-        snapshot.data.order_count_reason = String(
-          countRes.stderr || countRes.error?.message || 'order-count psql failed',
-        ).trim().slice(0, 500);
-      }
-    }
+    attachOrdersEvidence(snapshot, orders, {
+      engine: 'postgres',
+      countOrders: (table, views) => {
+        const countRes = dockerExecInput(
+          target.name,
+          'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -X -q -A -t -v ON_ERROR_STOP=0 -f -',
+          buildOrdersCountSql(table, { cte: views.cte, assumeExists: views.isView }),
+        );
+        const counted = parseOrdersCountOutput(countRes.stdout);
+        if (counted.order_count === null && countRes.status !== 0) {
+          const stderr = String(countRes.stderr || countRes.error?.message || '').trim();
+          if (stderr) counted.order_count_reason = stderr.slice(0, 500);
+        }
+        return counted;
+      },
+    });
   } else {
-    const status = dockerExecInput(target.name, 'mysql -N -B -u"$MYSQL_USER" -p"$MYSQL_PASSWORD" "$MYSQL_DATABASE"', 'SHOW GLOBAL STATUS;');
-    const variables = dockerExecInput(target.name, 'mysql -N -B -u"$MYSQL_USER" -p"$MYSQL_PASSWORD" "$MYSQL_DATABASE"', 'SHOW GLOBAL VARIABLES;');
+    const status = dockerExecInput(target.name, mysqlShell, 'SHOW GLOBAL STATUS;');
+    const variables = dockerExecInput(target.name, mysqlShell, 'SHOW GLOBAL VARIABLES;');
     const tables = dockerExecInput(
       target.name,
-      'mysql -N -B -u"$MYSQL_USER" -p"$MYSQL_PASSWORD" "$MYSQL_DATABASE"',
+      mysqlShell,
       'SELECT table_name, table_rows, data_length, index_length FROM information_schema.tables WHERE table_schema = DATABASE() ORDER BY table_name;',
     );
     if (status.status !== 0) {
@@ -872,6 +1054,27 @@ async function cmdDb(opts) {
           : [],
       };
     }
+    attachOrdersEvidence(snapshot, orders, {
+      engine: 'mysql',
+      countOrders: (table, views) => {
+        if (!views.isView) {
+          const existsRes = dockerExecInput(target.name, mysqlShell, buildMySqlOrdersExistsSql(table));
+          const found = parseMySqlScalar(existsRes.stdout);
+          if (existsRes.status !== 0) {
+            return { order_count: null, order_count_reason: mysqlFailureReason(existsRes, 'orders table existence check failed') };
+          }
+          if (!(found > 0)) {
+            return { order_count: null, order_count_reason: `table \`${table}\` not found in ${target.name}` };
+          }
+        }
+        const countRes = dockerExecInput(target.name, mysqlShell, buildMySqlOrdersCountSql(table, { cte: views.cte }));
+        const count = parseMySqlScalar(countRes.stdout);
+        if (countRes.status !== 0 || count === null) {
+          return { order_count: null, order_count_reason: mysqlFailureReason(countRes, 'order-count query returned no count') };
+        }
+        return { order_count: count, order_count_reason: null };
+      },
+    });
   }
 
   bench.writeJson(outFile, snapshot);
@@ -2322,6 +2525,26 @@ function snapshotOrderCount(snapshot) {
   return Number.isFinite(value) && value >= 0 ? value : null;
 }
 
+/**
+ * Why one snapshot has no usable order_count. Named explicitly so an N/A
+ * reconciliation says whether the snapshot is missing, failed, carried no
+ * count, or recorded a collector reason (table not found, no privilege, ...).
+ */
+function snapshotOrderCountReason(snapshot, label) {
+  if (!snapshot) return `${label} snapshot missing`;
+  if (snapshot.status !== 'ok') {
+    const detail = snapshot.reason ? `: ${String(snapshot.reason).split(/\r?\n/)[0].slice(0, 300)}` : '';
+    return `${label} status ${snapshot.status}${detail}`;
+  }
+  const data = snapshot.data || {};
+  if (data.order_count_reason) return `${label}: ${data.order_count_reason}`;
+  const raw = data.order_count;
+  if (raw === null || raw === undefined || raw === '') {
+    return `${label} has no order_count${data.orders_table ? ` for ${data.orders_table}` : ''}`;
+  }
+  return `${label} order_count is not a non-negative number: ${JSON.stringify(raw)}`;
+}
+
 function reconcileOrderCounts(summary = {}, { before = null, after = null } = {}) {
   const k6Orders = typeof summary.orders_completed === 'number' && summary.orders_completed >= 0
     ? summary.orders_completed : null;
@@ -2333,7 +2556,10 @@ function reconcileOrderCounts(summary = {}, { before = null, after = null } = {}
     if (afterCount >= beforeCount) dbExact = afterCount - beforeCount;
     else dbReason = `order_count went backwards (${beforeCount} -> ${afterCount})`;
   } else {
-    dbReason = 'db-before/db-after order_count not available';
+    const reasons = [];
+    if (beforeCount === null) reasons.push(snapshotOrderCountReason(before, 'db-before'));
+    if (afterCount === null) reasons.push(snapshotOrderCountReason(after, 'db-after'));
+    dbReason = reasons.join('; ');
   }
   const comparable = k6Orders !== null && dbExact !== null;
   const delta = comparable ? k6Orders - dbExact : null;
@@ -2343,7 +2569,8 @@ function reconcileOrderCounts(summary = {}, { before = null, after = null } = {}
     ? (discrepancy
       ? `k6 orders_completed (${k6Orders}) disagrees with DB exact order_count delta (${dbExact}) by ${delta}`
       : null)
-    : `reconciliation N/A: ${k6Orders === null ? 'k6 orders_completed unavailable' : dbReason}`;
+    : `reconciliation N/A: ${[k6Orders === null ? 'k6 orders_completed unavailable' : null, dbReason]
+      .filter(Boolean).join('; ')}`;
   return { k6_orders: k6Orders, db_exact_orders: dbExact, delta, discrepancy, status, reason };
 }
 
@@ -3549,7 +3776,17 @@ module.exports = {
   redisSummary,
   parseMySqlStatus,
   validateOrdersTable,
+  resolveOrdersTable,
+  deriveOrdersTableFromTables,
+  ordersTableForSnapshot,
+  ordersCountViews,
   buildOrdersCountSql,
+  buildMySqlOrdersExistsSql,
+  buildMySqlOrdersCountSql,
+  parseMySqlScalar,
+  mysqlFailureReason,
+  attachOrdersEvidence,
+  snapshotOrderCountReason,
   parseOrdersCountOutput,
   parseNginxStatuses,
   buildDockerLogArgs,
