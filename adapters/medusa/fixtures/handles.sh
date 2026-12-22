@@ -84,10 +84,13 @@ docker compose exec -T postgres psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -At -
 address_handle="$(node -e 'const m=require("./fixtures/handles.json"); const a=(m.handles||{}).address; process.stdout.write(String((a&&(a.handle||a.id))||""))')"
 : > "$work/address.tsv"
 if [[ -n "$address_handle" ]]; then
+  # psql only expands :'var' for input read from stdin or a script, not for -c.
+  # Feed the query through a heredoc so -v addr=... is actually substituted.
   docker compose exec -T postgres psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -At -F $'\t' \
-    -v addr="$address_handle" -c \
-    "SELECT company, first_name, last_name, address_1, address_2, city, country_code, province, postal_code, phone
-     FROM customer_address WHERE id = :'addr' AND deleted_at IS NULL LIMIT 1" > "$work/address.tsv"
+    -v addr="$address_handle" -v ON_ERROR_STOP=1 > "$work/address.tsv" <<'SQL'
+SELECT company, first_name, last_name, address_1, address_2, city, country_code, province, postal_code, phone
+FROM customer_address WHERE id = :'addr' AND deleted_at IS NULL LIMIT 1;
+SQL
 fi
 
 # Seeded per-VU staff identities (email + shared staff password in env). They
