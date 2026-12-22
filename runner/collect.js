@@ -2067,6 +2067,8 @@ function normalizeK6Summary(summary = {}, options = {}) {
   const benchUnexpected = metricValues(metrics, 'bench_unexpected_error_rate');
   const extraUnexpected = metricValues(metrics, 'unexpected_error_rate');
   const bench5xx = metricValues(metrics, 'bench_http_5xx_rate');
+  const benchHttpUnexpected = metricValues(metrics, 'bench_http_unexpected_rate');
+  const bench429 = metricValues(metrics, 'bench_rate_limited_429_rate');
   const benchOrders = metricValues(metrics, 'bench_orders_completed');
   const orders = metricValues(metrics, 'orders_completed');
   const checkoutOrders = metricValues(metrics, 'checkout_completed');
@@ -2123,6 +2125,8 @@ function normalizeK6Summary(summary = {}, options = {}) {
 
   const status429 = statusCounts['429'] !== undefined ? Number(statusCounts['429']) : null;
   const outcomeRateLimited = outcomeCounts.counts.rate_limited ?? null;
+  const bench429Rate = firstNumber(bench429.rate, bench429.value);
+  const bench429Count = finiteNonNegative(bench429.fails, bench429.count);
   let rateLimitedCount = NA;
   let rateLimitedRate = NA;
   let rateLimitedSource = 'N/A';
@@ -2130,6 +2134,17 @@ function normalizeK6Summary(summary = {}, options = {}) {
     rateLimitedCount = status429;
     rateLimitedRate = statusTotal > 0 ? status429 / statusTotal : NA;
     rateLimitedSource = statusInfo.source;
+  } else if (bench429Rate >= 0) {
+    // Scalar harness rate when per-status/tagged counters are absent. The
+    // count is the rate metric's own failure count, or derived from a known
+    // request/iteration total; it is never invented as zero.
+    rateLimitedRate = bench429Rate;
+    rateLimitedCount = bench429Count !== null
+      ? bench429Count
+      : (httpReqsCount >= 0
+        ? Math.round(bench429Rate * httpReqsCount)
+        : (iterationsCount >= 0 ? Math.round(bench429Rate * iterationsCount) : NA));
+    rateLimitedSource = 'bench_rate_limited_429_rate';
   } else if (outcomeRateLimited !== null && Number.isFinite(outcomeRateLimited)) {
     rateLimitedCount = outcomeRateLimited;
     rateLimitedRate = outcomeTotal > 0 ? outcomeRateLimited / outcomeTotal : NA;
@@ -2151,9 +2166,14 @@ function normalizeK6Summary(summary = {}, options = {}) {
   // k6 value as a separate, never-gated field.
   const rawFailedRate = firstNumber(failed.rate, failed.value);
   const httpStatusSummary = harnessMetrics.summarizeHttpStatuses(statusCounts);
-  const failedRate = httpStatusSummary.unexpected_rate !== null ? httpStatusSummary.unexpected_rate : NA;
-  const failedSource = httpStatusSummary.unexpected_rate !== null
-    ? `${statusInfo.source}.classified` : 'N/A';
+  const failedFromStatus = httpStatusSummary.unexpected_rate !== null ? httpStatusSummary.unexpected_rate : NA;
+  const benchHttpUnexpectedRate = firstNumber(benchHttpUnexpected.rate, benchHttpUnexpected.value);
+  // Prefer the platform-status classification, which is topology-independent;
+  // the scalar harness rate fills in when no tagged status counts exist.
+  const failedRate = failedFromStatus >= 0 ? failedFromStatus : benchHttpUnexpectedRate;
+  const failedSource = failedFromStatus >= 0
+    ? `${statusInfo.source}.classified`
+    : (benchHttpUnexpectedRate >= 0 ? 'bench_http_unexpected_rate' : 'N/A');
   const fiveXxRate = firstNumber(bench5xx.rate, bench5xx.value, status5xxRate);
   const fiveXxSource = bench5xx.rate !== undefined || bench5xx.value !== undefined
     ? 'bench_http_5xx_rate'
@@ -2362,6 +2382,11 @@ function writeStepsFromRawK6(runDir, { bucketSeconds = 30, sourceFile = null } =
       segments: schedule.segments,
       totalSeconds: Number(schedule.durationSeconds),
       maxRps: Number(schedule.maxRps) || 0,
+      // Authoritative phase lengths let collectSteps mark warm-up/cooldown as
+      // measured:false for the plateau knee.
+      ...(schedule.phaseSeconds && typeof schedule.phaseSeconds === 'object'
+        ? { phaseSeconds: schedule.phaseSeconds }
+        : {}),
     }
     : null;
   const steps = harnessSteps.collectSteps(samples, { bucketSeconds, shape });
@@ -2476,6 +2501,40 @@ function cmdK6(opts) {
 
 const REQUIRED_INVARIANTS = ['negative_stock', 'oversold_orders', 'duplicate_captures', 'coupon_reuse'];
 
+// The canonical five are always present in invariants.json. Adapters emit
+// additional methodology counters (and aliases); they are recognized when
+// emitted instead of being reported as unknown rows, but are never invented.
+const CANONICAL_INVARIANTS = ['negative_stock', 'oversold_orders', 'duplicate_captures', 'coupon_reuse', 'deadlocks'];
+const KNOWN_INVARIANT_COUNTERS = new Set([
+  ...CANONICAL_INVARIANTS,
+  'oversold_units',
+  'coupon_over_burn',
+  'coupon_over_burns',
+  'orphan_reservations',
+  'orphan_active_reservations',
+  'ledger_mismatch',
+  'ledger_stock_mismatch',
+  'stock_movement_mismatch',
+  'webhook_recovery',
+  'webhook_recovery_rate',
+  'duplicate_cart_lines',
+  'webhook_recovery_pending',
+  'paid_without_capture',
+  'refund_exceeding_capture',
+  'negative_net_paid',
+  'payment_reference_reused',
+  'pending_payments_older_than_bound',
+  'captured_not_received_open_beyond_bound',
+  'over_captured_orders',
+  'authorized_not_settled',
+  'webhook_unrecovered',
+  'payment_webhook_recovery',
+  'webhook_success',
+  'webhook_succeeded',
+]);
+// Free-text diagnostic rows from invariants.sql, not counters.
+const INVARIANT_NOTE_KEYS = new Set(['webhook_recovery_reason']);
+
 function canonicalInvariants() {
   return {
     negative_stock: NA,
@@ -2489,17 +2548,42 @@ function canonicalInvariants() {
 /**
  * Validate and merge one named invariant row. Unknown names and malformed
  * values are never silently coerced: a missing counter stays N/A (-1), and
- * only integer counts >= 0 or the -1 sentinel are accepted.
+ * only integer counts >= 0, the -1 sentinel or the textual N/A sentinel are
+ * accepted.
  */
 function mergeInvariantRow(counters, metric, value) {
   const key = String(metric || '').trim();
   const text = String(value ?? '').trim();
   if (!key || !Object.prototype.hasOwnProperty.call(counters, key)) return false;
-  if (!/^-?\d+$/.test(text)) return false;
+  if (!/^-?\d+$/.test(text)) {
+    // Adapters may spell the N/A sentinel as text (N/A, n/a, NA).
+    if (/^n\/?a$/i.test(text)) {
+      counters[key] = NA;
+      return true;
+    }
+    return false;
+  }
   const number = Number(text);
   if (!Number.isInteger(number) || number < -1) return false;
   counters[key] = number;
   return true;
+}
+
+/**
+ * Post-parse alias normalization: platform-specific names feed the canonical
+ * counters when the canonical row itself is N/A.
+ */
+function normalizeInvariantAliases(counters) {
+  if (counters.oversold_orders === NA && counters.oversold_units >= 0) {
+    counters.oversold_orders = counters.oversold_units;
+  }
+  if (counters.coupon_reuse === NA) {
+    const overBurn = counters.coupon_over_burns >= 0
+      ? counters.coupon_over_burns
+      : counters.coupon_over_burn;
+    if (overBurn >= 0) counters.coupon_reuse = overBurn;
+  }
+  return counters;
 }
 
 function invariantRequiredMissing(counters = {}) {
@@ -2512,11 +2596,23 @@ function parseInvariantRows(text, orderedNames = []) {
   const bareNumbers = [];
   const unknown_rows = [];
   const invalid_rows = [];
+  const notes = {};
   const record = (metric, value, rawLine) => {
     const key = String(metric || '').trim();
-    if (!key || !Object.prototype.hasOwnProperty.call(counters, key)) {
+    if (!key) {
       unknown_rows.push(rawLine);
       return false;
+    }
+    if (INVARIANT_NOTE_KEYS.has(key)) {
+      notes[key] = String(value ?? '').trim();
+      return true;
+    }
+    if (!Object.prototype.hasOwnProperty.call(counters, key)) {
+      if (!KNOWN_INVARIANT_COUNTERS.has(key)) {
+        unknown_rows.push(rawLine);
+        return false;
+      }
+      counters[key] = NA;
     }
     const ok = mergeInvariantRow(counters, key, value);
     if (!ok) invalid_rows.push(rawLine);
@@ -2549,6 +2645,7 @@ function parseInvariantRows(text, orderedNames = []) {
       if (value >= 0) invalid_rows.push(`unnamed bare invariant value: ${value}`);
     }
   }
+  normalizeInvariantAliases(counters);
   return {
     counters,
     rows,
@@ -2556,6 +2653,7 @@ function parseInvariantRows(text, orderedNames = []) {
     ordered_names: orderedNames,
     unknown_rows,
     invalid_rows,
+    notes,
   };
 }
 
@@ -2672,12 +2770,13 @@ async function cmdInvariants(opts) {
     ordered_names: parsed.ordered_names,
     unknown_rows: parsed.unknown_rows,
     invalid_rows: parsed.invalid_rows,
+    notes: parsed.notes,
     required_missing: requiredMissing,
     quality_issue: requiredMissing.length > 0,
     reason: reasons.length ? reasons.join('; ') : null,
   };
   bench.writeJson(outFile, result);
-  process.stderr.write(`[bench] invariants: ${result.status} (${measured}/5 counters${requiredMissing.length ? `; N/A required: ${requiredMissing.join(', ')}` : ''}) -> ${outFile}\n`);
+  process.stderr.write(`[bench] invariants: ${result.status} (${measured}/${Object.keys(parsed.counters).length} counters${requiredMissing.length ? `; N/A required: ${requiredMissing.join(', ')}` : ''}) -> ${outFile}\n`);
 }
 
 /* ------------------------------------------------------------------------- */

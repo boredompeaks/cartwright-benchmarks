@@ -504,6 +504,70 @@ function evaluateStepGate(step, { thresholds, invariants, oracles, unavailableRe
   return { status, missing: result.missing, violations: reasons, reasons };
 }
 
+const PLATEAU_SECONDS = 300;
+
+/**
+ * Locked capacity-knee SLO from matrix.yaml (or its absence). Both names stay
+ * as the harness expects: p95Ms, p99Ms, five_xx_timeout_rate,
+ * maxDroppedIterationsFraction.
+ */
+function sloFromMatrix(matrixSlo = {}) {
+  const source = isObject(matrixSlo) ? matrixSlo : {};
+  const numeric = (value) => {
+    if (value === undefined || value === null || value === '') return null;
+    const parsed = Number(value);
+    return Number.isFinite(parsed) ? parsed : null;
+  };
+  return {
+    p95Ms: numeric(source.p95_ms ?? source.p95Ms) ?? 500,
+    p99Ms: numeric(source.p99_ms ?? source.p99Ms) ?? 1500,
+    five_xx_timeout_rate: numeric(
+      source.five_xx_timeout_rate ?? source.fiveXxTimeoutRate,
+    ) ?? 0.005,
+    maxDroppedIterationsFraction: numeric(
+      source.max_dropped_iterations_fraction ?? source.maxDroppedIterationsFraction,
+    ) ?? 0.01,
+  };
+}
+
+/**
+ * Map harness/src/slo.js analyzePlateaus() onto the verdict knee document.
+ * The harness owns the rules; this only shapes its result and never invents a
+ * knee from a partial analysis.
+ */
+function kneeSummaryFromPlateau(plateau, stepsLength, failureRps) {
+  const knee = isObject(plateau) && isObject(plateau.knee) ? plateau.knee : null;
+  const missing = isObject(plateau) && Array.isArray(plateau.missing_signals)
+    ? plateau.missing_signals : [];
+  const numberOrNull = (value) => (typeof value === 'number' && Number.isFinite(value) ? value : null);
+  let status = 'N/A';
+  let reason = null;
+  if (knee) {
+    status = 'determined';
+  } else if (missing.includes('steps')) {
+    status = 'invalid';
+    reason = 'no measured steps: plateau analysis needs per-step windows from raw k6 samples';
+  } else if (missing.length) {
+    reason = `no knee: one or more measured steps have missing signal(s) (${missing.join(', ')})`;
+  } else {
+    reason = `no sustained ${PLATEAU_SECONDS}s plateau met every mandatory SLO gate`;
+  }
+  return {
+    available: Boolean(knee),
+    status,
+    rps: knee ? numberOrNull(knee.offered_rps) : null,
+    failure_rps: numberOrNull(failureRps),
+    plateau_seconds: PLATEAU_SECONDS,
+    p95_ms: knee ? numberOrNull(knee.p95_ms) : null,
+    p99_ms: knee ? numberOrNull(knee.p99_ms) : null,
+    five_xx_timeout_rate: knee ? numberOrNull(knee.five_xx_timeout_rate) : null,
+    dropped_fraction: knee ? numberOrNull(knee.dropped_fraction) : null,
+    steps: stepsLength,
+    reason,
+    missing_signals: missing,
+  };
+}
+
 function normalizeStepErrors(rawErrors, rawStep = {}) {
   const errors = isObject(rawErrors) ? rawErrors : {};
   const statusCounts = isObject(rawStep.status_counts) ? rawStep.status_counts : {};
@@ -566,8 +630,11 @@ function normalizePerStep(rawStep, index, context) {
   const correctedMethod = correctedP95 >= 0 ? (step.corrected_p95_method || null) : null;
   const correctedSource = correctedP95 >= 0 ? (step.corrected_p95_source || null) : null;
   const correctedRawFallback = correctedP95 < 0 && p95 >= 0 ? p95 : null;
+  // Keep the source window index when steps.json has one: analyzePlateaus uses
+  // it to detect gaps between windows. The array position is only a fallback.
+  const sourceIndex = numberOrNa(step.index);
   return {
-    index,
+    index: sourceIndex >= 0 ? sourceIndex : index,
     offered_rps: numberOrNa(step.offered_rps),
     scheduled_arrivals_per_s: numberOrNa(step.scheduled_arrivals_per_s ?? step.offered_rps),
     achieved_rps: numberOrNa(step.achieved_rps),
@@ -595,6 +662,13 @@ function normalizePerStep(rawStep, index, context) {
     mem_pct: numberOrNa(step.mem_pct),
     db: step.db || { status: 'N/A', reason: 'per-step db cost unavailable', cost_per_order: null },
     orders_completed: numberOrNa(step.orders_completed),
+    iterations: numberOrNa(step.iterations),
+    requests: numberOrNa(step.requests),
+    window_seconds: numberOrNa(step.window_seconds),
+    // Plateau analysis needs the exact latency samples and the measured flag;
+    // warm-up/cooldown steps stay in the list but are excluded by slo.js.
+    durations_ms: Array.isArray(step.durations_ms) ? step.durations_ms : [],
+    ...(typeof step.measured === 'boolean' ? { measured: step.measured } : {}),
     duration_seconds: numberOrNa(step.duration_seconds ?? context.durationSeconds),
     _invariants: invariants,
     _oracles: oracles,
@@ -1122,8 +1196,15 @@ function buildVerdict(opts) {
   };
 
   const matrix = bench.loadYamlTolerant(path.join(bench.REPO_ROOT, 'matrix.yaml')).data || {};
+  // Locked capacity-knee thresholds from matrix.yaml. Missing keys use the
+  // locked defaults; there is no legacy 1000ms p95 fallback.
+  const slo = sloFromMatrix(matrix.slo);
+  if (opts['knee-p95-ms'] !== undefined) {
+    const override = Number(opts['knee-p95-ms']);
+    if (Number.isFinite(override) && override >= 0) slo.p95Ms = override;
+  }
   const thresholds = {
-    p95_ms: Number(opts['knee-p95-ms'] ?? matrix.slo?.p95_ms ?? 1000),
+    p95_ms: slo.p95Ms,
     unexpected_error_rate: Number(matrix.slo?.unexpected_error_rate ?? 0.01),
     sustained_5xx: Number(matrix.slo?.sustained_5xx ?? 0),
   };
@@ -1156,6 +1237,11 @@ function buildVerdict(opts) {
       status: 'invalid',
       rps: null,
       failure_rps: null,
+      plateau_seconds: PLATEAU_SECONDS,
+      p95_ms: null,
+      p99_ms: null,
+      five_xx_timeout_rate: null,
+      dropped_fraction: null,
       steps: steps.length,
       reason,
       missing_signals: ['run'],
@@ -1173,26 +1259,30 @@ function buildVerdict(opts) {
       status: 'N/A',
       rps: null,
       failure_rps: null,
+      plateau_seconds: PLATEAU_SECONDS,
+      p95_ms: null,
+      p99_ms: null,
+      five_xx_timeout_rate: null,
+      dropped_fraction: null,
       steps: steps.length,
       reason,
       missing_signals: evaluation.missing,
     };
   } else {
-    // Canonical knee: harness/src/slo.js. It requires a passing prefix and
-    // returns no knee when ANY step in the run has a missing mandatory signal
-    // (even a step after the prefix).
-    const slo = {
-      p95Ms: thresholds.p95_ms,
-      unexpectedErrorRate: thresholds.unexpected_error_rate,
-      sustained5xx: thresholds.sustained_5xx,
-    };
     const gateSteps = steps.map((step) => ({
       ...step,
       invariants: step._invariants || invariant,
       oracles: step._oracles || oracles,
     }));
+    // Step-level status is informational only: the canonical per-step
+    // evaluator over every step, including warm-up/cooldown.
+    const stepSlo = {
+      p95Ms: slo.p95Ms,
+      unexpectedErrorRate: thresholds.unexpected_error_rate,
+      sustained5xx: thresholds.sustained_5xx,
+    };
     // sustainedSteps=1 keeps the runner's first-failure reporting.
-    const analysis = sloImpl.analyzeSteps(gateSteps, slo, { sustainedSteps: 1 });
+    const analysis = sloImpl.analyzeSteps(gateSteps, stepSlo, { sustainedSteps: 1 });
     const inclusive = new Set(['unexpected_error_rate', 'http_req_failed_rate']);
     const reasonsFor = (entry) => {
       const out = [];
@@ -1213,37 +1303,32 @@ function buildVerdict(opts) {
       step.slo_status = status;
       step.slo_reasons = reasons;
     });
-    const allMissing = [...new Set(analysis.steps.flatMap((entry) => entry.missing))];
-    const failureRps = analysis.failure && analysis.failure.offered_rps >= 0
-      ? analysis.failure.offered_rps : null;
-    if (analysis.knee) {
-      const kneeStep = steps[analysis.knee.index];
-      kneeSummary = {
-        available: true,
-        status: 'determined',
-        rps: kneeStep.offered_rps >= 0 ? kneeStep.offered_rps : null,
-        failure_rps: failureRps,
-        steps: steps.length,
-        reason: null,
-        missing_signals: [],
-      };
-    } else {
-      kneeSummary = {
-        available: false,
-        status: 'N/A',
-        rps: null,
-        failure_rps: failureRps,
-        steps: steps.length,
-        reason: analysis.incomplete
-          ? `no knee: one or more steps have missing signal(s) (${allMissing.join(', ')})`
-          : (allMissing.length
-            ? `no step met every mandatory gate; missing signal(s): ${allMissing.join(', ')}`
-            : 'no step met every mandatory SLO/evidence gate'),
-        missing_signals: allMissing,
-      };
+    // Failure point for capacity reporting: measured steps only, so a
+    // warm-up/cooldown miss never becomes the reported failure RPS.
+    const measuredSteps = gateSteps.filter((step) => step.measured !== false);
+    const failureAnalysis = measuredSteps.length === gateSteps.length
+      ? analysis
+      : sloImpl.analyzeSteps(measuredSteps, stepSlo, { sustainedSteps: 1 });
+    const failureRps = failureAnalysis.failure && failureAnalysis.failure.offered_rps >= 0
+      ? failureAnalysis.failure.offered_rps : null;
+    // Capacity knee: harness/src/slo.js plateau analysis over measured steps
+    // only. Warm-up/cooldown steps (measured === false) are excluded there, so
+    // a warm-up miss never blocks the knee.
+    let plateau;
+    try {
+      plateau = sloImpl.analyzePlateaus(gateSteps, slo, { plateauSeconds: PLATEAU_SECONDS });
+    } catch (error) {
+      plateau = { complete: false, incomplete: true, knee: null, missing_signals: [], error };
+    }
+    kneeSummary = kneeSummaryFromPlateau(plateau, steps.length, failureRps);
+    if (plateau.error) {
+      kneeSummary.status = 'invalid';
+      kneeSummary.reason = `plateau analysis failed: ${plateau.error.message}`;
     }
   }
-  steps = steps.map(({ _invariants, _oracles, ...step }) => step);
+  // durations_ms is analysis input only: keeping every latency sample in
+  // verdict.json would bloat it enormously. measured stays as compact evidence.
+  steps = steps.map(({ _invariants, _oracles, durations_ms, ...step }) => step);
 
   /* merge any pre-existing non-placeholder lifecycle status checks */
   if (existingStatus) {
@@ -1466,5 +1551,6 @@ module.exports = {
   loadSchema, loadStatusSchema, buildVerdict, buildStatusDoc, dbDelta, capabilityGaps,
   normalizeJourneyFunnel, journeyFunnelFromRun, journeySessionsFromRun,
   summarizeChaos, oracleEvidence, normalizePaymentStates, readJsonlIfPresent,
-  reconcileOrderCounts, evaluateStepGate, REQUIRED_INVARIANTS, STATUS_STATES,
+  reconcileOrderCounts, evaluateStepGate, sloFromMatrix, kneeSummaryFromPlateau,
+  REQUIRED_INVARIANTS, STATUS_STATES,
 };

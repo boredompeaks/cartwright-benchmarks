@@ -15,6 +15,7 @@ const {
   classifyWorkload,
   invariantRequiredMissing,
   REQUIRED_INVARIANTS,
+  canonicalInvariants,
   parseInvariantRows,
   parseNginxStatuses,
   parseRedisInfo,
@@ -1002,6 +1003,38 @@ test('error classification keeps unexpected, http_req_failed, 429, expected nega
   assert.equal(benchStatus.errors.rate_limited_429_rate, 0.2);
 });
 
+test('scalar harness rates fill http_req_failed and 429 signals without tagged status counts', () => {
+  const out = normalizeK6Summary({
+    metrics: {
+      iterations: { values: { count: 1000 } },
+      http_reqs: { values: { count: 5000, rate: 10 } },
+      bench_http_unexpected_rate: { values: { rate: 0.02 } },
+      bench_rate_limited_429_rate: { values: { rate: 0.004, fails: 20 } },
+      bench_http_5xx_rate: { values: { rate: 0.001 } },
+      bench_op_duration_ms: { values: { 'p(95)': 300, 'p(99)': 500 } },
+    },
+  });
+  assert.equal(out.errors.http_req_failed_rate, 0.02);
+  assert.equal(out.errors.http_req_failed_rate_source, 'bench_http_unexpected_rate');
+  assert.equal(out.errors.rate_limited_429_rate, 0.004);
+  assert.equal(out.errors.rate_limited_429_count, 20);
+  assert.equal(out.errors.rate_limited_429_source, 'bench_rate_limited_429_rate');
+  assert.equal(out.errors.http_5xx_rate, 0.001);
+  assert.equal(out.missing_signals.includes('http_req_failed_rate'), false);
+  assert.equal(out.missing_signals.includes('rate_limited_429_rate'), false);
+  assert.equal(out.missing_signals.includes('http_5xx_rate'), false);
+
+  // Without a rate metric count, the count is derived from a known total.
+  const derived = normalizeK6Summary({
+    metrics: {
+      http_reqs: { values: { count: 5000 } },
+      bench_rate_limited_429_rate: { values: { rate: 0.1 } },
+      bench_op_duration_ms: { values: { 'p(95)': 100 } },
+    },
+  });
+  assert.equal(derived.errors.rate_limited_429_count, 500);
+});
+
 test('journey funnel is derived from bench_funnel_stage and bench_session counters when no harness funnel exists', () => {
   const out = normalizeK6Summary({
     metrics: {
@@ -1054,6 +1087,41 @@ test('invariant parsing validates named counters and never coerces missing value
   assert.deepEqual(invariantRequiredMissing(parsed.counters), [
     'oversold_orders', 'duplicate_captures', 'coupon_reuse',
   ], 'deadlocks is optional; required fields stay tracked as N/A');
+});
+
+test('invariant parser recognizes adapter counters, N/A sentinels, notes and aliases', () => {
+  const parsed = parseInvariantRows([
+    'negative_stock|0',
+    'oversold_orders|-1',
+    'oversold_units|7',
+    'duplicate_captures|0',
+    'coupon_reuse|-1',
+    'coupon_over_burns|3',
+    'deadlocks|0',
+    'orphan_active_reservations|N/A',
+    'webhook_recovery|na',
+    'webhook_recovery_reason|no webhook table',
+    'ledger_mismatch|1',
+  ].join('\n'));
+  assert.equal(parsed.counters.oversold_orders, 7, 'oversold_units aliases a missing oversold_orders');
+  assert.equal(parsed.counters.coupon_reuse, 3, 'coupon_over_burns aliases a missing coupon_reuse');
+  assert.equal(parsed.counters.orphan_active_reservations, -1);
+  assert.equal(parsed.counters.webhook_recovery, -1);
+  assert.equal(parsed.counters.ledger_mismatch, 1);
+  assert.equal(parsed.notes.webhook_recovery_reason, 'no webhook table');
+  assert.deepEqual(parsed.unknown_rows, []);
+  assert.deepEqual(parsed.invalid_rows, []);
+  // The canonical five always exist; extras only because they were emitted.
+  assert.deepEqual(Object.keys(canonicalInvariants()), [
+    'negative_stock', 'oversold_orders', 'duplicate_captures', 'coupon_reuse', 'deadlocks',
+  ]);
+
+  const singular = parseInvariantRows('coupon_reuse|-1\ncoupon_over_burn|4\n');
+  assert.equal(singular.counters.coupon_reuse, 4);
+  // A known counter with an empty value is still invalid, never zero.
+  const empty = parseInvariantRows('orphan_reservations|\n');
+  assert.equal(empty.counters.orphan_reservations, -1);
+  assert.deepEqual(empty.invalid_rows, ['orphan_reservations|']);
 });
 
 test('oracle parsing rejects empty counts instead of coercing them to zero', () => {
@@ -1213,6 +1281,30 @@ test('raw k6 Point export produces per-step steps.json; no raw export is reporte
     } finally {
       fs.rmSync(emptyDir, { recursive: true, force: true });
     }
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('steps from raw k6 mark warm-up/cooldown windows from schedule phaseSeconds', () => {
+  const dir = fs.mkdtempSync(path.join(require('node:os').tmpdir(), 'bench-steps-'));
+  try {
+    fs.copyFileSync(path.join(__dirname, 'fixtures', 'k6-points.jsonl'), path.join(dir, 'k6.json'));
+    fs.writeFileSync(path.join(dir, 'harness-summary.json'), JSON.stringify({
+      run: {
+        schedule: {
+          durationSeconds: 72,
+          maxRps: 1,
+          segments: [{ startSecond: 0, endSecond: 72, rps: 1 }],
+          // ramp [0,60) is measured; the last window is cool-down.
+          phaseSeconds: { warmup: 0, ramp: 60, soak: 0, cooldown: 12 },
+        },
+      },
+    }));
+    const result = writeStepsFromRawK6(dir);
+    assert.equal(result.written, true);
+    const steps = JSON.parse(fs.readFileSync(path.join(dir, 'steps.json'), 'utf8'));
+    assert.deepEqual(steps.map((step) => step.measured), [true, true, false]);
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });
   }

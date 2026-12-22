@@ -9,6 +9,7 @@ const { spawnSync } = require('node:child_process');
 const {
   validateVerdict, validateVerdictEvidence, validateStatus, validateSchema, loadSchema, loadStatusSchema,
   buildVerdict, buildStatusDoc, dbDelta, evaluateStepGate, reconcileOrderCounts,
+  sloFromMatrix, kneeSummaryFromPlateau,
 } = require('../verdict');
 const collect = require('../collect');
 const report = require('../report');
@@ -407,11 +408,17 @@ test('knee gates consider dropped iterations, 429, http_req_failed, invariants a
   assert.ok(missingOracle.missing.includes('oracles'));
 });
 
-test('per-step knee is highest passing prefix and is blocked by drops/missing signals', () => {
+test('plateau knee is the highest sustained window and is blocked by drops/missing signals', () => {
+  // 30s windows: a 300s plateau is 10 consecutive measured steps with every
+  // mandatory signal for harness/src/slo.js analyzePlateaus.
   const baseStep = (offered, overrides = {}) => ({
     offered_rps: offered,
     achieved_rps: offered,
     p50_ms: 50, p95_ms: 300, corrected_p95_ms: 320, p99_ms: 500,
+    window_seconds: 30,
+    iterations: 100,
+    durations_ms: [100, 100, 100, 400],
+    measured: true,
     errors: {
       unexpected_error_rate: 0, http_req_failed_rate: 0, nginx_5xx: 0,
       http_5xx_rate: 0, rate_limited_429_rate: 0, rate_limited_429_count: 0,
@@ -420,54 +427,124 @@ test('per-step knee is highest passing prefix and is blocked by drops/missing si
     status_counts: { 200: 100 },
     ...overrides,
   });
+  const many = (count, build) => Array.from({ length: count }, (_, index) => build(index));
   const dir = makeRunDir();
   try {
+    // A warm-up step that fails is excluded: only measured steps count.
     write(dir, 'steps.json', [
-      baseStep(10),
-      baseStep(20),
-      baseStep(30, { p95_ms: 1500 }),
-      baseStep(40),
+      baseStep(1, { measured: false, p95_ms: 5000, durations_ms: [5000] }),
+      ...many(12, () => baseStep(20)),
     ]);
-    const verdict = buildVerdict({ 'run-dir': dir });
-    assert.equal(verdict.steps.length, 4);
-    assert.equal(verdict.knee.status, 'determined');
-    assert.equal(verdict.knee.rps, 20);
-    assert.equal(verdict.knee.failure_rps, 30);
-    assert.equal(verdict.steps[1].knee, true);
-    assert.equal(verdict.steps[2].slo_status, 'fail');
-    assert.equal(verdict.steps[3].knee, false);
+    const allPass = buildVerdict({ 'run-dir': dir });
+    assert.equal(allPass.knee.status, 'determined');
+    assert.equal(allPass.knee.available, true);
+    assert.equal(allPass.knee.rps, 20);
+    assert.equal(allPass.knee.plateau_seconds, 300);
+    assert.equal(allPass.knee.p95_ms, 400);
+    assert.equal(allPass.knee.five_xx_timeout_rate, 0);
+    assert.equal(allPass.knee.dropped_fraction, 0);
+    assert.equal(allPass.knee.failure_rps, null);
+    assert.deepEqual(allPass.knee.missing_signals, []);
+    assert.equal(allPass.knee.steps, 13);
 
+    // Ten passing steps then failures: the sustained window caps the knee.
     write(dir, 'steps.json', [
-      baseStep(10),
-      baseStep(20, { dropped_iterations: 5 }),
-      baseStep(30),
+      ...many(10, () => baseStep(10)),
+      ...many(2, () => baseStep(50, { p95_ms: 900, durations_ms: [600, 600, 600, 600] })),
     ]);
+    const failed = buildVerdict({ 'run-dir': dir });
+    assert.equal(failed.knee.status, 'determined');
+    assert.equal(failed.knee.rps, 10);
+    assert.equal(failed.knee.failure_rps, 50);
+    assert.equal(failed.steps[10].slo_status, 'fail');
+
+    // A dropped-arrival window anywhere in the first 300s blocks every
+    // qualifying plateau, so no knee is claimed.
+    write(dir, 'steps.json', many(12, (index) => baseStep(10, index === 5
+      ? { dropped_iterations: 100 }
+      : {})));
     const dropped = buildVerdict({ 'run-dir': dir });
-    assert.equal(dropped.knee.status, 'determined');
-    assert.equal(dropped.knee.rps, 10, 'dropped arrivals at 20 RPS prevent a higher knee');
-    assert.equal(dropped.steps[1].knee, false);
-    assert.equal(dropped.steps[1].slo_status, 'fail');
+    assert.equal(dropped.knee.status, 'N/A');
+    assert.equal(dropped.knee.rps, null);
+    assert.match(dropped.knee.reason, /no sustained 300s plateau/);
 
-    write(dir, 'steps.json', [
-      baseStep(10, { errors: { ...baseStep(10).errors, rate_limited_429_rate: 0.05, rate_limited_429_count: 5 } }),
-      baseStep(20),
-    ]);
-    const throttled = buildVerdict({ 'run-dir': dir });
-    assert.equal(throttled.steps[0].slo_status, 'fail');
-    assert.equal(throttled.knee.rps, null);
-    assert.equal(throttled.knee.status, 'N/A');
-
-    write(dir, 'steps.json', [
-      baseStep(10, { p95_ms: -1, corrected_p95_ms: -1 }),
-      baseStep(20),
-    ]);
+    // A measured step without latency samples makes the analysis incomplete.
+    write(dir, 'steps.json', many(12, (index) => baseStep(10, index === 7
+      ? { p95_ms: -1, durations_ms: [] }
+      : {})));
     const unknown = buildVerdict({ 'run-dir': dir });
     assert.equal(unknown.knee.rps, null);
     assert.equal(unknown.knee.status, 'N/A');
-    assert.ok(unknown.knee.reason.includes('missing signal'));
+    assert.ok(unknown.knee.missing_signals.includes('durations_ms'));
+    assert.match(unknown.knee.reason, /missing signal/);
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });
   }
+});
+
+test('plateau knee enforces the p99 gate and locked matrix defaults', () => {
+  const step = (overrides = {}) => ({
+    offered_rps: 10, achieved_rps: 10,
+    p50_ms: 50, p95_ms: 300, p99_ms: 500,
+    window_seconds: 30, iterations: 100,
+    // 2% of samples at 1600ms: p95 stays 100, p99 crosses 1500.
+    durations_ms: [...Array(98).fill(100), 1600, 1600],
+    measured: true,
+    errors: {},
+    dropped_iterations: 0,
+    status_counts: { 200: 100 },
+    ...overrides,
+  });
+  const dir = makeRunDir();
+  try {
+    write(dir, 'steps.json', Array.from({ length: 12 }, () => step()));
+    const verdict = buildVerdict({ 'run-dir': dir });
+    assert.equal(verdict.knee.status, 'N/A');
+    assert.equal(verdict.knee.rps, null);
+    assert.ok(verdict.knee.p99_ms === null);
+    assert.match(verdict.knee.reason, /no sustained 300s plateau/);
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+  // Matrix defaults are locked at 500/1500/0.005/0.01 without new keys.
+  assert.deepEqual(sloFromMatrix({}), {
+    p95Ms: 500, p99Ms: 1500, five_xx_timeout_rate: 0.005, maxDroppedIterationsFraction: 0.01,
+  });
+  assert.equal(sloFromMatrix({ p95_ms: 250, p99_ms: 900 }).p95Ms, 250);
+});
+
+test('knee summary maps analyzePlateaus output without inventing a knee', () => {
+  const determined = kneeSummaryFromPlateau({
+    complete: true,
+    knee: {
+      offered_rps: 32, p95_ms: 120, p99_ms: 400,
+      five_xx_timeout_rate: 0.001, dropped_fraction: 0.002,
+    },
+    missing_signals: [],
+  }, 12, 48);
+  assert.equal(determined.available, true);
+  assert.equal(determined.status, 'determined');
+  assert.equal(determined.rps, 32);
+  assert.equal(determined.failure_rps, 48);
+  assert.equal(determined.plateau_seconds, 300);
+  assert.equal(determined.p95_ms, 120);
+  assert.equal(determined.p99_ms, 400);
+  assert.equal(determined.five_xx_timeout_rate, 0.001);
+  assert.equal(determined.dropped_fraction, 0.002);
+  assert.equal(determined.reason, null);
+  assert.deepEqual(determined.missing_signals, []);
+
+  const incomplete = kneeSummaryFromPlateau({
+    complete: false, knee: null, missing_signals: ['durations_ms', 'iterations'],
+  }, 12, null);
+  assert.equal(incomplete.available, false);
+  assert.equal(incomplete.status, 'N/A');
+  assert.equal(incomplete.rps, null);
+  assert.match(incomplete.reason, /missing signal/);
+
+  const empty = kneeSummaryFromPlateau({ complete: false, knee: null, missing_signals: ['steps'] }, 0, null);
+  assert.equal(empty.status, 'invalid');
+  assert.match(empty.reason, /no measured steps/);
 });
 
 test('reconcileOrderCounts flags discrepancy and stays N/A when one side is absent', () => {
@@ -831,7 +908,7 @@ test('unparseable status.json is a hard invalid status and the sidecar stays con
   }
 });
 
-test('raw k6 Point pipeline writes steps.json and yields a per-step knee in the verdict', () => {
+test('raw k6 Point pipeline writes plateau-ready steps and a short run cannot claim a knee', () => {
   const raw = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', 'k6-summary.raw.json'), 'utf8'));
   const harness = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', 'harness-summary.json'), 'utf8'));
   const normalized = collect.normalizeK6Summary(raw, { harness });
@@ -843,10 +920,21 @@ test('raw k6 Point pipeline writes steps.json and yields a per-step knee in the 
     const pipeline = collect.writeStepsFromRawK6(dir);
     assert.equal(pipeline.written, true);
     assert.equal(pipeline.steps, 3);
+    const rawSteps = JSON.parse(fs.readFileSync(path.join(dir, 'steps.json'), 'utf8'));
+    // collectSteps output passes through unchanged: the plateau fields survive.
+    for (const step of rawSteps) {
+      assert.ok(Array.isArray(step.durations_ms));
+      assert.equal(typeof step.measured, 'boolean');
+      assert.equal(step.window_seconds, 30);
+      assert.equal(typeof step.iterations, 'number');
+    }
     const verdict = buildVerdict({ 'run-dir': dir });
     assert.equal(verdict.steps.length, 3);
-    assert.equal(verdict.knee.status, 'determined');
-    assert.equal(verdict.knee.rps, verdict.steps[verdict.steps.length - 1].offered_rps);
+    // 3 x 30s is far below the locked 300s plateau: no knee, never a false one.
+    assert.equal(verdict.knee.status, 'N/A');
+    assert.equal(verdict.knee.rps, null);
+    assert.equal(verdict.knee.plateau_seconds, 300);
+    assert.match(verdict.knee.reason, /no sustained 300s plateau/);
     assert.equal(verdict.steps[verdict.steps.length - 1].knee, true);
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });
