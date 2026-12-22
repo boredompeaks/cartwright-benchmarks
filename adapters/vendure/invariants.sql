@@ -27,11 +27,16 @@
 --   duplicate_captures      surplus settled/authorized payment rows per order
 --   over_captured_orders    settled payment amount above the order total
 --   coupon_reuse            promotion usageCount above usageLimit
---   orphan_reservations     allocated stock on a variant with no open order line
---   ledger_stock_mismatch   allocated stock differs from the quantity of open
---                           order lines (allocation ledger vs order ledger).
---                           This is a proxy: a nonzero value needs review; zero
---                           does not prove the stock-movement table is clean.
+--   orphan_reservations     allocated stock on a variant with no order line in
+--                           a state that holds an allocation
+--   ledger_stock_mismatch   allocated stock differs from the quantity of
+--                           order lines in allocation-holding states
+--                           (PaymentSettled..PartiallyDelivered). Vendure
+--                           allocates stock when the order is placed, not for
+--                           AddingItems/ArrangingPayment carts, so those
+--                           states are excluded. This is a proxy: a nonzero
+--                           value needs review; zero does not prove the
+--                           stock-movement table is clean.
 --   webhook_recovery        N/A in SQL: reported by the adapter webhook operation
 --   deadlocks               cumulative PostgreSQL deadlocks for this database;
 --                           the runner reports the per-run delta
@@ -186,7 +191,7 @@ metrics AS (
             FROM order_line ol
             JOIN "order" o ON o.id = ol."orderId"
             WHERE ol."productVariantId" = stock.variant_id
-              AND o.state NOT IN ('Cancelled', 'Delivered', 'OrderCompleted')
+              AND o.state IN ('PaymentSettled', 'PartiallyShipped', 'Shipped', 'PartiallyDelivered')
           )
       )
       ELSE NULL
@@ -210,7 +215,7 @@ metrics AS (
               FROM order_line ol
               JOIN "order" o ON o.id = ol."orderId"
               WHERE ol."productVariantId" = stock.variant_id
-                AND o.state NOT IN ('Cancelled', 'Delivered', 'OrderCompleted')
+                AND o.state IN ('PaymentSettled', 'PartiallyShipped', 'Shipped', 'PartiallyDelivered')
             ), 0) AS open_lines
           FROM (
             SELECT sl."productVariantId" AS variant_id, sum(sl."stockAllocated") AS allocated
