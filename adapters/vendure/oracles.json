@@ -1,0 +1,71 @@
+{
+  "platform": "vendure",
+  "engine": "postgres",
+  "dialect": "postgres",
+  "views": [
+    {
+      "name": "bench_oracle_orders",
+      "sql": "-- Order view over the real Vendure 3.x \"order\" table plus payment rows.\n-- Vendure has no order.total column: the payable total is the stored\n-- subTotalWithTax + shippingWithTax. payment_status is derived, not a renamed\n-- column: captured when a Settled payment exists, cancelled for a cancelled\n-- order, otherwise pending. paid_at and gateway_payment_id are the settled\n-- payment's own createdAt and transactionId (the mock gateway reference).\nSELECT\n  o.id AS id,\n  o.state AS status,\n  CASE\n    WHEN EXISTS (\n      SELECT 1 FROM payment p\n      WHERE p.\"orderId\" = o.id AND p.state = 'Settled'\n    ) THEN 'captured'\n    WHEN o.state = 'Cancelled' THEN 'cancelled'\n    ELSE 'pending'\n  END AS payment_status,\n  (o.\"subTotalWithTax\" + o.\"shippingWithTax\") AS total,\n  (SELECT max(p.\"createdAt\") FROM payment p WHERE p.\"orderId\" = o.id AND p.state = 'Settled') AS paid_at,\n  o.\"createdAt\" AS created_at,\n  (SELECT max(p.\"transactionId\") FROM payment p\n    WHERE p.\"orderId\" = o.id AND p.\"transactionId\" IS NOT NULL AND p.\"transactionId\" <> '') AS gateway_payment_id\nFROM \"order\" o"
+    },
+    {
+      "name": "bench_oracle_payments",
+      "sql": "-- Payment-event view over the real Vendure payment table. event_type and\n-- outcome translate Vendure's payment state machine into the shared oracle\n-- vocabulary; they are not renamed columns. transactionId is the gateway\n-- payment reference written by the benchmark payment handler.\nSELECT\n  p.\"orderId\" AS order_id,\n  CASE p.state\n    WHEN 'Settled' THEN 'capture'\n    WHEN 'Authorized' THEN 'authorization'\n    ELSE lower(p.state)\n  END AS event_type,\n  CASE p.state\n    WHEN 'Settled' THEN 'applied'\n    WHEN 'Authorized' THEN 'pending'\n    WHEN 'Cancelled' THEN 'cancelled'\n    ELSE 'rejected'\n  END AS outcome,\n  p.amount AS amount,\n  p.\"transactionId\" AS gateway_payment_id,\n  p.\"createdAt\" AS created_at\nFROM payment p"
+    },
+    {
+      "name": "bench_oracle_refunds",
+      "sql": "-- Refund view over the real Vendure refund table. A refund links to its\n-- order only through payment.orderId. state is lower-cased so the shared\n-- oracle's hard-coded 'failed' comparison is a real enum match; the processed\n-- status is 'settled'.\nSELECT\n  p.\"orderId\" AS order_id,\n  r.total AS amount,\n  lower(r.state) AS status,\n  r.\"createdAt\" AS created_at\nFROM refund r\nJOIN payment p ON p.id = r.\"paymentId\""
+    },
+    {
+      "name": "bench_oracle_status_events",
+      "sql": "-- Order status history from Vendure's real history_entry rows. Only\n-- ORDER_STATE_TRANSITION entries carry from/to in the data JSON; coupon and\n-- payment history entries are excluded because they are not order states.\nSELECT\n  h.\"orderId\" AS order_id,\n  (h.data::jsonb ->> 'from') AS from_status,\n  (h.data::jsonb ->> 'to') AS to_status,\n  h.\"createdAt\" AS created_at,\n  h.id AS id\nFROM history_entry h\nWHERE h.\"orderId\" IS NOT NULL\n  AND h.discriminator = 'OrderHistoryEntry'\n  AND h.type = 'ORDER_STATE_TRANSITION'"
+    }
+  ],
+  "mapping": {
+    "orders_table": "bench_oracle_orders",
+    "order_id": "id",
+    "order_status": "status",
+    "order_payment_status": "payment_status",
+    "order_total": "total",
+    "order_paid_at": "paid_at",
+    "order_created_at": "created_at",
+    "order_gateway_payment_id": "gateway_payment_id",
+    "payments_table": "bench_oracle_payments",
+    "payment_order_id": "order_id",
+    "payment_event_type": "event_type",
+    "payment_outcome": "outcome",
+    "payment_amount": "amount",
+    "payment_gateway_id": "gateway_payment_id",
+    "payment_created_at": "created_at",
+    "refunds_table": "bench_oracle_refunds",
+    "refund_order_id": "order_id",
+    "refund_amount": "amount",
+    "refund_status": "status",
+    "refund_created_at": "created_at",
+    "status_events_table": "bench_oracle_status_events",
+    "status_event_order_id": "order_id",
+    "status_event_from": "from_status",
+    "status_event_to": "to_status",
+    "status_event_created_at": "created_at",
+    "status_event_id": "id",
+    "captured_statuses": "'captured'",
+    "pending_payment_status": "pending",
+    "pending_order_status": "pending",
+    "terminal_order_statuses": "'Cancelled','Delivered','OrderCompleted'",
+    "refund_processed_status": "settled",
+    "capture_event_pattern": "'capture'",
+    "applied_outcome": "applied",
+    "pending_order_max_age": "24 hours",
+    "pending_payment_max_age": "2 hours"
+  },
+  "unsupported": {
+    "payment_fault_token_regex": "Vendure payment references are mock-gateway payment ids (pay_*) with no Cartwright _bf1_<scenario>_<hmac> fault token; fault scenarios are recorded in payment metadata, not in the gateway reference.",
+    "payment_fault_scenarios_json": "No fault token exists to classify, so a scenario map would be dead configuration."
+  },
+  "notes": [
+    "Views are CTEs created in declaration order before each oracle query, exactly as runner/collect.js renderOracleViews does.",
+    "Every mapped value is either a real column, a real enum/constant, or a documented computation over real rows. No gateway id is invented: transactionId is the reference the benchmark payment handler receives from the mock gateway.",
+    "captured_statuses is the derived payment_status 'captured' (a Settled payment). pending_payment_status is 'pending' (no Settled payment and not cancelled).",
+    "terminal_order_statuses includes Vendure's Cancelled, Delivered and OrderCompleted states.",
+    "payment_fault_classification is N/A because the fault token keys are unsupported; it never fabricates a scenario."
+  ]
+}

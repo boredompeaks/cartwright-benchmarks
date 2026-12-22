@@ -12,10 +12,12 @@
 --
 -- Table/column expectations (Vendure 3.x core):
 --   stock_level      (productVariantId, stockOnHand, stockAllocated)
+--   stock_movement   (productVariantId, type, quantity, orderLineId)
 --   order_line       (orderId, productVariantId, quantity)
---   "order"          (id, state, subTotalWithTax, shippingWithTax)
+--   "order"          (id, state, active, type, subTotalWithTax, shippingWithTax)
 --   payment          (orderId, state, amount, transactionId, createdAt, deletedAt)
---   promotion        (usageCount, usageLimit, deletedAt)
+--   promotion        (usageLimit, deletedAt)
+--   order_promotions_promotion (orderId, promotionId)
 --   bench_stock_baseline (variant_id, initial_stock)   [adapter-owned, written by the seeder]
 --   pg_stat_database (deadlocks)
 --
@@ -26,17 +28,25 @@
 --   oversold_units          units above the seeded initial stock
 --   duplicate_captures      surplus settled/authorized payment rows per order
 --   over_captured_orders    settled payment amount above the order total
---   coupon_reuse            promotion usageCount above usageLimit
+--   coupon_reuse            promotion redemptions above usageLimit. Vendure 3.x
+--                           has no promotion.usageCount column: usage is the
+--                           count of non-cancelled, placed (active=false) orders
+--                           linked through order_promotions_promotion, the same
+--                           population PromotionService.countPromotionUsages
+--                           enforces against.
 --   orphan_reservations     allocated stock on a variant with no order line in
 --                           a state that holds an allocation
---   ledger_stock_mismatch   allocated stock differs from the quantity of
---                           order lines in allocation-holding states
---                           (PaymentSettled..PartiallyDelivered). Vendure
---                           allocates stock when the order is placed, not for
---                           AddingItems/ArrangingPayment carts, so those
---                           states are excluded. This is a proxy: a nonzero
---                           value needs review; zero does not prove the
---                           stock-movement table is clean.
+--   ledger_stock_mismatch   net allocation in the stock_movement ledger
+--                           (Allocation - Release + Sale) differs from the
+--                           quantity of order lines in allocation-holding
+--                           states (PaymentSettled..PartiallyDelivered).
+--                           Vendure allocates stock when the order is placed,
+--                           not for AddingItems/ArrangingPayment carts, so
+--                           those states are excluded. stock_movement is the
+--                           append-only source of truth; stock_level is a
+--                           denormalized cache whose read-modify-write update
+--                           in Vendure 3.6 can lose concurrent increments, so
+--                           it is not used as the ledger.
 --   webhook_recovery        N/A in SQL: reported by the adapter webhook operation
 --   deadlocks               cumulative PostgreSQL deadlocks for this database;
 --                           the runner reports the per-run delta
@@ -50,10 +60,12 @@
 WITH support AS (
   SELECT
     to_regclass('public.stock_level') IS NOT NULL AS has_stock_level,
+    to_regclass('public.stock_movement') IS NOT NULL AS has_stock_movement,
     EXISTS (
       SELECT 1 FROM information_schema.columns
-      WHERE table_schema = 'public' AND table_name = 'promotion' AND column_name = 'usageCount'
-    ) AS promotion_usage_count,
+      WHERE table_schema = 'public' AND table_name = 'promotion' AND column_name = 'usageLimit'
+    ) AS promotion_usage_limit,
+    to_regclass('public.order_promotions_promotion') IS NOT NULL AS has_order_promotions,
     EXISTS (
       SELECT 1 FROM information_schema.columns
       WHERE table_schema = 'public' AND table_name = 'payment' AND column_name = 'orderId'
@@ -157,20 +169,26 @@ metrics AS (
   SELECT
     'coupon_reuse',
     CASE
-      WHEN s.promotion_usage_count THEN (
-        SELECT COALESCE(sum(GREATEST(usage_count - usage_limit, 0)), 0)
+      WHEN s.promotion_usage_limit AND s.has_order_promotions THEN (
+        SELECT COALESCE(sum(GREATEST(used.uses - p."usageLimit", 0)), 0)
         FROM (
-          SELECT
-            (to_jsonb(p)->>'usageCount')::bigint AS usage_count,
-            (to_jsonb(p)->>'usageLimit')::bigint AS usage_limit
-          FROM promotion p
-          WHERE (to_jsonb(p)->>'deletedAt') IS NULL
-            AND (to_jsonb(p)->>'usageLimit') IS NOT NULL
-        ) limited
+          SELECT opp."promotionId" AS promotion_id, count(DISTINCT o.id) AS uses
+          FROM order_promotions_promotion opp
+          JOIN "order" o ON o.id = opp."orderId"
+          WHERE (to_jsonb(o)->>'state') <> 'Cancelled'
+            AND (to_jsonb(o)->>'active') = 'false'
+            AND (to_jsonb(o)->>'type') <> 'Seller'
+          GROUP BY 1
+        ) used
+        JOIN promotion p ON p.id = used.promotion_id
+        WHERE p."usageLimit" IS NOT NULL
       )
       ELSE NULL
     END::bigint,
-    CASE WHEN NOT s.promotion_usage_count THEN 'promotion.usageCount column not present' END::text
+    CASE
+      WHEN NOT s.promotion_usage_limit THEN 'promotion.usageLimit column not present'
+      WHEN NOT s.has_order_promotions THEN 'order_promotions_promotion table not present; coupon usage cannot be counted'
+    END::text
   FROM support s
 
   UNION ALL
@@ -204,30 +222,38 @@ metrics AS (
   SELECT
     'ledger_stock_mismatch',
     CASE
-      WHEN s.has_stock_level THEN (
+      WHEN s.has_stock_movement THEN (
         SELECT count(*)
         FROM (
           SELECT
-            stock.variant_id,
-            stock.allocated,
-            COALESCE((
-              SELECT sum(ol.quantity)
-              FROM order_line ol
-              JOIN "order" o ON o.id = ol."orderId"
-              WHERE ol."productVariantId" = stock.variant_id
-                AND o.state IN ('PaymentSettled', 'PartiallyShipped', 'Shipped', 'PartiallyDelivered')
-            ), 0) AS open_lines
+            COALESCE(m.variant_id, l.variant_id) AS variant_id,
+            COALESCE(m.allocated, 0) AS allocated,
+            COALESCE(l.open_lines, 0) AS open_lines
           FROM (
-            SELECT sl."productVariantId" AS variant_id, sum(sl."stockAllocated") AS allocated
-            FROM stock_level sl
+            SELECT
+              sm."productVariantId" AS variant_id,
+              sum(CASE sm.type
+                    WHEN 'ALLOCATION' THEN sm.quantity
+                    WHEN 'RELEASE' THEN -sm.quantity
+                    WHEN 'SALE' THEN sm.quantity
+                    ELSE 0
+                  END) AS allocated
+            FROM stock_movement sm
             GROUP BY 1
-          ) stock
+          ) m
+          FULL JOIN (
+            SELECT ol."productVariantId" AS variant_id, sum(ol.quantity) AS open_lines
+            FROM order_line ol
+            JOIN "order" o ON o.id = ol."orderId"
+            WHERE o.state IN ('PaymentSettled', 'PartiallyShipped', 'Shipped', 'PartiallyDelivered')
+            GROUP BY 1
+          ) l ON l.variant_id = m.variant_id
         ) ledger
         WHERE ledger.allocated <> ledger.open_lines
       )
       ELSE NULL
     END::bigint,
-    CASE WHEN NOT s.has_stock_level THEN 'stock_level table not present' END::text
+    CASE WHEN NOT s.has_stock_movement THEN 'stock_movement table not present' END::text
   FROM support s
 
   UNION ALL

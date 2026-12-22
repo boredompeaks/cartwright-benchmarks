@@ -255,6 +255,54 @@ test('invariants read stock from stock_level and order totals from real columns'
   assert.doesNotMatch(sql, /totalWithTax/);
 });
 
+test('ledger invariant reads the stock_movement ledger, not the denormalized counter', () => {
+  // stock_level.stockAllocated is a cache updated with a read-modify-write in
+  // Vendure 3.6 and loses concurrent increments. stock_movement is the
+  // append-only source of truth, so the ledger check must read it and net
+  // Allocation - Release + Sale.
+  const sql = read('invariants.sql');
+  const ledger = sql.slice(sql.indexOf("'ledger_stock_mismatch'"), sql.indexOf("'webhook_recovery'"));
+  assert.match(ledger, /stock_movement/);
+  assert.match(ledger, /WHEN 'ALLOCATION' THEN sm\.quantity/);
+  assert.match(ledger, /WHEN 'RELEASE' THEN -sm\.quantity/);
+  assert.match(ledger, /WHEN 'SALE' THEN sm\.quantity/);
+  assert.doesNotMatch(ledger, /stockAllocated/, 'the ledger check must not trust stock_level.stockAllocated');
+});
+
+test('coupon invariant counts real redemptions because Vendure has no usageCount', () => {
+  const sql = read('invariants.sql');
+  const coupon = sql.slice(sql.indexOf("'coupon_reuse'"), sql.indexOf("'orphan_reservations'"));
+  assert.match(coupon, /order_promotions_promotion/);
+  assert.match(coupon, /usageLimit/);
+  assert.match(coupon, /active/);
+  assert.match(coupon, /Cancelled/);
+  assert.doesNotMatch(coupon, /usageCount/, 'Vendure 3.x promotion has no usageCount column');
+});
+
+test('oracles mapping binds real Vendure order, payment, refund and history rows', () => {
+  const mapping = JSON.parse(read('oracles.json'));
+  assert.equal(mapping.engine, 'postgres');
+  assert.equal(mapping.dialect, 'postgres');
+  const viewNames = (mapping.views || []).map((view) => view.name);
+  for (const name of ['bench_oracle_orders', 'bench_oracle_payments', 'bench_oracle_refunds', 'bench_oracle_status_events']) {
+    assert.ok(viewNames.includes(name), `oracles.json misses view ${name}`);
+  }
+  for (const key of [
+    'orders_table', 'order_id', 'order_payment_status', 'payments_table', 'payment_order_id',
+    'payment_gateway_id', 'refunds_table', 'refund_order_id', 'status_events_table',
+    'status_event_order_id', 'captured_statuses', 'terminal_order_statuses',
+  ]) {
+    assert.ok(mapping.mapping[key], `oracles.json misses mapping.${key}`);
+  }
+  assert.ok(mapping.unsupported.payment_fault_token_regex, 'unsupported keys need a reason');
+  const refunds = mapping.views.find((view) => view.name === 'bench_oracle_refunds').sql;
+  assert.match(refunds, /FROM refund r/);
+  assert.match(refunds, /JOIN payment p ON p\.id = r\."paymentId"/);
+  const events = mapping.views.find((view) => view.name === 'bench_oracle_status_events').sql;
+  assert.match(events, /history_entry/);
+  assert.match(events, /ORDER_STATE_TRANSITION/);
+});
+
 test('snapshot restore repairs missing Vendure reference rows idempotently', () => {
   // The canonical snapshot has no region rows and a shipping checker with no
   // args, which makes every checkout fail before payment.

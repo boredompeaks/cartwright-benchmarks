@@ -73,42 +73,42 @@ codes and zero tax (flat 0% standard class), matching the canonical
 `19.99 + 49.00 = 68.99` shape. The order state is `OrderCompleted` because
 Vendure has no `Delivered` state; the payment row is the capture evidence.
 
-## Oracle mapping (proposal for the runner)
+## Oracle mapping (`oracles.json`)
 
 | Key | Vendure binding |
 |---|---|
-| `orders_table` | `"order"` (via `bench_oracle_orders` view) |
+| `orders_table` | `bench_oracle_orders` over `"order"` + `payment` |
 | `order_id` | `id` |
 | `order_status` | `state` |
-| `order_payment_status` | derived from `payment.state` (`Settled`/`Authorized`/…) |
-| `order_total` | `"totalWithTax"` |
+| `order_payment_status` | derived: `captured` (Settled payment), `cancelled`, else `pending` |
+| `order_total` | `subTotalWithTax + shippingWithTax` (Vendure stores no order total) |
 | `order_paid_at` | `max(payment."createdAt")` where state `Settled` |
-| `order_created_at` | `"orderPlacedAt"` |
-| `order_gateway_payment_id` | `payment."transactionId"` (the mock gateway payment id) |
-| `payments_table` | `payment` |
+| `order_created_at` | `"createdAt"` |
+| `order_gateway_payment_id` | `max(payment."transactionId")` (the mock gateway payment id) |
+| `payments_table` | `bench_oracle_payments` over `payment` |
 | `payment_order_id` | `"orderId"` |
-| `payment_event_type` | `state` (`Settled` capture, `Authorized` authorize, refund rows separate) |
-| `payment_outcome` | `state` |
+| `payment_event_type` | `Settled`→`capture`, `Authorized`→`authorization`, else `lower(state)` |
+| `payment_outcome` | `Settled`→`applied`, `Authorized`→`pending`, `Cancelled`→`cancelled`, else `rejected` |
 | `payment_amount` | `amount` |
+| `payment_gateway_id` | `"transactionId"` |
 | `payment_created_at` | `"createdAt"` |
-| `refunds_table` | `refund` (**partial**: total/state columns must be confirmed on a live snapshot) |
-| `refund_order_id` | derived `payment → order` |
-| `refund_amount` | `total` (to confirm) |
-| `refund_status` | `state` |
+| `refunds_table` | `bench_oracle_refunds` over `refund` joined to `payment` |
+| `refund_order_id` | `payment."orderId"` |
+| `refund_amount` | `total` |
+| `refund_status` | `lower(state)` |
 | `refund_created_at` | `"createdAt"` |
-| `captured_statuses` | `'Settled'` |
-| `pending_payment_status` | `'Authorized'` |
-| `pending_order_status` | `'ArrangingPayment'` |
-| `terminal_order_statuses` | `'Cancelled'` |
-| `refund_processed_status` | `'Settled'` |
-| `capture_event_pattern` | `'Settled'` |
-| `applied_outcome` | `'Settled'` |
-| `pending_order_max_age` | `24 hours` |
-| `pending_payment_max_age` | `2 hours` |
+| `status_events_table` | `bench_oracle_status_events` over `history_entry` (`ORDER_STATE_TRANSITION`) |
+| `status_event_order_id` / `from` / `to` / `created_at` / `id` | `"orderId"` / `data->>from` / `data->>to` / `"createdAt"` / `id` |
+| `captured_statuses` | `'captured'` |
+| `pending_payment_status` / `pending_order_status` | `pending` |
+| `terminal_order_statuses` | `'Cancelled','Delivered','OrderCompleted'` |
+| `refund_processed_status` | `settled` |
+| `capture_event_pattern` / `applied_outcome` | `'capture'` / `applied` |
+| `pending_order_max_age` / `pending_payment_max_age` | `24 hours` / `2 hours` |
 
-Not claimable without a live snapshot: the exact `refund` column names and
-whether every order-process state name survives across Vendure minor versions.
-They are marked to confirm, not asserted.
+Validated against the live smoke snapshot: all seven core oracles return 0
+(pass) and the payment-state census is populated. `payment_fault_classification`
+is N/A because Vendure gateway references carry no Cartwright fault token.
 
 ## Invariant mapping
 
@@ -117,19 +117,18 @@ They are marked to confirm, not asserted.
 | Negative stock | `product_variant.stockOnHand`/`stockAllocated` < 0 via `to_jsonb` | expressible |
 | Oversold units | order line quantity vs adapter-owned `bench_stock_baseline` | expressible after seeding |
 | Duplicate captures | surplus settled/authorized `payment` rows per order + over-capture vs order total | expressible |
-| Coupon over-burns | `promotion.usageCount` vs `usageLimit` | expressible if the column exists, else N/A |
+| Coupon over-burns | placed redemptions via `order_promotions_promotion` vs `promotion.usageLimit` | expressible (Vendure 3.x has no `usageCount`) |
 | Orphan active reservations | `stockAllocated > 0` with no open order line | expressible with a documented definition |
-| Ledger/stock mismatch | `stockAllocated` vs open order-line quantity | **proxy**, declared: the `stock_movement` ledger is not statically verified |
+| Ledger/stock mismatch | `stock_movement` net allocation vs placed order-line quantity | expressible; `stockAllocated` is a cache that can drift |
 | Webhook recovery | not SQL | **N/A in SQL**, reported by the `webhook` operation |
 
 ## Gaps
 
-- No live verification: GraphQL field names and the SQL column assumptions are
-  written against official docs and must be validated against the pinned
-  schema.
+- Validated against the pinned Vendure 3.6 smoke snapshot; other minor-version
+  schema differences still fall back to explicit N/A reasons via `to_jsonb`.
 - No product media in the seed.
 - `refresh` is re-authentication; `forgotPassword` is N/A.
 - Webhook reconciliation is adapter-mediated; there is no inbound endpoint.
 - CSV export is adapter-side.
-- The stock-movement ledger invariant is a proxy.
+- `stock_level.stockAllocated` is a denormalized cache; the ledger invariant uses `stock_movement` because Vendure 3.6 can lose concurrent counter increments.
 - Admin auth is declared/excluded from comparative scoring.

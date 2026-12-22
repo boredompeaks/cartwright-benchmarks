@@ -190,10 +190,12 @@ are recorded in `socket.json` (`payment.fallback`). The gateway's deterministic
 `invariants.sql` emits `(metric, value, na_reason)` rows. Metrics with no honest
 SQL evidence are `NULL` + a reason and reported as N/A, never zero:
 negative stock, oversold orders/units (against the seeded
-`bench_stock_baseline`), duplicate/over captures, coupon over-burn
-(`promotion.usageCount` vs `usageLimit`), orphan reservations, a
-stockAllocated-vs-open-order-lines ledger proxy, webhook recovery (N/A in SQL;
-reported by the webhook operation), deadlocks and payment-state probes.
+`bench_stock_baseline`), duplicate/over captures, coupon over-burn (placed
+order redemptions via `order_promotions_promotion` vs `promotion.usageLimit`;
+Vendure 3.x has no `usageCount` column), orphan reservations, a
+`stock_movement` ledger check (Allocation - Release + Sale vs placed order
+lines), webhook recovery (N/A in SQL; reported by the webhook operation),
+deadlocks and payment-state probes.
 Uncertain columns are read through `to_jsonb(row)` so a schema change yields
 N/A instead of a parse error or a fabricated zero. `deadlocks` is cumulative;
 the runner reports the per-run delta.

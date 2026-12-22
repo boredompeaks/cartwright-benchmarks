@@ -169,7 +169,7 @@
     },
     "invariants": {
       "status": "partial",
-      "reason": "Requires SQL access through ctx.runSql, ctx.db.query or psql. The seven methodology checks are emitted; ledger/stock-movement and webhook-recovery are returned as N/A with a reason when the schema/evidence is not available, never coerced to zero."
+      "reason": "Requires SQL access through ctx.runSql, ctx.db.query or psql. The seven methodology checks are emitted: ledger/stock-movement reads stock_movement, coupon usage reads order_promotions_promotion, and webhook-recovery is returned as N/A with a reason when no SQL evidence exists, never coerced to zero."
     }
   },
   "matrix_operations": {
@@ -245,7 +245,7 @@
     "webhook is adapter-mediated reconciliation because this stack has no inbound webhook endpoint.",
     "adminExportCsv is adapter-side serialisation, not a native Vendure export query.",
     "product media is not seeded: the canonical image is a declared normalisation gap in the seeder (Vendure asset upload is a multipart Admin API flow not exercised in this static deliverable).",
-    "stock-movement ledger invariant is N/A until the Vendure stock ledger schema is verified against a live snapshot.",
+    "stock_level.stockAllocated is a denormalized cache: Vendure 3.6 updates it with a read-modify-write, so concurrent allocations can lose increments. The ledger invariant reads the append-only stock_movement rows instead.",
     "webhook recovery is reported by the webhook operation, not by SQL.",
     "race helpers are barrier-synchronised HTTP races with post-race observation only; they do not read internal lock or reservation timelines."
   ],

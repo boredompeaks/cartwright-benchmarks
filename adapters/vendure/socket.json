@@ -74,7 +74,7 @@
     "webhook is adapter-mediated reconciliation; this stack has no inbound webhook endpoint.",
     "adminExportCsv is adapter-side CSV serialisation of real Admin API pages.",
     "product media is not seeded in this static deliverable.",
-    "ledger_stock_mismatch is a stockAllocated-vs-open-order-lines proxy; the stock_movement ledger is not statically verified.",
+    "ledger_stock_mismatch reads the stock_movement ledger (Allocation - Release + Sale) against placed order lines. stock_level.stockAllocated is a denormalized cache updated with a read-modify-write in Vendure 3.6 and can lose concurrent increments, so it is not treated as the ledger.",
     "webhook recovery is reported by the webhook operation, not by SQL.",
     "admin auth is declared and excluded from comparative scoring: Vendure staff identities are real admin users but carry no TOTP factor, so staffPool entries declare an empty totpSecret instead of fabricating one."
   ],
