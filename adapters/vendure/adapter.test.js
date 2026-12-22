@@ -547,6 +547,23 @@ test('checkout sets customer/address/shipping and stops at ArrangingPayment', as
   });
 });
 
+test('checkout accepts a synthetic manifest address handle the driver cannot map', async () => {
+  // The driver keeps per-VU state but does not forward the handle manifest's
+  // address map, so a manifest handle (no DB row) must still produce the
+  // canonical address instead of failing every checkout.
+  await withServer(async (baseUrl) => {
+    const ctx = makeCtx(baseUrl);
+    const session = await customerSession(ctx);
+    const result = await adapter.checkout(ctx, session, {
+      email: 'bench-guest@bench.invalid',
+      addressId: 'bench-address-00001',
+      shippingMethod: 'sm1',
+    });
+    assert.equal(result.state, 'ArrangingPayment');
+    assert.equal(result.readyToPay, true);
+  });
+});
+
 test('pay in plugin mode calls addPaymentToOrder with the gateway metadata', async () => {
   await withServer(async (baseUrl, mock) => {
     const ctx = makeCtx(baseUrl);

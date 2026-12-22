@@ -1730,6 +1730,19 @@ async function forgotPassword(ctx, args = {}) {
 /* Checkout and payment                                                      */
 /* ------------------------------------------------------------------------- */
 
+function defaultAddressInput(args = {}) {
+  return addressInput({
+    fullName: args.fullName || 'Bench Customer',
+    email: args.email,
+    streetLine1: '1 Bench Street',
+    city: 'Mumbai',
+    province: 'Maharashtra',
+    postalCode: '400001',
+    countryCode: 'IN',
+    phoneNumber: '9876543210',
+  });
+}
+
 async function resolveAddress(config, ctx, session, args = {}) {
   if (args.address && typeof args.address === 'object') return addressInput(args.address);
   const addressId = args.addressId ?? args.address_id;
@@ -1747,16 +1760,7 @@ async function resolveAddress(config, ctx, session, args = {}) {
     if (first) return addressInput(normalizeAddress(first));
   }
   if (!addressId) {
-    return addressInput({
-      fullName: args.fullName || 'Bench Customer',
-      email: args.email,
-      streetLine1: '1 Bench Street',
-      city: 'Mumbai',
-      province: 'Maharashtra',
-      postalCode: '400001',
-      countryCode: 'IN',
-      phoneNumber: '9876543210',
-    });
+    return defaultAddressInput(args);
   }
   const data = await gql(config, ctx, session, {
     api: 'shop',
@@ -1764,8 +1768,13 @@ async function resolveAddress(config, ctx, session, args = {}) {
     tags: tagRequest(ctx, { family: 'checkout', operation: 'checkout', route: 'graphql:shop.activeCustomer.addresses', step: 'resolve-address' }),
   });
   const match = (data.activeCustomer?.addresses || []).find((address) => String(address.id) === String(addressId));
-  if (!match) throw new ExpectedNegativeError('ADDRESS_NOT_FOUND', `address ${addressId} is not in the customer address book`);
-  return addressInput(normalizeAddress(match));
+  if (match) return addressInput(normalizeAddress(match));
+  // Synthetic handle-manifest addresses have no DB row, and the adapter driver
+  // does not forward the manifest into ctx.state. The canonical benchmark
+  // address is exactly the default input, so use it instead of failing every
+  // checkout that asks for a manifest handle.
+  if (/^bench-address-/.test(String(addressId))) return defaultAddressInput(args);
+  throw new ExpectedNegativeError('ADDRESS_NOT_FOUND', `address ${addressId} is not in the customer address book`);
 }
 
 async function checkout(ctx, session, args = {}) {
