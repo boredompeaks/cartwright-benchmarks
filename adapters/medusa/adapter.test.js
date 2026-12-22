@@ -6,7 +6,7 @@ import { createHash } from 'node:crypto'
 
 import * as adapter from './adapter.js'
 import { capabilities } from './adapter.js'
-import { buildHandleManifest, DEFAULT_HANDLE_MANIFEST_MAX_BYTES } from './fixtures/handles-build.js'
+import { baseHandlesFromRows, buildHandleManifest, DEFAULT_HANDLE_MANIFEST_MAX_BYTES } from './fixtures/handles-build.js'
 import {
   parseHandleManifest, validateHandleManifest, stateFromHandleManifest,
 } from '../../harness/src/handles.js'
@@ -962,6 +962,34 @@ test('handles build emits the seeded staff identity pool as evidence without a f
   const parsed = parseHandleManifest(manifest)
   const validation = validateHandleManifest(parsed, { platform: 'medusa' })
   assert.equal(validation.valid, true, validation.errors.join('; '))
+})
+
+test('restored snapshots rebuild the base handles from database rows', () => {
+  const rows = [
+    'product\tprod_1\tbench-product-00001',
+    'product\tprod_2\tbench-product-00002',
+    'order\torder_1\t7',
+    'shipping\tso_1\tBench Standard',
+    'address\tcuaddr_1',
+  ]
+  const base = baseHandlesFromRows(rows)
+  assert.equal(base.version, 1)
+  assert.equal(base.platform, 'medusa')
+  assert.deepEqual(base.handles.product, { handle: 'prod_1', id: 'prod_1', slug: 'bench-product-00001' })
+  assert.deepEqual(base.handles.hotProduct, base.handles.product)
+  assert.deepEqual(base.handles.order, { handle: 'order_1', id: 'order_1', displayId: 7 })
+  assert.deepEqual(base.handles.shippingMethod, { handle: 'so_1', id: 'so_1', name: 'Bench Standard' })
+  assert.deepEqual(base.handles.address, { handle: 'cuaddr_1', id: 'cuaddr_1' })
+  assert.equal(base.handles.coupon.handle, 'BENCH-ONCE-01')
+  assert.equal(base.handles.couponPercent.handle, 'BENCH-PCT10-01')
+
+  const { manifest } = buildHandleManifest({ base, products: productRows(2), customers: customerRows(2) })
+  const validation = validateHandleManifest(parseHandleManifest(manifest), { platform: 'medusa' })
+  assert.equal(validation.valid, true, validation.errors.join('; '))
+
+  const partial = baseHandlesFromRows(['order\torder_2\t3'])
+  assert.equal(partial.handles.product, undefined)
+  assert.equal(partial.handles.address, undefined)
 })
 
 test('the adapter leaves X-Forwarded-For to the runner transport patch', async () => {

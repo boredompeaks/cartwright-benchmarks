@@ -39,6 +39,46 @@ function serialized(manifest) {
 }
 
 /**
+ * Rebuild the base handle manifest from rows read out of a restored database.
+ *
+ * A snapshot restore has every seeded row but not `fixtures/.seed.json` (that
+ * file belongs to the seed run and is not part of the snapshot), so the base
+ * handles have to be reconstructed instead of read. Rows are TSV lines of
+ * `kind<TAB>value...`: `product<TAB>id<TAB>handle`, `order<TAB>id<TAB>display_id`,
+ * `shipping<TAB>id<TAB>name`, `address<TAB>id`. The first row of each kind wins.
+ */
+export function baseHandlesFromRows(lines = []) {
+  const rows = new Map()
+  for (const line of lines) {
+    const [kind, ...values] = String(line).split('\t')
+    if (!kind || rows.has(kind)) continue
+    rows.set(kind, values)
+  }
+
+  const handles = {}
+  const [productId, productSlug] = rows.get('product') || []
+  if (productId) {
+    const entry = { handle: productId, id: productId, ...(productSlug ? { slug: productSlug } : {}) }
+    handles.product = entry
+    handles.hotProduct = { ...entry }
+  }
+  const [orderId, displayId] = rows.get('order') || []
+  if (orderId) {
+    handles.order = { handle: orderId, id: orderId, ...(displayId ? { displayId: Number(displayId) } : {}) }
+  }
+  const [shippingId, shippingName] = rows.get('shipping') || []
+  if (shippingId) {
+    handles.shippingMethod = { handle: shippingId, id: shippingId, ...(shippingName ? { name: shippingName } : {}) }
+  }
+  const [addressId] = rows.get('address') || []
+  if (addressId) handles.address = { handle: addressId, id: addressId }
+  // Canonical codes are dataset constants, not database rows.
+  handles.coupon = { handle: 'BENCH-ONCE-01', legacy_alias: 'BENCH-ONCE' }
+  handles.couponPercent = { handle: 'BENCH-PCT10-01', legacy_alias: 'BENCH-PCT10' }
+  return { version: 1, platform: 'medusa', handles }
+}
+
+/**
  * Merge DB rows into a manifest.
  *
  * Product entries are compact `{id, slug}` objects; `id` is authoritative (the
@@ -155,6 +195,23 @@ function isMain() {
 }
 
 if (isMain()) {
+  // `handles-build.js base` prints the base manifest reconstructed from the
+  // restored database (BASE_ROWS_FILE); handles.sh redirects it to
+  // fixtures/handles.json when no seed result is available.
+  if (process.argv[2] === 'base') {
+    const rowsFile = process.env.BASE_ROWS_FILE
+    if (!rowsFile) {
+      console.error('handles-build: BASE_ROWS_FILE is required for the base command')
+      process.exit(2)
+    }
+    const manifest = baseHandlesFromRows(readTsv(rowsFile))
+    if (!manifest.handles.product || !manifest.handles.address) {
+      console.error('handles-build: restored database is missing the canonical product or address rows')
+      process.exit(3)
+    }
+    process.stdout.write(`${JSON.stringify(manifest, null, 2)}\n`)
+    process.exit(0)
+  }
   const file = process.env.HANDLES_FILE
   if (!file) {
     console.error('handles-build: HANDLES_FILE is required')

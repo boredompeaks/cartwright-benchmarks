@@ -42,19 +42,7 @@ fi
 : "${BENCH_HANDLE_MANIFEST_MAX_BYTES:=131072}"
 
 HANDLES_FILE="fixtures/handles.json"
-if [[ ! -f "$HANDLES_FILE" && -f fixtures/.seed.json ]]; then
-  echo "handles.sh: deriving base handles from fixtures/.seed.json" >&2
-  node -e '
-    const fs = require("fs");
-    const seed = JSON.parse(fs.readFileSync("fixtures/.seed.json", "utf8"));
-    if (!seed.handles) process.exit(1);
-    fs.writeFileSync("fixtures/handles.json", JSON.stringify({ version: 1, platform: "medusa", handles: seed.handles }, null, 2) + "\n", { mode: 0o600 });
-  '
-fi
-if [[ ! -f "$HANDLES_FILE" ]]; then
-  echo "handles.sh: no fixtures/handles.json or fixtures/.seed.json; run seed.sh first" >&2
-  exit 2
-fi
+
 if ! docker compose ps --status running --services | grep -qx 'postgres'; then
   echo "handles.sh: postgres is not running; cannot derive the pools" >&2
   exit 2
@@ -62,6 +50,58 @@ fi
 
 work="$(mktemp -d)"
 trap 'rm -rf "$work"' EXIT
+
+if [[ ! -f "$HANDLES_FILE" ]]; then
+  if [[ -f fixtures/.seed.json ]]; then
+    echo "handles.sh: deriving base handles from fixtures/.seed.json" >&2
+    node -e '
+      const fs = require("fs");
+      const seed = JSON.parse(fs.readFileSync("fixtures/.seed.json", "utf8"));
+      if (!seed.handles) process.exit(1);
+      fs.writeFileSync("fixtures/handles.json", JSON.stringify({ version: 1, platform: "medusa", handles: seed.handles }, null, 2) + "\n", { mode: 0o600 });
+    '
+  else
+    # A restored snapshot has every seeded row but not fixtures/.seed.json
+    # (that file belongs to the seed run and is not part of the snapshot).
+    # Reconstruct the base handles from the database instead of demanding a
+    # re-seed, so reset.sh works on a fresh checkout.
+    echo "handles.sh: reconstructing base handles from the restored database" >&2
+    canonical_email="${BENCH_CUSTOMER_HANDLE_EMAIL:-bench-customer-00001@example.invalid}"
+    address_id="$(
+      docker compose exec -T postgres psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -tAc \
+        "SELECT a.id FROM customer c JOIN customer_address a ON a.customer_id = c.id
+         WHERE c.deleted_at IS NULL AND a.deleted_at IS NULL AND c.email = '${canonical_email}'
+         ORDER BY a.created_at LIMIT 1" | tr -d '[:space:]'
+    )"
+    if [[ -z "$address_id" ]]; then
+      address_id="$(
+        docker compose exec -T postgres psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -tAc \
+          "SELECT a.id FROM customer c JOIN customer_address a ON a.customer_id = c.id
+           WHERE c.deleted_at IS NULL AND a.deleted_at IS NULL AND c.has_account IS NOT FALSE
+           ORDER BY c.email, a.created_at LIMIT 1" | tr -d '[:space:]'
+      )"
+    fi
+    {
+      docker compose exec -T postgres psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -At -F $'\t' -c \
+        "SELECT 'product', id, handle FROM product WHERE deleted_at IS NULL AND handle = 'bench-product-00001' LIMIT 1"
+      docker compose exec -T postgres psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -At -F $'\t' -c \
+        "SELECT 'order', id, display_id FROM \"order\" ORDER BY created_at LIMIT 1"
+      docker compose exec -T postgres psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -At -F $'\t' -c \
+        "SELECT 'shipping', id, name FROM shipping_option WHERE deleted_at IS NULL AND name = 'Bench Standard' LIMIT 1"
+      if [[ -n "$address_id" ]]; then printf 'address\t%s\n' "$address_id"; fi
+    } > "$work/base-rows.tsv"
+    if ! BASE_ROWS_FILE="$work/base-rows.tsv" node "$ADAPTER_DIR/fixtures/handles-build.js" base > "$HANDLES_FILE"; then
+      rm -f "$HANDLES_FILE"
+      echo "handles.sh: could not reconstruct the base handles from the restored database" >&2
+      exit 2
+    fi
+    chmod 600 "$HANDLES_FILE"
+  fi
+fi
+if [[ ! -f "$HANDLES_FILE" ]]; then
+  echo "handles.sh: could not derive fixtures/handles.json from the seed result or the database" >&2
+  exit 2
+fi
 
 # One row per login-capable customer. The pool is assigned one identity per VU
 # (harness/src/session.js), so duplicates would make two VUs share account state.
