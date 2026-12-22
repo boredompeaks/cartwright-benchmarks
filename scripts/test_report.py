@@ -249,14 +249,60 @@ class ReportTablesTest(unittest.TestCase):
             self.assertAlmostEqual(
                 metric(result, 'A', 'Aggregate', 'knee_dropped_pct')['median'], 0.2)
             self.assertIsNone(metric(result, 'A', 'Aggregate', 'knee_p99_ms')['median'])
-            # The group shows the worst status across trials.
-            self.assertEqual(metric(result, 'A', 'Aggregate', 'knee_status')['label'], 'N/A')
+            # A measured status outranks N/A: N/A means not measured, not worse.
+            self.assertEqual(metric(result, 'A', 'Aggregate', 'knee_status')['label'], 'determined')
 
             out = Path(temp) / 'report'
             self.assertEqual(report.main(['--results', str(copied), '--out', str(out)]), 0)
             rendered = (out / 'report.md').read_text()
             self.assertIn('Knee (from `verdict.json`)', rendered)
             self.assertIn('12.50', rendered)
+
+    def test_knee_determined_status_not_na(self):
+        """A v5-shaped verdict must render 'determined', not 'N/A'.
+
+        The other trial could not find a knee (available false, reason set),
+        but N/A means "not measured" and must not hide the determined knee.
+        """
+        with tempfile.TemporaryDirectory() as temp:
+            copied = Path(temp) / 'results'
+            shutil.copytree(FIXTURES, copied)
+
+            determined = copied / 'run-001' / 'verdict.json'
+            document = json.loads(determined.read_text())
+            document['knee'] = {
+                'available': True, 'status': 'determined', 'rps': 5.537,
+                'failure_rps': 2, 'plateau_seconds': 300, 'p95_ms': 470,
+                'p99_ms': 496, 'five_xx_timeout_rate': 0,
+                'dropped_fraction': 0, 'steps': 29, 'reason': None,
+                'missing_signals': [],
+            }
+            determined.write_text(json.dumps(document) + '\n')
+
+            unavailable = copied / 'run-002' / 'verdict.json'
+            document = json.loads(unavailable.read_text())
+            document['knee'] = {
+                'available': False, 'status': 'N/A', 'rps': None,
+                'plateau_seconds': 300, 'p95_ms': None,
+                'reason': 'no sustained 300s plateau met every mandatory SLO gate',
+                'missing_signals': [],
+            }
+            unavailable.write_text(json.dumps(document) + '\n')
+
+            result = build(copied)
+            status = metric(result, 'A', 'Aggregate', 'knee_status')
+            self.assertEqual(status['label'], 'determined')
+            self.assertEqual(status['labels'], {'determined': 1, 'N/A': 1})
+            self.assertEqual(metric(result, 'A', 'Aggregate', 'knee_rps')['median'], 5.537)
+
+            out = Path(temp) / 'report'
+            self.assertEqual(report.main(['--results', str(copied), '--out', str(out)]), 0)
+            rendered = (out / 'report.md').read_text()
+            self.assertIn('Knee (from `verdict.json`)', rendered)
+            section = rendered.split('Knee (from `verdict.json`)', 1)[1]
+            knee_row = next(line for line in section.splitlines()
+                            if line.startswith('| cartwright | A | knee |'))
+            self.assertTrue(knee_row.rstrip().endswith('| determined |'), knee_row)
 
     def test_knee_absent_is_na(self):
         result = build()

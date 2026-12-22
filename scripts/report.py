@@ -108,6 +108,16 @@ A_KNEE_TEXT_METRICS = [('knee_status', 'knee status')]
 A_KNEE_NAMES = [item[0] for item in A_KNEE_METRICS] + [item[0] for item in A_KNEE_TEXT_METRICS]
 A_TABLE_METRIC_NAMES = A_METRIC_NAMES + A_KNEE_NAMES
 
+# A knee status is a label, never a number. Across trials the worst real
+# status wins (invalid, then fail), and N/A ranks last because it means "not
+# measured", not "failed": one determined trial is real evidence even when
+# other trials could not find a knee.
+KNEE_STATUS_ORDER = ['invalid', 'fail', 'pass', 'determined', NA]
+_KNEE_STATUS_ALIASES = {
+    'n/a': NA, 'na': NA, 'not_applicable': NA, 'not applicable': NA,
+    'unavailable': NA, 'none': NA, 'no_knee': NA, 'no knee': NA,
+}
+
 B_METRICS = [
     ('idle_ram_mib', 'idle RAM MiB', 1),
     ('peak_rss_mib', 'peak RSS MiB', 1),
@@ -362,6 +372,26 @@ def normalize_engine(value):
         return 'unknown'
     text = str(value).strip().lower()
     return text or 'unknown'
+
+
+def normalize_knee_status(doc):
+    """Read verdict.knee.status, tolerating aliases and an absent field.
+
+    ``available`` is only a fallback: an explicit status always wins, so a
+    knee with ``available: true`` and ``status: "determined"`` is determined,
+    and ``reason: null`` is never mistaken for N/A.
+    """
+    doc = as_dict(doc)
+    raw = doc.get('status')
+    text = str(raw).strip() if raw is not None else ''
+    if text:
+        return _KNEE_STATUS_ALIASES.get(text.lower(), text)
+    available = doc.get('available')
+    if available is True:
+        return 'determined'
+    if available is False:
+        return NA
+    return None
 
 
 def json_safe(value):
@@ -819,8 +849,7 @@ class Run:
         if not doc:
             self._cache['knee'] = None
             return None
-        status = doc.get('status')
-        status = status.strip() if isinstance(status, str) and status.strip() else None
+        status = normalize_knee_status(doc)
         values = {
             'status': status,
             'rps': measurement(doc.get('rps')),
@@ -1821,7 +1850,7 @@ def build_all(runs, results_dir, monthly_cost=None):
 
     table_a = Table('A', 'Throughput and latency by endpoint class', 'endpoint_class',
                     A_TABLE_METRIC_NAMES, row_order=ENDPOINT_CLASSES,
-                    label_order={'knee_status': ['invalid', 'fail', 'N/A', 'pass', 'determined']})
+                    label_order={'knee_status': KNEE_STATUS_ORDER})
     table_b = Table('B', 'Unit economics and resource use', 'row', B_METRIC_NAMES)
     table_c = Table('C', 'Database health from before/after snapshots', 'row', C_METRIC_NAMES)
     table_d = Table('D', 'Correctness invariants', 'invariant', D_METRIC_NAMES,
@@ -2194,6 +2223,12 @@ def self_test():
         check(_approx(metric('A', 'Aggregate', 'knee_dropped_pct')['median'], 0.2),
               'A knee dropped % is computed from the fraction')
         check(metric('A', 'Aggregate', 'knee_status')['label'] == 'determined', 'A knee status')
+        knee_table = Table('A', '', 'row', ['knee_status'],
+                           label_order={'knee_status': KNEE_STATUS_ORDER})
+        knee_table.add(('cartwright', 'A', 'knee'), 'Aggregate', {'knee_status': NA})
+        knee_table.add(('cartwright', 'A', 'knee'), 'Aggregate', {'knee_status': 'determined'})
+        check(knee_table.rows()[0]['metrics']['knee_status']['label'] == 'determined',
+              'determined knee status must outrank N/A across trials')
 
         b = result['tables']['B']['rows'][0]['metrics']
         check(_approx(b['wal_bytes_per_1000_orders']['median'], 100000 / 3.0, 1e-6),

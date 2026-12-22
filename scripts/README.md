@@ -58,7 +58,9 @@ JSON is reported, never treated as zero. Numeric `-1` (the runner sentinel) is
   RPS, plateau seconds, p95/p99 ms, 5xx+timeout %, dropped %, and status.
   `five_xx_timeout_rate`/`dropped_fraction` are converted to percent (a value
   already above 1 is treated as a percentage); absent fields, `-1` sentinels and
-  unknown future knee fields are `N/A`, never a crash or a zero.
+  unknown future knee fields are `N/A`, never a crash or a zero. Across trials
+  the status is the worst real label (invalid, then fail), with `N/A` last:
+  `N/A` means not measured, so it never hides a determined knee.
 - **B - Unit economics**: idle RAM, peak RSS (total and per service), average/
   peak CPU cores and % of tier vCPU, PostgreSQL connections, WAL bytes per 1000
   orders, orders/min per GB peak RAM, monthly infra cost, cost per 100k orders.
@@ -102,7 +104,7 @@ and orders/min exist.
 - `report.py --self-test` builds three synthetic trials in a temp directory and
   checks median/min-max, percentile interpolation and thresholds, WAL/orders,
   orders/min/GB, cost per 100k orders, invariant worst-case and N/A handling.
-- `test_report.py` runs 13 unittest cases against `fixtures/results/run-001..003`
+- `test_report.py` runs 14 unittest cases against `fixtures/results/run-001..003`
   (3 trials, 120 raw samples per browse trial, one missing `resources.jsonl` and
   `invariants.json` to prove N/A tolerance, plus knee optionals and adapter
   counter aliases).
