@@ -1092,7 +1092,7 @@ const Q = {
     facets(options: $options) { totalItems items { id name code } }
   }`,
 
-  ADMIN_CHANNELS: `query BenchAdminChannels { channels { id code token } }`,
+  ADMIN_CHANNELS: `query BenchAdminChannels { channels { items { id code token } } }`,
 
   ADMIN_STOCK_LOCATIONS: `query BenchAdminStockLocations($options: StockLocationListOptions) {
     stockLocations(options: $options) { totalItems items { id name } }
@@ -2258,7 +2258,8 @@ async function adminRead(ctx, session, args = {}) {
   };
   if (resource === 'channels') {
     const data = await adminGql(ctx, admin, Q.ADMIN_CHANNELS, {}, 'adminRead', 'channels');
-    return { resource, items: data.channels || [], total: (data.channels || []).length, nextCursor: null };
+    const channels = data.channels?.items || [];
+    return { resource, items: channels, total: channels.length, nextCursor: null };
   }
   if (resource === 'auditLog') {
     if (!args.orderId) throw new ExpectedNegativeError('ORDER_ID_REQUIRED', 'auditLog adminRead requires orderId');

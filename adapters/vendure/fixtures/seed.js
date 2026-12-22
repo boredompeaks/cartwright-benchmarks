@@ -166,7 +166,7 @@ const G = {
       ... on ErrorResult { errorCode message }
     }
   }`,
-  CHANNELS: `query SeedChannels { channels { id code token } }`,
+  CHANNELS: `query SeedChannels { channels { items { id code token currencyCode } } }`,
   TAX_CATEGORIES: `query SeedTaxCategories { taxCategories { items { id name isDefault } } }`,
   CREATE_TAX_CATEGORY: `mutation SeedCreateTaxCategory($input: CreateTaxCategoryInput!) {
     createTaxCategory(input: $input) { id name }
@@ -236,7 +236,7 @@ async function loginAdmin() {
 
 async function selectChannel() {
   const data = await gql(G.CHANNELS, {}, { operation: 'channels' });
-  const channels = data.channels || [];
+  const channels = data.channels?.items || [];
   if (!channels.length) throw new SeedError('Vendure has no channel; bootstrap did not populate the database');
   const wanted = env.CHANNEL_TOKEN ? channels.find((channel) => channel.token === env.CHANNEL_TOKEN) : null;
   const channel = wanted || channels.find((entry) => entry.code === 'bench') || channels[0];
