@@ -87,6 +87,18 @@ psql_scalar() {
   psql_run -t -A -c "$1" 2>/dev/null | tr -d '\r' | head -1
 }
 
+echo "==> Waiting for EverShop migrations"
+for _ in $(seq 1 90); do
+  if [[ "$(psql_scalar "SELECT to_regclass('public.\"order\"') IS NOT NULL AND to_regclass('public.product') IS NOT NULL")" == "t" ]]; then
+    break
+  fi
+  sleep 2
+done
+if [[ "$(psql_scalar "SELECT to_regclass('public.\"order\"') IS NOT NULL AND to_regclass('public.product') IS NOT NULL")" != "t" ]]; then
+  echo "[seed] EverShop schema was not migrated in time (table \"order\"/product missing)" >&2
+  exit 1
+fi
+
 existing_sha=""
 if [[ "$(psql_scalar "SELECT to_regclass('public.bench_dataset_meta') IS NOT NULL")" == "t" ]]; then
   existing_sha="$(psql_scalar "SELECT value FROM bench_dataset_meta WHERE name = 'bench_dataset_sha256'")"

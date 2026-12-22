@@ -64,7 +64,8 @@ seed-ci:
 	  cd adapters/$(ENGINE) && ./fixtures/ci-seed.sh; \
 	else \
 	  cd adapters/$(ENGINE) && set -e; \
-	  trap 'docker compose -f compose.yml down -v --remove-orphans >/dev/null 2>&1 || true' EXIT; \
+	  cleanup() { rc=$$?; if [ $$rc -ne 0 ]; then docker compose -f compose.yml ps -a || true; docker compose -f compose.yml logs --no-color --tail=120 || true; fi; docker compose -f compose.yml down -v --remove-orphans >/dev/null 2>&1 || true; return $$rc; }; \
+	  trap cleanup EXIT; \
 	  docker compose -f compose.yml up -d; \
 	  $(SEED_ENV) bash fixtures/seed.sh; \
 	  $(SEED_ENV) bash fixtures/snapshot.sh; \
