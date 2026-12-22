@@ -302,8 +302,9 @@ function makeHandler(state) {
           chargedAmount: variables.transaction?.amountCharged,
         };
         state.transactions.push(transaction);
-        // Saleor derives charge status from the charged transaction.
-        state.orderChargeStatus = 'full';
+        // Saleor derives charge status from the charged transaction and
+        // returns the uppercase OrderChargeStatus enum (FULL), not 'full'.
+        state.orderChargeStatus = 'FULL';
         state.orderTotalCharged = variables.transaction?.amountCharged;
         return ok({ transactionCreate: { transaction, errors: [] } });
       }
@@ -843,6 +844,9 @@ test('prepaid pay captures through the mock gateway and records exactly one Sale
       assert.equal(creates.length, 1, 'one charged transaction, never a duplicate');
       assert.equal(creates[0].variables.transaction.pspReference, 'pay_test_1');
       assert.equal(creates[0].variables.transaction.amountCharged.amount, '15.00');
+      // Saleor 3.23 TransactionEventInput only defines these two fields;
+      // sending name/type made every real capture unrecordable.
+      assert.deepEqual(Object.keys(creates[0].variables.transactionEvent).sort(), ['message', 'pspReference']);
 
       // Replay sees the captured order and does not call the gateway again.
       const replay = await adapter.pay(ctx, session, { orderId: checkoutResult.orderId });
@@ -872,7 +876,7 @@ test('a gateway confirm fault is reconciled by intent read-back and never retrie
 
 test('prepaid pay reports an already-captured order honestly and still never writes a transaction', async () => {
   await withServer(async (apiUrl, state) => {
-    state.orderChargeStatus = 'full';
+    state.orderChargeStatus = 'FULL';
     state.orderTotalCharged = { amount: '15.00', currency: 'USD' };
     const ctx = makeCtx(apiUrl);
     const session = await customerSession(ctx);

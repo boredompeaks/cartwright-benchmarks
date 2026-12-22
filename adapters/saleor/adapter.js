@@ -939,11 +939,12 @@ async function recordGatewayCapture(config, ctx, order, { paymentId, intentId, a
         pspReference: paymentId,
         amountCharged: { amount, currency },
       },
+      // Saleor 3.23 TransactionEventInput only has pspReference and message;
+      // `name`/`type` are rejected ("Unknown field") and made every gateway
+      // capture unrecordable (PAYMENT_RECONCILIATION_REQUIRED).
       transactionEvent: {
         pspReference: paymentId,
-        name: 'Mock gateway capture',
-        message: `intent ${intentId}`,
-        type: 'CHARGE_SUCCESS',
+        message: `Mock gateway capture for intent ${intentId}`,
       },
     },
     tags: tags('create'),
@@ -1050,7 +1051,7 @@ async function gatewayCapture(config, ctx, order) {
     tags: tagRequest(ctx, { family: 'checkout', operation: 'pay', route: 'graphql:order', step: 'verify_capture' }),
   });
   const finalOrder = after.order || {};
-  if (!['full', 'overcharged', 'partial'].includes(String(finalOrder.chargeStatus || ''))) {
+  if (!['full', 'overcharged', 'partial'].includes(String(finalOrder.chargeStatus || '').toLowerCase())) {
     throw new PlatformError('PAYMENT_STATE_NOT_VISIBLE', `transaction was stored but order chargeStatus is ${finalOrder.chargeStatus}`, {
       orderId: order.id, gatewayPaymentId: paymentId,
     });
@@ -3764,8 +3765,10 @@ async function pay(ctx, session, { orderId, paymentMethod, payment_method: payme
   const order = orderData.order;
   if (!order) throw new ExpectedNegativeError('ORDER_NOT_FOUND', `order ${orderId} not found`);
   const chargeStatus = order.chargeStatus;
+  // OrderChargeStatus is an uppercase GraphQL enum (FULL, OVERCHARGED, ...).
+  const chargeStatusName = String(chargeStatus || '').toLowerCase();
   const totalCharged = Number(order.totalCharged?.amount || 0);
-  const capturedByApp = ['full', 'overcharged'].includes(chargeStatus) || totalCharged > 0;
+  const capturedByApp = ['full', 'overcharged'].includes(chargeStatusName) || totalCharged > 0;
   if (capturedByApp) {
     return {
       orderId,
