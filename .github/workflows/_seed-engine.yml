@@ -55,13 +55,22 @@ jobs:
         shell: bash
         env:
           CARTWRIGHT_SOURCE_DIR: ${{ github.workspace }}/cartwright-src
+          # Always regenerate from .env.example. ci-setup.sh is idempotent by
+          # default, so a cached/stale .env would otherwise keep old random
+          # fixture passwords and produce a snapshot that cannot log in locally.
+          CI_FORCE_ENV: "1"
+          SNAPSHOT_DIR: fixtures/.snapshot-ci
         run: |
           set -euo pipefail
           if [ -x fixtures/ci-setup.sh ]; then
             ./fixtures/ci-setup.sh
-          elif [ -f .env.example ] && [ ! -f .env ]; then
+          elif [ -f .env.example ]; then
             cp .env.example .env
             chmod 600 .env
+          fi
+          if [ -f .env ] && grep -q '__SET_AT_INTEGRATION__' .env; then
+            echo "::error::.env still contains __SET_AT_INTEGRATION__ placeholders"
+            exit 1
           fi
 
       - name: Seed and snapshot
