@@ -2684,7 +2684,11 @@ function buildHandleManifest(refs, orders) {
       // checkout (which has no me.addresses) can resolve the manifest address
       // without inventing fields.
       address: handleEntry(address?.id, { id: address?.id, address: addressInputFor(address) }),
-      shippingMethod: handleEntry(shipping?.id, { id: shipping?.id, name: shipping?.name }),
+      // Checkout exposes ShippingMethod:<pk> ids, while the zone lookup used
+      // to build this manifest returns ShippingMethodType:<pk>. The name is
+      // the stable selector both paths accept (pickShippingMethod matches it),
+      // so it is the handle; the zone id stays as descriptive metadata.
+      shippingMethod: handleEntry(shipping?.name, { id: shipping?.id, name: shipping?.name }),
       coupon: handleEntry(single?.code),
       couponPercent: handleEntry(percent?.code),
     },

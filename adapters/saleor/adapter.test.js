@@ -605,6 +605,9 @@ test('handles rebuilds the manifest from a restored snapshot with read-only look
       assert.equal(manifest.handles.product.slug, 'bench-product-00001');
       assert.equal(manifest.handles.order.number, '1');
       assert.equal(manifest.handles.shippingMethod.name, 'Bench Standard');
+      // Checkout offers ShippingMethod:<pk>; the zone id is ShippingMethodType:<pk>.
+      // The name is the only selector both paths accept.
+      assert.equal(manifest.handles.shippingMethod.handle, 'Bench Standard');
       assert.equal(manifest.handles.address.address.country, 'US');
       assert.equal(manifest.handles.coupon.handle, 'BENCH-ONCE-01');
       assert.equal(manifest.handles.couponPercent.handle, 'BENCH-PCT10-01');

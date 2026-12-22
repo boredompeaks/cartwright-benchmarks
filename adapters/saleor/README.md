@@ -387,7 +387,10 @@ Canonical `bench-product-00001` maps to Saleor's first product (slug
 `bench-product-00001`, 1-based per dataset.yaml v2); the single-use coupon is
 `BENCH-ONCE-01` (percentage: `BENCH-PCT10-01`). Legacy handles `BENCH-ONCE`,
 `BENCH-PCT10` and `BENCH-FIXED100` resolve to the first coupon of their group.
-Order, address and shipping handles are the GraphQL ids of the seeded rows.
+Order and address handles are the GraphQL ids of the seeded rows; the shipping
+handle is the method name (`Bench Standard`), because checkout offers
+`ShippingMethod:<pk>` ids while the zone lookup returns
+`ShippingMethodType:<pk>` and only the name selects the right method on both.
 
 - **customerPool: 512 entries** (`email` + GraphQL user id), configurable with
   `SALEOR_CUSTOMER_POOL_SIZE` (alias `BENCH_CUSTOMER_POOL_SIZE`). VU `n` logs in
