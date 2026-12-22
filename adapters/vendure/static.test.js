@@ -221,6 +221,40 @@ test('fixtures cover seed, snapshot and restore without a reseed fallback', () =
   assert.match(seed, /createTaxRate/, 'the seed must create the 0% tax rate for its zone and tax category');
 });
 
+test('handle derivation reads translated columns from the translation tables', () => {
+  // Vendure 3.x keeps product.slug and shipping_method.name on the
+  // translation tables; querying them on the base table fails on a live DB.
+  const handles = read('fixtures/handles.js');
+  assert.match(handles, /product_translation/);
+  assert.match(handles, /shipping_method_translation/);
+  assert.doesNotMatch(handles, /SELECT id, slug FROM product\b/);
+  assert.doesNotMatch(handles, /SELECT id, code, name FROM shipping_method\b/);
+});
+
+test('GraphQL documents use each address type\'s real fields', () => {
+  // CustomerAddress (Address) exposes id and default flags; OrderAddress does
+  // not, and its country is a flat String plus a countryCode. A live Vendure
+  // rejects the wrong selection with HTTP 400 on every login profile query.
+  const source = read('adapter.js');
+  assert.match(source, /const CUSTOMER_ADDRESS_FIELDS =/);
+  assert.match(source, /const ORDER_ADDRESS_FIELDS =/);
+  const orderAddress = /const ORDER_ADDRESS_FIELDS = `([^`]*)`/.exec(source);
+  assert.ok(orderAddress, 'ORDER_ADDRESS_FIELDS must be a template literal');
+  assert.doesNotMatch(orderAddress[1], /\bid\b|defaultShippingAddress|defaultBillingAddress/);
+  assert.match(orderAddress[1], /countryCode/);
+  assert.doesNotMatch(orderAddress[1], /country\s*\{/);
+  assert.match(source, /addresses \{ \$\{CUSTOMER_ADDRESS_FIELDS\} \}/);
+});
+
+test('invariants read stock from stock_level and order totals from real columns', () => {
+  const sql = read('invariants.sql');
+  assert.match(sql, /stock_level/);
+  assert.match(sql, /subTotalWithTax/);
+  assert.match(sql, /shippingWithTax/);
+  assert.doesNotMatch(sql, /product_variant[^\n]*stockOnHand/);
+  assert.doesNotMatch(sql, /totalWithTax/);
+});
+
 test('every JavaScript and shell file parses', () => {
   for (const file of ['adapter.js', 'adapter.test.js', 'static.test.js', 'fixtures/seed.js', 'fixtures/handles.js', 'fixtures/snapshot-meta.js']) {
     execFileSync(process.execPath, ['--check', path.join(DIR, file)]);

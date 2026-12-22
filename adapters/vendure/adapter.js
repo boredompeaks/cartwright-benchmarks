@@ -870,8 +870,13 @@ function requireSession(session, operation) {
 /* GraphQL documents                                                         */
 /* ------------------------------------------------------------------------- */
 
-const ADDRESS_FIELDS = `id fullName company streetLine1 streetLine2 city province postalCode phoneNumber
-  defaultShippingAddress defaultBillingAddress country { code name }`;
+// Customer addresses and order addresses are different GraphQL types:
+// CustomerAddress exposes id/default flags, OrderAddress does not; both
+// expose country, but only OrderAddress has a flat countryCode.
+const CUSTOMER_ADDRESS_FIELDS = `id fullName company streetLine1 streetLine2 city province postalCode phoneNumber
+  defaultShippingAddress defaultBillingAddress country { id code name }`;
+
+const ORDER_ADDRESS_FIELDS = `fullName company streetLine1 streetLine2 city province postalCode phoneNumber countryCode country`;
 
 const ORDER_FIELDS = `id code state active total totalWithTax subTotalWithTax currencyCode couponCodes
   lines {
@@ -879,8 +884,8 @@ const ORDER_FIELDS = `id code state active total totalWithTax subTotalWithTax cu
     productVariant { id sku name product { id name slug } }
   }
   customer { id emailAddress }
-  shippingAddress { ${ADDRESS_FIELDS} }
-  billingAddress { ${ADDRESS_FIELDS} }
+  shippingAddress { ${ORDER_ADDRESS_FIELDS} }
+  billingAddress { ${ORDER_ADDRESS_FIELDS} }
   shippingLines { id price priceWithTax shippingMethod { id name } }`;
 
 const ADMIN_ORDER_FIELDS = `id code state active total totalWithTax currencyCode orderPlacedAt
@@ -979,7 +984,7 @@ const Q = {
 
   ACTIVE_CUSTOMER: `query BenchActiveCustomer {
     activeCustomer { id firstName lastName emailAddress phoneNumber
-      addresses { ${ADDRESS_FIELDS} }
+      addresses { ${CUSTOMER_ADDRESS_FIELDS} }
     }
     activeOrder { ${ORDER_FIELDS} }
   }`,

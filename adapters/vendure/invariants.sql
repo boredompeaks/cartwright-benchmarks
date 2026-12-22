@@ -11,9 +11,9 @@
 -- NULL + a reason instead of a parse error or a fake zero.
 --
 -- Table/column expectations (Vendure 3.x core):
---   product_variant  (stockOnHand, stockAllocated)
+--   stock_level      (productVariantId, stockOnHand, stockAllocated)
 --   order_line       (orderId, productVariantId, quantity)
---   "order"          (id, state, totalWithTax)
+--   "order"          (id, state, subTotalWithTax, shippingWithTax)
 --   payment          (orderId, state, amount, transactionId, createdAt, deletedAt)
 --   promotion        (usageCount, usageLimit, deletedAt)
 --   bench_stock_baseline (variant_id, initial_stock)   [adapter-owned, written by the seeder]
@@ -44,14 +44,7 @@
 
 WITH support AS (
   SELECT
-    EXISTS (
-      SELECT 1 FROM information_schema.columns
-      WHERE table_schema = 'public' AND table_name = 'product_variant' AND column_name = 'stockOnHand'
-    ) AS pv_stock_on_hand,
-    EXISTS (
-      SELECT 1 FROM information_schema.columns
-      WHERE table_schema = 'public' AND table_name = 'product_variant' AND column_name = 'stockAllocated'
-    ) AS pv_stock_allocated,
+    to_regclass('public.stock_level') IS NOT NULL AS has_stock_level,
     EXISTS (
       SELECT 1 FROM information_schema.columns
       WHERE table_schema = 'public' AND table_name = 'promotion' AND column_name = 'usageCount'
@@ -66,18 +59,14 @@ metrics AS (
   SELECT
     'negative_stock'::text AS metric,
     CASE
-      WHEN s.pv_stock_on_hand THEN (
-        (SELECT count(*) FROM product_variant pv WHERE (to_jsonb(pv)->>'stockOnHand')::numeric < 0)
-        + CASE
-            WHEN s.pv_stock_allocated THEN (
-              SELECT count(*) FROM product_variant pv WHERE (to_jsonb(pv)->>'stockAllocated')::numeric < 0
-            )
-            ELSE 0
-          END
+      WHEN s.has_stock_level THEN (
+        SELECT count(DISTINCT sl."productVariantId")
+        FROM stock_level sl
+        WHERE sl."stockOnHand" < 0 OR sl."stockAllocated" < 0
       )
       ELSE NULL
     END::bigint AS value,
-    CASE WHEN NOT s.pv_stock_on_hand THEN 'product_variant.stockOnHand column not present' END::text AS na_reason
+    CASE WHEN NOT s.has_stock_level THEN 'stock_level table not present' END::text AS na_reason
   FROM support s
 
   UNION ALL
@@ -151,7 +140,7 @@ metrics AS (
           GROUP BY 1
         ) paid
         JOIN "order" o ON o.id = paid.order_id
-        WHERE paid.settled > o."totalWithTax"
+        WHERE paid.settled > (o."subTotalWithTax" + o."shippingWithTax")
       )
       ELSE NULL
     END::bigint,
@@ -184,21 +173,25 @@ metrics AS (
   SELECT
     'orphan_reservations',
     CASE
-      WHEN s.pv_stock_allocated THEN (
+      WHEN s.has_stock_level THEN (
         SELECT count(*)
-        FROM product_variant pv
-        WHERE (to_jsonb(pv)->>'stockAllocated')::bigint > 0
+        FROM (
+          SELECT sl."productVariantId" AS variant_id, sum(sl."stockAllocated") AS allocated
+          FROM stock_level sl
+          GROUP BY 1
+        ) stock
+        WHERE stock.allocated > 0
           AND NOT EXISTS (
             SELECT 1
             FROM order_line ol
             JOIN "order" o ON o.id = ol."orderId"
-            WHERE ol."productVariantId" = pv.id
-              AND (to_jsonb(o)->>'state') NOT IN ('Cancelled', 'Delivered')
+            WHERE ol."productVariantId" = stock.variant_id
+              AND o.state NOT IN ('Cancelled', 'Delivered', 'OrderCompleted')
           )
       )
       ELSE NULL
     END::bigint,
-    CASE WHEN NOT s.pv_stock_allocated THEN 'product_variant.stockAllocated column not present' END::text
+    CASE WHEN NOT s.has_stock_level THEN 'stock_level table not present' END::text
   FROM support s
 
   UNION ALL
@@ -206,26 +199,30 @@ metrics AS (
   SELECT
     'ledger_stock_mismatch',
     CASE
-      WHEN s.pv_stock_allocated THEN (
+      WHEN s.has_stock_level THEN (
         SELECT count(*)
         FROM (
           SELECT
-            pv.id,
-            (to_jsonb(pv)->>'stockAllocated')::bigint AS allocated,
+            stock.variant_id,
+            stock.allocated,
             COALESCE((
               SELECT sum(ol.quantity)
               FROM order_line ol
               JOIN "order" o ON o.id = ol."orderId"
-              WHERE ol."productVariantId" = pv.id
-                AND (to_jsonb(o)->>'state') NOT IN ('Cancelled', 'Delivered')
+              WHERE ol."productVariantId" = stock.variant_id
+                AND o.state NOT IN ('Cancelled', 'Delivered', 'OrderCompleted')
             ), 0) AS open_lines
-          FROM product_variant pv
+          FROM (
+            SELECT sl."productVariantId" AS variant_id, sum(sl."stockAllocated") AS allocated
+            FROM stock_level sl
+            GROUP BY 1
+          ) stock
         ) ledger
         WHERE ledger.allocated <> ledger.open_lines
       )
       ELSE NULL
     END::bigint,
-    CASE WHEN NOT s.pv_stock_allocated THEN 'product_variant.stockAllocated column not present' END::text
+    CASE WHEN NOT s.has_stock_level THEN 'stock_level table not present' END::text
   FROM support s
 
   UNION ALL

@@ -63,11 +63,22 @@ function buildManifest(env = process.env) {
   const productLimit = Math.max(1, Number(env.BENCH_PRODUCT_POOL_SIZE || 1000));
   const customerLimit = Math.max(1, Number(env.BENCH_CUSTOMER_POOL_SIZE || 512));
 
+  // Vendure keeps the storefront slug on product_translation, not product
+  // (the product row itself has no slug column). Prefer the English
+  // translation and fall back to any other language deterministically.
   const productPool = jsonQuery(
     `SELECT coalesce(json_agg(x), '[]') FROM (
-       SELECT id, slug FROM product
-       WHERE "deletedAt" IS NULL
-       ORDER BY id LIMIT ${productLimit}
+       SELECT p.id, t.slug
+       FROM product p
+       JOIN LATERAL (
+         SELECT pt.slug
+         FROM product_translation pt
+         WHERE pt."baseId" = p.id
+         ORDER BY (pt."languageCode" <> 'en'), pt."languageCode"
+         LIMIT 1
+       ) t ON TRUE
+       WHERE p."deletedAt" IS NULL
+       ORDER BY p.id LIMIT ${productLimit}
      ) x`,
     env,
     [],
@@ -92,7 +103,16 @@ function buildManifest(env = process.env) {
   );
   const shipping = jsonQuery(
     `SELECT coalesce(json_agg(x), '[]') FROM (
-       SELECT id, code, name FROM shipping_method ORDER BY id LIMIT 1
+       SELECT sm.id, sm.code, t.name
+       FROM shipping_method sm
+       JOIN LATERAL (
+         SELECT st.name
+         FROM shipping_method_translation st
+         WHERE st."baseId" = sm.id
+         ORDER BY (st."languageCode" <> 'en'), st."languageCode"
+         LIMIT 1
+       ) t ON TRUE
+       ORDER BY sm.id LIMIT 1
      ) x`,
     env,
     [],
