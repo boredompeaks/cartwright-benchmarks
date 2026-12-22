@@ -68,8 +68,8 @@ jobs:
             cp .env.example .env
             chmod 600 .env
           fi
-          if [ -f .env ] && grep -q '__SET_AT_INTEGRATION__' .env; then
-            echo "::error::.env still contains __SET_AT_INTEGRATION__ placeholders"
+          if [ -f .env ] && grep -qE '^[A-Za-z_][A-Za-z0-9_]*=.*__SET_AT_INTEGRATION__' .env; then
+            echo "::error::.env still contains __SET_AT_INTEGRATION__ values"
             exit 1
           fi
 
