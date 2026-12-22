@@ -235,6 +235,7 @@ function runBenchSnippet(script, env = {}) {
     'BENCH_BURST_PROB', 'BENCH_LULL_PROB', 'BENCH_WARMUP_DURATION', 'BENCH_WARMUP_FROM',
     'BENCH_WARMUP_TO', 'BENCH_SOAK_DURATION', 'BENCH_COOLDOWN_DURATION',
     'BENCH_ALLOW_SCHEDULE_OVERRIDE', 'BENCH_ALLOW_NO_THRESHOLDS', 'BENCH_K6_NO_THRESHOLDS',
+    'BENCH_ABORT_ON_SLO',
     'BENCH_K6_JSON_OUT', 'BENCH_THROTTLES', 'BENCH_ALLOW_THROTTLE_OFF',
     'BENCH_THROTTLE_OFF_ALLOWED', 'BENCH_THROTTLE_OFF_POLICY',
   ]) {
@@ -344,6 +345,28 @@ test('raw k6 JSON export defaults on, is recorded, and stays overridable', () =>
   assert.doesNotMatch(optedOut.stdout, /--out json=/);
 });
 
+test('k6 thresholds only abort the process when abort_on_slo is enabled', () => {
+  const dryRun = 'RUN_DRY_RUN=1; PLATFORM=cartwright; ' +
+    'run_k6_container /tmp/bench-run/k6-summary.raw.json /tmp/bench-run/script.js';
+
+  // abort_on_slo=false (the default) keeps thresholds for post-hoc evaluation
+  // without letting a crossed threshold fail a completed ramp.
+  const postHoc = runBenchSnippet(dryRun, { BENCH_K6_JSON_OUT: '0' });
+  assert.equal(postHoc.status, 0, postHoc.stderr);
+  assert.match(postHoc.stdout, /--no-thresholds/);
+
+  const aborting = runBenchSnippet(dryRun, { BENCH_K6_JSON_OUT: '0', BENCH_ABORT_ON_SLO: '1' });
+  assert.equal(aborting.status, 0, aborting.stderr);
+  assert.doesNotMatch(aborting.stdout, /--no-thresholds/);
+
+  // The smoke/validation switch still forces thresholds off.
+  const forcedOff = runBenchSnippet(dryRun, {
+    BENCH_K6_JSON_OUT: '0', BENCH_ABORT_ON_SLO: '1', BENCH_K6_NO_THRESHOLDS: '1',
+  });
+  assert.equal(forcedOff.status, 0, forcedOff.stderr);
+  assert.match(forcedOff.stdout, /--no-thresholds/);
+});
+
 function runComposeAudit(services) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'bench-compose-audit-'));
   try {
@@ -434,6 +457,22 @@ test('throttle-off is refused for comparative runs unless explicitly allowed and
   );
   assert.equal(explicitlyOverridden.status, 0, explicitlyOverridden.stderr);
   assert.equal(explicitlyOverridden.stdout.trim(), 'nowarn');
+
+  // A knee-mode plan step is the comparative protocol, not an override: it is
+  // allowed, recorded as plan_mode_knee, and does not warn.
+  const plannedKnee = runBenchSnippet(
+    'guard_throttle_off tuned complete knee; printf "%s|%s|%s" "$THROTTLE_OFF_EXPLICIT" "$BENCH_THROTTLE_OFF_ALLOWED" "$BENCH_THROTTLE_OFF_POLICY"',
+    { BENCH_THROTTLES: 'off' },
+  );
+  assert.equal(plannedKnee.status, 0, plannedKnee.stderr);
+  assert.equal(plannedKnee.stdout, '0|1|plan_mode_knee');
+
+  const plannedKneeWarned = runBenchSnippet(
+    'guard_throttle_off tuned complete knee; if throttle_off_active_without_override; then echo warn; else echo nowarn; fi',
+    { BENCH_THROTTLES: 'off' },
+  );
+  assert.equal(plannedKneeWarned.status, 0, plannedKneeWarned.stderr);
+  assert.equal(plannedKneeWarned.stdout.trim(), 'nowarn');
 
   const notOff = runBenchSnippet(
     'guard_throttle_off tuned complete; printf "%s|%s|%s" "$THROTTLE_OFF_EXPLICIT" "$BENCH_THROTTLE_OFF_ALLOWED" "$BENCH_THROTTLE_OFF_POLICY"',

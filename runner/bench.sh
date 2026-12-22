@@ -936,6 +936,16 @@ ensure_k6_json_out_env() {
   export BENCH_K6_JSON_OUT="$value"
 }
 
+# abort_on_slo is opt-in: only an explicit 1/true lets a crossed k6 threshold
+# fail the k6 process. Otherwise thresholds stay in the summary for post-hoc
+# per-plateau evaluation and must not abort a completed ramp.
+abort_on_slo_enabled() {
+  case "${BENCH_ABORT_ON_SLO:-0}" in
+    1|true) return 0 ;;
+    *) return 1 ;;
+  esac
+}
+
 run_k6_container() {
   local summary=$1 script=$2
   local image name generator
@@ -945,9 +955,12 @@ run_k6_container() {
   K6_CONTAINER_NAME="$name"
   local -a env_args=() mounts=() cmd=() k6_args=() key parent
   k6_args=(run --summary-export "$summary")
-  # Smoke/validation runs may want the summary without aborting on SLO
-  # thresholds; regular benchmark runs keep thresholds enforced.
-  [[ "${BENCH_K6_NO_THRESHOLDS:-0}" == "1" ]] && k6_args+=(--no-thresholds)
+  # k6 thresholds are evaluated post hoc per plateau; only a step that asks for
+  # abort_on_slo=true should let a crossed threshold fail the k6 process. The
+  # BENCH_K6_NO_THRESHOLDS=1 smoke/validation switch still forces them off.
+  if [[ "${BENCH_K6_NO_THRESHOLDS:-0}" == "1" ]] || ! abort_on_slo_enabled; then
+    k6_args+=(--no-thresholds)
+  fi
   # Capacity/knee analysis needs the full per-sample JSON export (harness/cli/
   # analyze.js reads JSON lines, not the summary). It is ON by default so the
   # per-step knee pipeline can run on real runs; BENCH_K6_JSON_OUT=0 is the
@@ -1127,7 +1140,7 @@ classify_load_delivery() {
 # explicit override is still surfaced as a status warning.
 THROTTLE_OFF_EXPLICIT=0
 guard_throttle_off() {
-  local profile=$1 run_kind=$2
+  local profile=$1 run_kind=$2 planned_mode=${3:-}
   THROTTLE_OFF_EXPLICIT=0
   export BENCH_THROTTLE_OFF_ALLOWED=0
   export BENCH_THROTTLE_OFF_POLICY="none"
@@ -1135,6 +1148,14 @@ guard_throttle_off() {
   if [[ "$profile" == "capacity" || "$run_kind" == "diagnostic" || "$run_kind" == "smoke" ]]; then
     export BENCH_THROTTLE_OFF_ALLOWED=1
     export BENCH_THROTTLE_OFF_POLICY="non_comparative_run"
+    return 0
+  fi
+  # A knee-mode plan step deliberately disables the native limiters for the
+  # open-model ramp. That is the planned comparative protocol, not an
+  # unexpected override, so it needs no explicit-override warning.
+  if [[ "$planned_mode" == "knee" ]]; then
+    export BENCH_THROTTLE_OFF_ALLOWED=1
+    export BENCH_THROTTLE_OFF_POLICY="plan_mode_knee"
     return 0
   fi
   if [[ "${BENCH_ALLOW_THROTTLE_OFF:-0}" == "1" ]]; then
@@ -1146,11 +1167,13 @@ guard_throttle_off() {
   die "refusing BENCH_THROTTLES=off for a comparative run ($run_kind); throttle-off was removed from the comparative protocol. Set BENCH_ALLOW_THROTTLE_OFF=1 to override explicitly (recorded), or use a diagnostic/capacity run."
 }
 
-# True when throttle-off is active but was not explicitly overridden (e.g. a
-# diagnostic/smoke/capacity run). The status records this instead of silently
-# treating the overlay as a normal part of the run.
+# True when throttle-off is active but was not part of the planned run (e.g. a
+# diagnostic/smoke/capacity run or an explicit override). Planned knee steps
+# are excluded: their throttle-off is the comparative protocol itself.
 throttle_off_active_without_override() {
-  [[ "${BENCH_THROTTLES:-}" == "off" && "${THROTTLE_OFF_EXPLICIT:-0}" != "1" ]]
+  [[ "${BENCH_THROTTLES:-}" == "off" ]] || return 1
+  [[ "${BENCH_THROTTLE_OFF_POLICY:-none}" == "plan_mode_knee" ]] && return 1
+  [[ "${THROTTLE_OFF_EXPLICIT:-0}" != "1" ]]
 }
 
 cmd_run() {
@@ -1238,7 +1261,7 @@ cmd_run() {
     else
       unset BENCH_THROTTLES BENCH_ALLOW_THROTTLE_OFF
     fi
-    guard_throttle_off "$profile" "$step_run_kind"
+    guard_throttle_off "$profile" "$step_run_kind" "${mode:-defense}"
     if [[ "$BENCH_TIER" != "$current_tier" ]]; then
       run_cmd "$SCRIPT_DIR/stack_cgroup.sh" ensure "$platform"
       current_tier="$BENCH_TIER"
