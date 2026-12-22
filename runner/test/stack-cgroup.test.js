@@ -263,6 +263,23 @@ test('load delivery treats an absent drops metric as unverifiable and zero drops
   }
 });
 
+test('only comparative plateau modes tolerate numeric drops', () => {
+  const cases = [
+    ['knee', '0', 'complete', true],
+    ['defense', '0', 'complete', true],
+    ['knee', '1', 'complete', false],
+    ['defense', '1', 'complete', false],
+    ['knee', '0', 'smoke', false],
+    ['knee', '0', 'diagnostic', false],
+    ['', '0', 'complete', false],
+    ['other', '0', 'complete', false],
+  ];
+  for (const [mode, abort, runKind, expected] of cases) {
+    const res = runBenchSnippet(`is_plateau_comparative_mode '${mode}' '${abort}' '${runKind}'`);
+    assert.equal(res.status, expected ? 0 : 1, `mode=${mode} abort=${abort} kind=${runKind}: ${res.stderr}`);
+  }
+});
+
 test('schedule-affecting shell overrides are refused unless explicitly allowed, then recorded', () => {
   const refused = runBenchSnippet('guard_schedule_overrides', {
     BENCH_RAMP_TO: '99', BENCH_PRE_VUS: '50', BENCH_WARMUP_DURATION: '30',

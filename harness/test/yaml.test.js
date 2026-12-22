@@ -43,6 +43,9 @@ test('parses the real matrix.yaml despite its prose preamble', () => {
   assert.deepEqual(matrix.plan.tiers, ['A', 'B']);
   assert.deepEqual(matrix.plan.modes, ['knee', 'defense']);
   assert.equal(Object.keys(matrix.families).length, 7);
+  assert.equal(matrix.profiles.full_ramp.warmup.from_rps, 1);
+  assert.equal(matrix.profiles.full_ramp.warmup.to_rps, 1);
+  assert.equal(matrix.profiles.full_ramp.ramp.from_rps, 1);
   assert.equal(matrix.profiles.full_ramp.ramp.to_rps, 32);
   assert.equal(matrix.profiles.full_ramp.ramp.step, '30s');
   assert.equal(matrix.profiles.full_ramp.randomization.burst.multiplier[1], 3.0);

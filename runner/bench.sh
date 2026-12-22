@@ -1114,6 +1114,17 @@ check_abort_on_slo_thresholds() {
   die "step $idx has abort_on_slo=true but BENCH_K6_NO_THRESHOLDS=1 would silently neutralize it; unset BENCH_K6_NO_THRESHOLDS or set BENCH_ALLOW_NO_THRESHOLDS=1 to override explicitly (recorded)"
 }
 
+# Comparative plateau modes find a knee from per-plateau SLO gates instead of
+# aborting on the aggregate. Dropped arrivals at over-capacity plateaus are
+# expected there: the plateau's dropped_iterations<1% gate decides, so drops
+# must not invalidate the whole run.
+is_plateau_comparative_mode() {
+  local planned_mode=$1 abort=$2 run_kind=${3:-complete}
+  [[ "$run_kind" == "complete" ]] || return 1
+  [[ "$abort" == "0" ]] || return 1
+  [[ "$planned_mode" == "knee" || "$planned_mode" == "defense" ]]
+}
+
 # Classify open-loop load delivery. An absent/non-numeric drops metric is
 # unverifiable (never a pass); only an explicit zero is a clean delivery.
 classify_load_delivery() {
@@ -1682,7 +1693,10 @@ cmd_run() {
       add_status_reason "schedule hash mismatch: harness=${actual_schedule_hash:-missing} plan=$plan_schedule_hash"
     fi
     local max_vus="${BENCH_MAX_VUS:-<unset>}"
-    local delivery_ok=1 delivery_detail delivery_state
+    local delivery_ok=1 delivery_detail delivery_state plateau_mode=0
+    if is_plateau_comparative_mode "${mode:-defense}" "${abort_slo:-0}" "$run_kind"; then
+      plateau_mode=1
+    fi
     delivery_detail="dropped_iterations=${dropped:-unavailable} harness_dropped=${harness_dropped} BENCH_MAX_VUS=$max_vus sizing=$sizing_json"
     delivery_state="$(classify_load_delivery "${dropped:-}" "$harness_dropped")"
     case "$delivery_state" in
@@ -1694,12 +1708,19 @@ cmd_run() {
         delivery_ok=0
         delivery_detail="dropped_iterations is not numeric ($dropped); $delivery_detail" ;;
       dropped)
-        delivery_ok=0 ;;
+        # In comparative plateau modes (knee/defense, abort_on_slo=false) the
+        # per-plateau dropped_iterations<1% gate governs the knee; numeric
+        # drops at over-capacity plateaus are not a load-delivery failure.
+        if [[ "$plateau_mode" != "1" ]]; then
+          delivery_ok=0
+        fi ;;
       *)
         delivery_ok=0
         delivery_detail="unknown delivery state '$delivery_state'; $delivery_detail" ;;
     esac
-    if [[ "$delivery_ok" == "1" ]]; then
+    if [[ "$delivery_ok" == "1" && "$plateau_mode" == "1" && "$delivery_state" == "dropped" ]]; then
+      add_status_check load_delivery true "dropped arrivals observed (k6=${dropped}, harness=${harness_dropped}); per-plateau dropped_iterations<1% gate governs knee; $delivery_detail"
+    elif [[ "$delivery_ok" == "1" ]]; then
       add_status_check load_delivery true "no dropped arrivals; $delivery_detail"
     else
       add_status_check load_delivery false "load delivery failed or unverifiable; capacity/throughput claims invalid: $delivery_detail"

@@ -28,7 +28,11 @@ test('normalizes the real matrix and validates it', () => {
   const validation = validateMatrix(matrix);
   assert.deepEqual(validation.errors, []);
   assert.equal(matrix.profiles.full_ramp.warmup.durationSeconds, 120);
+  assert.equal(matrix.profiles.full_ramp.warmup.fromRps, 1);
+  assert.equal(matrix.profiles.full_ramp.warmup.toRps, 1);
   assert.equal(matrix.profiles.full_ramp.ramp.durationSeconds, 480);
+  assert.equal(matrix.profiles.full_ramp.ramp.fromRps, 1);
+  assert.equal(matrix.profiles.full_ramp.ramp.toRps, 32);
   assert.equal(matrix.profiles.full_ramp.soak.durationSeconds, 180);
   assert.equal(matrix.profiles.full_ramp.cooldown.durationSeconds, 60);
   assert.equal(matrix.profiles.full_ramp.ramp.stepSeconds, 30);

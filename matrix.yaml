@@ -21,8 +21,10 @@ run_order:
 
 profiles:
   full_ramp:
-    warmup:   {duration: 2m, from_rps: 1,  to_rps: 6}
-    ramp:     {duration: 8m, from_rps: 6,  to_rps: 32, step: 30s}
+    # Start the ramp at 1 RPS so early 5-minute plateaus sit below slow-engine
+    # capacity (Cartwright Tier A is ~12 RPS) while still reaching 32 RPS.
+    warmup:   {duration: 2m, from_rps: 1, to_rps: 1}
+    ramp:     {duration: 8m, from_rps: 1, to_rps: 32, step: 30s}
     soak:     {duration: 3m}
     cooldown: {duration: 1m}
     randomization:

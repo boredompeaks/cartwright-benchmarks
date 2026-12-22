@@ -61,9 +61,12 @@ test('buckets samples into steps with percentiles and error counts', () => {
 });
 
 test('average scheduled rate follows the shape envelope', () => {
-  const shape = buildLoadShape(matrix.profiles.full_ramp, { seed: 3, matrix, families: ['cart'] });
+  const shape = buildLoadShape(matrix.profiles.full_ramp, {
+    seed: 3, matrix, families: ['cart'],
+    env: { BENCH_BURST_PROB: '0', BENCH_LULL_PROB: '0' },
+  });
   const average = averageScheduledRate(shape, 0, 30);
-  assert.ok(average >= 1 && average <= 6);
+  assert.equal(average, 1, 'full_ramp warm-up holds 1 RPS');
   const soakStart = 120 + 480;
   assert.equal(averageScheduledRate(shape, soakStart, soakStart + 30), Math.round(shape.config.ramp.toRps));
 });

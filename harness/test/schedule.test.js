@@ -25,6 +25,17 @@ test('full_ramp shape has warm-up, ramp, soak and cool-down durations', () => {
   assert.ok(shape.maxRps <= 32 * 3);
 });
 
+test('full_ramp warm-up holds 1 RPS and the ramp starts at 1 RPS', () => {
+  // No burst/lull noise: assert the base envelope, not a seeded event.
+  const shape = build({}, { BENCH_BURST_PROB: '0', BENCH_LULL_PROB: '0' });
+  const warmup = shape.segments.filter((segment) => segment.phase === 'warmup');
+  assert.ok(warmup.length > 0);
+  assert.ok(warmup.every((segment) => segment.rps === 1 && segment.idealRps === 1));
+  assert.equal(buildK6Stages(shape).startRate, 1);
+  const ramp = shape.segments.filter((segment) => segment.phase === 'ramp');
+  assert.equal(ramp[ramp.length - 1].rps, 32);
+});
+
 test('segments are contiguous, integral and cover the whole run', () => {
   const shape = build();
   assert.equal(shape.segments[0].startSecond, 0);
