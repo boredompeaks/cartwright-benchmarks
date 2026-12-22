@@ -138,10 +138,14 @@ function createMock() {
           search: {
             totalItems: 2,
             items: [{
-              product: { id: 'p1', name: 'Bench Product 00001', slug: 'bench-product-00001' },
-              productVariant: { id: 'v1', sku: 'bench-product-00001-s' },
-              price: 1999,
-              priceWithTax: 1999,
+              productId: 'p1',
+              productName: 'Bench Product 00001',
+              slug: 'bench-product-00001',
+              productVariantId: 'v1',
+              productVariantName: 'Small',
+              sku: 'bench-product-00001-s',
+              price: { value: 1999 },
+              priceWithTax: { value: 1999 },
               score: 1,
             }],
           },

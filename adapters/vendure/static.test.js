@@ -255,6 +255,21 @@ test('invariants read stock from stock_level and order totals from real columns'
   assert.doesNotMatch(sql, /totalWithTax/);
 });
 
+test('snapshot restore repairs missing Vendure reference rows idempotently', () => {
+  // The canonical snapshot has no region rows and a shipping checker with no
+  // args, which makes every checkout fail before payment.
+  const sql = read('fixtures/reference-data.sql');
+  assert.match(sql, /INSERT INTO region/);
+  assert.match(sql, /'Country'/);
+  assert.match(sql, /region_translation/);
+  assert.match(sql, /zone_members_region/);
+  assert.match(sql, /orderMinimum/);
+  assert.match(sql, /ON CONFLICT DO NOTHING/);
+  assert.doesNotMatch(sql, /INSERT INTO (product|"order"|customer|payment)\b/);
+  assert.match(read('fixtures/reset.sh'), /reference-data\.sql/);
+  assert.match(read('fixtures/seed.sh'), /reference-data\.sql/);
+});
+
 test('every JavaScript and shell file parses', () => {
   for (const file of ['adapter.js', 'adapter.test.js', 'static.test.js', 'fixtures/seed.js', 'fixtures/handles.js', 'fixtures/snapshot-meta.js']) {
     execFileSync(process.execPath, ['--check', path.join(DIR, file)]);

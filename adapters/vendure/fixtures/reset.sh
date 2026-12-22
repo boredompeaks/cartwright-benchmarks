@@ -51,6 +51,10 @@ compose exec -T postgres pg_restore -U "$POSTGRES_USER" -d "$POSTGRES_DB" --clea
 echo "== analyzing restored database =="
 compose exec -T postgres psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -v ON_ERROR_STOP=1 -c "ANALYZE" >/dev/null
 
+echo "== applying benchmark reference rows missing from the snapshot =="
+compose exec -T postgres psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -v ON_ERROR_STOP=1 -q \
+  < "$ADAPTER_DIR/fixtures/reference-data.sql" >/dev/null
+
 echo "== flushing redis =="
 compose exec -T redis redis-cli FLUSHALL >/dev/null
 

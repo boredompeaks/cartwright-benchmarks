@@ -30,6 +30,10 @@ fi
 echo "== seeding Vendure =="
 node "$ADAPTER_DIR/fixtures/seed.js" "$@"
 
+echo "== applying benchmark reference rows =="
+compose exec -T postgres psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -v ON_ERROR_STOP=1 -q \
+  < "$ADAPTER_DIR/fixtures/reference-data.sql" >/dev/null
+
 echo "== deriving identity pools =="
 "$ADAPTER_DIR/fixtures/handles.sh"
 

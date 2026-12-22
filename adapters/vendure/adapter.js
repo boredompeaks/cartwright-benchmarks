@@ -924,11 +924,9 @@ const Q = {
     search(input: $input) {
       totalItems
       items {
-        product { id name slug }
-        productVariant { id sku }
-        price
-        priceWithTax
-        score
+        productId productName slug productVariantId productVariantName sku score
+        price { ... on SinglePrice { value } ... on PriceRange { min max } }
+        priceWithTax { ... on SinglePrice { value } ... on PriceRange { min max } }
       }
     }
   }`,
@@ -1400,14 +1398,15 @@ async function search(ctx, session, args = {}) {
     variables: { input: { term: String(term), take, skip: offset, groupByProduct: true } },
     tags: tagRequest(ctx, { family: 'catalog_reads', operation: 'search', route: 'graphql:shop.search', step: 'request' }),
   });
+  const priceOf = (price) => (price ? price.value ?? price.min ?? null : null);
   const items = (data.search?.items || []).map((item) => ({
-    id: item.product?.id,
-    name: item.product?.name,
-    slug: item.product?.slug,
-    variantId: item.productVariant?.id ?? null,
-    sku: item.productVariant?.sku ?? null,
-    price: fromMinorUnits(item.price),
-    priceWithTax: fromMinorUnits(item.priceWithTax),
+    id: item.productId,
+    name: item.productName,
+    slug: item.slug,
+    variantId: item.productVariantId ?? null,
+    sku: item.sku ?? null,
+    price: priceOf(item.price) === null ? null : fromMinorUnits(priceOf(item.price)),
+    priceWithTax: priceOf(item.priceWithTax) === null ? null : fromMinorUnits(priceOf(item.priceWithTax)),
     score: item.score ?? null,
   }));
   const total = data.search?.totalItems ?? items.length;
