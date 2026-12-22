@@ -395,28 +395,44 @@ test('cgroup actual values are available only when containers.checked is true', 
 });
 
 test('parity compares actual cgroup values from verify artifacts and never claims them when absent', () => {
-  const fallback = plan({ platforms: ['saleor', 'medusa'] });
-  assert.equal(fallback.parity.verified.cgroup_limits, false);
-  assert.ok(fallback.parity.warnings.some((warning) => /cgroup_limits: only 0\/2/.test(warning)));
-  assert.equal(fallback.steps[0].cgroup_actual.available, false);
-  assert.equal(fallback.steps[0].cgroup_limits.cpu_max, '400000 100000', 'declared envelope is still recorded');
-
-  const files = bench.PLATFORMS.map((platform) => cgroupVerifyFile(platform));
+  // Hermetic seeded metadata: buildPlan otherwise scans gitignored local
+  // adapter snapshot dirs, whose dataset spec may legitimately differ from
+  // this checkout and would fail dataset parity for unrelated reasons.
+  const spec = 'e'.repeat(64);
+  const metadata = bench.PLATFORMS.map((platform) => {
+    const file = path.join(os.tmpdir(), `cgroup-snapshot-meta-${platform}-${process.pid}.json`);
+    fs.writeFileSync(file, JSON.stringify({ dataset_spec_hash: spec, profile: 'tuned', seed: 20261217 }));
+    return `${platform}=${file}`;
+  });
   try {
-    const verified = plan({ cgroupVerify: files });
-    assert.equal(verified.parity.verified.cgroup_limits, true);
-    assert.equal(verified.parity.warnings.filter((warning) => /cgroup_limits/.test(warning)).length, 0);
-    assert.equal(verified.steps[0].cgroup_actual.available, true);
-    assert.equal(verified.steps[0].cgroup_actual.memory_max_bytes, 4294967296);
-    assert.match(verified.steps[0].cgroup_actual.source, /cgroup-verify:/);
+    const fallback = plan({ platforms: ['saleor', 'medusa'], snapshotMetadata: metadata });
+    assert.equal(fallback.parity.verified.cgroup_limits, false);
+    assert.ok(fallback.parity.warnings.some((warning) => /cgroup_limits: only 0\/2/.test(warning)));
+    assert.equal(fallback.steps[0].cgroup_actual.available, false);
+    assert.equal(fallback.steps[0].cgroup_limits.cpu_max, '400000 100000', 'declared envelope is still recorded');
 
-    const drifted = cgroupVerifyFile('cartwright', { sut: { memory_max: '2147483648' } });
-    assert.throws(
-      () => plan({ cgroupVerify: [...files.filter((file) => !file.includes('cartwright')), drifted] }),
-      /plan parity preflight failed.*cgroup_actual\.memory_max_bytes/s,
-    );
+    const files = bench.PLATFORMS.map((platform) => cgroupVerifyFile(platform));
+    try {
+      const verified = plan({ cgroupVerify: files, snapshotMetadata: metadata });
+      assert.equal(verified.parity.verified.cgroup_limits, true);
+      assert.equal(verified.parity.warnings.filter((warning) => /cgroup_limits/.test(warning)).length, 0);
+      assert.equal(verified.steps[0].cgroup_actual.available, true);
+      assert.equal(verified.steps[0].cgroup_actual.memory_max_bytes, 4294967296);
+      assert.match(verified.steps[0].cgroup_actual.source, /cgroup-verify:/);
+
+      const drifted = cgroupVerifyFile('cartwright', { sut: { memory_max: '2147483648' } });
+      assert.throws(
+        () => plan({
+          cgroupVerify: [...files.filter((file) => !file.includes('cartwright')), drifted],
+          snapshotMetadata: metadata,
+        }),
+        /plan parity preflight failed.*cgroup_actual\.memory_max_bytes/s,
+      );
+    } finally {
+      for (const file of files) fs.rmSync(file, { force: true });
+    }
   } finally {
-    for (const file of files) fs.rmSync(file, { force: true });
+    for (const entry of metadata) fs.rmSync(entry.split('=')[1], { force: true });
   }
 });
 
