@@ -213,6 +213,7 @@ test('fixtures cover seed, snapshot and restore without a reseed fallback', () =
   assert.match(seed, /bench_stock_baseline/);
   assert.match(seed, /information_schema\.columns/);
   assert.match(seed, /Refusing to fabricate a value/);
+  assert.match(seed, /options\.session \|\| \(api === 'admin' \? adminSession : null\)/, 'admin API calls must reuse the login session');
 });
 
 test('every JavaScript and shell file parses', () => {

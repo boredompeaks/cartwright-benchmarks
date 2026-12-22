@@ -125,7 +125,7 @@ async function pool(items, limit, worker) {
 async function gql(query, variables = {}, options = {}) {
   const api = options.api || 'admin';
   const url = api === 'admin' ? config.adminApiUrl : config.shopApiUrl;
-  const session = options.session || null;
+  const session = options.session || (api === 'admin' ? adminSession : null);
   const headers = { 'content-type': 'application/json' };
   if (session && session.token) headers.authorization = `Bearer ${session.token}`;
   if (channelToken) headers['vendure-token'] = channelToken;
