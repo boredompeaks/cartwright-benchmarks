@@ -33,6 +33,10 @@ export const config: VendureConfig = {
     tokenMethod: 'bearer',
     requireVerification: false,
     sessionDuration: '2h',
+    superadminCredentials: {
+      identifier: process.env.SUPERADMIN_USERNAME || 'superadmin',
+      password: process.env.SUPERADMIN_PASSWORD || 'superadmin',
+    },
     cookieOptions: {
       secret: process.env.COOKIE_SECRET || 'bench-cookie-secret',
     },
