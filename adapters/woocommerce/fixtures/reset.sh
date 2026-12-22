@@ -269,7 +269,7 @@ verify_count products "SELECT COUNT(*) FROM wp_posts WHERE post_type='product' A
 verify_count product_variations "SELECT COUNT(*) FROM wp_posts WHERE post_type='product_variation' AND post_status='publish'"
 verify_count hot_products "SELECT COUNT(*) FROM wp_postmeta m JOIN wp_posts p ON p.ID=m.post_id WHERE m.meta_key='_bench_hot' AND m.meta_value='yes' AND p.post_type='product'"
 verify_count customers "SELECT COUNT(*) FROM wp_usermeta WHERE meta_key='wp_capabilities' AND meta_value LIKE '%customer%'"
-verify_count historical_orders "SELECT COUNT(*) FROM wp_wc_orders WHERE created_via='bench'"
+verify_count historical_orders "SELECT COUNT(*) FROM wp_wc_orders o JOIN wp_wc_order_operational_data od ON od.order_id=o.id WHERE od.created_via='bench'"
 verify_count categories "SELECT COUNT(*) FROM wp_term_taxonomy WHERE taxonomy='product_cat'"
 verify_count coupons "SELECT COUNT(*) FROM wp_posts WHERE post_type='shop_coupon' AND post_status='publish'"
 verify_count coupons_active "SELECT COUNT(*) FROM wp_posts p LEFT JOIN wp_postmeta pm ON pm.post_id=p.ID AND pm.meta_key='_date_expires' WHERE p.post_type='shop_coupon' AND p.post_status='publish' AND (pm.meta_value IS NULL OR pm.meta_value='' OR CAST(pm.meta_value AS SIGNED) > UNIX_TIMESTAMP())"

@@ -758,6 +758,33 @@ test("socket manifest declares identity, pins, tiers, payment and seed paths", (
   assert.ok(socket.known_gaps.length > 0, "known gaps are declared");
 });
 
+test("seeder bulk-writes historical orders instead of one WC_Order save per order", () => {
+  const seed = readFileSync(new URL("./fixtures/seed.php", import.meta.url), "utf8");
+  const seedSh = readFileSync(new URL("./fixtures/seed.sh", import.meta.url), "utf8");
+  const snapshot = readFileSync(new URL("./fixtures/snapshot.sh", import.meta.url), "utf8");
+  const reset = readFileSync(new URL("./fixtures/reset.sh", import.meta.url), "utf8");
+
+  // The fast path clones a real prototype order into HPOS rows in batches.
+  assert.match(seed, /function bench_bulk_insert/);
+  assert.match(seed, /BENCH_SEED_BULK_ORDERS/);
+  assert.match(seed, /BENCH_SEED_BULK_CUSTOMERS/);
+  assert.match(seed, /START TRANSACTION/);
+  assert.match(seed, /COMMIT/);
+  assert.match(seed, /wc_order_operational_data/);
+  assert.match(seed, /woocommerce_order_itemmeta/);
+  assert.match(seed, /set_status\( 'completed', false \)/);
+  assert.match(seed, /failed validation/);
+  // The CRUD loop stays as a documented fallback for non-HPOS stacks.
+  assert.match(seed, /using the WC CRUD order path/);
+
+  // Seeding must not race WP-Cron/Action Scheduler workers.
+  assert.match(seedSh, /DISABLE_WP_CRON true/);
+
+  // created_via lives on the operational-data table, not wc_orders.
+  assert.match(snapshot, /wc_order_operational_data od ON od\.order_id=o\.id WHERE od\.created_via='bench'/);
+  assert.match(reset, /wc_order_operational_data od ON od\.order_id=o\.id WHERE od\.created_via='bench'/);
+});
+
 test("seeder builds the canonical coupon groups and legacy aliases", () => {
   const seed = readFileSync(new URL("./fixtures/seed.php", import.meta.url), "utf8");
   assert.match(seed, /BENCH-ONCE-%02d/);

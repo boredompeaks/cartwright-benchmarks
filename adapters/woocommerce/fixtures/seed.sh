@@ -119,6 +119,12 @@ fi
 echo "==> Mail suppression probe"
 wp eval-file /bench/fixtures/mail-probe.php
 
+# No WP-Cron/Action Scheduler worker may run while the dataset is written: it
+# competes for the same database and would import analytics rows for orders that
+# are still being inserted. The runtime profile is re-applied on snapshot
+# restore, and wp-config.php is not part of the snapshot.
+wp config set DISABLE_WP_CRON true --raw >/dev/null
+
 echo "==> Dataset (WP-CLI eval-file)"
 seed_log="$(mktemp)"
 trap 'rm -f "$seed_log"' EXIT

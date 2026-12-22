@@ -69,6 +69,9 @@ db_option() {
 	# Keys runner/manifest.js reads: dataset_sha256, dataset_spec_sha256, seed,
 	# profile, created_at and the logical row counts below.
 	echo "dataset_sha256=$(sha256sum ../../dataset.yaml | awk '{ print $1 }')"
+	# Canonical dataset spec hash (runner reads dataset_spec_hash); the seeder's
+	# own summary hash stays alongside it for provenance.
+	echo "dataset_spec_hash=$(sha256sum ../../dataset.yaml | awk '{ print $1 }')"
 	echo "dataset_spec_sha256=$(db_option bench_dataset_spec_sha256)"
 	echo "dataset_profile=$(db_option bench_dataset_profile)"
 	# One shared seed env name; the value is read back from the seeded database.
@@ -77,7 +80,8 @@ db_option() {
 	echo "product_variations=$(db_scalar "SELECT COUNT(*) FROM wp_posts WHERE post_type='product_variation' AND post_status='publish'")"
 	echo "hot_products=$(db_scalar "SELECT COUNT(*) FROM wp_postmeta m JOIN wp_posts p ON p.ID=m.post_id WHERE m.meta_key='_bench_hot' AND m.meta_value='yes' AND p.post_type='product'")"
 	echo "customers=$(db_scalar "SELECT COUNT(*) FROM wp_usermeta WHERE meta_key='wp_capabilities' AND meta_value LIKE '%customer%'")"
-	echo "historical_orders=$(db_scalar "SELECT COUNT(*) FROM wp_wc_orders WHERE created_via='bench'")"
+	# created_via lives in wc_order_operational_data, not wc_orders.
+	echo "historical_orders=$(db_scalar "SELECT COUNT(*) FROM wp_wc_orders o JOIN wp_wc_order_operational_data od ON od.order_id=o.id WHERE od.created_via='bench'")"
 	echo "categories=$(db_scalar "SELECT COUNT(*) FROM wp_term_taxonomy WHERE taxonomy='product_cat'")"
 	echo "coupons=$(db_scalar "SELECT COUNT(*) FROM wp_posts WHERE post_type='shop_coupon' AND post_status='publish'")"
 	echo "coupons_active=$(db_scalar "SELECT COUNT(*) FROM wp_posts p LEFT JOIN wp_postmeta pm ON pm.post_id=p.ID AND pm.meta_key='_date_expires' WHERE p.post_type='shop_coupon' AND p.post_status='publish' AND (pm.meta_value IS NULL OR pm.meta_value='' OR CAST(pm.meta_value AS SIGNED) > UNIX_TIMESTAMP())")"

@@ -66,6 +66,52 @@ function bench_release_memory() {
 	}
 }
 
+/**
+ * Insert many rows with one multi-row statement per chunk.
+ *
+ * Fixture rows are trusted, but every string is still escaped through
+ * esc_sql(). Integers/floats are emitted verbatim and null becomes SQL NULL.
+ */
+function bench_bulk_insert( $table, array $columns, array $rows, $chunk = 500 ) {
+	global $wpdb;
+	if ( empty( $rows ) ) {
+		return true;
+	}
+	$column_sql = '`' . implode( '`,`', $columns ) . '`';
+	foreach ( array_chunk( $rows, $chunk ) as $batch ) {
+		$tuples = array();
+		foreach ( $batch as $row ) {
+			$values = array();
+			foreach ( $columns as $column ) {
+				$value = array_key_exists( $column, $row ) ? $row[ $column ] : null;
+				if ( null === $value ) {
+					$values[] = 'NULL';
+				} elseif ( is_int( $value ) || is_float( $value ) ) {
+					$values[] = (string) $value;
+				} else {
+					$values[] = "'" . esc_sql( (string) $value ) . "'";
+				}
+			}
+			$tuples[] = '(' . implode( ',', $values ) . ')';
+		}
+		$sql = "INSERT INTO `{$table}` ({$column_sql}) VALUES " . implode( ',', $tuples );
+		if ( false === $wpdb->query( $sql ) ) {
+			fwrite( STDERR, "Bulk insert into {$table} failed: {$wpdb->last_error}\n" );
+			return false;
+		}
+	}
+	return true;
+}
+
+/** The address index WooCommerce stores is the address values in object order. */
+function bench_address_index( array $address, array $keys ) {
+	$parts = array();
+	foreach ( $keys as $key ) {
+		$parts[] = isset( $address[ $key ] ) ? (string) $address[ $key ] : '';
+	}
+	return implode( ' ', $parts );
+}
+
 // The cli service only mounts mail.ini, so bench.ini's 256M does not apply.
 // Raise a lower PHP CLI default; the cgroup limit stays the outer guard.
 $bench_memory_limit = ini_get( 'memory_limit' );
@@ -111,6 +157,92 @@ if ( get_option( 'bench_dataset_marker' ) === $marker ) {
 if ( '' === $customer_pw ) {
 	fwrite( STDERR, "BENCH_CUSTOMER_PASSWORD is required\n" );
 	exit( 1 );
+}
+
+/* ------------------------------------------------------------------ */
+/* Store settings (before any product/order is written)                */
+/* ------------------------------------------------------------------ */
+
+// Currency, country and tax settings must exist before products and orders
+// are created: WC_Order::save() snapshots the currency into each order row, so
+// setting them afterwards produced USD orders in an INR dataset.
+update_option( 'woocommerce_currency', 'INR' );
+update_option( 'woocommerce_default_country', 'IN:MH' );
+update_option( 'woocommerce_allowed_countries', 'specific' );
+update_option( 'woocommerce_specific_allowed_countries', array( 'IN' ) );
+update_option( 'woocommerce_ship_to_countries', '' );
+update_option( 'woocommerce_calc_taxes', 'yes' );
+update_option( 'woocommerce_prices_include_tax', 'yes' );
+update_option( 'woocommerce_enable_coupons', 'yes' );
+update_option( 'woocommerce_coupons_enabled', 'yes' );
+// Cash-on-delivery is the second payment path the journeys need (no capture).
+update_option(
+	'woocommerce_cod_settings',
+	array(
+		'enabled'      => 'yes',
+		'title'        => 'Cash on delivery',
+		'description'  => 'Pay with cash on delivery.',
+		'instructions' => 'Synthetic benchmark gateway: no money moves.',
+	)
+);
+// Benchmark-only mock-gateway bridge (mounted from adapters/woocommerce/payment).
+// It calls the shared local gateway for intent + confirm and never reports a
+// failed confirm as captured.
+update_option(
+	'woocommerce_bench_gateway_settings',
+	array(
+		'enabled'     => 'yes',
+		'title'       => 'Bench mock gateway',
+		'description' => 'Local deterministic mock gateway (benchmark only).',
+	)
+);
+update_option( 'woocommerce_cart_redirect_after_add', 'no' );
+update_option( 'woocommerce_enable_ajax_add_to_cart', 'yes' );
+update_option( 'woocommerce_price_num_decimals', 2 );
+update_option( 'woocommerce_coming_soon', 'no' );
+update_option( 'woocommerce_allow_tracking', 'no' );
+update_option( 'woocommerce_onboarding_profile', array( 'skipped' => true ) );
+update_option( 'woocommerce_task_list_hidden', 'yes' );
+update_option( 'default_role', 'customer' );
+update_option( 'blogdescription', 'commerce-bench WooCommerce stack' );
+
+/* ------------------------------------------------------------------ */
+/* Seed-mode side effects                                             */
+/* ------------------------------------------------------------------ */
+
+// Seeding is neither a shopper nor an admin request. Order lifecycle hooks
+// send email, queue Action Scheduler analytics imports and touch lookup
+// tables for every one of the 50k historical orders. None of that is part of
+// the dataset, and the analytics queue alone made the seed slower every hour
+// it ran. Mail is already short-circuited by the bench-tools mu-plugin.
+if ( function_exists( 'WC' ) && WC()->mailer() ) {
+	foreach ( WC()->mailer()->get_emails() as $bench_email ) {
+		$bench_email->enabled = 'no';
+	}
+}
+foreach ( array(
+	'woocommerce_new_order',
+	'woocommerce_update_order',
+	'woocommerce_order_status_changed',
+	'woocommerce_order_status_pending_to_completed',
+	'woocommerce_order_status_pending_to_processing',
+	'woocommerce_order_status_pending_to_on-hold',
+	'woocommerce_order_status_completed',
+	'woocommerce_order_status_processing',
+	'woocommerce_order_status_on-hold',
+	'woocommerce_payment_complete',
+	'woocommerce_order_fully_refunded',
+	'woocommerce_order_partially_refunded',
+	// Product save hooks are cache invalidation/webhooks only. The seed flushes
+	// the caches once at the end, so per-save invalidation of 12k products and
+	// variations is pure overhead.
+	'woocommerce_new_product',
+	'woocommerce_update_product',
+	'woocommerce_new_product_variation',
+	'woocommerce_update_product_variation',
+	'save_post_product',
+) as $bench_hook ) {
+	remove_all_actions( $bench_hook );
 }
 
 mt_srand( $seed );
@@ -276,6 +408,7 @@ if ( $image_stale ) {
 
 $hot_product_ids = array();
 $hot_variation_ids = array();
+$all_product_ids = array();
 $all_variation_ids = array();
 $product_count = $counts['products'];
 
@@ -341,6 +474,7 @@ for ( $i = 1; $i <= $product_count; $i++ ) {
 	$product->set_attributes( array( $size, $color ) );
 	$product->update_meta_data( '_bench_hot', $is_hot ? 'yes' : 'no' );
 	$product_id = $product->save();
+	$all_product_ids[] = $product_id;
 
 	if ( $is_hot ) {
 		$hot_product_ids[] = $product_id;
@@ -390,36 +524,82 @@ for ( $i = 1; $i <= $product_count; $i++ ) {
 }
 
 bench_log( 'Products and variations: ' . $product_count . ' / ' . count( $all_variation_ids ) );
+if ( count( $all_product_ids ) !== $product_count || count( $all_variation_ids ) !== $product_count * $counts['variants'] ) {
+	fwrite( STDERR, 'Product creation incomplete: ' . count( $all_product_ids ) . " products, " . count( $all_variation_ids ) . " variations\n" );
+	exit( 1 );
+}
 
 /* ------------------------------------------------------------------ */
 /* Customers and two addresses each                                    */
 /* ------------------------------------------------------------------ */
 
-$customer_ids = array();
-$sample_addresses = array();
+$customer_ids      = array();
+$customer_addresses = array();
+$sample_addresses  = array();
+// wp_insert_user() bcrypt-hashes the shared fixture password for every one of
+// the 5k customers and fires registration hooks; the rows it writes are fixed.
+// One hash plus direct wp_users/wp_usermeta inserts is the same dataset in
+// seconds. BENCH_SEED_BULK_CUSTOMERS=0 keeps the CRUD path available.
+$bench_bulk_customers = '0' !== getenv( 'BENCH_SEED_BULK_CUSTOMERS' );
+$customer_password_hash = wp_hash_password( $customer_pw );
+$customer_registered    = current_time( 'mysql' );
+$customer_meta_keys     = array(
+	$wpdb->prefix . 'capabilities',
+	$wpdb->prefix . 'user_level',
+	'nickname',
+	'first_name',
+	'last_name',
+);
+foreach ( array( 'billing', 'shipping' ) as $bench_address_type ) {
+	foreach ( array( 'first_name', 'last_name', 'company', 'address_1', 'address_2', 'city', 'state', 'postcode', 'country', 'email', 'phone' ) as $bench_field ) {
+		$customer_meta_keys[] = $bench_address_type . '_' . $bench_field;
+	}
+}
+$customer_meta_rows = array();
 for ( $i = 1; $i <= $counts['customers']; $i++ ) {
 	$login = sprintf( 'benchcust%05d', $i );
 	$email = $login . '@' . $email_domain;
-	$user  = get_user_by( 'login', $login );
-	if ( $user ) {
-		$customer_ids[] = (int) $user->ID;
-	} else {
-		$user_id = wp_insert_user(
-			array(
-				'user_login' => $login,
-				'user_pass'  => $customer_pw,
-				'user_email' => $email,
-				'first_name' => 'Bench',
-				'last_name'  => sprintf( 'Customer%05d', $i ),
-				'role'       => 'customer',
-			)
-		);
-		if ( is_wp_error( $user_id ) ) {
-			continue;
+	$user_id = (int) $wpdb->get_var( $wpdb->prepare( "SELECT ID FROM {$wpdb->users} WHERE user_login = %s", $login ) );
+	if ( ! $user_id ) {
+		if ( $bench_bulk_customers ) {
+			$inserted = $wpdb->insert(
+				$wpdb->users,
+				array(
+					'user_login'         => $login,
+					'user_pass'          => $customer_password_hash,
+					'user_nicename'      => sanitize_title( $login ),
+					'user_email'         => $email,
+					'user_url'           => '',
+					'user_registered'    => $customer_registered,
+					'user_activation_key' => '',
+					'user_status'        => 0,
+					'display_name'       => $login,
+				),
+				array( '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%d', '%s' )
+			);
+			if ( ! $inserted ) {
+				fwrite( STDERR, "Customer insert failed for {$login}: {$wpdb->last_error}\n" );
+				continue;
+			}
+			$user_id = (int) $wpdb->insert_id;
+		} else {
+			$created = wp_insert_user(
+				array(
+					'user_login' => $login,
+					'user_pass'  => $customer_pw,
+					'user_email' => $email,
+					'first_name' => 'Bench',
+					'last_name'  => sprintf( 'Customer%05d', $i ),
+					'role'       => 'customer',
+				)
+			);
+			if ( is_wp_error( $created ) ) {
+				continue;
+			}
+			$user_id = (int) $created;
 		}
-		$customer_ids[] = (int) $user_id;
 	}
-	$user_id = (int) $customer_ids[ count( $customer_ids ) - 1 ];
+	$customer_ids[] = $user_id;
 	// dataset.yaml address_rule: two slots per customer, Mumbai/Maharashtra/IN.
 	// WooCommerce stores exactly two address books per user (billing = slot 1
 	// Home, shipping = slot 2 Work), so both carry the canonical country shape.
@@ -438,11 +618,37 @@ for ( $i = 1; $i <= $counts['customers']; $i++ ) {
 	);
 	$shipping = $billing;
 	$shipping['address_2'] = 'Apt 3';
-	foreach ( $billing as $field => $value ) {
-		update_user_meta( $user_id, 'billing_' . $field, $value );
-	}
-	foreach ( $shipping as $field => $value ) {
-		update_user_meta( $user_id, 'shipping_' . $field, $value );
+	$customer_addresses[ $user_id ] = array(
+		'billing'  => $billing,
+		'shipping' => $shipping,
+	);
+	if ( $bench_bulk_customers ) {
+		// Reseed on an existing volume: replace the keys we own instead of
+		// accumulating duplicate meta rows.
+		$wpdb->query(
+			$wpdb->prepare(
+				"DELETE FROM {$wpdb->usermeta} WHERE user_id = %d AND meta_key IN ('" . implode( "','", array_map( 'esc_sql', $customer_meta_keys ) ) . "')",
+				$user_id
+			)
+		);
+		$customer_meta_rows[] = array( 'user_id' => $user_id, 'meta_key' => $wpdb->prefix . 'capabilities', 'meta_value' => serialize( array( 'customer' => true ) ) );
+		$customer_meta_rows[] = array( 'user_id' => $user_id, 'meta_key' => $wpdb->prefix . 'user_level', 'meta_value' => '0' );
+		$customer_meta_rows[] = array( 'user_id' => $user_id, 'meta_key' => 'nickname', 'meta_value' => $login );
+		$customer_meta_rows[] = array( 'user_id' => $user_id, 'meta_key' => 'first_name', 'meta_value' => 'Bench' );
+		$customer_meta_rows[] = array( 'user_id' => $user_id, 'meta_key' => 'last_name', 'meta_value' => sprintf( 'Customer%05d', $i ) );
+		foreach ( $billing as $field => $value ) {
+			$customer_meta_rows[] = array( 'user_id' => $user_id, 'meta_key' => 'billing_' . $field, 'meta_value' => $value );
+		}
+		foreach ( $shipping as $field => $value ) {
+			$customer_meta_rows[] = array( 'user_id' => $user_id, 'meta_key' => 'shipping_' . $field, 'meta_value' => $value );
+		}
+	} else {
+		foreach ( $billing as $field => $value ) {
+			update_user_meta( $user_id, 'billing_' . $field, $value );
+		}
+		foreach ( $shipping as $field => $value ) {
+			update_user_meta( $user_id, 'shipping_' . $field, $value );
+		}
 	}
 	if ( $i <= 100 ) {
 		$sample_addresses[ 'customer-' . $user_id ] = array(
@@ -455,6 +661,19 @@ for ( $i = 1; $i <= $counts['customers']; $i++ ) {
 		bench_release_memory();
 	}
 }
+if ( $bench_bulk_customers && $customer_meta_rows ) {
+	if ( ! bench_bulk_insert( $wpdb->usermeta, array( 'user_id', 'meta_key', 'meta_value' ), $customer_meta_rows, 1000 ) ) {
+		fwrite( STDERR, "Customer meta bulk insert failed\n" );
+		exit( 1 );
+	}
+	$customer_meta_rows = array();
+}
+$seeded_customers = (int) $wpdb->get_var( "SELECT COUNT(DISTINCT user_id) FROM {$wpdb->usermeta} WHERE meta_key = '{$wpdb->prefix}capabilities' AND meta_value LIKE '%customer%'" );
+if ( count( $customer_ids ) !== $counts['customers'] || $seeded_customers < $counts['customers'] ) {
+	fwrite( STDERR, 'Customer creation incomplete: ' . count( $customer_ids ) . " ids, {$seeded_customers} customers with a customer role; expected {$counts['customers']}\n" );
+	exit( 1 );
+}
+bench_log( "Customers with role: {$seeded_customers}" );
 
 /* ------------------------------------------------------------------ */
 /* Staff identities (dataset.yaml staff_rule)                          */
@@ -592,24 +811,25 @@ $counts['coupons_expired'] = count( array_filter( $coupon_specs, static fn( $spe
 /* Historical orders                                                   */
 /* ------------------------------------------------------------------ */
 
-$order_ids = array();
-for ( $i = 1; $i <= $counts['orders']; $i++ ) {
-	$customer_id = $customer_ids[ ( $i - 1 ) % count( $customer_ids ) ];
-	$order       = wc_create_order(
+/**
+ * One historical order through the WC CRUD API.
+ *
+ * Used for the prototype whose rows the bulk path clones, and as the fallback
+ * when HPOS is unavailable. The historical shape is fixed: one product line,
+ * standard shipping, prepaid capture, completed status, stock already reduced.
+ */
+function bench_create_historical_order( $i, $customer_id, array $billing, array $shipping, $variation_id ) {
+	$order = wc_create_order(
 		array(
 			'customer_id' => $customer_id,
 			'created_via' => 'bench',
 		)
 	);
 	if ( is_wp_error( $order ) ) {
-		continue;
+		return null;
 	}
 	$order->set_customer_id( $customer_id );
-	// dataset.yaml historical_order_rule: one item, quantity 1, standard
-	// shipping 49.00, total 68.99 (19.99 + 49.00), captured prepaid payment.
-	// product index = ((order-1) mod products)+1, first variant (slot 1).
-	$variation_id = $all_variation_ids[ ( ( $i - 1 ) % $product_count ) * $counts['variants'] ];
-	$variation    = wc_get_product( $variation_id );
+	$variation = wc_get_product( $variation_id );
 	if ( $variation ) {
 		$order->add_product( $variation, 1 );
 	}
@@ -618,12 +838,6 @@ for ( $i = 1; $i <= $counts['orders']; $i++ ) {
 	$shipping_item->set_method_id( 'flat_rate' );
 	$shipping_item->set_total( 49.00 );
 	$order->add_item( $shipping_item );
-	$billing  = array();
-	$shipping = array();
-	foreach ( array( 'first_name', 'last_name', 'company', 'address_1', 'address_2', 'city', 'state', 'postcode', 'country', 'email', 'phone' ) as $field ) {
-		$billing[ $field ]  = get_user_meta( $customer_id, 'billing_' . $field, true );
-		$shipping[ $field ] = get_user_meta( $customer_id, 'shipping_' . $field, true );
-	}
 	$order->set_address( $billing, 'billing' );
 	$order->set_address( $shipping, 'shipping' );
 	$order->set_payment_method( 'bench_gateway' );
@@ -641,62 +855,344 @@ for ( $i = 1; $i <= $counts['orders']; $i++ ) {
 		$order->set_stock_reduced( true );
 	}
 	$order->calculate_totals( false );
-	$order->set_status( 'completed' );
+	// false suppresses the automatic status-transition note: the only note in
+	// the fixture is the explicit capture event above.
+	$order->set_status( 'completed', false );
 	$order->save();
-	$order_ids[] = $order->get_id();
-	unset( $order, $variation, $shipping_item );
-	if ( 0 === $i % 500 ) {
-		bench_release_memory();
-	}
-	if ( 0 === $i % 1000 ) {
-		bench_log( "Orders: {$i}/{$counts['orders']}" );
+	return $order;
+}
+
+$order_ids         = array();
+$bench_orders_started = microtime( true );
+$bench_bulk_orders = '0' !== getenv( 'BENCH_SEED_BULK_ORDERS' );
+$orders_table      = $wpdb->prefix . 'wc_orders';
+if ( $bench_bulk_orders && $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $orders_table ) ) !== $orders_table ) {
+	bench_log( 'HPOS orders table not found; using the WC CRUD order path.' );
+	$bench_bulk_orders = false;
+}
+
+// The prototype is a real WC order: it teaches the bulk path the exact row
+// shape (columns, meta keys, item meta) of this pinned WooCommerce version.
+$bench_prototype = null;
+if ( $bench_bulk_orders && $customer_ids && $all_variation_ids ) {
+	$bench_proto_customer = (int) $customer_ids[0];
+	$bench_proto_address  = $customer_addresses[ $bench_proto_customer ] ?? array();
+	$bench_prototype      = bench_create_historical_order(
+		1,
+		$bench_proto_customer,
+		$bench_proto_address['billing'] ?? array(),
+		$bench_proto_address['shipping'] ?? array(),
+		(int) $all_variation_ids[0]
+	);
+	if ( ! $bench_prototype ) {
+		bench_log( 'Prototype order could not be created; using the WC CRUD order path.' );
+		$bench_bulk_orders = false;
 	}
 }
-bench_release_memory();
 
-/* ------------------------------------------------------------------ */
-/* Store settings                                                      */
-/* ------------------------------------------------------------------ */
+if ( $bench_bulk_orders && $bench_prototype ) {
+	$proto_id            = (int) $bench_prototype->get_id();
+	$order_ids[]         = $proto_id;
+	$proto_billing_keys  = array_keys( $bench_prototype->get_address( 'billing' ) );
+	$proto_shipping_keys = array_keys( $bench_prototype->get_address( 'shipping' ) );
+	$proto_tables        = array(
+		'orders'      => $orders_table,
+		'operational' => $wpdb->prefix . 'wc_order_operational_data',
+		'addresses'   => $wpdb->prefix . 'wc_order_addresses',
+		'meta'        => $wpdb->prefix . 'wc_orders_meta',
+		'items'       => $wpdb->prefix . 'woocommerce_order_items',
+	);
+	$proto = array();
+	foreach ( $proto_tables as $bench_key => $bench_table ) {
+		$proto[ $bench_key ] = $wpdb->get_results( $wpdb->prepare( "SELECT * FROM {$bench_table} WHERE order_id = %d", $proto_id ), ARRAY_A );
+	}
+	if ( ! empty( $proto['items'] ) ) {
+		$bench_item_ids    = array_map( 'intval', wp_list_pluck( $proto['items'], 'order_item_id' ) );
+		$proto['itemmeta'] = $wpdb->get_results( "SELECT * FROM {$wpdb->prefix}woocommerce_order_itemmeta WHERE order_item_id IN (" . implode( ',', $bench_item_ids ) . ')', ARRAY_A );
+	} else {
+		$proto['itemmeta'] = array();
+	}
+	$proto['post']              = $wpdb->get_row( $wpdb->prepare( "SELECT * FROM {$wpdb->posts} WHERE ID = %d", $proto_id ), ARRAY_A );
+	$proto['postmeta']          = $wpdb->get_results( $wpdb->prepare( "SELECT * FROM {$wpdb->postmeta} WHERE post_id = %d", $proto_id ), ARRAY_A );
+	$proto['comments']          = $wpdb->get_results( $wpdb->prepare( "SELECT * FROM {$wpdb->comments} WHERE comment_post_ID = %d AND comment_type = 'order_note'", $proto_id ), ARRAY_A );
+	$proto['term_relationships'] = $wpdb->get_results( $wpdb->prepare( "SELECT * FROM {$wpdb->term_relationships} WHERE object_id = %d", $proto_id ), ARRAY_A );
 
-update_option( 'woocommerce_currency', 'INR' );
-update_option( 'woocommerce_default_country', 'IN:MH' );
-update_option( 'woocommerce_allowed_countries', 'specific' );
-update_option( 'woocommerce_specific_allowed_countries', array( 'IN' ) );
-update_option( 'woocommerce_ship_to_countries', '' );
-update_option( 'woocommerce_calc_taxes', 'yes' );
-update_option( 'woocommerce_prices_include_tax', 'yes' );
-update_option( 'woocommerce_enable_coupons', 'yes' );
-update_option( 'woocommerce_coupons_enabled', 'yes' );
-// Cash-on-delivery is the second payment path the journeys need (no capture).
-update_option(
-	'woocommerce_cod_settings',
-	array(
-		'enabled'      => 'yes',
-		'title'        => 'Cash on delivery',
-		'description'  => 'Pay with cash on delivery.',
-		'instructions' => 'Synthetic benchmark gateway: no money moves.',
-	)
-);
-// Benchmark-only mock-gateway bridge (mounted from adapters/woocommerce/payment).
-// It calls the shared local gateway for intent + confirm and never reports a
-// failed confirm as captured.
-update_option(
-	'woocommerce_bench_gateway_settings',
-	array(
-		'enabled'     => 'yes',
-		'title'       => 'Bench mock gateway',
-		'description' => 'Local deterministic mock gateway (benchmark only).',
-	)
-);
-update_option( 'woocommerce_cart_redirect_after_add', 'no' );
-update_option( 'woocommerce_enable_ajax_add_to_cart', 'yes' );
-update_option( 'woocommerce_price_num_decimals', 2 );
-update_option( 'woocommerce_coming_soon', 'no' );
-update_option( 'woocommerce_allow_tracking', 'no' );
-update_option( 'woocommerce_onboarding_profile', array( 'skipped' => true ) );
-update_option( 'woocommerce_task_list_hidden', 'yes' );
-update_option( 'default_role', 'customer' );
-update_option( 'blogdescription', 'commerce-bench WooCommerce stack' );
+	if ( empty( $proto['orders'] ) || empty( $proto['operational'] ) || count( $proto['addresses'] ) < 2 || count( $proto['items'] ) < 2 || ! $proto['post'] ) {
+		fwrite( STDERR, "Prototype order {$proto_id} is incomplete (HPOS rows missing)\n" );
+		exit( 1 );
+	}
+	if ( ! empty( $proto['term_relationships'] ) ) {
+		fwrite( STDERR, "Unexpected taxonomy rows on order placeholder {$proto_id}; refusing to clone\n" );
+		exit( 1 );
+	}
+	// The cloned orders rebuild these two meta rows from the customer address.
+	// If the prototype's stored index does not match our reconstruction, the
+	// key order assumption is wrong and the clones would carry a bad index.
+	$bench_proto_meta = array();
+	foreach ( $proto['meta'] as $bench_meta ) {
+		$bench_proto_meta[ $bench_meta['meta_key'] ] = $bench_meta['meta_value'];
+	}
+	foreach ( array( 'billing' => $proto_billing_keys, 'shipping' => $proto_shipping_keys ) as $bench_address_type => $bench_keys ) {
+		$bench_meta_key = "_{$bench_address_type}_address_index";
+		if ( isset( $bench_proto_meta[ $bench_meta_key ] )
+			&& $bench_proto_meta[ $bench_meta_key ] !== bench_address_index( $bench_prototype->get_address( $bench_address_type ), $bench_keys ) ) {
+			fwrite( STDERR, "Prototype {$bench_meta_key} does not match the address reconstruction; refusing to clone\n" );
+			exit( 1 );
+		}
+	}
+
+	$bench_proto_product_name = 'Bench Product 00001';
+	$bench_proto_line_name    = '';
+	foreach ( $proto['items'] as $bench_item ) {
+		if ( 'line_item' === $bench_item['order_item_type'] ) {
+			$bench_proto_line_name = $bench_item['order_item_name'];
+		}
+	}
+	$bench_next_item_id = 1 + (int) $wpdb->get_var( "SELECT MAX(order_item_id) FROM {$wpdb->prefix}woocommerce_order_items" );
+
+	$bench_columns = array(
+		'orders'      => array_keys( $proto['orders'][0] ),
+		'operational' => array_values( array_diff( array_keys( $proto['operational'][0] ), array( 'id' ) ) ),
+		'addresses'   => array_values( array_diff( array_keys( $proto['addresses'][0] ), array( 'id' ) ) ),
+		'meta'        => $proto['meta'] ? array_values( array_diff( array_keys( $proto['meta'][0] ), array( 'id' ) ) ) : array(),
+		'items'       => array_keys( $proto['items'][0] ),
+		'itemmeta'    => $proto['itemmeta'] ? array_values( array_diff( array_keys( $proto['itemmeta'][0] ), array( 'meta_id' ) ) ) : array(),
+		'comments'    => $proto['comments'] ? array_values( array_diff( array_keys( $proto['comments'][0] ), array( 'comment_ID' ) ) ) : array(),
+	);
+	if ( $proto['postmeta'] ) {
+		$bench_columns['postmeta'] = array_values( array_diff( array_keys( $proto['postmeta'][0] ), array( 'meta_id' ) ) );
+	}
+
+	$bench_batch_size = 250;
+	$bench_total      = $counts['orders'];
+	for ( $bench_start = 2; $bench_start <= $bench_total; $bench_start += $bench_batch_size ) {
+		$bench_end = min( $bench_total, $bench_start + $bench_batch_size - 1 );
+		$wpdb->query( 'START TRANSACTION' );
+		$bench_batch = array(
+			'orders'      => array(),
+			'operational' => array(),
+			'addresses'   => array(),
+			'meta'        => array(),
+			'items'       => array(),
+			'itemmeta'    => array(),
+			'comments'    => array(),
+			'postmeta'    => array(),
+		);
+		for ( $i = $bench_start; $i <= $bench_end; $i++ ) {
+			$customer_id = (int) $customer_ids[ ( $i - 1 ) % count( $customer_ids ) ];
+			$addresses   = $customer_addresses[ $customer_id ] ?? array( 'billing' => array(), 'shipping' => array() );
+			$billing     = $addresses['billing'];
+			$shipping    = $addresses['shipping'];
+			$product_index = ( ( $i - 1 ) % $product_count ) + 1;
+			$variation_id  = (int) $all_variation_ids[ ( $product_index - 1 ) * $counts['variants'] ];
+			$product_id    = (int) $all_product_ids[ $product_index - 1 ];
+			$created       = time() - ( 400 * DAY_IN_SECONDS ) + ( $i * 60 );
+			$created_sql   = gmdate( 'Y-m-d H:i:s', $created );
+			$paid_sql      = gmdate( 'Y-m-d H:i:s', $created + 60 );
+
+			// HPOS order ids are post ids from the placeholder post.
+			$post_row                    = $proto['post'];
+			unset( $post_row['ID'] );
+			$post_row['post_date']        = $created_sql;
+			$post_row['post_date_gmt']    = $created_sql;
+			$post_row['post_modified']    = $created_sql;
+			$post_row['post_modified_gmt'] = $created_sql;
+			$post_row['post_name']       = sprintf( 'bench-order-%08d', $i );
+			$post_row['guid']            = home_url( '/?post_type=shop_order_placehold&p=' . $i );
+			// Comments are inserted directly below; wp_defer_comment_counting
+			// would otherwise leave the placeholder count at zero.
+			$post_row['comment_count']   = count( $proto['comments'] );
+			if ( ! $wpdb->insert( $wpdb->posts, $post_row ) ) {
+				fwrite( STDERR, "Order placeholder insert failed at {$i}: {$wpdb->last_error}\n" );
+				exit( 1 );
+			}
+			$order_id    = (int) $wpdb->insert_id;
+			$order_ids[] = $order_id;
+
+			$row                    = $proto['orders'][0];
+			$row['id']              = $order_id;
+			$row['customer_id']     = $customer_id;
+			$row['billing_email']   = $billing['email'] ?? '';
+			$row['date_created_gmt'] = $created_sql;
+			$row['date_updated_gmt'] = $created_sql;
+			$row['transaction_id']  = sprintf( 'order_bench_hist_%08d', $i );
+			$bench_batch['orders'][] = $row;
+
+			$row                          = $proto['operational'][0];
+			$row['order_id']              = $order_id;
+			$row['order_key']             = 'wc_order_' . substr( hash( 'sha256', 'bench-order-' . $i ), 0, 22 );
+			$row['date_paid_gmt']         = $paid_sql;
+			$row['date_completed_gmt']    = gmdate( 'Y-m-d H:i:s', $created + 120 );
+			$bench_batch['operational'][] = $row;
+
+			foreach ( $proto['addresses'] as $row ) {
+				unset( $row['id'] );
+				$row['order_id'] = $order_id;
+				$address         = 'shipping' === $row['address_type'] ? $shipping : $billing;
+				foreach ( array( 'first_name', 'last_name', 'company', 'address_1', 'address_2', 'city', 'state', 'postcode', 'country', 'email', 'phone' ) as $field ) {
+					if ( array_key_exists( $field, $row ) ) {
+						$row[ $field ] = $address[ $field ] ?? '';
+					}
+				}
+				$bench_batch['addresses'][] = $row;
+			}
+
+			foreach ( $proto['meta'] as $row ) {
+				unset( $row['id'] );
+				$row['order_id'] = $order_id;
+				if ( '_billing_address_index' === $row['meta_key'] ) {
+					$row['meta_value'] = bench_address_index( $billing, $proto_billing_keys );
+				} elseif ( '_shipping_address_index' === $row['meta_key'] ) {
+					$row['meta_value'] = bench_address_index( $shipping, $proto_shipping_keys );
+				} elseif ( '_customer_user' === $row['meta_key'] ) {
+					$row['meta_value'] = (string) $customer_id;
+				}
+				$bench_batch['meta'][] = $row;
+			}
+
+			$item_map = array();
+			foreach ( $proto['items'] as $item_row ) {
+				$old_item_id            = (int) $item_row['order_item_id'];
+				$new_item_id            = $bench_next_item_id++;
+				$item_map[ $old_item_id ] = $new_item_id;
+				$row                    = $item_row;
+				$row['order_item_id']   = $new_item_id;
+				$row['order_id']        = $order_id;
+				if ( 'line_item' === $row['order_item_type'] && '' !== $bench_proto_line_name ) {
+					$row['order_item_name'] = str_replace( $bench_proto_product_name, sprintf( 'Bench Product %05d', $product_index ), $bench_proto_line_name );
+				}
+				$bench_batch['items'][] = $row;
+			}
+			foreach ( $proto['itemmeta'] as $row ) {
+				$old_item_id = (int) $row['order_item_id'];
+				if ( ! isset( $item_map[ $old_item_id ] ) ) {
+					continue;
+				}
+				unset( $row['meta_id'] );
+				$row['order_item_id'] = $item_map[ $old_item_id ];
+				if ( '_product_id' === $row['meta_key'] ) {
+					$row['meta_value'] = (string) $product_id;
+				} elseif ( '_variation_id' === $row['meta_key'] ) {
+					$row['meta_value'] = (string) $variation_id;
+				}
+				$bench_batch['itemmeta'][] = $row;
+			}
+			foreach ( $proto['comments'] as $row ) {
+				unset( $row['comment_ID'] );
+				$row['comment_post_ID']  = $order_id;
+				$row['comment_date']     = $created_sql;
+				$row['comment_date_gmt'] = $created_sql;
+				$bench_batch['comments'][] = $row;
+			}
+			if ( $proto['postmeta'] ) {
+				foreach ( $proto['postmeta'] as $row ) {
+					unset( $row['meta_id'] );
+					$row['post_id'] = $order_id;
+					$bench_batch['postmeta'][] = $row;
+				}
+			}
+		}
+
+		$bench_specs = array(
+			'orders'      => array( $orders_table, $bench_columns['orders'] ),
+			'operational' => array( $proto_tables['operational'], $bench_columns['operational'] ),
+			'addresses'   => array( $proto_tables['addresses'], $bench_columns['addresses'] ),
+			'meta'        => array( $proto_tables['meta'], $bench_columns['meta'] ),
+			'items'       => array( $proto_tables['items'], $bench_columns['items'] ),
+			'itemmeta'    => array( $wpdb->prefix . 'woocommerce_order_itemmeta', $bench_columns['itemmeta'] ),
+			'comments'    => array( $wpdb->comments, $bench_columns['comments'] ),
+		);
+		if ( $proto['postmeta'] ) {
+			$bench_specs['postmeta'] = array( $wpdb->postmeta, $bench_columns['postmeta'] );
+		}
+		$bench_ok = true;
+		foreach ( $bench_specs as $bench_key => $bench_spec ) {
+			if ( ! $bench_batch[ $bench_key ] ) {
+				continue;
+			}
+			if ( ! bench_bulk_insert( $bench_spec[0], $bench_spec[1], $bench_batch[ $bench_key ], 500 ) ) {
+				$bench_ok = false;
+				break;
+			}
+		}
+		if ( ! $bench_ok ) {
+			$wpdb->query( 'ROLLBACK' );
+			exit( 1 );
+		}
+		$wpdb->query( 'COMMIT' );
+		unset( $bench_batch );
+
+		if ( 0 === $bench_end % 5000 || $bench_end === $bench_total ) {
+			bench_log( sprintf( 'Orders: %d/%d (%.1fs)', $bench_end, $bench_total, microtime( true ) - $bench_orders_started ) );
+			bench_release_memory();
+		}
+	}
+
+	// Read a sample back through WooCommerce: a malformed clone must fail the
+	// seed loudly instead of uploading an unusable snapshot.
+	$bench_expected_items = count( $proto['items'] );
+	foreach ( array_unique( array( 1, 2, 1234, 25000, $bench_total ) ) as $bench_index ) {
+		if ( $bench_index < 1 || $bench_index > $bench_total ) {
+			continue;
+		}
+		$bench_order = wc_get_order( $order_ids[ $bench_index - 1 ] );
+		$bench_expected_customer  = (int) $customer_ids[ ( $bench_index - 1 ) % count( $customer_ids ) ];
+		$bench_expected_product   = ( ( $bench_index - 1 ) % $product_count ) + 1;
+		$bench_expected_variation = (int) $all_variation_ids[ ( $bench_expected_product - 1 ) * $counts['variants'] ];
+		$bench_items              = $bench_order ? $bench_order->get_items() : array();
+		$bench_item               = $bench_items ? reset( $bench_items ) : null;
+		$bench_problem            = '';
+		if ( ! $bench_order ) {
+			$bench_problem = 'order not readable';
+		} elseif ( 'completed' !== $bench_order->get_status() ) {
+			$bench_problem = 'status ' . $bench_order->get_status();
+		} elseif ( $bench_expected_customer !== $bench_order->get_customer_id() ) {
+			$bench_problem = 'customer mismatch';
+		} elseif ( isset( $customer_addresses[ $bench_expected_customer ]['billing']['email'] ) && $customer_addresses[ $bench_expected_customer ]['billing']['email'] !== $bench_order->get_billing_email() ) {
+			$bench_problem = 'billing email mismatch';
+		} elseif ( ! $bench_item || $bench_expected_variation !== $bench_item->get_variation_id() ) {
+			$bench_problem = 'variation mismatch';
+		} elseif ( $bench_expected_items !== count( $bench_items ) + count( $bench_order->get_items( 'shipping' ) ) ) {
+			$bench_problem = 'item count mismatch';
+		} elseif ( abs( 68.99 - (float) $bench_order->get_total() ) > 0.001 ) {
+			$bench_problem = 'total ' . $bench_order->get_total();
+		}
+		if ( '' !== $bench_problem ) {
+			fwrite( STDERR, "Bulk-seeded order {$bench_index} failed validation: {$bench_problem}\n" );
+			exit( 1 );
+		}
+	}
+	$bench_last_id = $order_ids[ count( $order_ids ) - 1 ];
+	$bench_count   = (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$orders_table} WHERE id BETWEEN {$proto_id} AND {$bench_last_id}" );
+	$bench_item_count = (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$wpdb->prefix}woocommerce_order_items WHERE order_id BETWEEN {$proto_id} AND {$bench_last_id}" );
+	if ( $bench_count !== $bench_total || $bench_item_count !== $bench_total * $bench_expected_items ) {
+		fwrite( STDERR, "Bulk order counts mismatch: orders {$bench_count}/{$bench_total}, items {$bench_item_count}/" . ( $bench_total * $bench_expected_items ) . "\n" );
+		exit( 1 );
+	}
+	bench_log( sprintf( 'Orders: %d/%d bulk rows in %.1fs', $bench_total, $bench_total, microtime( true ) - $bench_orders_started ) );
+	unset( $bench_prototype, $proto, $bench_batch );
+} else {
+	// Fallback: the per-order CRUD path. Correct but far too slow for the
+	// canonical 50k orders; kept for stacks without HPOS.
+	for ( $i = 1; $i <= $counts['orders']; $i++ ) {
+		$customer_id = $customer_ids[ ( $i - 1 ) % count( $customer_ids ) ];
+		$addresses   = $customer_addresses[ $customer_id ] ?? array( 'billing' => array(), 'shipping' => array() );
+		$variation_id = $all_variation_ids[ ( ( $i - 1 ) % $product_count ) * $counts['variants'] ];
+		$order = bench_create_historical_order( $i, $customer_id, $addresses['billing'], $addresses['shipping'], $variation_id );
+		if ( ! $order ) {
+			continue;
+		}
+		$order_ids[] = $order->get_id();
+		unset( $order );
+		if ( 0 === $i % 500 ) {
+			bench_release_memory();
+		}
+		if ( 0 === $i % 1000 ) {
+			bench_log( "Orders: {$i}/{$counts['orders']}" );
+		}
+	}
+	bench_release_memory();
+}
 
 /* ------------------------------------------------------------------ */
 /* Manifest for the runner                                             */
