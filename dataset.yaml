@@ -1,0 +1,300 @@
+# Canonical commerce-bench dataset (dataset.yaml)
+#
+# This file is the single authoritative specification of the logical dataset
+# every platform seeds. It is valid, strict YAML (mappings, sequences, scalars,
+# comments only; no anchors, aliases, tags or block scalars) so both a strict
+# YAML parser and harness/src/yaml.js parse it identically.
+#
+# Physical schema normalisation is expected (a platform may need a different
+# table shape); logical counts, deterministic identity, prices, currency, tax,
+# hot/cold semantics, historical-order shape and the media bytes are not.
+# Platform-specific normalisations and genuine gaps are declared in each
+# adapter's capabilities.json/PARITY.md, never silently invented.
+#
+# Downscale overrides
+# -------------------
+# The numbers under `canonical` are the headline dataset. Every count can be
+# overridden for a fast correctness/validation seed through the environment
+# variables declared under `downscale.env`; each entry records the canonical
+# value and the small `quick` value used by the quick-validation recipe. The
+# same fixed seed (`seed`) stays in effect for both. A platform seeder must:
+#   - read the environment variable, defaulting to `canonical`;
+#   - reject a non-positive/non-integer override loudly;
+#   - record the effective counts, seed and profile in its dataset metadata;
+#   - refuse to reset/restore a snapshot whose recorded seed, profile, counts
+#     or dataset spec hash does not match the requested run.
+
+schema: commerce-bench/dataset/2
+name: commerce-bench-canonical
+
+# Fixed numeric seed recorded by every seeder. Identity is index-deterministic
+# (stronger than an RNG draw); the seed names the dataset profile and is used
+# for any seeded random draw a platform needs.
+seed: 42
+
+# Money is exact decimal text, never float, and all platforms use the same
+# two-decimal currency so minor-unit arithmetic is identical.
+currency: INR
+currency_minor_units: 2
+prices:
+  base: 19.99
+  second_variant: 24.99
+  prices_include_tax: true
+  note: "Variant 1 (Small) is 19.99; variant 2 (Large) is 24.99; products share these prices."
+
+# Two logical tax classes/rates exist for API parity. Prices are entered
+# tax-inclusive; products use the standard class (0%), so an order total is
+# exactly item price + shipping on every platform. Cartwright has no tax model
+# and declares that gap in capabilities.json.
+tax:
+  classes:
+    - code: standard
+      name: Bench Standard
+      rate_percent: 0
+      default: true
+    - code: reduced
+      name: Bench Reduced
+      rate_percent: 10
+      default: false
+  prices_entered_with_tax: true
+
+# Canonical full counts. Keys match harness/src/dataset.js CANONICAL_DATASET so
+# validate-config merges this block directly.
+canonical:
+  categories: 50
+  products: 2000
+  hotProducts: 200
+  variantsPerProduct: 5
+  coldStock: 1000000
+  hotStock: 100000
+  productImages: 1
+  customers: 5000
+  addressesPerCustomer: 2
+  staffIdentities: 64
+  customerPoolSize: 512
+  productPoolSize: 1000
+  coupons: 102
+  historicalOrders: 50000
+  shippingMethods: 3
+  taxClasses: 2
+
+hot_cold:
+  rule: "Products with canonical index 1..hotProducts are hot; every product with an index above hotProducts is cold. The same logical indices are hot on every platform."
+  hot_products: 200
+  hot_stock_per_variant: 100000
+  cold_stock_per_variant: 1000000
+  stock_per_product: "sum of the stock of its active variants (variant count * per-variant stock)"
+  note: "Stock is per sellable variant, never per product only; read-only workloads must not exhaust cold stock."
+
+# Deterministic identity scheme. IDs/SKUs/numbers are pure functions of the
+# canonical 1-based index, so the same index names the same logical object on
+# every platform and across reseeds.
+deterministic_ids:
+  product_index: "1..products, 1-based; product numeric id equals the index where the platform can assign it"
+  product_slug: "bench-product-{index:05d} (e.g. bench-product-00001)"
+  product_name: "Bench Product {index:05d}"
+  product_sku: "not applicable; SKU belongs to the variant"
+  variant_index: "within a product: 1..variantsPerProduct, 1-based; position = index - 1"
+  variant_sku: "bench-product-{product:05d}-{slot} where slot is s, l, then v3, v4, ... (slot 1 -> s, slot 2 -> l)"
+  variant_name: "Small, Large, then Variant {n} for variants beyond two"
+  category_name: "Bench Category {index:02d} where index = ((product - 1) mod categories) + 1"
+  customer_username: "bench-customer-{index:05d}"
+  customer_email: "bench-customer-{index:05d}@example.invalid"
+  address: "owned by customer index; slot 1 Home (default) and slot 2 Work (plus slots 3.. if overridden)"
+  staff_username: "bench-staff-{index:04d}; the staff pool is indexed by the 1-based VU id"
+  staff_totp_secret: "HMAC-SHA256(base fixture secret, 'staff-totp:{username}') base32 encoded, unpadded; each identity has its own replay watermark"
+  order_number: "ORD-2024-{index:08X} for historical orders; checkout orders get the platform order number"
+  order_gateway_id: "order_bench_hist_{index:08d} for historical orders"
+  payment_id: "deterministic public-fixture HMAC id derived from the gateway order id and amount; no real gateway id"
+  coupon_role: "platform coupon code is a handle; the logical role/type/value below is authoritative"
+  shipping_code: "bench-standard, bench-express, bench-economy"
+
+# Entity content rules beyond counts.
+categories_rule: "3-level tree logically; name is Bench Category NN. Cartwright stores a flat category string (declared gap); platforms with a tree encode parent/child defaults with the same leaf names."
+product_rule: "name, description, slug and category derive from index; is_active true; price/tax class standard; stock lives on variants following the hot/cold rule."
+variant_rule: "each product has variantsPerProduct active variants; stock follows hot/cold rule; price base for slot 1, second_variant for slot 2, base beyond; is_active true."
+customer_rule: "synthetic and disposable; username/email per deterministic_ids; active; shared fixture password from BENCH_CUSTOMER_PASSWORD; example.invalid domain only."
+address_rule: "addressesPerCustomer per customer; slots in order; city Mumbai, state Maharashtra, postal_code 400001, country IN, phone 9876543210; line1 '{customer} Bench Street'; line2 '' for Home, 'Apt {slot+1}' for later slots; first slot is_default."
+staff_rule: "staffIdentities identities; is_staff and admin role; TOTP device enabled/confirmed with the per-identity derived secret; shared fixture password from BENCH_STAFF_PASSWORD; seeded pool indexed by VU id, no shared identity."
+coupon_rule:
+  # Legacy five-handle view kept for older seeders/tests. The canonical scheme
+  # below is authoritative; each legacy handle aliases the first coupon of its
+  # group.
+  - code: BENCH-ONCE
+    role: single_use
+    discount_type: percentage
+    discount_value: "10.00"
+    usage_limit: 1
+    expired: false
+  - code: BENCH-PCT10
+    role: percentage
+    discount_type: percentage
+    discount_value: "10.00"
+    usage_limit: null
+    expired: false
+  - code: BENCH-FIXED100
+    role: fixed
+    discount_type: fixed
+    discount_value: "100.00"
+    usage_limit: null
+    expired: false
+  - code: BENCH-EXPIRED-1
+    role: expired_percentage
+    discount_type: percentage
+    discount_value: "10.00"
+    usage_limit: null
+    expired: true
+  - code: BENCH-EXPIRED-2
+    role: expired_fixed
+    discount_type: fixed
+    discount_value: "50.00"
+    usage_limit: null
+    expired: true
+
+# Canonical coupon scheme: 100 active coupons plus 2 expired ones.
+#   BENCH-ONCE-01..10       single-use, 10% off, usage_limit 1
+#   BENCH-PCT10-01..80      10% off, unlimited uses
+#   BENCH-FIXED100-01..10   fixed 100 off, unlimited uses
+#   BENCH-EXPIRED-1..2      expired (kept for negative-path coverage)
+# Legacy aliases: BENCH-ONCE -> BENCH-ONCE-01, BENCH-PCT10 ->
+# BENCH-PCT10-01, BENCH-FIXED100 -> BENCH-FIXED100-01.
+coupon_scheme:
+  active: 100
+  expired: 2
+  groups:
+    - name: single_use
+      codes: "BENCH-ONCE-01..BENCH-ONCE-10"
+      count: 10
+      discount_type: percentage
+      discount_value: "10.00"
+      usage_limit: 1
+    - name: percentage
+      codes: "BENCH-PCT10-01..BENCH-PCT10-80"
+      count: 80
+      discount_type: percentage
+      discount_value: "10.00"
+      usage_limit: null
+    - name: fixed
+      codes: "BENCH-FIXED100-01..BENCH-FIXED100-10"
+      count: 10
+      discount_type: fixed
+      discount_value: "100.00"
+      usage_limit: null
+    - name: expired
+      codes: "BENCH-EXPIRED-1..BENCH-EXPIRED-2"
+      count: 2
+      expired: true
+  legacy_aliases:
+    BENCH-ONCE: BENCH-ONCE-01
+    BENCH-PCT10: BENCH-PCT10-01
+    BENCH-FIXED100: BENCH-FIXED100-01
+shipping_rule:
+  methods:
+    - code: bench-standard
+      name: Bench Standard
+      amount: "49.00"
+    - code: bench-express
+      name: Bench Express
+      amount: "149.00"
+    - code: bench-economy
+      name: Bench Economy
+      amount: "29.00"
+  note: "National flat rates in the canonical currency; a checkout names a method code, never an amount."
+historical_order_rule:
+  count_source: historicalOrders
+  customer: "customer index = ((order - 1) mod customers) + 1"
+  product: "product index = ((order - 1) mod products) + 1; first variant (slot 1)"
+  items: 1
+  quantity: 1
+  status: delivered
+  payment_status: captured
+  fulfilment_status: fulfilled
+  payment_method: prepaid
+  shipping_method: bench-standard
+  shipping_amount: "49.00"
+  total_amount: "base price (19.99) + standard shipping (49.00) = 68.99"
+  payment_evidence: "one applied payment.captured event (gateway_payment_id) plus the deterministic gateway payment id on the order where the schema stores it; no paid row without capture evidence"
+  timestamps: "paid_at, fulfilled_at, shipped_at and delivered_at are stamped from the seed time; created_at is the database auto timestamp"
+media_rule:
+  canonical_file: media/bench-product.png
+  content_type: image/png
+  width: 1
+  height: 1
+  bytes: 70
+  sha256: c414cd0e204de974f73753c7e28d7638e7b3691bb8b1a2bab6b25bb7fed7ce77
+  manifest: media/MANIFEST.json
+  logical_products_with_media: 2000
+  storage_path: products/bench-product.png
+  note: "Every product references the single canonical file; read the canonical bytes/hash, never embed a copy or generate a different image."
+customer_pool_rule: "first min(customers, customerPoolSize) customers, ordered by username; harness assigns pool entry n to VU n (1-based) and fails closed past the end rather than sharing an identity."
+product_pool_rule: "first min(products, productPoolSize) products as compact {id, slug} entries ordered by product id; never creates products or media."
+staff_pool_rule: "staffIdentities entries, ordered by username; index n is assigned to admin-capable VU n (1-based); pool entry carries username + enrolled TOTP secret; past the end a VU gets no identity (fail closed, never share one)."
+
+# Small downscale overrides for quick validation. `canonical` is the value used
+# when the environment variable is absent; `quick` is a small, fast-to-seed
+# value that still exercises every entity and relationship.
+downscale:
+  note: "Read the environment variable and default to canonical. quick is the recommended override set for a smoke validation seed (still deterministic with the same seed)."
+  env:
+    BENCH_SEED:
+      canonical: 42
+      quick: 42
+    BENCH_PRODUCT_COUNT:
+      canonical: 2000
+      quick: 200
+    BENCH_VARIANTS_PER_PRODUCT:
+      canonical: 5
+      quick: 2
+    BENCH_CATEGORY_COUNT:
+      canonical: 50
+      quick: 5
+    BENCH_HOT_PRODUCT_COUNT:
+      canonical: 200
+      quick: 10
+    BENCH_COLD_STOCK:
+      canonical: 1000000
+      quick: 1000
+    BENCH_HOT_STOCK:
+      canonical: 100000
+      quick: 100
+    BENCH_CUSTOMER_COUNT:
+      canonical: 5000
+      quick: 50
+    BENCH_ADDRESSES_PER_CUSTOMER:
+      canonical: 2
+      quick: 2
+    BENCH_HISTORICAL_ORDER_COUNT:
+      canonical: 50000
+      quick: 25
+    BENCH_STAFF_POOL_SIZE:
+      canonical: 64
+      quick: 8
+    BENCH_CUSTOMER_POOL_SIZE:
+      canonical: 512
+      quick: 50
+    BENCH_PRODUCT_POOL_SIZE:
+      canonical: 1000
+      quick: 100
+  quick_profile:
+    description: "Smoke-validation override set for adapters that accept the env names above."
+    BENCH_PRODUCT_COUNT: 200
+    BENCH_VARIANTS_PER_PRODUCT: 2
+    BENCH_CATEGORY_COUNT: 5
+    BENCH_HOT_PRODUCT_COUNT: 10
+    BENCH_COLD_STOCK: 1000
+    BENCH_HOT_STOCK: 100
+    BENCH_CUSTOMER_COUNT: 50
+    BENCH_ADDRESSES_PER_CUSTOMER: 2
+    BENCH_HISTORICAL_ORDER_COUNT: 25
+    BENCH_STAFF_POOL_SIZE: 8
+    BENCH_CUSTOMER_POOL_SIZE: 50
+    BENCH_PRODUCT_POOL_SIZE: 100
+
+# Logical platform normalisation notes (full detail in adapters/*/PARITY.md).
+platform_normalization:
+  cartwright: "Product.category is a flat string; no tax model (2 tax classes are a declared gap); variants are product variants; stock per variant; single shared media file; order numbers/ids as above."
+  saleor: "Product/variant, category tree, tax classes/rates and vouchers map natively; one shared media file. Historical orders are FULFILLED (Saleor has no stored 'delivered' order status) and are seeded without payment transaction rows in this stack (no local payment app), so capture evidence is a declared gap; the stray charged smoke order is removed from snapshots by the sanitizer, which never touches ORD-2024-* seeded orders."
+  medusa: "Product/variant, store APIs but canonical currency/amounts apply; tax rates exist; one shared media file. Historical orders are completed (Medusa derives order status from payment/fulfilment; 'delivered' is not a stored status) and carry no payment rows at all, so capture evidence is a declared gap (payment_state_census reports unknown)."
+  vendure: "Adapter-owned; see adapters/vendure/PARITY.md for the physical schema mapping and declared gaps."
+  evershop: "Adapter-owned; see adapters/evershop/PARITY.md for the physical schema mapping and declared gaps."
+  woocommerce: "Product/variation, coupons, shipping, tax classes native; one shared media file. Historical orders use WooCommerce's terminal 'completed' status (it has no built-in 'delivered' status) with a paid date, transaction id and capture note. Customer logins keep the adapter's benchcustNNNNN form (the handle pool carries them; the logical customer index is identical). WooCommerce has no TOTP second factor: staff identities are real per-entry administrators with a shared fixture password and an explicit no-totp placeholder, so admin-family results are identity-topology measurements and must be excluded from comparative scoring. Two address books per customer (billing = slot 1, shipping = slot 2) carry the canonical Mumbai/IN shape."

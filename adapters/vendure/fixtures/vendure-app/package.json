@@ -1,0 +1,21 @@
+{
+  "name": "bench-vendure-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Minimal production Vendure application shell for the benchmark stack.",
+  "dependencies": {
+    "@vendure/asset-server-plugin": "3.6.0",
+    "@vendure/core": "3.6.0",
+    "pg": "8.13.1",
+    "typescript": "5.6.3"
+  },
+  "devDependencies": {
+    "@types/node": "22.10.2"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "migrate": "node dist/migrate.js",
+    "start:server": "node dist/index.js",
+    "start:worker": "VENDURE_WORKER=1 node dist/index.js"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "commerce-bench run lifecycle status",
+  "description": "Sidecar status.json for a run directory. Only state=complete with no failing checks and no_workload=false is evidence; invalid, aborted, smoke and diagnostic runs are segregated by the report and never rendered as evidence.",
+  "type": "object",
+  "required": ["run_id", "state", "checks"],
+  "properties": {
+    "schema": {"type": "string", "enum": ["commerce-bench/status/1"]},
+    "run_id": {"type": "string"},
+    "state": {
+      "type": "string",
+      "enum": ["complete", "invalid", "aborted", "smoke", "diagnostic"]
+    },
+    "reason": {"type": ["string", "null"]},
+    "reasons": {"type": "array", "items": {"type": "string"}},
+    "platform": {"type": "string"},
+    "profile": {"type": "string", "enum": ["oob", "tuned", "capacity"]},
+    "run_profile": {"type": ["string", "null"]},
+    "phase": {"type": "string"},
+    "generated_at": {"type": "string"},
+    "no_workload": {"type": "boolean"},
+    "quality_issues": {"type": "array", "items": {"type": "string"}},
+    "errors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "code": {"type": "string"},
+          "message": {"type": ["string", "null"]},
+          "stack": {"type": ["string", "null"]}
+        }
+      }
+    },
+    "checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "status"],
+        "properties": {
+          "name": {"type": "string"},
+          "status": {"type": "string", "enum": ["pass", "fail", "warn", "N/A"]},
+          "detail": {"type": ["string", "number", "boolean", "null"]},
+          "reason": {"type": ["string", "null"]}
+        }
+      }
+    }
+  }
+}

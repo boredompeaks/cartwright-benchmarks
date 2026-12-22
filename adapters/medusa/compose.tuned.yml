@@ -1,0 +1,70 @@
+# Tuned overlay for the Medusa benchmark stack.
+#
+# The runner layers this file only for the `tuned` profile
+# (runner/lib/compose.sh); `oob` keeps the vendor defaults from compose.yml.
+# Every value comes from tuning.md. Durability is never traded for throughput:
+# PostgreSQL keeps fsync=on and synchronous_commit=on.
+#
+# The overlay is self-contained: every tuned key is a literal service setting
+# here (command + environment) for every service it applies to, so no .env
+# value can shadow the tuned configuration. The runner manifest records these
+# literal resolved settings (tuning.active.settings).
+#
+# Effective tuned values:
+#   postgres     max_connections=60 shared_buffers=512MB work_mem=8MB
+#                maintenance_work_mem=128MB effective_cache_size=2GB
+#                synchronous_commit=on fsync=on
+#   redis        appendonly=no maxmemory=192mb maxmemory-policy=allkeys-lru
+#   medusa-api   DB_POOL_MAX=20 UV_THREADPOOL_SIZE=8
+#                NODE_OPTIONS=--max-old-space-size=768
+#   medusa-worker DB_POOL_MAX=10 UV_THREADPOOL_SIZE=8
+#                NODE_OPTIONS=--max-old-space-size=768
+
+services:
+  postgres:
+    environment:
+      PG_MAX_CONNECTIONS: "60"
+      PG_SHARED_BUFFERS: 512MB
+      PG_WORK_MEM: 8MB
+      PG_MAINTENANCE_WORK_MEM: 128MB
+      PG_EFFECTIVE_CACHE_SIZE: 2GB
+      PG_SYNCHRONOUS_COMMIT: "on"
+      PG_FSYNC: "on"
+    command:
+      - postgres
+      - -c
+      - max_connections=60
+      - -c
+      - shared_buffers=512MB
+      - -c
+      - work_mem=8MB
+      - -c
+      - maintenance_work_mem=128MB
+      - -c
+      - effective_cache_size=2GB
+      - -c
+      - synchronous_commit=on
+      - -c
+      - fsync=on
+
+  redis:
+    command:
+      - redis-server
+      - --appendonly
+      - "no"
+      - --maxmemory
+      - 192mb
+      - --maxmemory-policy
+      - allkeys-lru
+
+  medusa-api:
+    environment:
+      DB_POOL_MAX: "20"
+      UV_THREADPOOL_SIZE: "8"
+      NODE_OPTIONS: --max-old-space-size=768
+
+  medusa-worker:
+    environment:
+      DB_POOL_MAX: "10"
+      UV_THREADPOOL_SIZE: "8"
+      NODE_OPTIONS: --max-old-space-size=768

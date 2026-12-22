@@ -1,0 +1,73 @@
+# Shared Nginx edge proxy overlay for commerce-bench.
+#
+# Applied to exactly one platform stack at a time:
+#   docker compose -f adapters/<platform>/compose.yml \
+#                  -f runner/compose/nginx.compose.yml up -d
+#
+# One Nginx container per stack, using the identical nginx/nginx.conf for
+# every platform, and placed in the SUT parent cgroup so its CPU and memory
+# count against the same 4 vCPU / 4 GiB budget. k6 targets this proxy on
+# :8080 and never talks to the platform app directly.
+#
+# Required environment (set by runner/bench.sh):
+#   BENCH_SUT_CGROUP   parent slice cgroup, e.g. bench.slice (must be a real
+#                      slice: this overlay refuses to resolve without it, and
+#                      runner/bench.sh verifies it with stack_cgroup.sh)
+#   APP_UPSTREAM       app service:port, e.g. api:8000
+#   BENCH_NGINX_CONF   absolute path to nginx/nginx.conf
+#
+# Optional:
+#   BENCH_NGINX_IMAGE      pinned image reference; default is digest-pinned
+#   BENCH_NGINX_PORT       host port, default 8080
+#   BENCH_NGINX_MEM_LIMIT  default 256m (counts against the 4 GiB SUT budget)
+#
+# Isolation notes:
+#   * The image default is pinned by digest; a floating tag is never the
+#     default. runner/manifest.js records the resolved image ID and digest.
+#   * Memory is 256 MiB and memswap_limit equals mem_limit, so the proxy has
+#     no swap and its budget is included in the 4 GiB SUT slice total.
+#   * The official nginx image starts its master process as root so it can
+#     write the templated config and drop workers to the unprivileged nginx
+#     user. That is the one documented root service in a stack: it publishes
+#     only the benchmark HTTP port and proxies to the app upstream.
+
+services:
+  nginx:
+    image: ${BENCH_NGINX_IMAGE:-nginx:1.27.4-alpine@sha256:4ff102c5d78d254a6f0da062b3cf39eaf07f01eec0927fd21e219d0af8bc0591}
+    # The official image starts its master as root; this label documents the
+    # one root tool in a stack so the isolation audit can distinguish it from
+    # an undocumented implicit-root service.
+    labels:
+      commerce-bench.root-tool: nginx-edge-proxy
+    # The upstream may not be resolvable yet when the stack is first started
+    # (Compose has no generic way to depend on the adapter's app service), so
+    # nginx can exit at startup with "host not found in upstream". Retry until
+    # the app service exists instead of leaving the proxy down.
+    restart: unless-stopped
+    cgroup_parent: ${BENCH_SUT_CGROUP:?set BENCH_SUT_CGROUP}
+    mem_limit: ${BENCH_NGINX_MEM_LIMIT:-256m}
+    memswap_limit: ${BENCH_NGINX_MEM_LIMIT:-256m}
+    ports:
+      - "${BENCH_NGINX_PORT:-8080}:8080"
+    environment:
+      APP_UPSTREAM: ${APP_UPSTREAM:?set APP_UPSTREAM}
+      # Benchmark-only: 1 makes the shared Nginx preserve a caller-supplied
+      # X-Forwarded-For (capacity profile). Default 0 never trusts it.
+      BENCH_TRUST_CLIENT_XFF: ${BENCH_TRUST_CLIENT_XFF:-0}
+      # The official entrypoint expands /etc/nginx/templates/*.template here.
+      NGINX_ENVSUBST_OUTPUT_DIR: /etc/nginx
+      # Only substitute APP_UPSTREAM and BENCH_TRUST_CLIENT_XFF; nginx runtime
+      # variables ($host, $remote_addr, $scheme, ...) must survive untouched.
+      NGINX_ENVSUBST_FILTER: "^APP_UPSTREAM$|^BENCH_TRUST_CLIENT_XFF$"
+    volumes:
+      - ${BENCH_NGINX_CONF:?set BENCH_NGINX_CONF}:/etc/nginx/templates/nginx.conf.template:ro
+    healthcheck:
+      # Any HTTP response proves the proxy is serving. The platform app may
+      # legitimately return 404 (or 502 while it warms up) for "/", and wget
+      # exits non-zero on those, so test for a status line instead of success.
+      test: ["CMD-SHELL", "wget -q -S -O /dev/null http://127.0.0.1:8080/ 2>&1 | grep -q 'HTTP/1.1'"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 5s
+    stop_grace_period: 10s

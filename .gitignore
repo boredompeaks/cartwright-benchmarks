@@ -1,0 +1,16 @@
+# local benchmark results
+results/*
+!results/.gitkeep
+
+# local snapshots and env
+adapters/*/fixtures/.snapshot*
+adapters/*/fixtures/.seed*
+adapters/*/.env
+
+# build artifacts
+**/node_modules
+**/__pycache__
+**/.pytest_cache
+
+# generated adapter runtime dirs
+adapters/*/runtime/

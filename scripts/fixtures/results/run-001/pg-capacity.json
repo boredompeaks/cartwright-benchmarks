@@ -1,0 +1,53 @@
+{
+  "sections": {
+    "connections": {
+      "max_connections": 100,
+      "used": 12
+    },
+    "locks": [
+      {
+        "granted": false,
+        "locktype": "tuple",
+        "mode": "ExclusiveLock",
+        "n": 3
+      },
+      {
+        "granted": true,
+        "locktype": "relation",
+        "mode": "AccessShareLock",
+        "n": 10
+      }
+    ],
+    "statements": [
+      {
+        "calls": 10,
+        "max_exec_time": 400,
+        "mean_exec_time": 200.5,
+        "query": "SELECT slow1",
+        "total_exec_time": 2005
+      },
+      {
+        "calls": 5,
+        "max_exec_time": 100,
+        "mean_exec_time": 80,
+        "query": "SELECT slow2",
+        "total_exec_time": 400
+      },
+      {
+        "calls": 2,
+        "max_exec_time": 70,
+        "mean_exec_time": 60,
+        "query": "SELECT slow3",
+        "total_exec_time": 120
+      },
+      {
+        "calls": 100,
+        "max_exec_time": 20,
+        "mean_exec_time": 10,
+        "query": "SELECT fast",
+        "total_exec_time": 1000
+      }
+    ]
+  },
+  "status": "ok"
+}

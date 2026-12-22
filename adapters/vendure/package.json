@@ -1,0 +1,17 @@
+{
+  "name": "bench-vendure-adapter",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Vendure adapter for the generic cartwright-benchmarks socket. Zero runtime npm dependencies.",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test adapter.test.js static.test.js",
+    "test:unit": "node --test adapter.test.js",
+    "test:static": "node --test static.test.js",
+    "capabilities": "node adapter.js capabilities",
+    "dataset": "node adapter.js dataset"
+  }
+}

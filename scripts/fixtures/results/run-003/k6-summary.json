@@ -1,0 +1,19 @@
+{
+  "achieved_rps": 30,
+  "duration_seconds": 60,
+  "errors": {
+    "expected_negative_rate": 0.02,
+    "rate_limited_429_rate": 0.01,
+    "unexpected_error_rate": 0.03
+  },
+  "orders_completed": 360,
+  "p50_ms": 60,
+  "p95_ms": 140,
+  "p99_ms": 190,
+  "status_counts": {
+    "200": 1000,
+    "400": 20,
+    "429": 10,
+    "500": 10
+  }
+}

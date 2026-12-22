@@ -1,0 +1,8 @@
+{
+  "platform": "cartwright",
+  "run_id": "run-003",
+  "status": {
+    "reason": null,
+    "state": "complete"
+  }
+}

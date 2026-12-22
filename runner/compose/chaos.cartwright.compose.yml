@@ -1,0 +1,12 @@
+# BENCHMARK-ONLY chaos overlay for the Cartwright stack.
+#
+# Layered by runner/lib/compose.sh only when BENCH_CHAOS_COMPOSE=1 (a chaos
+# step is about to run). It grants the database container the NET_ADMIN
+# capability that `tc netem` needs; it changes no limits, images or data.
+# The container must also provide `tc`/`ip` (iproute2) for db_latency; chaos.sh
+# refuses cleanly at preflight with an actionable message when it does not.
+
+services:
+  db:
+    cap_add:
+      - NET_ADMIN

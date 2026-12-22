@@ -1,0 +1,87 @@
+{
+  "schema": "cartwright-benchmarks/socket/1",
+  "engine": "vendure",
+  "category": "self-hosted-headless-commerce",
+  "stack": "Node/TypeScript/NestJS/GraphQL/TypeORM/PostgreSQL/Redis",
+  "adapter": {
+    "module": "adapter.js",
+    "version": "1.0.0",
+    "contract": "commerce-bench/1",
+    "capabilities": "capabilities.json",
+    "verification": "static-only"
+  },
+  "pins": {
+    "git_sha": null,
+    "vendure": "3.6.0",
+    "image_digests": [],
+    "images": {
+      "vendure_app": "built from adapters/vendure/fixtures/vendure-app/package.json (@vendure/core 3.6.0); no verified official application image in this environment",
+      "node": "node:22-alpine@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a",
+      "db": "postgres:17.12-alpine@sha256:69bacad2d537e24ac7f3e54cf875c3f0c2e8a985a40db3f63d27ab777748cd67",
+      "cache": "redis:8-alpine@sha256:71885d8cc6e42f2bc0aa2eb853bfc4be200b5108a46ac50e117ae1df0531fb80"
+    },
+    "db": "postgres:17.12-alpine@sha256:69bacad2d537e24ac7f3e54cf875c3f0c2e8a985a40db3f63d27ab777748cd67",
+    "cache": "redis:8-alpine@sha256:71885d8cc6e42f2bc0aa2eb853bfc4be200b5108a46ac50e117ae1df0531fb80"
+  },
+  "tiers": {
+    "a": { "vcpu": 2, "memory_gib": 4, "swap_gib": 0 },
+    "b": { "vcpu": 4, "memory_gib": 8, "swap_gib": 0 }
+  },
+  "modes": ["knee", "defense"],
+  "payment": {
+    "mode": "mock-gateway",
+    "plugin": "adapters/vendure/payment",
+    "method_code": "bench-mock-gateway",
+    "fallback": {
+      "mode": "adapter-mediated",
+      "enabled_by": "BENCH_PAYMENT_FALLBACK=adapter",
+      "reason": "adapter.js creates and confirms the gateway intent, then hands the confirmed reference to the Vendure payment handler; the handler records it without a second gateway call. Vendure checkout/payment state remains authoritative."
+    }
+  },
+  "compose": {
+    "base": "compose.yml",
+    "tier_overlays": { "a": "compose.tier-a.yml", "b": "compose.tier-b.yml" },
+    "tuned_overlay": "compose.tuned.yml",
+    "production_config": true,
+    "dev_mode": false
+  },
+  "seed": {
+    "seed": "fixtures/seed.sh",
+    "snapshot": "fixtures/.snapshots/bench-v1",
+    "snapshot_command": "fixtures/snapshot.sh",
+    "restore": "fixtures/reset.sh",
+    "provenance": "fixtures/.snapshots/bench-v1/snapshot.json",
+    "dataset_source": "task-brief/METHODOLOGY profile by default; BENCH_DATASET_FILE=../../dataset.yaml switches to the shared file; BENCH_* overrides always win",
+    "restore_semantics": "snapshot-only and fail-fast: validates dataset hash/seed/profile and SHA256SUMS, recreates the database, pg_restores, ANALYZEs, flushes Redis, restarts the app; never re-seeds"
+  },
+  "invariants": {
+    "sql": "invariants.sql",
+    "checks": [
+      "negative_stock",
+      "oversold_orders",
+      "duplicate_captures",
+      "coupon_reuse",
+      "orphan_reservations",
+      "ledger_stock_mismatch",
+      "webhook_recovery"
+    ],
+    "na_policy": "a check the schema/evidence cannot express is emitted as NULL with a reason, never coerced to zero"
+  },
+  "capabilities": "capabilities.json",
+  "known_gaps": [
+    "refresh is re-authentication: Vendure core has no refresh token.",
+    "forgotPassword is N/A: the reset token is delivered out-of-band by a notification handler.",
+    "webhook is adapter-mediated reconciliation; this stack has no inbound webhook endpoint.",
+    "adminExportCsv is adapter-side CSV serialisation of real Admin API pages.",
+    "product media is not seeded in this static deliverable.",
+    "ledger_stock_mismatch is a stockAllocated-vs-open-order-lines proxy; the stock_movement ledger is not statically verified.",
+    "webhook recovery is reported by the webhook operation, not by SQL.",
+    "admin auth is declared and excluded from comparative scoring: Vendure staff identities are real admin users but carry no TOTP factor, so staffPool entries declare an empty totpSecret instead of fabricating one."
+  ],
+  "verification": {
+    "status": "static-only",
+    "live_stack_started": false,
+    "load_generated": false,
+    "evidence": ["adapter.test.js", "static.test.js"]
+  }
+}

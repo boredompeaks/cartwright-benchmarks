@@ -1,0 +1,382 @@
+{
+  "platform": "woocommerce",
+  "adapter": "adapters/woocommerce/adapter.js",
+  "contract_version": "1",
+  "authored_at": "2026-12-17",
+  "updated_at": "2026-12-22",
+  "status": "unit-tested-and-static-validated",
+  "versions": {
+    "woocommerce": "11.4.1",
+    "wordpress": "7.2",
+    "php": "8.3",
+    "mysql": "8.4.13",
+    "redis": "7.4.12",
+    "wp_cli": "2.12.0",
+    "redis_object_cache_plugin": "3.1.1",
+    "mysql_image": "mysql:8.4.13@sha256:2eefa37102820b382a2655dd5f0d3c237dc9e7101881cf8606f0552b134676ac",
+    "redis_image": "redis:7.4.12-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe",
+    "wp_cli_image": "wordpress:cli-2.12.0-php8.3@sha256:fc50189ac8d3256891d0d964f8d80cf62189eb6262f53c7fd8bfc40debd71029",
+    "wordpress_base_image": "wordpress:7.2-php8.3-apache@sha256:572ef519ee464a6c39a3dbbfb2920c82b43298993bd58e085065bc475c47cb39"
+  },
+  "operations": {
+    "init": {
+      "status": "supported",
+      "route": "/wp-json/",
+      "notes": "Probes the REST namespaces and primes a Store API nonce; admin probe only when consumer credentials are supplied."
+    },
+    "seed": {
+      "status": "partial",
+      "implementation": "fixtures/seed.sh -> wp eval-file fixtures/seed.php",
+      "requires": [
+        "ctx.exec",
+        "WP-CLI service"
+      ],
+      "reason": "Implemented via ctx.exec; the adapter declares partial because without the runner fixture hook it raises a typed gap (never a silent no-op). Snapshot-first: seed.sh refuses to reseed when a snapshot exists unless BENCH_ALLOW_RESEED=1."
+    },
+    "reset": {
+      "status": "partial",
+      "implementation": "fixtures/reset.sh verifies snapshot manifest profile/sha256, restores MySQL + wp-content, re-applies local access values, APPLIES the requested profile config (object-cache, DISABLE_WP_CRON, WP_MEMORY_LIMIT), rebuilds handles/pools, records snapshot metadata/hash, flushes Redis",
+      "requires": [
+        "ctx.exec",
+        "existing snapshot"
+      ],
+      "reason": "Implemented via ctx.exec; partial because without ctx.exec it is a typed gap. A missing/corrupt snapshot or an un-approved profile mismatch fails loudly; there is no silent reseed.",
+      "notes": "The adapter reset(ctx) passes the deployment profile and BENCH_ALLOW_PROFILE_CONVERSION=1 (explicit runner intent to re-apply profile configuration)."
+    },
+    "login": {
+      "status": "supported",
+      "route": "/wp-login.php",
+      "notes": "WordPress authenticates with user_login (or the account email), not an email-only identity: the adapter reads user.login, then user.username, then user.email. {user:{guest:true}} returns an anonymous Store API session. Staff/admin logins use WOO_ADMIN_USER/WOO_ADMIN_PASSWORD from the environment; there is no TOTP second factor and 64 staff administrators are seeded (explicitly excluded per-VU staff families)."
+    },
+    "logout": {
+      "status": "partial",
+      "reason": "Server-side logout needs the nonce embedded in wp-admin/profile.php; if it is not present the adapter clears the client session only."
+    },
+    "refresh": {
+      "status": "supported",
+      "route": "/wc/store/v1/cart",
+      "notes": "Renews the Store API Nonce / Cart-Token for an existing cart session; it is a cart-nonce renewal, not an authentication token rotation (the WordPress login cookie is the session). It is explicit-only: no workload operation refreshes or replays on its own and there is no hidden 401 retry."
+    },
+    "catalogList": {
+      "status": "supported",
+      "route": "/wc/store/v1/products"
+    },
+    "productDetail": {
+      "status": "supported",
+      "route": "/wc/store/v1/products/:id"
+    },
+    "search": {
+      "status": "supported",
+      "route": "/wc/store/v1/products?search="
+    },
+    "cartAdd": {
+      "status": "supported",
+      "route": "/wc/store/v1/cart/add-item",
+      "notes": "A variable parent is resolved to its first variation because the Store API rejects a variable parent without attributes; a variable product with no variations is a typed ExpectedNegative, and resolution is never skipped when the session is missing (ConfigurationError). If the cart response contains no matching line the adapter throws ExpectedNegative LINE_NOT_RESOLVED instead of returning a success with lineId null (no items[0]/last-line default)."
+    },
+    "cartUpdate": {
+      "status": "supported",
+      "route": "/wc/store/v1/cart/update-item",
+      "notes": "Unknown line keys are rejected with a typed ExpectedNegative (WooCommerce 400/409)."
+    },
+    "cartRemove": {
+      "status": "supported",
+      "route": "/wc/store/v1/cart/remove-item",
+      "notes": "Unknown line keys are rejected with a typed ExpectedNegative (WooCommerce 400/409)."
+    },
+    "couponApply": {
+      "status": "supported",
+      "route": "/wc/store/v1/cart/apply-coupon",
+      "notes": "A 400/409 is a typed ExpectedNegative; a 200 that did not actually include the coupon raises ExpectedNegative COUPON_NOT_APPLIED instead of returning applied:false as a success."
+    },
+    "checkout": {
+      "status": "supported",
+      "route": "/wc/store/v1/checkout",
+      "notes": "Also uses /cart/update-customer, /cart and /cart/select-shipping-rate. addressId must resolve through ctx.addresses/session addresses; an unresolved addressId is ExpectedNegative ADDRESS_NOT_FOUND. Billing email comes only from the address, ctx.customerEmail or the signed-in session (never a synthetic address/email). Shipping method selection is explicit: a requested method not offered is ExpectedNegative SHIPPING_METHOD_NOT_FOUND (no rates[0] default). Returns orderId/orderNumber/state/paymentState and captured honestly: COD places the order with cod and captured:false; the bench_gateway plugin confirms the shared mock gateway during checkout, so captured=true/state=processing is reported only after a confirmed succeeded payment. checkout+pay is one scored unit across all five platforms and capture placement inside it is declared, not compared operation-by-operation. An unavailable gateway is rejected by WooCommerce as an expected negative, never silently replaced."
+    },
+    "pay": {
+      "status": "partial",
+      "route": "/wc/store/v1/order/:id + /wc/store/v1/checkout/:id",
+      "reason": "Customer/storefront path only; it never uses admin credentials (the Store API order key is required and a missing key is a typed CapabilityGap, never an admin read/capture). COD returns captured:false, naReason offline_cash_on_delivery, verified:true after a real Store API order read, and never charges. A paid order is reported captured+verified+alreadyPaid and is never captured twice. An unpaid non-COD order is processed via POST /wc/store/v1/checkout/:id and verified by reading the order back. Capture is only reported after the bench_gateway plugin gets a confirmed succeeded result from the shared mock gateway; faults are declared and never reported as captured."
+    },
+    "orderRead": {
+      "status": "supported",
+      "routes": [
+        "/wc/store/v1/order/:id",
+        "/wc/v3/orders/:id"
+      ],
+      "notes": "The Store API read needs the order key and billing email captured at checkout (readVia=store-api). REST v3 admin reads are used only when the session itself is an admin session (readVia=admin-rest-v3, identity=admin); a guest/customer order is never read through admin credentials and a missing key is a typed CapabilityGap. Unknown orderId is a typed ExpectedNegative 404."
+    },
+    "adminRead": {
+      "status": "supported",
+      "route": "/wc/v3/:resource",
+      "auth": "HTTP Basic consumer key/secret",
+      "resources": [
+        "orders",
+        "products",
+        "customers",
+        "coupons",
+        "reports/sales",
+        "reports/orders/totals",
+        "reports/products/totals",
+        "reports/customers/totals"
+      ],
+      "aliases": {
+        "dashboard": "reports/sales"
+      },
+      "gap": {
+        "auditLog": "WooCommerce core exposes no audit-log REST resource. Returning orders instead would be a fake success, so this is a declared capability gap."
+      }
+    },
+    "adminMutate": {
+      "status": "partial",
+      "route": "/wc/v3/:resource/:id",
+      "actions": [
+        "order.cancel",
+        "order.fulfill",
+        "order.refund",
+        "order.update_status",
+        "order.add_note",
+        "product.create",
+        "product.update",
+        "product.update_stock",
+        "product.delete",
+        "customer.update",
+        "coupon.create"
+      ],
+      "action_semantics": {
+        "order.fulfill": "Partial: WooCommerce core has no fulfillment object; this is only a PUT /orders/:id status update to completed (result reports semantics accordingly).",
+        "order.refund": "Real POST /wc/v3/orders/:id/refunds creating a shop_order_refund row.",
+        "order.cancel": "No dedicated cancel route; PUT /orders/:id status=cancelled."
+      },
+      "reason": "Partial because order.fulfill is only a status PUT, not a fulfillment object; unknown actions/order targets are typed gaps/expected negatives."
+    },
+    "adminBulkPrice": {
+      "status": "supported",
+      "route": "/wc/v3/products/batch",
+      "notes": "Native WooCommerce batch endpoint: POST /wc/v3/products/batch with an update array ({id, regular_price|price, sale_price?}). Variation prices are not touched by a parent update; use the variation id explicitly."
+    },
+    "adminBulkStock": {
+      "status": "supported",
+      "routes": [
+        "/wc/v3/products/batch",
+        "/wc/v3/products/:id/variations/batch"
+      ],
+      "notes": "Stock lives on variations for variable products: parent/simple updates use products/batch, variation groups use the nested variations/batch endpoint one parent at a time (not atomic across parents)."
+    },
+    "adminOrdersPage": {
+      "status": "supported",
+      "route": "/wc/v3/orders",
+      "notes": "Native REST v3 orders list with page/per_page/status/customer/orderby/order and x-wp-total/x-wp-totalpages."
+    },
+    "adminExportCsv": {
+      "status": "partial",
+      "route": "/wc/v3/orders",
+      "reason": "WooCommerce's own CSV exporter is an admin Analytics UI action with no REST endpoint. The adapter serializes the REST v3 orders feed to CSV and labels the provenance (platform_exporter=false); it never claims to be the platform exporter."
+    },
+    "register": {
+      "status": "na",
+      "reason": "WordPress registration delivers the generated password by email, which this benchmark disables. The snapshot already provides 5,000 synthetic customers."
+    },
+    "forgotPassword": {
+      "status": "na",
+      "reason": "WordPress password reset depends on email delivery, which this benchmark disables by design."
+    },
+    "invariants": {
+      "status": "partial",
+      "reason": "Requires ctx.sql (MySQL access). REST alone cannot count duplicate captures, coupon over-burns or reserved-stock orphans. invariants.sql implements the 7 METHODOLOGY checks; ledger_stock_mismatch is the closest expressible check (WooCommerce has no stock-movement ledger), and webhook_recovery reads the benchmark gateway event ledger. Unreadable counters (webhook_recovery, deadlocks) are N/A (-1, never 0) with the error recorded."
+    }
+  },
+  "matrix_families": {
+    "catalog_reads": {
+      "status": "supported",
+      "ops": [
+        "catalogList",
+        "productDetail",
+        "search"
+      ]
+    },
+    "auth": {
+      "status": "partial",
+      "login": "supported",
+      "logout": "partial",
+      "refresh": "extra refresh() supported",
+      "register": "N/A - WordPress registration emails the generated password and outbound mail is disabled; snapshot customers are used instead",
+      "forgotPassword": "N/A - outbound mail is disabled by design; there is no honest delivery channel"
+    },
+    "cart": {
+      "status": "supported",
+      "ops": [
+        "cartAdd",
+        "cartUpdate",
+        "cartRemove",
+        "couponApply"
+      ]
+    },
+    "checkout": {
+      "status": "partial",
+      "checkout": "supported",
+      "pay": "partial - COD captured:false offline; bench_gateway mock-gateway confirm; no admin path",
+      "orderRead": "supported"
+    },
+    "checkout_hot": {
+      "status": "supported",
+      "notes": "Same as checkout; hot product/variation IDs come from the seed manifest."
+    },
+    "admin": {
+      "status": "supported",
+      "ops": [
+        "adminRead",
+        "adminMutate",
+        "adminBulkPrice",
+        "adminBulkStock",
+        "adminOrdersPage",
+        "adminExportCsv"
+      ],
+      "notes": "adminRead resources allow-listed; auditLog is a declared gap. adminMutate order.fulfill is a status PUT, not a fulfilment object. adminExportCsv is partial: WooCommerce has no REST CSV exporter, so the adapter serializes the orders feed and labels it."
+    },
+    "fuzz": {
+      "status": "partial",
+      "reason": "Harness-level. The adapter exposes no malformed-operation API; the harness sends malformed requests to the tagged Store/REST routes."
+    }
+  },
+  "identity_pools": {
+    "customerPool": "fixtures/pools.php reads existing wp_users rows with the customer role (username, email, id), one per VU. Default 512 (BENCH_CUSTOMER_POOL_SIZE), capped by the snapshot 5,000 customers.",
+    "staffPool": "fixtures/pools.php reads existing administrator rows, preferring bench-staff-NNNN. The canonical seed creates 64 staff administrators (BENCH_STAFF_POOL_SIZE), each with a shared fixture password. WordPress has no TOTP second factor, so totpSecret is a required-schema placeholder (no-totp:<login>) the adapter never reads; admin-family results are identity-topology measurements and are excluded from comparative scoring. Admin REST uses the consumer key independent of staff login.",
+    "staffPoolStatus": "excluded-distinct-staff",
+    "vu_ceiling": "The harness assigns pool entry n to VU n (1-based) and fails closed past the end instead of reusing an identity. 512 customer identities and 64 staff identities cover the journey VU bounds derived from matrix.yaml; raise BENCH_CUSTOMER_POOL_SIZE/BENCH_STAFF_POOL_SIZE for larger runs. Admin REST operations use the consumer key."
+  },
+  "payment": {
+    "gateways": {
+      "bench_gateway": "Benchmark-only WooCommerce gateway (adapters/woocommerce/payment) that calls the shared mock gateway: POST /v1/intents then POST /v1/intents/{id}/confirm with a stable idempotency key. Only a confirmed succeeded result with a payment_id calls payment_complete(); faults mark the order failed and are recorded in the gateway event ledger, never reported as captured.",
+      "cod": "WooCommerce cash-on-delivery gateway. Checkout creates the order without a capture (captured:false); status is on-hold (or processing for virtual orders). pay on a COD order returns captured:false with naReason offline_cash_on_delivery and never charges."
+    },
+    "checkout_placement": "checkout creates the order and returns orderId/orderNumber/state/paymentState/captured honestly; COD is pending with captured:false; bench_gateway capture is reported only after the mock gateway confirms it",
+    "order_status_map": {
+      "pending": "order created, no payment attempt",
+      "on-hold": "awaiting payment (COD) or manual review",
+      "processing": "captured / paid, fulfilment outstanding",
+      "completed": "fulfilled",
+      "cancelled": "cancelled",
+      "refunded": "fully refunded",
+      "failed": "payment failed"
+    },
+    "fault_injection": {
+      "status": "partial",
+      "reason": "The shared mock gateway injects deterministic latency and a 3% confirm fault schedule; the bench_gateway plugin propagates faults (order failed, no capture) and records them in bench_gateway_events. The generic payment-state scenario plan still needs an asynchronous provider/webhook id namespace; the plugin's webhook receiver records events but does not replay the full fault plan."
+    },
+    "admin_capture": "not used: pay never uses admin credentials; no admin shortcut exists",
+    "admin_credentials_in_pay": false
+  },
+  "external_effects": {
+    "email": "disabled by mu-plugin (pre_wp_mail short-circuit)",
+    "payment": "benchmark-only bench_gateway plugin bridging the shared mock gateway, plus the built-in COD gateway; no provider SDK",
+    "carrier": "none installed",
+    "webhook": "outbound HTTP blocked by mu-plugin (the mock gateway host is the only allowed exception); inbound benchmark receiver at /wp-json/bench-gateway/v1/webhook verifies HMAC-SHA256 and never captures on its own",
+    "analytics": "WooCommerce tracking disabled in seed"
+  },
+  "capability_gaps": [
+    "forgotPassword: no email delivery",
+    "register: no email delivery for the generated password",
+    "logout: server-side nonce scrape may fail; client session is cleared",
+    "pay: no asynchronous provider plan; COD returns captured:false; mock-gateway faults are propagated, never captured; never admin capture",
+    "adminMutate order.fulfill: only a status PUT to completed, no fulfilment object",
+    "identity staffPool: no TOTP second factor in WordPress; 64 real administrators are seeded but admin-family results are excluded from comparative scoring",
+    "adminRead auditLog: no WooCommerce REST resource",
+    "adminExportCsv: partial, WooCommerce's CSV exporter is an admin UI action with no REST endpoint; the adapter serializes the REST orders feed",
+    "invariants: requires database access; webhook_recovery and deadlocks return the N/A sentinel -1 when unreadable",
+    "fuzz: harness-level, not an adapter operation"
+  ],
+  "limitations": [
+    "Store API order reads require the order key plus billing email for guests; pay never uses the admin REST fallback.",
+    "Checkout requires an address object or addressId resolvable by the runner; billing email must exist on the address/ctx/session and is never synthetic.",
+    "WooCommerce REST over HTTP is only accepted with WP_ENVIRONMENT_TYPE=local (set in compose).",
+    "The generic payment-state scenario plan needs an asynchronous provider id namespace; the mock gateway's confirm faults are propagated and recorded, never replayed as fake webhooks.",
+    "The CLI/cron containers run as UID 33 (web www-data volume owner), not root."
+  ],
+  "verification": "unit tests + static fixtures/compose checks; no live stack was started by this adapter change",
+  "tuning": {
+    "oob": {
+      "mysql_innodb_buffer_pool_size": "128M",
+      "mysql_innodb_log_buffer_size": "16M",
+      "mysql_innodb_flush_log_at_trx_commit": "1",
+      "mysql_max_connections": "151",
+      "mysql_table_open_cache": "2000",
+      "redis_maxmemory": "0",
+      "opcache_memory_consumption": "128",
+      "apache_max_workers": "256",
+      "wordpress_object_cache": "disabled",
+      "wp_cron": "pseudo-cron on requests",
+      "php_memory_limit": "256M"
+    },
+    "tuned": {
+      "mysql_innodb_buffer_pool_size": "1024M (literal)",
+      "mysql_innodb_log_buffer_size": "64M (literal)",
+      "mysql_innodb_flush_log_at_trx_commit": "1 (literal)",
+      "mysql_innodb_io_capacity": "800 (literal)",
+      "mysql_max_connections": "200 (literal)",
+      "mysql_table_open_cache": "8000 (literal)",
+      "redis_maxmemory": "256mb (literal)",
+      "redis_io_threads": "2 (literal)",
+      "opcache_memory_consumption": "256",
+      "opcache_max_accelerated_files": "20000",
+      "apache_max_workers": "64",
+      "wordpress_object_cache": "enabled (redis drop-in)",
+      "wp_cron": "DISABLE_WP_CRON=true + dedicated cron service",
+      "php_memory_limit": "512M"
+    },
+    "notes": "compose.tuned.yml uses literal values (no ${...} placeholders) so .env/shell cannot shadow the tuned profile; .env.example carries matching oob values plus BENCH_NGINX_MEM_LIMIT=256m. Effective values must be resolved into the runner manifest (runner-owned).",
+    "memory_budget": {
+      "db": "1408m",
+      "web": "1408m",
+      "redis": "256m",
+      "cli": "384m",
+      "cron": "192m",
+      "shared_nginx": "256m",
+      "total": "3904m <= 4096m"
+    }
+  },
+  "snapshot": {
+    "verification": "fixtures/reset.sh verifies manifest.txt bench_profile/versions/db/wp-content sha256; missing or mismatched metadata fails loudly",
+    "profile_handling": "The snapshot archive stores DB + uploads only and is recorded as bench_profile=profile-neutral; reset.sh removes/restores the object-cache drop-in and re-applies DISABLE_WP_CRON, WP_MEMORY_LIMIT and wp redis enable/disable for the requested/running profile. A snapshot whose manifest records a concrete different profile fails loudly unless BENCH_ALLOW_PROFILE_CONVERSION=1 (adapter reset(ctx) passes that explicit flag; direct reset.sh requires opt-in).",
+    "metadata": "snapshot.sh records profile, seed, counts, seeder sha256, canonical media sha256 and db/wp-content sha256; reset.sh records fixtures/.snapshot-restore.json and emits BENCH_SNAPSHOT_METADATA=",
+    "no_silent_reseed": "seed.sh refuses to run while a snapshot exists unless BENCH_ALLOW_RESEED=1; reset.sh never falls back to seeding",
+    "seed": "BENCH_SEED=${BENCH_SEED:-42}; counts BENCH_CATEGORY_COUNT=50, BENCH_PRODUCT_COUNT=2000, BENCH_VARIANTS_PER_PRODUCT=5, BENCH_CUSTOMER_COUNT=5000, BENCH_HISTORICAL_ORDER_COUNT=50000, BENCH_HOT_PRODUCT_COUNT=200; pools BENCH_CUSTOMER_POOL_SIZE=512, BENCH_PRODUCT_POOL_SIZE=1000, BENCH_STAFF_POOL_SIZE=64"
+  },
+  "semantic_gaps": [
+    "Admin family is excluded from comparative scoring: WordPress has no TOTP second factor, so the 64 seeded staff administrators are not comparable to Cartwright's TOTP-enrolled staff identities. Admin results measure identity topology, not the same workload.",
+    "Throttle-off carries no comparative meaning: WooCommerce in this stack configures no app-level rate limiter beyond Nginx, so BENCH_THROTTLES=off is effectively a no-op. Throttle-off is removed from the comparative protocol.",
+    "The bench_gateway plugin confirms the shared mock gateway during checkout; a capture is only recorded after a confirmed succeeded payment and pay is idempotent. checkout+pay are scored as one unit and the placement is declared rather than compared operation-by-operation.",
+    "Guest orderRead never uses admin credentials: without the Store API order key it is a typed capability gap, matching Saleor's guest gap."
+  ],
+  "dataset": {
+    "seed_env": "BENCH_SEED (canonical seed 42; dataset.yaml is the shared source of truth)",
+    "canonical": {
+      "seed": 42,
+      "products": 2000,
+      "variantsPerProduct": 5,
+      "categories": 50,
+      "customers": 5000,
+      "historicalOrders": 50000,
+      "hotProducts": 200,
+      "couponsActive": 100,
+      "couponsExpired": 2,
+      "couponGroups": { "singleUse": 10, "percent": 80, "fixed": 10 },
+      "staffIdentities": 64,
+      "customerPoolSize": 512,
+      "productPoolSize": 1000
+    },
+    "physical_normalization": "2,000 variable products + 10,000 variations; 200 hot logical products => 1,000 hot variation rows at 100,000 stock; cold variations 1,000,000. 102 coupons (100 active: BENCH-ONCE-01..10, BENCH-PCT10-01..80, BENCH-FIXED100-01..10; 2 expired); legacy aliases map to the first of each group. One canonical media file shared (media/bench-product.png).",
+    "tax": "Flat standard class 0% is configured in WooCommerce (prices entered tax-inclusive); the canonical reduced 10% class also exists for API parity. Not a gap.",
+    "paid_at": "seed.php calls set_date_paid() for all 50,000 historical orders so a fresh seed has a real paid_at; an older snapshot may predate that call and have NULL paid_at. Oracle notes are reconciled to both facts. payment_created_at remains unsupported because an order paid date is not a payment-event timestamp."
+  },
+  "throttles": {
+    "app_level_rate_limits": false,
+    "scopes": "none: WordPress/WooCommerce core apply no request-rate limit to the Store API, REST v3 or wp-login.php, and there is no login backoff without a security plugin.",
+    "client_ip": "The runner forwards the generator's per-VU X-Forwarded-For when BENCH_SIMULATE_CLIENT_IPS=1 and the shared Nginx is configured with BENCH_TRUST_CLIENT_XFF=1. Apache mod_remoteip consumes X-Forwarded-For (fixtures/apache/oob.conf), so REMOTE_ADDR and the WooCommerce order IP follow the per-VU address; in other profiles Nginx overwrites the header with its own peer address.",
+    "throttle_off_overlay": null,
+    "throttle_off_supported": false,
+    "requires_default_per_vu_xff": false,
+    "reason": "No app-level throttle exists, so BENCH_THROTTLES=off is a no-op and per-VU XFF is optional for this adapter."
+  }
+}

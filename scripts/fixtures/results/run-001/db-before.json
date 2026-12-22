@@ -1,0 +1,27 @@
+{
+  "data": {
+    "db": {
+      "blks_hit": 1000,
+      "blks_read": 100,
+      "deadlocks": 0,
+      "numbackends": 5
+    },
+    "order_count": 0,
+    "tables": [
+      {
+        "idx_scan": 0,
+        "n_dead_tup": 0,
+        "n_tup_del": 0,
+        "n_tup_ins": 0,
+        "n_tup_upd": 0,
+        "relname": "orders_order",
+        "seq_scan": 0
+      }
+    ],
+    "wal": {
+      "wal_bytes": 0
+    }
+  },
+  "engine": "postgres",
+  "status": "ok"
+}

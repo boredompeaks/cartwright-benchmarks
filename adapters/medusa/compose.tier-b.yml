@@ -1,0 +1,14 @@
+# Tier B overlay: 4 vCPU / 8 GiB / no swap for the whole SUT cgroup.
+#
+# Sum inside the SUT cgroup: postgres 2048 + redis 512 + medusa-api 3072 +
+# medusa-worker 1536 = 7168 MiB, plus the 256 MiB shared Nginx edge = 7424 MiB
+# of 8192 MiB.
+services:
+  postgres:
+    mem_limit: 2048m
+  redis:
+    mem_limit: 512m
+  medusa-api:
+    mem_limit: 3072m
+  medusa-worker:
+    mem_limit: 1536m

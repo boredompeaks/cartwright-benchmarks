@@ -1,0 +1,230 @@
+# WooCommerce stack for commerce-bench.
+#
+# Unit under test: web (WordPress + WooCommerce), db (MySQL), redis
+# (object cache), and in the tuned profile the WP-Cron worker. Every
+# service joins the parent cgroup `bench-woocommerce`, which the runner
+# limits to 4 vCPU / 4 GiB / no swap (docs/RUNNER.md). The load
+# generator must live in a different cgroup.
+#
+# Versions are pinned by tag AND digest (sources recorded in README.md).
+# Do not deploy with a floating tag.
+#
+# Memory budget inside the shared 4 GiB SUT cgroup, including the runner's
+# shared Nginx (256m):
+#   db 1408m + web 1408m + redis 256m + cli 384m + cron 192m + nginx 256m
+#   = 3904 MiB <= 4096 MiB.
+# memswap_limit mirrors mem_limit: memory.swap.max=0 is the outer guard and
+# no service may fall back to swap inside it.
+
+name: bench-woocommerce
+
+x-bench: &bench
+  cgroup_parent: ${BENCH_CGROUP_PARENT:-bench.slice}
+  restart: unless-stopped
+
+x-wp-env: &wp-env
+  WORDPRESS_DB_HOST: db:3306
+  WORDPRESS_DB_NAME: ${MYSQL_DATABASE:-wordpress}
+  WORDPRESS_DB_USER: ${MYSQL_USER:-wordpress}
+  WORDPRESS_DB_PASSWORD: ${MYSQL_PASSWORD:?set MYSQL_PASSWORD in .env}
+  WORDPRESS_TABLE_PREFIX: ${WORDPRESS_TABLE_PREFIX:-wp_}
+  WORDPRESS_DEBUG: ${WORDPRESS_DEBUG:-0}
+  WORDPRESS_CONFIG_EXTRA: |
+    define('WP_ENVIRONMENT_TYPE', 'local');
+    define('DISALLOW_FILE_EDIT', true);
+    define('AUTOMATIC_UPDATER_DISABLED', true);
+    define('WP_AUTO_UPDATE_CORE', false);
+    define('WP_REDIS_HOST', getenv('REDIS_HOST') ?: 'redis');
+    define('WP_REDIS_PORT', 6379);
+    define('WP_REDIS_TIMEOUT', 1);
+    define('WP_REDIS_READ_TIMEOUT', 1);
+    define('WP_REDIS_MAXTTL', 86400);
+
+services:
+  db:
+    <<: *bench
+    image: mysql:8.4.13@sha256:2eefa37102820b382a2655dd5f0d3c237dc9e7101881cf8606f0552b134676ac
+    mem_limit: 1408m
+    memswap_limit: 1408m
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?set MYSQL_ROOT_PASSWORD in .env}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-wordpress}
+      MYSQL_USER: ${MYSQL_USER:-wordpress}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?set MYSQL_PASSWORD in .env}
+    # oob values are the MySQL 8.4 defaults. compose.tuned.yml overrides them.
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+      - --skip-name-resolve
+      - --innodb-buffer-pool-size=${MYSQL_INNODB_BUFFER_POOL_SIZE:-128M}
+      - --innodb-log-buffer-size=${MYSQL_INNODB_LOG_BUFFER_SIZE:-16M}
+      - --innodb-flush-log-at-trx-commit=${MYSQL_INNODB_FLUSH_LOG_AT_TRX_COMMIT:-1}
+      - --max-connections=${MYSQL_MAX_CONNECTIONS:-151}
+      - --table-open-cache=${MYSQL_TABLE_OPEN_CACHE:-2000}
+    volumes:
+      - db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot --password=\"$$MYSQL_ROOT_PASSWORD\" --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 20s
+
+  redis:
+    <<: *bench
+    image: redis:7.4.12-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe
+    mem_limit: 256m
+    memswap_limit: 256m
+    # oob leaves Redis at its default maxmemory (0 = unlimited). The tuned
+    # profile caps it at 256 MiB with allkeys-lru (compose.tuned.yml).
+    command:
+      - redis-server
+      - --save
+      - ""
+      - --appendonly
+      - "no"
+      - --maxmemory
+      - ${REDIS_MAXMEMORY:-0}
+      - --maxmemory-policy
+      - allkeys-lru
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  web:
+    <<: *bench
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        WORDPRESS_IMAGE: "wordpress:7.2-php8.3-apache@sha256:572ef519ee464a6c39a3dbbfb2920c82b43298993bd58e085065bc475c47cb39"
+        REDIS_PECL_VERSION: "6.2.0"
+    mem_limit: 1408m
+    memswap_limit: 1408m
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      <<: *wp-env
+      REDIS_HOST: redis
+      BENCH_GATEWAY_URL: ${BENCH_GATEWAY_URL:-http://host.docker.internal:9099}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "127.0.0.1:${BENCH_PORT:-8080}:80"
+    volumes:
+      - wp_data:/var/www/html
+      - ./fixtures/mu-plugins:/var/www/html/wp-content/mu-plugins:ro
+      - ./payment:/var/www/html/wp-content/plugins/bench-payment:ro
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS -o /dev/null http://127.0.0.1/wp-login.php || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 30s
+
+  # One-shot WP-CLI service used by the fixture scripts. Runs as UID/GID 33
+  # (the web image's www-data owner of the shared wp_data volume; the CLI image
+  # itself ships uid 82, which would not own those files). No root, no
+  # --allow-root.
+  cli:
+    <<: *bench
+    image: wordpress:cli-2.12.0-php8.3@sha256:fc50189ac8d3256891d0d964f8d80cf62189eb6262f53c7fd8bfc40debd71029
+    profiles: ["tools"]
+    user: "33:33"
+    mem_limit: 384m
+    memswap_limit: 384m
+    working_dir: /var/www/html
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      <<: *wp-env
+      REDIS_HOST: redis
+      # Canonical dataset.yaml names; seed.php also accepts the legacy
+      # adapter-local aliases (BENCH_PRODUCTS, BENCH_CUSTOMERS, ...) as fallbacks.
+      BENCH_SEED: ${BENCH_SEED:-42}
+      BENCH_PRODUCT_COUNT: ${BENCH_PRODUCT_COUNT:-2000}
+      BENCH_VARIANTS_PER_PRODUCT: ${BENCH_VARIANTS_PER_PRODUCT:-5}
+      BENCH_CUSTOMER_COUNT: ${BENCH_CUSTOMER_COUNT:-5000}
+      BENCH_HISTORICAL_ORDER_COUNT: ${BENCH_HISTORICAL_ORDER_COUNT:-50000}
+      BENCH_HOT_PRODUCT_COUNT: ${BENCH_HOT_PRODUCT_COUNT:-200}
+      # Identity pools are derived from existing users (fixtures/pools.php).
+      BENCH_CUSTOMER_POOL_SIZE: ${BENCH_CUSTOMER_POOL_SIZE:-512}
+      BENCH_STAFF_POOL_SIZE: ${BENCH_STAFF_POOL_SIZE:-64}
+      BENCH_PRODUCT_POOL_SIZE: ${BENCH_PRODUCT_POOL_SIZE:-1000}
+      BENCH_GATEWAY_URL: ${BENCH_GATEWAY_URL:-http://host.docker.internal:9099}
+      WOOCOMMERCE_VERSION: ${WOOCOMMERCE_VERSION:-11.4.1}
+      REDIS_CACHE_PLUGIN_VERSION: ${REDIS_CACHE_PLUGIN_VERSION:-3.1.1}
+      WOO_ADMIN_USER: ${WOO_ADMIN_USER:-benchadmin}
+      WOO_ADMIN_PASSWORD: ${WOO_ADMIN_PASSWORD:?set WOO_ADMIN_PASSWORD in .env}
+      WOO_ADMIN_EMAIL: ${WOO_ADMIN_EMAIL:-benchadmin@example.invalid}
+      BENCH_CUSTOMER_PASSWORD: ${BENCH_CUSTOMER_PASSWORD:?set BENCH_CUSTOMER_PASSWORD in .env}
+      BENCH_CUSTOMER_EMAIL_DOMAIN: ${BENCH_CUSTOMER_EMAIL_DOMAIN:-example.invalid}
+      WOO_CONSUMER_KEY: ${WOO_CONSUMER_KEY:-}
+      WOO_CONSUMER_SECRET: ${WOO_CONSUMER_SECRET:-}
+      BENCH_SITE_URL: ${BENCH_SITE_URL:-http://127.0.0.1:8080}
+      BENCH_PROFILE: ${BENCH_PROFILE:-oob}
+      BENCH_MEDIA_FILE: ${BENCH_MEDIA_FILE:-/bench/media/bench-product.png}
+      BENCH_CATEGORY_COUNT: ${BENCH_CATEGORY_COUNT:-50}
+      # Seed-time only: let WP-CLI reach WordPress.org to install pinned plugins.
+      BENCH_ALLOW_WP_ORG: ${BENCH_ALLOW_WP_ORG:-0}
+      # WP-CLI's launcher reads this; keep the seed process above PHP's default.
+      WP_CLI_PHP_ARGS: ${WP_CLI_PHP_ARGS:-}
+      HOME: /tmp
+      WP_CLI_CACHE_DIR: /tmp/wp-cli-cache
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - wp_data:/var/www/html
+      - ./fixtures:/bench/fixtures:ro
+      - ../../media:/bench/media:ro
+      # Seeding runs here, not in web: it needs the same mail/outbound
+      # suppression as the web container.
+      - ./fixtures/mu-plugins:/var/www/html/wp-content/mu-plugins:ro
+      - ./payment:/var/www/html/wp-content/plugins/bench-payment:ro
+      - ./fixtures/php/mail.ini:/usr/local/etc/php/conf.d/zz-mail.ini:ro
+    entrypoint: ["wp"]
+
+  # WP-Cron worker. Only starts in the tuned profile; the oob profile
+  # keeps WordPress' default request-triggered pseudo-cron. Runs as the same
+  # non-root UID 33 as the shared wp_data volume owner.
+  cron:
+    <<: *bench
+    image: wordpress:cli-2.12.0-php8.3@sha256:fc50189ac8d3256891d0d964f8d80cf62189eb6262f53c7fd8bfc40debd71029
+    profiles: ["tuned"]
+    user: "33:33"
+    mem_limit: 192m
+    memswap_limit: 192m
+    working_dir: /var/www/html
+    depends_on:
+      web:
+        condition: service_healthy
+    environment:
+      <<: *wp-env
+      REDIS_HOST: redis
+      HOME: /tmp
+      WP_CLI_CACHE_DIR: /tmp/wp-cli-cache
+    volumes:
+      - wp_data:/var/www/html
+      - ./fixtures/mu-plugins:/var/www/html/wp-content/mu-plugins:ro
+      - ./payment:/var/www/html/wp-content/plugins/bench-payment:ro
+      - ./fixtures/php/mail.ini:/usr/local/etc/php/conf.d/zz-mail.ini:ro
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - >-
+        while true; do
+          wp cron event run --due-now --path=/var/www/html >/dev/null 2>&1 || true;
+          sleep 60;
+        done
+
+volumes:
+  db_data:
+  wp_data:
+  redis_data:

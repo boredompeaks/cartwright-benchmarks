@@ -1,0 +1,59 @@
+# Optional PostgreSQL observability overlay for QA/SRE capacity evidence.
+#
+# The runner layers this file only when BENCH_PG_STAT_STATEMENTS=1
+# (runner/lib/compose.sh); default runs are unchanged. It keeps durability ON
+# and repeats the capacity sizing from tuning.md because a Compose `command`
+# replaces the base list instead of merging into it.
+#
+# After the stack is up (and after every dataset reset that restores the
+# database), create the extension once:
+#   docker compose ... exec db sh -lc \
+#     'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -c "CREATE EXTENSION IF NOT EXISTS pg_stat_statements"'
+# Then collect with:
+#   BENCH_PG_STAT_STATEMENTS=1 node runner/collect.js pg-stat \
+#     --run-dir results/<run-id> --platform cartwright
+
+services:
+  db:
+    command:
+      - postgres
+      # Durability first: identical to oob/tuned, never traded.
+      - -c
+      - fsync=on
+      - -c
+      - synchronous_commit=on
+      - -c
+      - full_page_writes=on
+      # Capacity sizing (tuning.md) preserved so this can layer after any
+      # profile without silently reverting to smaller defaults.
+      - -c
+      - max_connections=120
+      - -c
+      - shared_buffers=512MB
+      - -c
+      - work_mem=16MB
+      - -c
+      - maintenance_work_mem=128MB
+      - -c
+      - effective_cache_size=1536MB
+      - -c
+      - random_page_cost=1.1
+      - -c
+      - checkpoint_timeout=15min
+      - -c
+      - max_wal_size=2GB
+      # Statement/IO/WAL accounting (requires a database restart, which a
+      # fresh compose up performs).
+      - -c
+      - shared_preload_libraries=pg_stat_statements
+      - -c
+      - pg_stat_statements.max=10000
+      - -c
+      - pg_stat_statements.track=all
+      - -c
+      - pg_stat_statements.track_utility=on
+      - -c
+      - track_io_timing=on
+      # Slow-statement log; 200 ms is below the 1000 ms p95 SLO.
+      - -c
+      - log_min_duration_statement=200

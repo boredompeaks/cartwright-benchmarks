@@ -1,0 +1,83 @@
+{
+  "platform": "woocommerce",
+  "engine": "mysql",
+  "dialect": "mysql",
+  "proposal": true,
+  "schema": "HPOS (wc_orders / wc_orders_meta / wc_order_stats) + wp_comments order notes, table prefix wp_",
+  "source_sql": "runner/sql/commerce-oracles.sql",
+  "views": [
+    {
+      "name": "bench_orders",
+      "comment": "Real tables: wp_wc_orders (id, status, total_amount, transaction_id, date_created_gmt), wp_wc_order_stats (date_paid), wp_wc_orders_meta (paid-date rows). payment_status is COMPUTED from evidence: a recorded transaction id is a capture; an unpaid WooCommerce order state with no transaction id is pending; a failed order is failed; anything else is unpaid. paid_at is the real paid date when one is persisted (stats date_paid or _date_paid/_paid_date meta). The seeder calls set_date_paid() for all 50,000 historical orders, so a fresh seed has a real paid_at (the older shipped CI snapshot predates that and may be NULL). paid_at is never derived from order status or creation date. No column is renamed to a different meaning.",
+      "sql": "SELECT o.id AS order_id, o.status AS order_status, CASE WHEN o.transaction_id IS NOT NULL AND o.transaction_id <> '' THEN 'captured' WHEN o.status IN ('wc-pending', 'wc-on-hold') THEN 'pending' WHEN o.status = 'wc-failed' THEN 'failed' ELSE 'unpaid' END AS payment_status, o.total_amount AS order_total, COALESCE(CASE WHEN st.date_paid >= '1970-01-01' THEN st.date_paid END, (SELECT m.meta_value FROM wp_wc_orders_meta m WHERE m.order_id = o.id AND m.meta_key = '_date_paid' AND m.meta_value > '1970-01-01' ORDER BY m.id LIMIT 1), (SELECT p.meta_value FROM wp_wc_orders_meta p WHERE p.order_id = o.id AND p.meta_key = '_paid_date' AND p.meta_value > '1970-01-01' ORDER BY p.id LIMIT 1)) AS paid_at, o.date_created_gmt AS created_at, o.transaction_id AS gateway_payment_id FROM wp_wc_orders o LEFT JOIN wp_wc_order_stats st ON st.order_id = o.id WHERE o.type = 'shop_order'"
+    },
+    {
+      "name": "bench_payment_events",
+      "comment": "Real tables: wp_wc_orders (id, total_amount, transaction_id) and wp_wc_orders_meta (_transaction_id). One capture row per distinct recorded gateway transaction id. A transaction id is WooCommerce's evidence that a capture happened; event_type='capture' and outcome='applied' describe that row, they are not renamed columns. No payment row is synthesized for an order without a transaction id. There is no payment timestamp column: payment_created_at remains unsupported.",
+      "sql": "SELECT DISTINCT order_id, 'capture' AS event_type, 'applied' AS outcome, amount, gateway_id FROM (SELECT o.id AS order_id, o.total_amount AS amount, o.transaction_id AS gateway_id FROM wp_wc_orders o WHERE o.type = 'shop_order' AND o.transaction_id IS NOT NULL AND o.transaction_id <> '' UNION ALL SELECT om.order_id, o.total_amount, om.meta_value FROM wp_wc_orders_meta om JOIN wp_wc_orders o ON o.id = om.order_id WHERE om.meta_key = '_transaction_id' AND om.meta_value <> '' AND o.type = 'shop_order') AS captures"
+    },
+    {
+      "name": "bench_refunds",
+      "comment": "Real table: wp_wc_orders rows with type='shop_order_refund' (parent_order_id, total_amount, status, date_created_gmt). refund_amount is the MAGNITUDE (ABS) of the stored refund total, so it is positive regardless of whether WooCommerce stores refunds signed or unsigned. refund_status is normalized: failed/cancelled/trash mean the refund did not move money; every other recorded refund row is 'processed'. The normalization is explicit, not a column rename.",
+      "sql": "SELECT parent_order_id AS order_id, COALESCE(ABS(total_amount), 0) AS refund_amount, CASE WHEN status IN ('wc-failed', 'wc-cancelled', 'wc-trash') THEN 'failed' ELSE 'processed' END AS refund_status, date_created_gmt AS created_at FROM wp_wc_orders WHERE type = 'shop_order_refund' AND parent_order_id IS NOT NULL"
+    },
+    {
+      "name": "bench_status_events",
+      "comment": "Real table: wp_comments order notes. WooCommerce writes 'Order status changed from <from> to <to>.' when an order status changes; comment_post_ID is the order, comment_ID the event id and comment_date_gmt the event time. The display labels WooCommerce itself wrote are normalized back to the wc-* status codes used by wc_orders.status (e.g. 'Completed' -> wc-completed) so terminal_order_statuses is one vocabulary for both order_status and status events instead of mixing prose labels with codes. Only approved order notes are used.",
+      "sql": "SELECT c.comment_ID AS event_id, c.comment_post_ID AS order_id,\n       CASE LOWER(TRIM(SUBSTRING_INDEX(SUBSTRING_INDEX(c.comment_content, ' from ', -1), ' to ', 1)))\n           WHEN 'pending payment' THEN 'wc-pending'\n           WHEN 'on hold' THEN 'wc-on-hold'\n           WHEN 'processing' THEN 'wc-processing'\n           WHEN 'completed' THEN 'wc-completed'\n           WHEN 'cancelled' THEN 'wc-cancelled'\n           WHEN 'refunded' THEN 'wc-refunded'\n           WHEN 'failed' THEN 'wc-failed'\n           ELSE TRIM(SUBSTRING_INDEX(SUBSTRING_INDEX(c.comment_content, ' from ', -1), ' to ', 1))\n       END AS from_status,\n       CASE LOWER(TRIM(SUBSTRING_INDEX(SUBSTRING_INDEX(c.comment_content, ' to ', -1), '.', 1)))\n           WHEN 'pending payment' THEN 'wc-pending'\n           WHEN 'on hold' THEN 'wc-on-hold'\n           WHEN 'processing' THEN 'wc-processing'\n           WHEN 'completed' THEN 'wc-completed'\n           WHEN 'cancelled' THEN 'wc-cancelled'\n           WHEN 'refunded' THEN 'wc-refunded'\n           WHEN 'failed' THEN 'wc-failed'\n           ELSE TRIM(SUBSTRING_INDEX(SUBSTRING_INDEX(c.comment_content, ' to ', -1), '.', 1))\n       END AS to_status,\n       DATE_ADD(c.comment_date_gmt, INTERVAL 0 SECOND) AS created_at\nFROM wp_comments c\nWHERE c.comment_type = 'order_note'\n  AND c.comment_content LIKE 'Order status changed from % to %'\n  AND c.comment_approved NOT IN ('trash', 'spam')"
+    }
+  ],
+  "mapping": {
+    "orders_table": "bench_orders",
+    "order_id": "order_id",
+    "order_status": "order_status",
+    "order_payment_status": "payment_status",
+    "order_total": "order_total",
+    "order_paid_at": "paid_at",
+    "order_created_at": "created_at",
+    "order_gateway_payment_id": "gateway_payment_id",
+    "payments_table": "bench_payment_events",
+    "payment_order_id": "order_id",
+    "payment_event_type": "event_type",
+    "payment_outcome": "outcome",
+    "payment_amount": "amount",
+    "payment_gateway_id": "gateway_id",
+    "refunds_table": "bench_refunds",
+    "refund_order_id": "order_id",
+    "refund_amount": "refund_amount",
+    "refund_status": "refund_status",
+    "refund_created_at": "created_at",
+    "refund_processed_status": "processed",
+    "status_events_table": "bench_status_events",
+    "status_event_order_id": "order_id",
+    "status_event_from": "from_status",
+    "status_event_to": "to_status",
+    "status_event_created_at": "created_at",
+    "status_event_id": "event_id",
+    "captured_statuses": "'captured'",
+    "pending_payment_status": "'pending'",
+    "applied_outcome": "applied",
+    "capture_event_pattern": "'%capture%'",
+    "pending_order_status": "wc-pending",
+    "terminal_order_statuses": "'wc-completed','wc-cancelled','wc-refunded'",
+    "pending_order_max_age": "24 HOUR",
+    "pending_payment_max_age": "2 HOUR"
+  },
+  "unsupported": {
+    "payment_created_at": "WooCommerce records no payment timestamp on the transaction evidence. wp_wc_orders.transaction_id has no time; wp_wc_orders.date_created_gmt is order creation, not payment; paid_at (from wc_order_stats/date_paid or _date_paid meta) is an order field, not a per-payment event timestamp. A fresh seed does persist paid_at for historical orders via set_date_paid(), so order_paid_at is mapped, but payment_created_at stays unsupported rather than borrowing an order timestamp.",
+    "payment_fault_token_regex": "The WooCommerce bench_gateway plugin bridges the shared mock gateway but has no asynchronous provider event replay and never embeds the Cartwright _bf1_<scenario>_<hmac> token in a gateway id.",
+    "payment_fault_scenarios_json": "No fault tokens exist to classify, so a scenario map would be dead configuration."
+  },
+  "notes": [
+    "This file is the adapter's oracle mapping; the runner loads it before matrix.yaml and never needs a matrix map for WooCommerce.",
+    "HPOS is enabled in both profiles and the table prefix is wp_ (WORDPRESS_TABLE_PREFIX).",
+    "bench_orders.payment_status is evidence-based: transaction_id is the capture signal. Order status is only used to label the no-transaction pending/failed cases, never as a payment-status substitute.",
+    "paid_at reconciliation: seed.php calls set_date_paid() for every historical order, so a fresh seed persists a real paid date; the older shipped CI snapshot was built before that call and its historical orders may have NULL paid_at. The view reads the real paid date when present and never substitutes creation time. payment_created_at remains unsupported because an order paid date is not a payment-event timestamp.",
+    "bench_payment_events is one capture row per distinct recorded transaction id, not a fabricated provider log.",
+    "bench_refunds uses ABS(total_amount), so the previously unverified refund sign cannot invert an over-refund comparison.",
+    "bench_status_events normalizes WooCommerce's own status-note display labels to the wc-* status codes used by order_status, so terminal_order_statuses ('wc-completed','wc-cancelled','wc-refunded') is the same vocabulary for terminal_state_regressed and captured_not_received_open_beyond_bound. The labels are parsed from real notes, never invented.",
+    "pending_order_max_age/pending_payment_max_age are MySQL INTERVAL values (24 HOUR / 2 HOUR), not the PostgreSQL '24 hours' spelling.",
+    "MySQL dialect: the runner inlines these views as CTEs (no TEMPORARY TABLE reopen ERROR 1137); payment_state_census groups by the qualified derived column and pending_payments_older_than_bound references its pending CTE once.",
+    "WooCommerce-specific invariant evidence remains in adapters/woocommerce/invariants.sql."
+  ]
+}

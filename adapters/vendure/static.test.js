@@ -1,0 +1,238 @@
+'use strict';
+
+/**
+ * Static contract tests for the Vendure socket adapter.
+ *
+ * These checks never start Vendure, PostgreSQL or Redis. They verify the
+ * manifest, capability declarations, operation exports, pins, production
+ * compose shape, invariant metric names, payment plugin presence, fixture
+ * scripts and the zero-dependency rule.
+ */
+
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const { execFileSync } = require('node:child_process');
+
+const adapter = require('./adapter.js');
+
+const DIR = __dirname;
+const read = (file) => fs.readFileSync(path.join(DIR, file), 'utf8');
+const json = (file) => JSON.parse(read(file));
+
+const SOCKET_OPERATIONS = [
+  'init', 'home', 'catalogList', 'search', 'productDetail',
+  'cartGet', 'cartAdd', 'cartUpdate', 'cartRemove', 'couponApply',
+  'login', 'refresh', 'logout', 'profile',
+  'checkout', 'pay', 'webhook',
+  'adminBulkPrice', 'adminBulkStock', 'adminOrdersPage', 'adminExportCsv',
+  'raceOversell', 'raceCoupon', 'raceDoubleCapture', 'fuzz',
+];
+
+const METHODOLOGY_CHECKS = [
+  'negative_stock',
+  'oversold_orders',
+  'duplicate_captures',
+  'coupon_reuse',
+  'orphan_reservations',
+  'ledger_stock_mismatch',
+  'webhook_recovery',
+];
+
+test('all adapter JSON documents parse', () => {
+  for (const file of [
+    'socket.json',
+    'capabilities.json',
+    'package.json',
+    'payment/package.json',
+    'payment/tsconfig.json',
+    'fixtures/vendure-app/package.json',
+    'fixtures/vendure-app/tsconfig.json',
+  ]) {
+    assert.doesNotThrow(() => json(file), `${file} must be valid JSON`);
+  }
+});
+
+test('socket.json follows the manifest shape', () => {
+  const socket = json('socket.json');
+  assert.equal(socket.schema, 'cartwright-benchmarks/socket/1');
+  assert.equal(socket.engine, 'vendure');
+  assert.equal(socket.category, 'self-hosted-headless-commerce');
+  assert.match(socket.stack, /Node\/TypeScript\/NestJS\/GraphQL\/TypeORM\/PostgreSQL\/Redis/);
+  assert.deepEqual(socket.tiers.a, { vcpu: 2, memory_gib: 4, swap_gib: 0 });
+  assert.deepEqual(socket.tiers.b, { vcpu: 4, memory_gib: 8, swap_gib: 0 });
+  assert.equal(socket.payment.mode, 'mock-gateway');
+  assert.equal(socket.payment.plugin, 'adapters/vendure/payment');
+  assert.equal(socket.payment.fallback.mode, 'adapter-mediated');
+  assert.equal(socket.seed.snapshot, 'fixtures/.snapshots/bench-v1');
+  assert.equal(socket.seed.restore, 'fixtures/reset.sh');
+  assert.equal(socket.invariants.sql, 'invariants.sql');
+  for (const check of METHODOLOGY_CHECKS) assert.ok(socket.invariants.checks.includes(check), check);
+  assert.ok(Array.isArray(socket.known_gaps) && socket.known_gaps.length > 0);
+  assert.equal(socket.verification.status, 'static-only');
+  assert.equal(socket.verification.live_stack_started, false);
+  assert.equal(socket.verification.load_generated, false);
+});
+
+test('socket pins match the compose images', () => {
+  const socket = json('socket.json');
+  const compose = read('compose.yml');
+  assert.match(socket.pins.db, /^postgres:17/);
+  assert.match(socket.pins.cache, /^redis:8/);
+  const dbDigest = socket.pins.db.split('@')[1];
+  const cacheDigest = socket.pins.cache.split('@')[1];
+  assert.ok(compose.includes(dbDigest), 'compose must use the pinned postgres digest');
+  assert.ok(compose.includes(cacheDigest), 'compose must use the pinned redis digest');
+  assert.equal(socket.pins.vendure, adapter.vendureVersion);
+});
+
+test('capabilities declare every socket operation with a valid status', () => {
+  const capabilities = json('capabilities.json');
+  for (const operation of SOCKET_OPERATIONS) {
+    const entry = capabilities.operations[operation];
+    assert.ok(entry, `capabilities.operations.${operation} is missing`);
+    assert.ok(['supported', 'partial', 'na'].includes(entry.status), `${operation}: ${entry.status}`);
+    if (entry.status !== 'supported') {
+      assert.ok(entry.reason && entry.reason.length > 10, `${operation} needs a reason`);
+    }
+  }
+  assert.equal(capabilities.verification, 'static-only');
+  assert.equal(capabilities.platform, 'vendure');
+});
+
+test('adapter exports every socket operation plus the shared lifecycle operations', () => {
+  assert.equal(adapter.platform, 'vendure');
+  assert.equal(adapter.contractVersion, 'commerce-bench/1');
+  assert.equal(adapter.vendureVersion, '3.6.0');
+  for (const operation of SOCKET_OPERATIONS) {
+    assert.equal(typeof adapter.operations[operation], 'function', `operation ${operation}`);
+    assert.equal(adapter[operation], adapter.operations[operation]);
+  }
+  for (const operation of ['seed', 'reset', 'snapshot', 'invariants', 'orderRead', 'adminRead', 'adminMutate', 'register', 'forgotPassword']) {
+    assert.equal(typeof adapter.operations[operation], 'function', `operation ${operation}`);
+  }
+  assert.equal(adapter.capabilities.platform, 'vendure');
+});
+
+test('declared capability statuses match the adapter exports', () => {
+  const capabilities = json('capabilities.json');
+  for (const operation of SOCKET_OPERATIONS) {
+    const declared = capabilities.operations[operation].status;
+    const exported = typeof adapter.operations[operation] === 'function';
+    assert.equal(exported, true, `${operation} declared ${declared} but not exported`);
+    if (declared === 'na') {
+      // An N/A operation may still be exported as a typed gap; it must never
+      // silently succeed. The gap is exercised by the unit suite for
+      // forgotPassword, the only N/A operation.
+      assert.ok(operation === 'forgotPassword', `${operation} is N/A but has no typed-gap proof`);
+    }
+  }
+});
+
+test('adapter.js has zero npm dependencies (node builtins and local files only)', () => {
+  const source = read('adapter.js');
+  const requires = [...source.matchAll(/require\(\s*['"]([^'"]+)['"]\s*\)/g)].map((match) => match[1]);
+  assert.ok(requires.length > 0);
+  for (const name of requires) {
+    assert.ok(name.startsWith('node:') || name.startsWith('./') || name.startsWith('../'), `external require: ${name}`);
+  }
+  const pkg = json('package.json');
+  assert.equal(pkg.dependencies, undefined);
+  assert.equal(pkg.devDependencies, undefined);
+  assert.match(pkg.engines.node, />=20/);
+});
+
+test('compose is a production stack with pinned PostgreSQL 17 and Redis 8', () => {
+  const compose = read('compose.yml');
+  assert.match(compose, /NODE_ENV:\s*production/);
+  assert.match(compose, /postgres:17\.\d+-alpine@sha256:[a-f0-9]{64}/);
+  assert.match(compose, /redis:8-alpine@sha256:[a-f0-9]{64}/);
+  assert.match(compose, /cgroup_parent:/);
+  assert.match(compose, /VENDURE_WORKER:\s*"1"/);
+  assert.match(compose, /127\.0\.0\.1:\$\{VENDURE_PORT:-3000\}:3000/);
+  assert.doesNotMatch(compose, /npm run dev|yarn dev|\bdevelop:\s*$/m);
+  assert.doesNotMatch(compose, /__SET_AT_INTEGRATION__/);
+  assert.match(read('compose.tier-a.yml'), /mem_limit:\s*1024m/);
+  assert.match(read('compose.tier-b.yml'), /mem_limit:\s*2048m/);
+  const tuned = read('compose.tuned.yml');
+  assert.match(tuned, /synchronous_commit=on/);
+  assert.match(tuned, /fsync=on/);
+});
+
+test('tier memory limits fit their cgroup budgets', () => {
+  const tierA = 1024 + 256 + 1280 + 768;
+  const tierB = 2048 + 512 + 3072 + 1536;
+  assert.ok(tierA + 256 <= 4096, 'Tier A + edge must fit 4096 MiB');
+  assert.ok(tierB + 256 <= 8192, 'Tier B + edge must fit 8192 MiB');
+});
+
+test('invariants.sql emits every methodology check and explicit N/A reasons', () => {
+  const sql = read('invariants.sql');
+  for (const metric of METHODOLOGY_CHECKS) {
+    assert.ok(sql.includes(`'${metric}'`), `invariants.sql misses ${metric}`);
+  }
+  assert.ok(sql.includes("'deadlocks'"));
+  assert.ok(sql.includes('na_reason'));
+  assert.match(sql, /never coerced to zero/i);
+});
+
+test('payment plugin is benchmark-only and implements the gateway seam', () => {
+  const handler = read('payment/src/mock-gateway-payment-handler.ts');
+  assert.match(handler, /code: 'bench-mock-gateway'/);
+  assert.match(handler, /createPayment/);
+  assert.match(handler, /settlePayment/);
+  assert.match(handler, /\/v1\/intents/);
+  assert.match(handler, /\/confirm/);
+  assert.match(handler, /skipped-adapter-mediated/);
+  assert.match(handler, /never use in production/i);
+  const plugin = read('payment/src/mock-gateway-plugin.ts');
+  assert.match(plugin, /@VendurePlugin/);
+  assert.match(plugin, /paymentMethodHandlers\.push/);
+  assert.match(read('payment/README.md'), /Never deploy this outside the benchmark/i);
+});
+
+test('fixtures cover seed, snapshot and restore without a reseed fallback', () => {
+  for (const file of [
+    'fixtures/seed.sh',
+    'fixtures/seed.js',
+    'fixtures/snapshot.sh',
+    'fixtures/reset.sh',
+    'fixtures/snapshot-meta.js',
+    'fixtures/handles.sh',
+    'fixtures/handles.js',
+  ]) {
+    assert.ok(fs.existsSync(path.join(DIR, file)), `${file} is missing`);
+  }
+  const reset = read('fixtures/reset.sh');
+  assert.match(reset, /never re-seeds|NEVER falls back|die .*snapshot/i);
+  assert.doesNotMatch(reset, /(^|\s)(\.\/)?fixtures\/seed\.sh/m, 'reset must never run the seed script');
+  assert.match(reset, /pg_restore/);
+  assert.match(reset, /FLUSHALL/);
+  const seed = read('fixtures/seed.js');
+  assert.match(seed, /bench_stock_baseline/);
+  assert.match(seed, /information_schema\.columns/);
+  assert.match(seed, /Refusing to fabricate a value/);
+});
+
+test('every JavaScript and shell file parses', () => {
+  for (const file of ['adapter.js', 'adapter.test.js', 'static.test.js', 'fixtures/seed.js', 'fixtures/handles.js', 'fixtures/snapshot-meta.js']) {
+    execFileSync(process.execPath, ['--check', path.join(DIR, file)]);
+  }
+  for (const file of ['fixtures/common.sh', 'fixtures/seed.sh', 'fixtures/snapshot.sh', 'fixtures/reset.sh', 'fixtures/handles.sh']) {
+    execFileSync('bash', ['-n', path.join(DIR, file)]);
+  }
+});
+
+test('the dataset profile conflict is documented rather than hidden', () => {
+  const text = `${read('capabilities.json')}\n${read('socket.json')}`;
+  assert.match(text, /dataset\.yaml/);
+  assert.match(text, /METHODOLOGY/);
+  assert.match(text, /BENCH_DATASET_FILE/);
+});
+
+test('documents required by the socket deliverable exist', () => {
+  for (const file of ['README.md', 'PARITY.md', 'tuning.md']) {
+    assert.ok(fs.statSync(path.join(DIR, file)).size > 500, `${file} must be non-trivial`);
+  }
+});

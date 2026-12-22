@@ -1,0 +1,69 @@
+# Capacity-profile overlay for the Cartwright benchmark stack.
+#
+# BENCHMARK-ONLY. The runner layers this file only for the explicit
+# `capacity` deployment profile (runner/lib/compose.sh); oob/tuned runs never
+# see it. It removes rate-limit ceilings so a knee search measures platform
+# capacity instead of the throttle budget. It does not disable authentication,
+# validation, permissions or durability.
+#
+# Durability is inherited unchanged from compose.yml (fsync=on,
+# synchronous_commit=on, full_page_writes=on); this overlay does not touch the
+# database command.
+#
+# Throttle knobs come from Cartwright origin/main backend/config/settings.py:
+#   DEFAULT_THROTTLE_RATES: THROTTLE_*_RATE for every scope, except `payment`
+#   which is PAYMENT_THROTTLE_RATE.
+#   ADMIN_LOGIN_THROTTLE_RATE is the Django-admin login budget and is driven by
+#   THROTTLE_ADMIN_LOGIN_RATE (there is no ADMIN_LOGIN_THROTTLE_RATE env var).
+#
+# Per-account login backoff (#61) is a separate, cache-only control:
+# ACCOUNT_LOGIN_BACKOFF_THRESHOLD/BASE/MAX/WINDOW. It is pushed out of reach
+# here as well. Both the DRF/admin throttles and the backoff keep their state in
+# the shared Django cache (Redis), so flush the cache between runs
+# (fixtures/reset.sh already flushes Redis) before comparing runs.
+#
+# NUM_PROXIES=1 matches the single shared Nginx hop. When the default per-VU
+# client-IP policy is enabled (BENCH_SIMULATE_CLIENT_IPS=1, the .env.example
+# default) or BENCH_THROTTLES=off, the runner sets BENCH_TRUST_CLIENT_XFF=1 so
+# Nginx forwards the generator's per-VU X-Forwarded-For and each VU gets its
+# own throttle bucket. compose.throttle-off.yml carries the identical DRF
+# scope and login-backoff values for non-capacity runs.
+
+services:
+  backend:
+    environment:
+      NUM_PROXIES: "1"
+
+      # DRF scoped throttles (effectively unlimited: 1e6 requests/second).
+      THROTTLE_COUPON_RATE: "1000000/second"
+      THROTTLE_CART_RATE: "1000000/second"
+      THROTTLE_CHECKOUT_GUEST_RATE: "1000000/second"
+      THROTTLE_AUTH_RATE: "1000000/second"
+      THROTTLE_REGISTER_RATE: "1000000/second"
+      THROTTLE_USERNAME_PROBE_RATE: "1000000/second"
+      THROTTLE_RECOVERY_RATE: "1000000/second"
+      THROTTLE_GUEST_RECOVERY_RATE: "1000000/second"
+      THROTTLE_GUEST_CLAIM_RATE: "1000000/second"
+      # The payment scope's knob is named PAYMENT_THROTTLE_RATE.
+      PAYMENT_THROTTLE_RATE: "1000000/second"
+      THROTTLE_GUEST_PAYMENT_RATE: "1000000/second"
+      THROTTLE_GUEST_VERIFY_RATE: "1000000/second"
+      THROTTLE_RESTOCK_RATE: "1000000/second"
+      THROTTLE_RESTOCK_GUEST_RATE: "1000000/second"
+      THROTTLE_RESTOCK_UNSUBSCRIBE_RATE: "1000000/second"
+      THROTTLE_WEBHOOK_RATE: "1000000/second"
+      THROTTLE_TRACKING_RATE: "1000000/second"
+      # Django-admin login form (AdminLoginThrottle).
+      THROTTLE_ADMIN_LOGIN_RATE: "1000000/second"
+
+      # Per-account login backoff: threshold beyond any run's failure count,
+      # one-second window/base/cap so even a triggered entry expires at once.
+      ACCOUNT_LOGIN_BACKOFF_THRESHOLD: "1000000"
+      ACCOUNT_LOGIN_BACKOFF_BASE_SECONDS: "1"
+      ACCOUNT_LOGIN_BACKOFF_MAX_SECONDS: "1"
+      ACCOUNT_LOGIN_BACKOFF_WINDOW_SECONDS: "1"
+
+      # Aggressive but documented app sizing (same ratio as compose.tuned.yml:
+      # one Gunicorn process per vCPU, 8 threads each).
+      GUNICORN_WORKERS: "4"
+      GUNICORN_THREADS: "8"

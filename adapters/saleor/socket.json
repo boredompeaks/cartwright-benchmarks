@@ -1,0 +1,131 @@
+{
+  "schema": "cartwright-benchmarks/socket/1",
+  "engine": "saleor",
+  "category": "self-hosted-headless-commerce",
+  "comparison": "direct-twin",
+  "stack": "Python/Django/GraphQL/PostgreSQL/Redis/Celery",
+  "api": "GraphQL over HTTP (single endpoint /graphql/)",
+  "pins": {
+    "saleor": "3.23.55",
+    "saleor_image": "ghcr.io/saleor/saleor:3.23.55",
+    "saleor_image_digest": "sha256:a2f90b113def5db1ed204ddee93dca4a8cbe2b42a15d80f5f8f729fec6ef90dd",
+    "saleor_image_note": "digest from the local image; schema verified against the 3.23.55 release",
+    "db": "postgres:17.12-alpine@sha256:69bacad2d537e24ac7f3e54cf875c3f0c2e8a985a40db3f63d27ab777748cd67",
+    "cache": "redis:8-alpine@sha256:7c001f908c1ff6b7cb87fabf75dce17abea4de0f4a4a1e26d94a43a7c2a4ddb2",
+    "git_sha": null,
+    "git_sha_note": "the workspace has no commits yet; the runner records the resolved SHA when one exists"
+  },
+  "tiers": {
+    "a": { "vcpu": 2, "memory_gib": 4, "swap_gib": 0 },
+    "b": { "vcpu": 4, "memory_gib": 8, "swap_gib": 0 }
+  },
+  "payment": {
+    "mode": "mock-gateway",
+    "plugin": null,
+    "gateway_contract": "docs/GATEWAY-CONTRACT.md",
+    "gateway_env": "MOCK_GATEWAY_URL",
+    "gateway_default": "http://127.0.0.1:9099",
+    "fallback": {
+      "active": true,
+      "kind": "adapter-mediated",
+      "location": "adapters/saleor/adapter.js gatewayCapture()/recordGatewayCapture()",
+      "flow": "mock gateway POST /v1/intents -> POST /v1/intents/{id}/confirm -> Saleor transactionCreate -> order read-back",
+      "admin_token_used": true,
+      "reason": "A benchmark-only Saleor payment app would need its own deployable service and HANDLE_PAYMENTS app token; the adapter-mediated fallback is used instead. The benchmark admin/staff token only stores a gateway-confirmed reference.",
+      "never_faked": "captured:true requires a gateway-confirmed payment AND a stored charged TransactionItem; otherwise the adapter refunds best-effort and fails loudly"
+    },
+    "faults": "deterministic 3% over confirms (http_500, timeout_504, delayed_duplicate); a lost confirm is reconciled by intent read-back, never retried",
+    "webhook_recovery": "N/A: no inbound Saleor webhook receiver in this stack"
+  },
+  "seed": {
+    "script": "fixtures/seed.sh",
+    "snapshot_script": "fixtures/snapshot.sh",
+    "restore": "fixtures/reset.sh",
+    "snapshot": "fixtures/.snapshot",
+    "metadata": "fixtures/.snapshot/snapshot.json",
+    "handles": "fixtures/handles.json",
+    "canonical": {
+      "seed": 42,
+      "products": 2000,
+      "variantsPerProduct": 5,
+      "categories": 50,
+      "customers": 5000,
+      "historicalOrders": 50000,
+      "staffIdentities": 64,
+      "hotProducts": 200,
+      "productPoolSize": 1000,
+      "customerPoolSize": 512,
+      "couponsActive": 100,
+      "couponsTotal": 102,
+      "coupons": "10 single-use BENCH-ONCE-01..10, 80 percentage BENCH-PCT10-01..80, 10 fixed BENCH-FIXED100-01..10, plus 2 expired",
+      "legacyCouponAliases": {
+        "BENCH-ONCE": "BENCH-ONCE-01",
+        "BENCH-PCT10": "BENCH-PCT10-01",
+        "BENCH-FIXED100": "BENCH-FIXED100-01"
+      }
+    },
+    "env_overrides": [
+      "BENCH_SEED",
+      "BENCH_PRODUCT_COUNT",
+      "BENCH_VARIANTS_PER_PRODUCT",
+      "BENCH_CATEGORY_COUNT",
+      "BENCH_HOT_PRODUCT_COUNT",
+      "BENCH_COLD_STOCK",
+      "BENCH_HOT_STOCK",
+      "BENCH_CUSTOMER_COUNT",
+      "BENCH_ADDRESSES_PER_CUSTOMER",
+      "BENCH_HISTORICAL_ORDER_COUNT",
+      "BENCH_STAFF_POOL_SIZE",
+      "BENCH_CUSTOMER_POOL_SIZE",
+      "BENCH_PRODUCT_POOL_SIZE",
+      "BENCH_COUPON_COUNT"
+    ],
+    "provenance": "fixtures/snapshot-meta.js validates dataset hash, dataset.yaml spec hash, counts, seed, profile and per-file SHA256 before any restore"
+  },
+  "invariants": "invariants.sql",
+  "invariant_checks": [
+    "negative_stock",
+    "oversold_orders",
+    "duplicate_captures",
+    "coupon_reuse",
+    "orphan_reservations",
+    "ledger_mismatch",
+    "webhook_recovery"
+  ],
+  "capabilities": {
+    "manifest": "capabilities.json",
+    "adminBulkPrice": "partial",
+    "adminBulkStock": "supported",
+    "adminOrdersPage": "supported",
+    "adminExportCsv": "na",
+    "pay": "partial",
+    "tax": "flat 0% configured on the channel (Bench Standard); Bench Reduced 10% exists for API parity"
+  },
+  "adapter": "adapter.js",
+  "known_gaps": [
+    {
+      "id": "no-totp-staff-pool",
+      "detail": "Saleor 3.23 has no TOTP/2FA; 64 staff identities are published as staffIdentities evidence, staffPool is not emitted, and admin-auth is excluded from comparative scoring."
+    },
+    {
+      "id": "payment-admin-token-fallback",
+      "detail": "No standalone Saleor payment app is deployed; the adapter records mock-gateway captures through the benchmark admin/staff token. A capture is never reported without both gateway confirmation and a stored charged TransactionItem."
+    },
+    {
+      "id": "webhook-recovery-not-derivable",
+      "detail": "No inbound Saleor webhook receiver; invariants.sql reports webhook_recovery as N/A with a reason and the gateway ledger is the authority."
+    },
+    {
+      "id": "limited-admin-bulk-csv",
+      "detail": "adminBulkPrice is a sequential non-atomic fan-out over productUpdate (no native bulk-price mutation wired); adminBulkStock uses stockBulkUpdate; adminOrdersPage is a real cursor page; adminExportCsv is N/A (no server-side order CSV export)."
+    },
+    {
+      "id": "runner-invariant-vocabulary",
+      "detail": "The shared runner recognises only the legacy five counters, so orphan_reservations/ledger_mismatch/webhook_recovery rows are reported by the adapter but land in the runner's unknown_rows quality note."
+    },
+    {
+      "id": "historical-payment-evidence",
+      "detail": "Historical orders are FULFILLED without TransactionItem/fulfillment evidence (orderBulkCreate limit), a declared normalisation gap."
+    }
+  ]
+}

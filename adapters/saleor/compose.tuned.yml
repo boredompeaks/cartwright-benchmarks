@@ -1,0 +1,80 @@
+# Tuned profile overlay for commerce-bench Saleor.
+#
+# Usage (the runner adds this file only for the tuned profile):
+#   docker compose -f compose.yml -f compose.tuned.yml up -d
+#
+# Every change here is documented in tuning.md with a reason and a risk.
+# The oob profile uses compose.yml alone, so vendor defaults stay untouched.
+# Durability is not traded: synchronous_commit remains on (the PostgreSQL
+# default) and no fsync setting is overridden.
+#
+# This overlay is self-contained: every tuned key is a literal service setting
+# here (command/environment), so no .env value can shadow it. The runner
+# manifest records these literal values in tuning.active.settings.
+#
+# Effective tuned values (4 vCPU / 4 GiB envelope, unmeasured - see tuning.md):
+#   api      uvicorn --workers=4 --ws=none --no-access-log --limit-max-requests=10000
+#   worker   celery worker -E --concurrency=4
+#   db       shared_buffers=512MB effective_cache_size=1536MB work_mem=16MB
+#            maintenance_work_mem=128MB max_connections=120 random_page_cost=1.1
+#            checkpoint_timeout=15min max_wal_size=2GB
+#   redis    --save "" --appendonly no --maxmemory 192mb --maxmemory-policy allkeys-lru
+
+services:
+  api:
+    command:
+      - uvicorn
+      - saleor.asgi:application
+      - --host=0.0.0.0
+      - --port=8000
+      - --workers=4
+      - --lifespan=auto
+      - --ws=none
+      - --no-server-header
+      - --no-access-log
+      - --timeout-keep-alive=35
+      - --timeout-graceful-shutdown=30
+      - --limit-max-requests=10000
+
+  worker:
+    command:
+      - celery
+      - --app
+      - saleor.celeryconf:app
+      - worker
+      - -E
+      - --loglevel=info
+      - --concurrency
+      - "4"
+
+  db:
+    command:
+      - postgres
+      - -c
+      - shared_buffers=512MB
+      - -c
+      - effective_cache_size=1536MB
+      - -c
+      - work_mem=16MB
+      - -c
+      - maintenance_work_mem=128MB
+      - -c
+      - max_connections=120
+      - -c
+      - random_page_cost=1.1
+      - -c
+      - checkpoint_timeout=15min
+      - -c
+      - max_wal_size=2GB
+
+  redis:
+    command:
+      - redis-server
+      - --save
+      - ""
+      - --appendonly
+      - "no"
+      - --maxmemory
+      - 192mb
+      - --maxmemory-policy
+      - allkeys-lru

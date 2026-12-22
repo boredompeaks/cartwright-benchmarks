@@ -1,0 +1,16 @@
+# Tier A overlay: 2 vCPU / 4 GiB / no swap for the whole SUT cgroup.
+#
+# The base compose file already carries the Tier A memory limits; this overlay
+# makes them explicit and self-contained so a run can name its tier profile.
+# Sum inside the SUT cgroup: postgres 1024 + redis 256 + medusa-api 1280 +
+# medusa-worker 1024 = 3584 MiB, plus the 256 MiB shared Nginx edge = 3840 MiB
+# of 4096 MiB.
+services:
+  postgres:
+    mem_limit: 1024m
+  redis:
+    mem_limit: 256m
+  medusa-api:
+    mem_limit: 1280m
+  medusa-worker:
+    mem_limit: 1024m

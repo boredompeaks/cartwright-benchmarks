@@ -1,0 +1,7 @@
+# Generated at runtime; never commit.
+.env
+fixtures/snapshot/*
+!fixtures/snapshot/.gitignore
+
+fixtures/handles.json
+fixtures/.snapshot-restore.json

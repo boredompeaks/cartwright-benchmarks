@@ -1,0 +1,13 @@
+{
+  "engine": "cartwright",
+  "git_sha": "abc222",
+  "host": {
+    "mode": "bare-metal"
+  },
+  "image_digests": [
+    "sha256:222"
+  ],
+  "mode": "knee",
+  "tier": "A",
+  "trial": 2
+}

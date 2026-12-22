@@ -1,0 +1,141 @@
+{
+  "schema": "cartwright-benchmarks/socket/1",
+  "engine": "medusa",
+  "engine_name": "Medusa v2",
+  "category": "self-hosted-headless-commerce",
+  "comparison": "primary",
+  "stack": "Node/TypeScript/PostgreSQL/Redis",
+  "adapter": {
+    "module": "adapter.js",
+    "version": "1.1.0",
+    "contract": "commerce-bench/1",
+    "capabilities": "capabilities.json",
+    "verification": "static-only"
+  },
+  "pins": {
+    "git_sha": null,
+    "git_sha_source": "the workspace has no commits yet; the runner records the resolved SHA when one exists",
+    "medusa": "2.24.3",
+    "version": "2.24.3",
+    "image": "bench-medusa-medusa-api:latest",
+    "image_digests": [
+      "sha256:b14a99209c892463e4f605c9859db030c60bf673f6f83e4412c108f4879c286c"
+    ],
+    "image_digest_note": "Local Docker image ID for the app built from fixtures/medusa-app (pinned npm lockfile); it is not a registry digest.",
+    "node": "node:22-bookworm-slim@sha256:bb1bfa8eeb0ecbb463fc52f1b689d147b73f53cc57ab6cf0d22eb27504e27070",
+    "db": "postgres:17.12-alpine@sha256:69bacad2d537e24ac7f3e54cf875c3f0c2e8a985a40db3f63d27ab777748cd67",
+    "cache": "redis:8-alpine@sha256:7c001f908c1ff6b7cb87fabf75dce17abea4de0f4a4a1e26d94a43a7c2a4ddb2"
+  },
+  "tiers": {
+    "a": { "vcpu": 2, "memory_gib": 4, "swap_gib": 0 },
+    "b": { "vcpu": 4, "memory_gib": 8, "swap_gib": 0 }
+  },
+  "modes": ["knee", "defense"],
+  "compose": {
+    "base": "compose.yml",
+    "tier_overlays": { "a": "compose.tier-a.yml", "b": "compose.tier-b.yml" },
+    "tuned_overlay": "compose.tuned.yml",
+    "production_config": true,
+    "dev_mode": false
+  },
+  "payment": {
+    "mode": "mock-gateway",
+    "plugin": "adapters/medusa/fixtures/medusa-app/src/modules/mock-gateway",
+    "provider_id": "pp_mock-gateway_gateway",
+    "gateway_contract": "docs/GATEWAY-CONTRACT.md",
+    "gateway_env": "MOCK_GATEWAY_URL",
+    "gateway_default": "http://host.docker.internal:9099",
+    "capture_seam": "adapters/medusa/fixtures/medusa-app/src/api/bench/payments/[id]/capture/route.ts",
+    "fallback": {
+      "mode": "typed-gap",
+      "active": false,
+      "reason": "If the mock-gateway provider or the benchmark capture route is absent, pay raises a typed capability gap (or reports an already-captured payment) and never fabricates captured state; admin capture credentials are never used for a customer payment."
+    }
+  },
+  "seed": {
+    "script": "fixtures/seed.sh",
+    "snapshot": "fixtures/.snapshots/${BENCH_SEED_ID}",
+    "snapshot_command": "fixtures/snapshot.sh",
+    "restore": "fixtures/reset.sh",
+    "handles": "fixtures/handles.json",
+    "provenance": "fixtures/snapshot-meta.js validates dataset hash, dataset.yaml spec hash, seed, profile and per-file SHA256 before restore",
+    "canonical": {
+      "seed": 42,
+      "products": 2000,
+      "variantsPerProduct": 5,
+      "categories": 50,
+      "customers": 5000,
+      "historicalOrders": 50000,
+      "staffIdentities": 64,
+      "hotProducts": 200,
+      "productPoolSize": 1000,
+      "customerPoolSize": 512,
+      "couponsActive": 100,
+      "couponsTotal": 102,
+      "coupons": "10 single-use BENCH-ONCE-01..10, 80 percentage BENCH-PCT10-01..80, 10 fixed BENCH-FIXED100-01..10, plus 2 expired",
+      "legacyCouponAliases": {
+        "BENCH-ONCE": "BENCH-ONCE-01",
+        "BENCH-PCT10": "BENCH-PCT10-01",
+        "BENCH-FIXED100": "BENCH-FIXED100-01"
+      }
+    },
+    "dataset_source": "canonical profile by default; BENCH_DATASET_FILE=/bench/dataset.yaml opts into the shared file when it declares the same generation; BENCH_* overrides always win",
+    "env_overrides": [
+      "BENCH_DATASET_FILE",
+      "BENCH_SEED",
+      "BENCH_PRODUCT_COUNT",
+      "BENCH_VARIANTS_PER_PRODUCT",
+      "BENCH_CATEGORY_COUNT",
+      "BENCH_HOT_PRODUCT_COUNT",
+      "BENCH_COLD_STOCK",
+      "BENCH_HOT_STOCK",
+      "BENCH_CUSTOMER_COUNT",
+      "BENCH_ADDRESSES_PER_CUSTOMER",
+      "BENCH_HISTORICAL_ORDER_COUNT",
+      "BENCH_STAFF_POOL_SIZE",
+      "BENCH_CUSTOMER_POOL_SIZE",
+      "BENCH_PRODUCT_POOL_SIZE",
+      "BENCH_COUPON_COUNT"
+    ]
+  },
+  "invariants": "invariants.sql",
+  "invariant_checks": [
+    "negative_stock",
+    "oversold_orders",
+    "duplicate_captures",
+    "coupon_over_burn",
+    "orphan_reservations",
+    "ledger_mismatch",
+    "webhook_recovery"
+  ],
+  "invariant_na": {
+    "ledger_mismatch": "Medusa 2.24 has no append-only stock-movement ledger; inventory_level is the single stock source.",
+    "webhook_recovery": "No payment webhook event table; recovery is measured from mock-gateway events and Medusa payment state."
+  },
+  "capabilities": {
+    "manifest": "capabilities.json",
+    "adminBulkPrice": "supported",
+    "adminBulkStock": "supported",
+    "adminOrdersPage": "supported",
+    "adminExportCsv": "partial",
+    "pay": "partial",
+    "tax": "declared-gap: flat 0% is implicit (no tax rates configured); two named tax classes are not seeded"
+  },
+  "known_gaps": [
+    "pay is customer/storefront only: COD is an honest N/A capture; prepaid needs the benchmark-only capture seam and mock-gateway provider (never admin credentials).",
+    "adminExportCsv is asynchronous: the Admin API returns an export transaction id, not CSV bytes.",
+    "tax flat 0% is implicit; two named tax classes are not seeded (declared gap).",
+    "staffPool is empty without a TOTP provider; 64 staff identities are published as staffIdentities evidence and admin-auth is excluded from comparative scoring.",
+    "search uses the Postgres product query unless a search index is configured.",
+    "logout is local token discard and refresh re-authenticates (stateless JWT).",
+    "forgotPassword is N/A (no notification provider in the benchmark).",
+    "invariants ledger/stock-movement and webhook-recovery checks are N/A (no stock ledger / webhook event table); webhook recovery is measured from gateway evidence.",
+    "historical order fixtures carry no payment/capture rows (declared normalisation gap)."
+  ],
+  "verification": {
+    "status": "static-only",
+    "live_stack_started": false,
+    "load_generated": false,
+    "evidence": ["adapter.test.js"]
+  }
+}

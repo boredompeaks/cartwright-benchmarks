@@ -1,0 +1,7 @@
+# Generated dataset artifacts (regenerate with generate.py)
+.generated/
+
+# Python bytecode from local test runs
+__pycache__/
+*.pyc
+.pytest_cache/

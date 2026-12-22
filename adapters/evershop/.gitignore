@@ -1,0 +1,6 @@
+.env
+fixtures/handles.json
+fixtures/.snapshot-restore.json
+fixtures/snapshot/
+fixtures/.snapshot-ci/
+*.log

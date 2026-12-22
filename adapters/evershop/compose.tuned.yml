@@ -1,0 +1,33 @@
+# Tuned profile overlay. Every value is literal so .env/shell cannot shadow it.
+# oob values are the vendor defaults in compose.yml; see tuning.md.
+services:
+  db:
+    command:
+      - postgres
+      - -c
+      - fsync=on
+      - -c
+      - synchronous_commit=on
+      - -c
+      - full_page_writes=on
+      - -c
+      - max_connections=200
+      - -c
+      - shared_buffers=512MB
+      - -c
+      - work_mem=8MB
+      - -c
+      - maintenance_work_mem=128MB
+      - -c
+      - effective_cache_size=2GB
+      - -c
+      - random_page_cost=1.1
+      - -c
+      - effective_io_concurrency=200
+      - -c
+      - wal_compression=on
+  evershop:
+    environment:
+      DB_POOL_MAX: "40"
+      NODE_OPTIONS: "--max-old-space-size=1536"
+      UV_THREADPOOL_SIZE: "8"

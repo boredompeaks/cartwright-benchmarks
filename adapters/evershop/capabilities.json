@@ -1,0 +1,244 @@
+{
+  "platform": "evershop",
+  "adapter": "adapters/evershop/adapter.js",
+  "contract_version": "1",
+  "authored_at": "2026-12-22",
+  "updated_at": "2026-12-22",
+  "status": "unit-tested-and-static-validated",
+  "versions": {
+    "evershop": "2.4.0",
+    "node": "20.20.2",
+    "postgresql": "17",
+    "redis": null,
+    "evershop_image": "evershop/evershop:2.4.0@sha256:385934128c115f0ea92df17f5d70998532208d4a94b9b6b28149af74b5b3f6b2",
+    "postgres_image": "postgres:17-alpine@sha256:69bacad2d537e24ac7f3e54cf875c3f0c2e8a985a40db3f63d27ab777748cd67"
+  },
+  "operations": {
+    "init": {
+      "status": "supported",
+      "route": "/graphql",
+      "notes": "Probes the storefront GraphQL schema with `{ hello }` and reports the admin GraphQL path. It does not log in."
+    },
+    "home": {
+      "status": "supported",
+      "route": "/graphql",
+      "notes": "First catalog page plus storefront probe; config fallback is allowed by the socket."
+    },
+    "seed": {
+      "status": "partial",
+      "implementation": "fixtures/seed.sh -> fixtures/seed.sql through psql in the db service",
+      "requires": ["ctx.exec or ctx.runFixture", "running db service with migrated schema"],
+      "reason": "Implemented through the runner fixture bridge; without it the adapter raises a typed gap. Snapshot-first: seed.sh refuses to reseed while a snapshot exists unless BENCH_ALLOW_RESEED=1."
+    },
+    "reset": {
+      "status": "partial",
+      "implementation": "fixtures/reset.sh verifies the snapshot manifest, restores PostgreSQL and the media volume, clears sessions, and emits BENCH_SNAPSHOT_METADATA",
+      "requires": ["ctx.exec or ctx.runFixture", "existing verified snapshot"],
+      "reason": "Implemented through the runner fixture bridge; without it the adapter raises a typed gap. A missing, corrupt or mismatched snapshot is a hard failure; reset never falls back to seeding."
+    },
+    "login": {
+      "status": "supported",
+      "routes": ["/api/customer/tokens", "/api/user/tokens"],
+      "notes": "Customer and admin logins use EverShop's bearer-token endpoints. `{user:{guest:true}}` returns an anonymous session. Admin/staff passwords come from the environment."
+    },
+    "refresh": {
+      "status": "supported",
+      "routes": ["/api/customer/token/refresh", "/api/user/token/refresh"],
+      "notes": "Explicit token renewal only; no workload operation refreshes or replays on its own."
+    },
+    "logout": {
+      "status": "partial",
+      "reason": "Customer/admin access tokens are stateless JWTs. The cookie-session logout route cannot revoke a bearer token, so the adapter clears the client tokens and reports serverSide:false."
+    },
+    "profile": {
+      "status": "supported",
+      "routes": ["/graphql currentCustomer", "/api/customers/me"],
+      "notes": "Reads the current customer; PATCH updates the profile when fields are supplied."
+    },
+    "register": {
+      "status": "supported",
+      "route": "/api/customers",
+      "notes": "Creates a customer account. It is not auto-signed-in; login is a separate operation."
+    },
+    "forgotPassword": {
+      "status": "na",
+      "reason": "EverShop mails the reset token; the benchmark disables outbound email and the token is never returned in-band."
+    },
+    "catalogList": {
+      "status": "supported",
+      "route": "/graphql products(filters)",
+      "notes": "Page and limit are canonical EverShop collection filters."
+    },
+    "productDetail": {
+      "status": "supported",
+      "route": "/graphql product(id) or products(sku filter)",
+      "notes": "A numeric handle is read by product id; a SKU handle is resolved through the sku filter. Includes the variant group."
+    },
+    "search": {
+      "status": "supported",
+      "route": "/graphql products(keyword filter)",
+      "notes": "Uses EverShop's full-text keyword filter backed by PRODUCT_SEARCH_INDEX."
+    },
+    "cartGet": {
+      "status": "supported",
+      "route": "/graphql cart(id)",
+      "notes": "The cart handle is the cart UUID returned by the REST cart API."
+    },
+    "cartAdd": {
+      "status": "supported",
+      "routes": ["/api/carts", "/api/cart/:cart_id/items"],
+      "notes": "The first add creates a cart with the item; later adds use the cart UUID. A product handle may be a SKU or a numeric product id (resolved to its SKU). The line handle is the cart item UUID."
+    },
+    "cartUpdate": {
+      "status": "partial",
+      "route": "/api/cart/:cart_id/items/:item_id",
+      "reason": "EverShop's API is relative (action increase|decrease + qty), not absolute set. The adapter reads the cart, computes the delta to reach the requested qty, and issues one relative update. Concurrent changes can make the final qty differ."
+    },
+    "cartRemove": {
+      "status": "supported",
+      "route": "/api/cart/:cart_id/items/:item_id"
+    },
+    "couponApply": {
+      "status": "supported",
+      "route": "/api/carts/:cart_id/coupons",
+      "notes": "The route stores the coupon on the cart; validity is enforced later in the checkout calculation. The adapter reads the cart back and reports applied only when the coupon is actually present."
+    },
+    "checkout": {
+      "status": "supported",
+      "route": "/api/carts/:cart_id/checkout",
+      "notes": "Addresses, shipping method/provider, payment method and customer email are posted together; EverShop creates the order. The mock payment method comes from the benchmark-only extension. addressId must resolve through ctx.addresses or a customer address list."
+    },
+    "pay": {
+      "status": "partial",
+      "reason": "Adapter-mediated gateway fallback: the adapter creates and confirms a mock-gateway intent and reads the order back. EverShop has no customer-facing capture endpoint; the admin capture route is used only when ctx.config.adminCapture is explicitly true. Gateway capture and order payment state are reported separately."
+    },
+    "orderRead": {
+      "status": "partial",
+      "route": "/graphql order(uuid)",
+      "reason": "Customer-owned orders are readable with a customer token. A guest order needs EverShop's tracking token, which checkout does not return as a plain order key, so guest orderRead is a typed capability gap rather than an admin proxy."
+    },
+    "webhook": {
+      "status": "partial",
+      "route": "mock-gateway /v1/events",
+      "reason": "EverShop ships outbound webhook delivery (webhook/webhook_delivery) but no inbound payment-webhook endpoint in this stack. The adapter fetches gateway events, verifies their HMAC, optionally delivers them to a caller-supplied URL, and never mutates order state itself."
+    },
+    "adminRead": {
+      "status": "supported",
+      "route": "/admin/graphql",
+      "resources": ["orders", "products", "customers", "coupons", "adminUsers"],
+      "gap": {
+        "dashboard": "EverShop has no dashboard GraphQL resource in this schema",
+        "auditLog": "EverShop has no audit-log GraphQL resource"
+      }
+    },
+    "adminMutate": {
+      "status": "partial",
+      "routes": ["/api/orders/:id/cancel", "/api/orders/:id/refunds", "/api/products/:id", "/api/coupons"],
+      "actions": ["order.cancel", "order.refund", "product.update", "product.update_stock", "coupon.create"],
+      "reason": "Allow-listed actions only. order.capture is a typed gap because bench_mock registers no capture handler; status transitions without a REST endpoint are also typed gaps, never silent no-ops."
+    },
+    "adminBulkPrice": {
+      "status": "partial",
+      "route": "/api/products/:id",
+      "reason": "EverShop has no bulk price endpoint; the adapter resolves each handle and PATCHes products one by one. A mid-loop failure reports the partial count instead of claiming success."
+    },
+    "adminBulkStock": {
+      "status": "partial",
+      "route": "/api/products/:id",
+      "reason": "Per-product inventory PATCH loop; no native bulk stock endpoint."
+    },
+    "adminOrdersPage": {
+      "status": "supported",
+      "route": "/admin/graphql orders(filters)",
+      "notes": "Uses EverShop's admin order collection with canonical page/limit filters."
+    },
+    "adminExportCsv": {
+      "status": "na",
+      "reason": "EverShop's import module reads CSV but exposes no product/order CSV export endpoint."
+    },
+    "raceOversell": {
+      "status": "partial",
+      "reason": "Adapter-side barrier helper: contenders create carts, add the same SKU, then release together into checkout. It measures EverShop's real stock decrement at order placement, but it is not a native race primitive."
+    },
+    "raceCoupon": {
+      "status": "partial",
+      "reason": "Adapter-side barrier helper: contenders apply the same coupon and then check out together. Coupon usage is EverShop's trigger-maintained used_time plus real order rows."
+    },
+    "raceDoubleCapture": {
+      "status": "partial",
+      "reason": "Exercises mock-gateway idempotency (one intent, two concurrent confirms with the same idempotency key); it does not create two EverShop capture transactions because the customer capture path does not exist."
+    },
+    "fuzz": {
+      "status": "na",
+      "reason": "Harness-owned HTTP fuzzing. The adapter exposes no malformed-operation API and must not target payment or webhook endpoints."
+    },
+    "invariants": {
+      "status": "partial",
+      "reason": "Requires SQL access (ctx.sql / ctx.runSql / ctx.db.query). EverShop has no reservation ledger, so orphan-reservation and stock-movement checks are N/A (-1) with reasons; webhook backlog is reported from webhook_delivery."
+    }
+  },
+  "matrix_families": {
+    "catalog_reads": { "status": "supported", "ops": ["catalogList", "productDetail", "search"] },
+    "auth": {
+      "status": "partial",
+      "login": "supported",
+      "refresh": "supported",
+      "logout": "partial - stateless JWT",
+      "register": "supported",
+      "forgotPassword": "N/A - outbound email disabled"
+    },
+    "cart": { "status": "supported", "ops": ["cartGet", "cartAdd", "cartUpdate", "cartRemove", "couponApply"] },
+    "checkout": { "status": "partial", "checkout": "supported", "pay": "partial - adapter-mediated gateway, no customer capture endpoint", "orderRead": "partial" },
+    "checkout_hot": { "status": "supported", "notes": "Hot SKUs come from the seed manifest." },
+    "admin": {
+      "status": "partial",
+      "ops": ["adminRead", "adminMutate", "adminBulkPrice", "adminBulkStock", "adminOrdersPage", "adminExportCsv"],
+      "notes": "No TOTP in this stack: admin-family results are identity-topology measurements and are excluded from comparative scoring."
+    },
+    "fuzz": { "status": "na", "reason": "Harness-level; no adapter operation." }
+  },
+  "identity_pools": {
+    "customerPool": "fixtures/handles.json customerPool: seeded customers ordered by customer_id, one per VU (BENCH_CUSTOMER_POOL_SIZE, default 512).",
+    "staffPool": "fixtures/handles.json staffPool: admin users ordered by admin_user_id with totpSecret 'no-totp:<email>'. EverShop has no TOTP provider in this stack.",
+    "staffPoolStatus": "excluded-distinct-staff",
+    "vu_ceiling": "The harness assigns pool entry n to VU n and fails closed past the end rather than reusing an identity."
+  },
+  "payment": {
+    "method": "bench_mock (benchmark-only EverShop extension registering a payment method)",
+    "gateway": "mock-gateway via adapter.js for pay/webhook",
+    "checkout_placement": "checkout creates the order; payment confirmation is adapter-mediated afterwards",
+    "fault_injection": {
+      "status": "partial",
+      "reason": "Only the mock gateway's deterministic 3% confirm faults are observable. EverShop order reconciliation of those faults requires an admin capture path, which is opt-in and off by default."
+    },
+    "admin_capture": "available through POST /api/orders/:id/capture only when ctx.config.adminCapture is explicitly true; never a silent shortcut",
+    "admin_credentials_in_pay": false
+  },
+  "external_effects": {
+    "email": "not configured; forgotPassword is N/A",
+    "payment": "benchmark-only bench_mock method plus adapter-mediated mock gateway",
+    "carrier": "none",
+    "webhook": "outbound EverShop webhook module is not configured with external URLs; inbound gateway events are read by the adapter",
+    "analytics": "none"
+  },
+  "capability_gaps": [
+    "forgotPassword: outbound email disabled",
+    "logout: bearer JWT cannot be revoked server-side",
+    "pay: no customer-facing capture endpoint; adapter-mediated gateway fallback",
+    "webhook: no inbound payment-webhook endpoint; verification/report only",
+    "orderRead: guest orders need a tracking token",
+    "adminExportCsv: no CSV export",
+    "adminBulkPrice/adminBulkStock: per-product loops",
+    "fuzz: harness-owned",
+    "invariants: reservation ledger and stock-movement reconciliation N/A"
+  ],
+  "limitations": [
+    "Product handles are variant SKUs; the logical product maps to an EverShop variant group.",
+    "Shipping method handles are EverShop core method UUIDs (the API requires the UUID, not the display name).",
+    "The seed writes directly to PostgreSQL. It is deterministic and snapshot-first, but it bypasses application-level validation; unit/static checks only in this adapter change.",
+    "The mock gateway is outside the SUT network, so the EverShop extension cannot call it directly; adapter.js does.",
+    "EverShop's per-IP rate limiter is hardcoded (300/min pages, 120/min API, 8/15min auth). Fair load requires per-VU client IPs: BENCH_TRUST_CLIENT_XFF=1 on the shared Nginx plus TRUST_PROXY_HOPS=1 in the app. Without that, one load-generator IP is capped at 2 API req/s and auth is capped at 8 per 15 minutes.",
+    "No live stack was started and no request was sent to EverShop in this adapter change."
+  ],
+  "verification": "unit tests with a fake fetch + static checks of manifests, compose files and fixture scripts; no live verification"
+}

@@ -1,0 +1,93 @@
+{
+  "schema": "cartwright-benchmarks/socket/1",
+  "engine": "woocommerce",
+  "category": "monolith",
+  "category_detail": "WordPress + WooCommerce plugin baseline (monolith/plugin); Cartwright is the agency alternative",
+  "stack": "PHP/WordPress/WooCommerce/MySQL/Redis",
+  "pins": {
+    "woocommerce": "11.4.1",
+    "wordpress": "7.2",
+    "php": "8.3",
+    "redis_object_cache_plugin": "3.1.1",
+    "wordpress_image": "wordpress:7.2-php8.3-apache@sha256:572ef519ee464a6c39a3dbbfb2920c82b43298993bd58e085065bc475c47cb39",
+    "wp_cli_image": "wordpress:cli-2.12.0-php8.3@sha256:fc50189ac8d3256891d0d964f8d80cf62189eb6262f53c7fd8bfc40debd71029",
+    "mysql": "mysql:8.4.13@sha256:2eefa37102820b382a2655dd5f0d3c237dc9e7101881cf8606f0552b134676ac",
+    "redis": "redis:7.4.12-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe",
+    "mysql_config": "innodb_flush_log_at_trx_commit=1 (both profiles)",
+    "pin_source": "digests read from the local docker image store on this host; no image was pulled by this change"
+  },
+  "tiers": {
+    "a": { "vcpu": 2, "memory_gib": 4, "swap_gib": 0 },
+    "b": { "vcpu": 4, "memory_gib": 8, "swap_gib": 0 }
+  },
+  "profiles": ["oob", "tuned"],
+  "payment": {
+    "mode": "mock-gateway",
+    "gateway": "bench_gateway",
+    "plugin": "adapters/woocommerce/payment",
+    "plugin_entry": "adapters/woocommerce/payment/bench-payment.php",
+    "gateway_url_env": "BENCH_GATEWAY_URL",
+    "fault_rate_env": "MOCK_FAULT_RATE",
+    "fallback": null,
+    "capture_rule": "payment_complete() only after a confirmed succeeded intent with a payment_id; a fault is recorded and never reported as captured"
+  },
+  "seed": {
+    "seed_script": "fixtures/seed.sh",
+    "snapshot": "fixtures/snapshot",
+    "snapshot_script": "fixtures/snapshot.sh",
+    "ci_snapshot": "fixtures/ci-snapshot.sh",
+    "restore": "fixtures/reset.sh",
+    "metadata": "manifest.txt (profile-neutral, versions, seed, counts, dataset spec hash, db/wp-content sha256)"
+  },
+  "dataset": {
+    "seed": 42,
+    "products": 2000,
+    "variants_per_product": 5,
+    "categories": 50,
+    "customers": 5000,
+    "historical_orders": 50000,
+    "hot_products": 200,
+    "coupons_active": 100,
+    "coupons_expired": 2,
+    "coupon_groups": {
+      "single_use": "BENCH-ONCE-01..10",
+      "percent": "BENCH-PCT10-01..80",
+      "fixed": "BENCH-FIXED100-01..10"
+    },
+    "legacy_coupon_aliases": {
+      "BENCH-ONCE": "BENCH-ONCE-01",
+      "BENCH-PCT10": "BENCH-PCT10-01",
+      "BENCH-FIXED100": "BENCH-FIXED100-01"
+    },
+    "staff_identities": 64,
+    "customer_pool_size": 512,
+    "product_pool_size": 1000,
+    "addresses_per_customer": 2,
+    "shipping_methods": 3,
+    "tax_classes": 2
+  },
+  "tax": {
+    "mode": "flat",
+    "rate_percent": 0,
+    "note": "Standard class 0% is configured in WooCommerce; the canonical reduced 10% class also exists for API parity. Prices are entered tax-inclusive."
+  },
+  "capabilities": "adapters/woocommerce/capabilities.json",
+  "invariants": "invariants.sql",
+  "invariant_checks": {
+    "negative_stock": "supported",
+    "oversold_units": "supported (captured units vs snapshotted bench_stock_baseline)",
+    "duplicate_captures": "supported",
+    "coupon_over_burns": "supported",
+    "orphan_active_reservations": "supported",
+    "ledger_stock_mismatch": "partial: WooCommerce has no stock-movement ledger; checks wc_product_meta_lookup vs _stock meta",
+    "webhook_recovery": "partial: computed from the benchmark gateway event ledger; -1 (N/A) when no fault was recorded"
+  },
+  "known_gaps": [
+    "No TOTP second factor in this stack: 64 staff identities are real administrators with a shared fixture password and an explicit no-totp placeholder; admin-family results are excluded from comparative scoring.",
+    "adminMutate order.fulfill is only a status PUT to completed; WooCommerce core has no fulfilment object.",
+    "WooCommerce core exposes no audit-log REST resource (adminRead auditLog is N/A).",
+    "WooCommerce's CSV exporter is an admin Analytics UI action without a REST endpoint; adminExportCsv serializes the REST v3 orders feed and labels that provenance.",
+    "No native provider webhook endpoint or stock-movement ledger; the expressible checks use the benchmark gateway event ledger and the derived stock lookup.",
+    "Payment capture runs through the benchmark-only bench-payment plugin bridging to the shared mock gateway; it is not a vendor gateway."
+  ]
+}
