@@ -1,0 +1,38 @@
+{
+ "run": "evershop-a-knee-races-t1-20261224T222428Z",
+ "ladder": [],
+ "buckets": "all",
+ "engine": "evershop",
+ "tier": "a",
+ "mode": "knee",
+ "trial": 1,
+ "suite": "races",
+ "valid": true,
+ "invalid_reasons": [],
+ "k6_exit": 0,
+ "races": {
+  "double_submit:lost": 89,
+  "double_submit:won": 11,
+  "last_units:lost": 183,
+  "last_units:prep_failed": 1,
+  "last_units:won": 16,
+  "restock_vs_buy:lost": 56,
+  "restock_vs_buy:restocked": 1,
+  "restock_vs_buy:won": 4,
+  "single_use_coupon:lost": 93,
+  "single_use_coupon:won": 7
+ },
+ "invariants": {
+  "negative_stock_rows": 1,
+  "oversold_units": 11,
+  "duplicate_captures": 0,
+  "coupon_overburns": 1,
+  "orphan_reservations": 0,
+  "ledger_mismatch_rows": 0,
+  "duplicate_orders_per_cart": 1,
+  "info_orders_total": 38,
+  "info_paid_orders": 38,
+  "info_orders_waiting_for_payment": 0,
+  "info_units_held_by_unpaid_orders": 0
+ }
+}

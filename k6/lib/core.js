@@ -21,6 +21,11 @@ export const outcomes = new Counter('outcomes');            // tags: bucket, cls
 export const latency = new Trend('lat', true);              // tags: bucket, cls, svc, outcome
 export const ordersCreated = new Counter('orders_created');
 export const ordersPaid = new Counter('orders_paid');
+// requests one journey made (one point per iteration, tag bucket): the report's mix gate needs their spread, not only
+// their mean, because a bucket whose journeys vary in size (admin: 1 or 100 requests) is noisier than its mean suggests
+export const journeyRequests = new Trend('journey_requests');
+let _jn = 0;
+export function journey(bucket, fn) { return (...a) => { _jn = 0; try { return fn(...a); } finally { journeyRequests.add(_jn, { bucket }); } }; }
 
 const LEAK = /Traceback \(most recent call last\)|\bat [\w.<>]+ \(?\/[^)]+\.(?:js|ts):\d+|SQLSTATE|syntax error at or near|PHP (?:Fatal|Warning|Notice)|Stack trace:|django\.db\.|QueryFailedError|psycopg/;
 
@@ -56,7 +61,7 @@ export function call(method, url, body, opts = {}) {
   const be = _adapter && _adapter.bodyError && json ? _adapter.bodyError(json, res) : null;
   const outcome = classify({ status: res.status, errorCode: res.error_code, headers: res.headers, body: res.body }, { bucket, expect: opts.expect || [], bodyError: be });
   const t = { bucket, cls, svc, outcome };
-  outcomes.add(1, t);
+  outcomes.add(1, t); _jn += 1;
   latency.add(res.timings.duration, t);
   if (outcome !== 'ok' && __ENV.DEBUG) console.warn(`[${outcome}] ${cls} ${method} ${url} -> ${res.status} ${String(res.body).slice(0, 300)}`);
   return { res, json, outcome, ok: outcome === 'ok', bodyError: be };

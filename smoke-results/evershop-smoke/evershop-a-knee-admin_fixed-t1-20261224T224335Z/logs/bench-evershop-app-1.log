@@ -1,0 +1,300 @@
+[31m    at async default (file:///app/node_modules/@evershop/evershop/dist/modules/catalog/services/product/updateProduct.js:466:21)[39m
+[31m❌[0m [31merror[0m: 
+[31mException in middleware updateProduct: deadlock detected[39m
+[31merror: Exception in middleware updateProduct: deadlock detected[39m
+[31m    at /app/node_modules/pg/lib/client.js:694:17[39m
+[31m    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)[39m
+[31m    at async UpdateQuery.execute (file:///app/node_modules/@evershop/postgres-query-builder/dist/index.js:472:26)[39m
+[31m    at async UpdateQuery.execute (file:///app/node_modules/@evershop/postgres-query-builder/dist/index.js:771:22)[39m
+[31m    at async Where.execute (file:///app/node_modules/@evershop/postgres-query-builder/dist/index.js:235:16)[39m
+[31m    at async updateProductData (file:///app/node_modules/@evershop/evershop/dist/modules/catalog/services/product/updateProduct.js:362:13)[39m
+[31m    at async Proxy.apply (file:///app/node_modules/@evershop/evershop/dist/lib/util/hookable.js:52:32)[39m
+[31m    at async updateProduct (file:///app/node_modules/@evershop/evershop/dist/modules/catalog/services/product/updateProduct.js:433:25)[39m
+[31m    at async Proxy.apply (file:///app/node_modules/@evershop/evershop/dist/lib/util/hookable.js:52:32)[39m
+[31m    at async default (file:///app/node_modules/@evershop/evershop/dist/modules/catalog/services/product/updateProduct.js:466:21)[39m
+[31m❌[0m [31merror[0m: 
+[31mException in middleware updateProduct: deadlock detected[39m
+[31merror: Exception in middleware updateProduct: deadlock detected[39m
+[31m    at /app/node_modules/pg/lib/client.js:694:17[39m
+[31m    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)[39m
+[31m    at async UpdateQuery.execute (file:///app/node_modules/@evershop/postgres-query-builder/dist/index.js:472:26)[39m
+[31m    at async UpdateQuery.execute (file:///app/node_modules/@evershop/postgres-query-builder/dist/index.js:771:22)[39m
+[31m    at async Where.execute (file:///app/node_modules/@evershop/postgres-query-builder/dist/index.js:235:16)[39m
+[31m    at async updateProductData (file:///app/node_modules/@evershop/evershop/dist/modules/catalog/services/product/updateProduct.js:268:9)[39m
+[31m    at async Proxy.apply (file:///app/node_modules/@evershop/evershop/dist/lib/util/hookable.js:52:32)[39m
+[31m    at async updateProduct (file:///app/node_modules/@evershop/evershop/dist/modules/catalog/services/product/updateProduct.js:433:25)[39m
+[31m    at async Proxy.apply (file:///app/node_modules/@evershop/evershop/dist/lib/util/hookable.js:52:32)[39m
+[31m    at async default (file:///app/node_modules/@evershop/evershop/dist/modules/catalog/services/product/updateProduct.js:466:21)[39m
+[31m❌[0m [31merror[0m: 
+[31mException in middleware updateProduct: deadlock detected[39m
+[31merror: Exception in middleware updateProduct: deadlock detected[39m
+[31m    at /app/node_modules/pg/lib/client.js:694:17[39m
+[31m    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)[39m
+[31m    at async UpdateQuery.execute (file:///app/node_modules/@evershop/postgres-query-builder/dist/index.js:472:26)[39m
+[31m    at async UpdateQuery.execute (file:///app/node_modules/@evershop/postgres-query-builder/dist/index.js:771:22)[39m
+[31m    at async Where.execute (file:///app/node_modules/@evershop/postgres-query-builder/dist/index.js:235:16)[39m
+[31m    at async updateProductData (file:///app/node_modules/@evershop/evershop/dist/modules/catalog/services/product/updateProduct.js:362:13)[39m
+[31m    at async Proxy.apply (file:///app/node_modules/@evershop/evershop/dist/lib/util/hookable.js:52:32)[39m
+[31m    at async updateProduct (file:///app/node_modules/@evershop/evershop/dist/modules/catalog/services/product/updateProduct.js:433:25)[39m
+[31m    at async Proxy.apply (file:///app/node_modules/@evershop/evershop/dist/lib/util/hookable.js:52:32)[39m
+[31m    at async default (file:///app/node_modules/@evershop/evershop/dist/modules/catalog/services/product/updateProduct.js:466:21)[39m
+[31m❌[0m [31merror[0m: 
+[31mException in middleware updateProduct: deadlock detected[39m
+[31merror: Exception in middleware updateProduct: deadlock detected[39m
+[31m    at /app/node_modules/pg/lib/client.js:694:17[39m
+[31m    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)[39m
+[31m    at async UpdateQuery.execute (file:///app/node_modules/@evershop/postgres-query-builder/dist/index.js:472:26)[39m
+[31m    at async UpdateQuery.execute (file:///app/node_modules/@evershop/postgres-query-builder/dist/index.js:771:22)[39m
+[31m    at async Where.execute (file:///app/node_modules/@evershop/postgres-query-builder/dist/index.js:235:16)[39m
+[31m    at async updateProductData (file:///app/node_modules/@evershop/evershop/dist/modules/catalog/services/product/updateProduct.js:362:13)[39m
+[31m    at async Proxy.apply (file:///app/node_modules/@evershop/evershop/dist/lib/util/hookable.js:52:32)[39m
+[31m    at async updateProduct (file:///app/node_modules/@evershop/evershop/dist/modules/catalog/services/product/updateProduct.js:433:25)[39m
+[31m    at async Proxy.apply (file:///app/node_modules/@evershop/evershop/dist/lib/util/hookable.js:52:32)[39m
+[31m    at async default (file:///app/node_modules/@evershop/evershop/dist/modules/catalog/services/product/updateProduct.js:466:21)[39m
+[31m❌[0m [31merror[0m: 
+[31mException in middleware updateProduct: deadlock detected[39m
+[31merror: Exception in middleware updateProduct: deadlock detected[39m
+[31m    at /app/node_modules/pg/lib/client.js:694:17[39m
+[31m    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)[39m
+[31m    at async UpdateQuery.execute (file:///app/node_modules/@evershop/postgres-query-builder/dist/index.js:472:26)[39m
+[31m    at async UpdateQuery.execute (file:///app/node_modules/@evershop/postgres-query-builder/dist/index.js:771:22)[39m
+[31m    at async Where.execute (file:///app/node_modules/@evershop/postgres-query-builder/dist/index.js:235:16)[39m
+[31m    at async updateProductData (file:///app/node_modules/@evershop/evershop/dist/modules/catalog/services/product/updateProduct.js:362:13)[39m
+[31m    at async Proxy.apply (file:///app/node_modules/@evershop/evershop/dist/lib/util/hookable.js:52:32)[39m
+[31m    at async updateProduct (file:///app/node_modules/@evershop/evershop/dist/modules/catalog/services/product/updateProduct.js:433:25)[39m
+[31m    at async Proxy.apply (file:///app/node_modules/@evershop/evershop/dist/lib/util/hookable.js:52:32)[39m
+[31m    at async default (file:///app/node_modules/@evershop/evershop/dist/modules/catalog/services/product/updateProduct.js:466:21)[39m
+[31m❌[0m [31merror[0m: 
+[31mException in middleware updateProduct: deadlock detected[39m
+[31merror: Exception in middleware updateProduct: deadlock detected[39m
+[31m    at /app/node_modules/pg/lib/client.js:694:17[39m
+[31m    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)[39m
+[31m    at async UpdateQuery.execute (file:///app/node_modules/@evershop/postgres-query-builder/dist/index.js:472:26)[39m
+[31m    at async UpdateQuery.execute (file:///app/node_modules/@evershop/postgres-query-builder/dist/index.js:771:22)[39m
+[31m    at async Where.execute (file:///app/node_modules/@evershop/postgres-query-builder/dist/index.js:235:16)[39m
+[31m    at async updateProductData (file:///app/node_modules/@evershop/evershop/dist/modules/catalog/services/product/updateProduct.js:362:13)[39m
+[31m    at async Proxy.apply (file:///app/node_modules/@evershop/evershop/dist/lib/util/hookable.js:52:32)[39m
+[31m    at async updateProduct (file:///app/node_modules/@evershop/evershop/dist/modules/catalog/services/product/updateProduct.js:433:25)[39m
+[31m    at async Proxy.apply (file:///app/node_modules/@evershop/evershop/dist/lib/util/hookable.js:52:32)[39m
+[31m    at async default (file:///app/node_modules/@evershop/evershop/dist/modules/catalog/services/product/updateProduct.js:466:21)[39m
+[31m❌[0m [31merror[0m: 
+[31mException in middleware updateProduct: deadlock detected[39m
+[31merror: Exception in middleware updateProduct: deadlock detected[39m
+[31m    at /app/node_modules/pg/lib/client.js:694:17[39m
+[31m    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)[39m
+[31m    at async UpdateQuery.execute (file:///app/node_modules/@evershop/postgres-query-builder/dist/index.js:472:26)[39m
+[31m    at async UpdateQuery.execute (file:///app/node_modules/@evershop/postgres-query-builder/dist/index.js:771:22)[39m
+[31m    at async Where.execute (file:///app/node_modules/@evershop/postgres-query-builder/dist/index.js:235:16)[39m
+[31m    at async updateProductData (file:///app/node_modules/@evershop/evershop/dist/modules/catalog/services/product/updateProduct.js:362:13)[39m
+[31m    at async Proxy.apply (file:///app/node_modules/@evershop/evershop/dist/lib/util/hookable.js:52:32)[39m
+[31m    at async updateProduct (file:///app/node_modules/@evershop/evershop/dist/modules/catalog/services/product/updateProduct.js:433:25)[39m
+[31m    at async Proxy.apply (file:///app/node_modules/@evershop/evershop/dist/lib/util/hookable.js:52:32)[39m
+[31m    at async default (file:///app/node_modules/@evershop/evershop/dist/modules/catalog/services/product/updateProduct.js:466:21)[39m
+[31m❌[0m [31merror[0m: 
+[31mException in middleware updateProduct: deadlock detected[39m
+[31merror: Exception in middleware updateProduct: deadlock detected[39m
+[31m    at /app/node_modules/pg/lib/client.js:694:17[39m
+[31m    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)[39m
+[31m    at async UpdateQuery.execute (file:///app/node_modules/@evershop/postgres-query-builder/dist/index.js:472:26)[39m
+[31m    at async UpdateQuery.execute (file:///app/node_modules/@evershop/postgres-query-builder/dist/index.js:771:22)[39m
+[31m    at async Where.execute (file:///app/node_modules/@evershop/postgres-query-builder/dist/index.js:235:16)[39m
+[31m    at async updateProductData (file:///app/node_modules/@evershop/evershop/dist/modules/catalog/services/product/updateProduct.js:362:13)[39m
+[31m    at async Proxy.apply (file:///app/node_modules/@evershop/evershop/dist/lib/util/hookable.js:52:32)[39m
+[31m    at async updateProduct (file:///app/node_modules/@evershop/evershop/dist/modules/catalog/services/product/updateProduct.js:433:25)[39m
+[31m    at async Proxy.apply (file:///app/node_modules/@evershop/evershop/dist/lib/util/hookable.js:52:32)[39m
+[31m    at async default (file:///app/node_modules/@evershop/evershop/dist/modules/catalog/services/product/updateProduct.js:466:21)[39m
+[31m❌[0m [31merror[0m: 
+[31mException in middleware updateProduct: deadlock detected[39m
+[31merror: Exception in middleware updateProduct: deadlock detected[39m
+[31m    at /app/node_modules/pg/lib/client.js:694:17[39m
+[31m    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)[39m
+[31m    at async UpdateQuery.execute (file:///app/node_modules/@evershop/postgres-query-builder/dist/index.js:472:26)[39m
+[31m    at async UpdateQuery.execute (file:///app/node_modules/@evershop/postgres-query-builder/dist/index.js:771:22)[39m
+[31m    at async Where.execute (file:///app/node_modules/@evershop/postgres-query-builder/dist/index.js:235:16)[39m
+[31m    at async updateProductData (file:///app/node_modules/@evershop/evershop/dist/modules/catalog/services/product/updateProduct.js:362:13)[39m
+[31m    at async Proxy.apply (file:///app/node_modules/@evershop/evershop/dist/lib/util/hookable.js:52:32)[39m
+[31m    at async updateProduct (file:///app/node_modules/@evershop/evershop/dist/modules/catalog/services/product/updateProduct.js:433:25)[39m
+[31m    at async Proxy.apply (file:///app/node_modules/@evershop/evershop/dist/lib/util/hookable.js:52:32)[39m
+[31m    at async default (file:///app/node_modules/@evershop/evershop/dist/modules/catalog/services/product/updateProduct.js:466:21)[39m
+[31m❌[0m [31merror[0m: 
+[31mException in middleware updateProduct: deadlock detected[39m
+[31merror: Exception in middleware updateProduct: deadlock detected[39m
+[31m    at /app/node_modules/pg/lib/client.js:694:17[39m
+[31m    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)[39m
+[31m    at async UpdateQuery.execute (file:///app/node_modules/@evershop/postgres-query-builder/dist/index.js:472:26)[39m
+[31m    at async UpdateQuery.execute (file:///app/node_modules/@evershop/postgres-query-builder/dist/index.js:771:22)[39m
+[31m    at async Where.execute (file:///app/node_modules/@evershop/postgres-query-builder/dist/index.js:235:16)[39m
+[31m    at async updateProductData (file:///app/node_modules/@evershop/evershop/dist/modules/catalog/services/product/updateProduct.js:268:9)[39m
+[31m    at async Proxy.apply (file:///app/node_modules/@evershop/evershop/dist/lib/util/hookable.js:52:32)[39m
+[31m    at async updateProduct (file:///app/node_modules/@evershop/evershop/dist/modules/catalog/services/product/updateProduct.js:433:25)[39m
+[31m    at async Proxy.apply (file:///app/node_modules/@evershop/evershop/dist/lib/util/hookable.js:52:32)[39m
+[31m    at async default (file:///app/node_modules/@evershop/evershop/dist/modules/catalog/services/product/updateProduct.js:466:21)[39m
+[31m❌[0m [31merror[0m: 
+[31mException in middleware updateProduct: deadlock detected[39m
+[31merror: Exception in middleware updateProduct: deadlock detected[39m
+[31m    at /app/node_modules/pg/lib/client.js:694:17[39m
+[31m    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)[39m
+[31m    at async UpdateQuery.execute (file:///app/node_modules/@evershop/postgres-query-builder/dist/index.js:472:26)[39m
+[31m    at async UpdateQuery.execute (file:///app/node_modules/@evershop/postgres-query-builder/dist/index.js:771:22)[39m
+[31m    at async Where.execute (file:///app/node_modules/@evershop/postgres-query-builder/dist/index.js:235:16)[39m
+[31m    at async updateProductData (file:///app/node_modules/@evershop/evershop/dist/modules/catalog/services/product/updateProduct.js:362:13)[39m
+[31m    at async Proxy.apply (file:///app/node_modules/@evershop/evershop/dist/lib/util/hookable.js:52:32)[39m
+[31m    at async updateProduct (file:///app/node_modules/@evershop/evershop/dist/modules/catalog/services/product/updateProduct.js:433:25)[39m
+[31m    at async Proxy.apply (file:///app/node_modules/@evershop/evershop/dist/lib/util/hookable.js:52:32)[39m
+[31m    at async default (file:///app/node_modules/@evershop/evershop/dist/modules/catalog/services/product/updateProduct.js:466:21)[39m
+[31m❌[0m [31merror[0m: 
+[31mException in middleware updateProduct: deadlock detected[39m
+[31merror: Exception in middleware updateProduct: deadlock detected[39m
+[31m    at /app/node_modules/pg/lib/client.js:694:17[39m
+[31m    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)[39m
+[31m    at async UpdateQuery.execute (file:///app/node_modules/@evershop/postgres-query-builder/dist/index.js:472:26)[39m
+[31m    at async UpdateQuery.execute (file:///app/node_modules/@evershop/postgres-query-builder/dist/index.js:771:22)[39m
+[31m    at async Where.execute (file:///app/node_modules/@evershop/postgres-query-builder/dist/index.js:235:16)[39m
+[31m    at async updateProductData (file:///app/node_modules/@evershop/evershop/dist/modules/catalog/services/product/updateProduct.js:268:9)[39m
+[31m    at async Proxy.apply (file:///app/node_modules/@evershop/evershop/dist/lib/util/hookable.js:52:32)[39m
+[31m    at async updateProduct (file:///app/node_modules/@evershop/evershop/dist/modules/catalog/services/product/updateProduct.js:433:25)[39m
+[31m    at async Proxy.apply (file:///app/node_modules/@evershop/evershop/dist/lib/util/hookable.js:52:32)[39m
+[31m    at async default (file:///app/node_modules/@evershop/evershop/dist/modules/catalog/services/product/updateProduct.js:466:21)[39m
+[31m❌[0m [31merror[0m: 
+[31mException in middleware updateProduct: deadlock detected[39m
+[31merror: Exception in middleware updateProduct: deadlock detected[39m
+[31m    at /app/node_modules/pg/lib/client.js:694:17[39m
+[31m    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)[39m
+[31m    at async UpdateQuery.execute (file:///app/node_modules/@evershop/postgres-query-builder/dist/index.js:472:26)[39m
+[31m    at async UpdateQuery.execute (file:///app/node_modules/@evershop/postgres-query-builder/dist/index.js:771:22)[39m
+[31m    at async Where.execute (file:///app/node_modules/@evershop/postgres-query-builder/dist/index.js:235:16)[39m
+[31m    at async updateProductData (file:///app/node_modules/@evershop/evershop/dist/modules/catalog/services/product/updateProduct.js:362:13)[39m
+[31m    at async Proxy.apply (file:///app/node_modules/@evershop/evershop/dist/lib/util/hookable.js:52:32)[39m
+[31m    at async updateProduct (file:///app/node_modules/@evershop/evershop/dist/modules/catalog/services/product/updateProduct.js:433:25)[39m
+[31m    at async Proxy.apply (file:///app/node_modules/@evershop/evershop/dist/lib/util/hookable.js:52:32)[39m
+[31m    at async default (file:///app/node_modules/@evershop/evershop/dist/modules/catalog/services/product/updateProduct.js:466:21)[39m
+[31m❌[0m [31merror[0m: 
+[31mException in middleware updateProduct: deadlock detected[39m
+[31merror: Exception in middleware updateProduct: deadlock detected[39m
+[31m    at /app/node_modules/pg/lib/client.js:694:17[39m
+[31m    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)[39m
+[31m    at async UpdateQuery.execute (file:///app/node_modules/@evershop/postgres-query-builder/dist/index.js:472:26)[39m
+[31m    at async UpdateQuery.execute (file:///app/node_modules/@evershop/postgres-query-builder/dist/index.js:771:22)[39m
+[31m    at async Where.execute (file:///app/node_modules/@evershop/postgres-query-builder/dist/index.js:235:16)[39m
+[31m    at async updateProductData (file:///app/node_modules/@evershop/evershop/dist/modules/catalog/services/product/updateProduct.js:268:9)[39m
+[31m    at async Proxy.apply (file:///app/node_modules/@evershop/evershop/dist/lib/util/hookable.js:52:32)[39m
+[31m    at async updateProduct (file:///app/node_modules/@evershop/evershop/dist/modules/catalog/services/product/updateProduct.js:433:25)[39m
+[31m    at async Proxy.apply (file:///app/node_modules/@evershop/evershop/dist/lib/util/hookable.js:52:32)[39m
+[31m    at async default (file:///app/node_modules/@evershop/evershop/dist/modules/catalog/services/product/updateProduct.js:466:21)[39m
+[31m❌[0m [31merror[0m: 
+[31mException in middleware updateProduct: deadlock detected[39m
+[31merror: Exception in middleware updateProduct: deadlock detected[39m
+[31m    at /app/node_modules/pg/lib/client.js:694:17[39m
+[31m    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)[39m
+[31m    at async UpdateQuery.execute (file:///app/node_modules/@evershop/postgres-query-builder/dist/index.js:472:26)[39m
+[31m    at async UpdateQuery.execute (file:///app/node_modules/@evershop/postgres-query-builder/dist/index.js:771:22)[39m
+[31m    at async Where.execute (file:///app/node_modules/@evershop/postgres-query-builder/dist/index.js:235:16)[39m
+[31m    at async updateProductData (file:///app/node_modules/@evershop/evershop/dist/modules/catalog/services/product/updateProduct.js:362:13)[39m
+[31m    at async Proxy.apply (file:///app/node_modules/@evershop/evershop/dist/lib/util/hookable.js:52:32)[39m
+[31m    at async updateProduct (file:///app/node_modules/@evershop/evershop/dist/modules/catalog/services/product/updateProduct.js:433:25)[39m
+[31m    at async Proxy.apply (file:///app/node_modules/@evershop/evershop/dist/lib/util/hookable.js:52:32)[39m
+[31m    at async default (file:///app/node_modules/@evershop/evershop/dist/modules/catalog/services/product/updateProduct.js:466:21)[39m
+[31m❌[0m [31merror[0m: 
+[31mException in middleware updateProduct: deadlock detected[39m
+[31merror: Exception in middleware updateProduct: deadlock detected[39m
+[31m    at /app/node_modules/pg/lib/client.js:694:17[39m
+[31m    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)[39m
+[31m    at async UpdateQuery.execute (file:///app/node_modules/@evershop/postgres-query-builder/dist/index.js:472:26)[39m
+[31m    at async UpdateQuery.execute (file:///app/node_modules/@evershop/postgres-query-builder/dist/index.js:771:22)[39m
+[31m    at async Where.execute (file:///app/node_modules/@evershop/postgres-query-builder/dist/index.js:235:16)[39m
+[31m    at async updateProductData (file:///app/node_modules/@evershop/evershop/dist/modules/catalog/services/product/updateProduct.js:362:13)[39m
+[31m    at async Proxy.apply (file:///app/node_modules/@evershop/evershop/dist/lib/util/hookable.js:52:32)[39m
+[31m    at async updateProduct (file:///app/node_modules/@evershop/evershop/dist/modules/catalog/services/product/updateProduct.js:433:25)[39m
+[31m    at async Proxy.apply (file:///app/node_modules/@evershop/evershop/dist/lib/util/hookable.js:52:32)[39m
+[31m    at async default (file:///app/node_modules/@evershop/evershop/dist/modules/catalog/services/product/updateProduct.js:466:21)[39m
+[31m❌[0m [31merror[0m: 
+[31mException in middleware updateProduct: deadlock detected[39m
+[31merror: Exception in middleware updateProduct: deadlock detected[39m
+[31m    at /app/node_modules/pg/lib/client.js:694:17[39m
+[31m    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)[39m
+[31m    at async UpdateQuery.execute (file:///app/node_modules/@evershop/postgres-query-builder/dist/index.js:472:26)[39m
+[31m    at async UpdateQuery.execute (file:///app/node_modules/@evershop/postgres-query-builder/dist/index.js:771:22)[39m
+[31m    at async Where.execute (file:///app/node_modules/@evershop/postgres-query-builder/dist/index.js:235:16)[39m
+[31m    at async updateProductData (file:///app/node_modules/@evershop/evershop/dist/modules/catalog/services/product/updateProduct.js:362:13)[39m
+[31m    at async Proxy.apply (file:///app/node_modules/@evershop/evershop/dist/lib/util/hookable.js:52:32)[39m
+[31m    at async updateProduct (file:///app/node_modules/@evershop/evershop/dist/modules/catalog/services/product/updateProduct.js:433:25)[39m
+[31m    at async Proxy.apply (file:///app/node_modules/@evershop/evershop/dist/lib/util/hookable.js:52:32)[39m
+[31m    at async default (file:///app/node_modules/@evershop/evershop/dist/modules/catalog/services/product/updateProduct.js:466:21)[39m
+[31m❌[0m [31merror[0m: 
+[31mException in middleware updateProduct: deadlock detected[39m
+[31merror: Exception in middleware updateProduct: deadlock detected[39m
+[31m    at /app/node_modules/pg/lib/client.js:694:17[39m
+[31m    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)[39m
+[31m    at async UpdateQuery.execute (file:///app/node_modules/@evershop/postgres-query-builder/dist/index.js:472:26)[39m
+[31m    at async UpdateQuery.execute (file:///app/node_modules/@evershop/postgres-query-builder/dist/index.js:771:22)[39m
+[31m    at async Where.execute (file:///app/node_modules/@evershop/postgres-query-builder/dist/index.js:235:16)[39m
+[31m    at async updateProductData (file:///app/node_modules/@evershop/evershop/dist/modules/catalog/services/product/updateProduct.js:362:13)[39m
+[31m    at async Proxy.apply (file:///app/node_modules/@evershop/evershop/dist/lib/util/hookable.js:52:32)[39m
+[31m    at async updateProduct (file:///app/node_modules/@evershop/evershop/dist/modules/catalog/services/product/updateProduct.js:433:25)[39m
+[31m    at async Proxy.apply (file:///app/node_modules/@evershop/evershop/dist/lib/util/hookable.js:52:32)[39m
+[31m    at async default (file:///app/node_modules/@evershop/evershop/dist/modules/catalog/services/product/updateProduct.js:466:21)[39m
+[31m❌[0m [31merror[0m: 
+[31mException in middleware updateProduct: deadlock detected[39m
+[31merror: Exception in middleware updateProduct: deadlock detected[39m
+[31m    at /app/node_modules/pg/lib/client.js:694:17[39m
+[31m    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)[39m
+[31m    at async UpdateQuery.execute (file:///app/node_modules/@evershop/postgres-query-builder/dist/index.js:472:26)[39m
+[31m    at async UpdateQuery.execute (file:///app/node_modules/@evershop/postgres-query-builder/dist/index.js:771:22)[39m
+[31m    at async Where.execute (file:///app/node_modules/@evershop/postgres-query-builder/dist/index.js:235:16)[39m
+[31m    at async updateProductData (file:///app/node_modules/@evershop/evershop/dist/modules/catalog/services/product/updateProduct.js:362:13)[39m
+[31m    at async Proxy.apply (file:///app/node_modules/@evershop/evershop/dist/lib/util/hookable.js:52:32)[39m
+[31m    at async updateProduct (file:///app/node_modules/@evershop/evershop/dist/modules/catalog/services/product/updateProduct.js:433:25)[39m
+[31m    at async Proxy.apply (file:///app/node_modules/@evershop/evershop/dist/lib/util/hookable.js:52:32)[39m
+[31m    at async default (file:///app/node_modules/@evershop/evershop/dist/modules/catalog/services/product/updateProduct.js:466:21)[39m
+[31m❌[0m [31merror[0m: 
+[31mException in middleware updateProduct: deadlock detected[39m
+[31merror: Exception in middleware updateProduct: deadlock detected[39m
+[31m    at /app/node_modules/pg/lib/client.js:694:17[39m
+[31m    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)[39m
+[31m    at async UpdateQuery.execute (file:///app/node_modules/@evershop/postgres-query-builder/dist/index.js:472:26)[39m
+[31m    at async UpdateQuery.execute (file:///app/node_modules/@evershop/postgres-query-builder/dist/index.js:771:22)[39m
+[31m    at async Where.execute (file:///app/node_modules/@evershop/postgres-query-builder/dist/index.js:235:16)[39m
+[31m    at async updateProductData (file:///app/node_modules/@evershop/evershop/dist/modules/catalog/services/product/updateProduct.js:362:13)[39m
+[31m    at async Proxy.apply (file:///app/node_modules/@evershop/evershop/dist/lib/util/hookable.js:52:32)[39m
+[31m    at async updateProduct (file:///app/node_modules/@evershop/evershop/dist/modules/catalog/services/product/updateProduct.js:433:25)[39m
+[31m    at async Proxy.apply (file:///app/node_modules/@evershop/evershop/dist/lib/util/hookable.js:52:32)[39m
+[31m    at async default (file:///app/node_modules/@evershop/evershop/dist/modules/catalog/services/product/updateProduct.js:466:21)[39m
+[31m❌[0m [31merror[0m: 
+[31mException in middleware updateProduct: deadlock detected[39m
+[31merror: Exception in middleware updateProduct: deadlock detected[39m
+[31m    at /app/node_modules/pg/lib/client.js:694:17[39m
+[31m    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)[39m
+[31m    at async UpdateQuery.execute (file:///app/node_modules/@evershop/postgres-query-builder/dist/index.js:472:26)[39m
+[31m    at async UpdateQuery.execute (file:///app/node_modules/@evershop/postgres-query-builder/dist/index.js:771:22)[39m
+[31m    at async Where.execute (file:///app/node_modules/@evershop/postgres-query-builder/dist/index.js:235:16)[39m
+[31m    at async updateProductData (file:///app/node_modules/@evershop/evershop/dist/modules/catalog/services/product/updateProduct.js:362:13)[39m
+[31m    at async Proxy.apply (file:///app/node_modules/@evershop/evershop/dist/lib/util/hookable.js:52:32)[39m
+[31m    at async updateProduct (file:///app/node_modules/@evershop/evershop/dist/modules/catalog/services/product/updateProduct.js:433:25)[39m
+[31m    at async Proxy.apply (file:///app/node_modules/@evershop/evershop/dist/lib/util/hookable.js:52:32)[39m
+[31m    at async default (file:///app/node_modules/@evershop/evershop/dist/modules/catalog/services/product/updateProduct.js:466:21)[39m
+[31m❌[0m [31merror[0m: 
+[31mException in middleware updateProduct: deadlock detected[39m
+[31merror: Exception in middleware updateProduct: deadlock detected[39m
+[31m    at /app/node_modules/pg/lib/client.js:694:17[39m
+[31m    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)[39m
+[31m    at async UpdateQuery.execute (file:///app/node_modules/@evershop/postgres-query-builder/dist/index.js:472:26)[39m
+[31m    at async UpdateQuery.execute (file:///app/node_modules/@evershop/postgres-query-builder/dist/index.js:771:22)[39m
+[31m    at async Where.execute (file:///app/node_modules/@evershop/postgres-query-builder/dist/index.js:235:16)[39m
+[31m    at async updateProductData (file:///app/node_modules/@evershop/evershop/dist/modules/catalog/services/product/updateProduct.js:362:13)[39m
+[31m    at async Proxy.apply (file:///app/node_modules/@evershop/evershop/dist/lib/util/hookable.js:52:32)[39m
+[31m    at async updateProduct (file:///app/node_modules/@evershop/evershop/dist/modules/catalog/services/product/updateProduct.js:433:25)[39m
+[31m    at async Proxy.apply (file:///app/node_modules/@evershop/evershop/dist/lib/util/hookable.js:52:32)[39m
+[31m    at async default (file:///app/node_modules/@evershop/evershop/dist/modules/catalog/services/product/updateProduct.js:466:21)[39m
+[31m❌[0m [31merror[0m: 
+[31mException in middleware updateProduct: deadlock detected[39m
+[31merror: Exception in middleware updateProduct: deadlock detected[39m
+[31m    at /app/node_modules/pg/lib/client.js:694:17[39m
+[31m    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)[39m
+[31m    at async UpdateQuery.execute (file:///app/node_modules/@evershop/postgres-query-builder/dist/index.js:472:26)[39m
+[31m    at async UpdateQuery.execute (file:///app/node_modules/@evershop/postgres-query-builder/dist/index.js:771:22)[39m
+[31m    at async Where.execute (file:///app/node_modules/@evershop/postgres-query-builder/dist/index.js:235:16)[39m
+[31m    at async updateProductData (file:///app/node_modules/@evershop/evershop/dist/modules/catalog/services/product/updateProduct.js:362:13)[39m
+[31m    at async Proxy.apply (file:///app/node_modules/@evershop/evershop/dist/lib/util/hookable.js:52:32)[39m
+[31m    at async updateProduct (file:///app/node_modules/@evershop/evershop/dist/modules/catalog/services/product/updateProduct.js:433:25)[39m
+[31m    at async Proxy.apply (file:///app/node_modules/@evershop/evershop/dist/lib/util/hookable.js:52:32)[39m
+[31m    at async default (file:///app/node_modules/@evershop/evershop/dist/modules/catalog/services/product/updateProduct.js:466:21)[39m

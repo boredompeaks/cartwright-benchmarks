@@ -1,0 +1,1 @@
+time="2026-12-24T22:46:57Z" level=warning msg="Request Failed" error="Patch \"http://127.0.0.1:8080/api/products/45762362-b4f0-4b41-9b33-c00ab100a0b4\": request timeout"

@@ -1,0 +1,28 @@
+[21:30:15] run probe-evershop-a-knee-uncal topology=cgroup ladder=2,4,8,16,32,64,128,256 plateau=60 warmup=30
+cgroup bench-sut cpus=0-1 quota=200000us mem=2147483648
+cgroup bench-gw cpus=2 quota=100000us mem=1073741824
+cgroup bench-gen cpus=3-3 quota=100000us mem=8589934592
+[21:30:16] restore snapshot
+[21:30:21] up
+[21:30:27] gateway + edge
+{"rtt_ms": {"n": 300, "p50": 0.145, "p95": 0.186, "max": 1.74}, "clock_skew_ms": {}}
+[21:30:31] idle 15s
+[21:30:46] k6 funnel
+[21:39:47] k6 exit 0
+[21:39:47] cooldown 60s
+{"run": "probe-evershop-a-knee-uncal", "valid": false, "invalid_reasons": ["realized mix off by more than 2 pp and 3 sd of sampling noise: browse 17.96% vs 58.0% (sd 3.47), checkout 27.29% vs 8.0% (sd 1.09), webhook 1.55% vs 5.0% (sd 0.86), fuzz 0.93% vs 3.0% (sd 0.66), admin 28.61% vs 2.0% (sd 0.53)"], "knee_offered_rps": 8.0, "mix_warning": "realized mix off by more than 2 pp and 3 sd of sampling noise: browse 17.96% vs 58.0% (sd 3.47), checkout 27.29% vs 8.0% (sd 1.09), webhook 1.55% vs 5.0% (sd 0.86), fuzz 0.93% vs 3.0% (sd 0.66), admin 28.61% vs 2.0% (sd 0.53)"}
+[21:40:52] done /home/claude/cwbh/scripts/../results/_probes/probe-evershop-a-knee-uncal
+[21:56:35] run probe-evershop-a-knee-uncal topology=cgroup ladder=2,4,8,16,32,64,128,256 plateau=60 warmup=30
+cgroup bench-sut cpus=0-1 quota=200000us mem=2147483648
+cgroup bench-gw cpus=2 quota=100000us mem=1073741824
+cgroup bench-gen cpus=3-3 quota=100000us mem=8589934592
+[21:56:35] restore snapshot
+[21:56:40] up
+[21:56:46] gateway + edge
+{"rtt_ms": {"n": 300, "p50": 0.143, "p95": 0.204, "max": 1.242}, "clock_skew_ms": {}}
+[21:56:50] idle 15s
+[21:57:05] k6 funnel
+[22:06:06] k6 exit 0
+[22:06:06] cooldown 60s
+{"run": "probe-evershop-a-knee-uncal", "valid": true, "invalid_reasons": [], "knee_offered_rps": 64.0}
+[22:07:09] done /home/claude/cwbh/scripts/../results/_probes/probe-evershop-a-knee-uncal

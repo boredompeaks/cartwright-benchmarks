@@ -158,7 +158,7 @@ def recovery(gw, orders):
 def run(d):
     man = jload(os.path.join(d, "manifest.json")); cfg = man["bench"]
     k6p = os.path.join(d, "k6.json.gz")
-    pts = defaultdict(list); drops = []; t0 = None; races = defaultdict(int); iters = defaultdict(float); empties = []; iter_pts = []; admin_iter = []
+    pts = defaultdict(list); drops = []; t0 = None; races = defaultdict(int); iters = defaultdict(float); empties = []; iter_pts = []; admin_iter = []; jreq = []
     for m, t, v, tags in read_k6(k6p):
         t0 = t if t0 is None or t < t0 else t0
         if m == "lat": pts[tags.get("svc", "internal")].append((t, v, tags.get("outcome"), tags.get("bucket"), tags.get("cls")))
@@ -167,6 +167,7 @@ def run(d):
         elif m == "iterations": iters[tags.get("scenario")] += v; iter_pts.append((t, v, tags.get("scenario")))
         elif m == "webhook_replay_empty": empties.append(t)
         elif m == "iteration_duration" and tags.get("scenario") == "admin": admin_iter.append((t, v))
+        elif m == "journey_requests": jreq.append((t, v, tags.get("bucket")))
     out = {"run": os.path.basename(d), "ladder": man.get("ladder"), "buckets": man.get("buckets") or "all", "engine": man["engine"], "tier": man["tier"], "mode": man["mode"], "trial": man["trial"],
            "suite": man.get("suite", "funnel"), "valid": True, "invalid_reasons": []}
     gates = jload(os.path.join(d, "gates.json"), {})
@@ -290,12 +291,26 @@ def run(d):
     for t, v, sc in iter_pts:
         if any(a <= t <= b for a, b in win): nit[sc] += v
     rpi = {k: (tot.get(k, 0) / 100) / nit[k] if nit.get(k) else 1 for k in cfg["mix"]}
+    # Journeys differ in size (an admin operation is 1 request or a 100-SKU batch), so a share made of few, uneven units is
+    # noisier than its mean size suggests. Under the planned mix a bucket's requests are a compound Poisson sum: lam journeys
+    # expected (share x requests / requests per journey), each of size X, so the share's variance is share^2 *
+    # E[X^2] / (E[X]^2 * lam). E[X^2]/E[X]^2 comes from the journey sizes recorded in the window (journey_requests); a run
+    # without them uses 1 (every journey the same size). lam uses the calibration the run was driven with.
+    s1, s2, nj = defaultdict(float), defaultdict(float), defaultdict(int)
+    for t, v, b in jreq:
+        if any(a <= t <= c for a, c in win): s1[b] += v; s2[b] += v * v; nj[b] += 1
+    cal0 = man.get("calibration") or {}
+    def rel_var(k):   # variance of the bucket's share, divided by share^2
+        r = cal0.get(k) or rpi[k] or 1
+        lam = cfg["mix"][k] * (T / 100) / r
+        ratio = nj[k] * s2[k] / (s1[k] ** 2) if s1.get(k) else 1
+        return ratio / lam if lam > 0 else 0
     clustered = [k for k in cfg["mix"] if rpi[k] > 1.5]
-    var_c = sum((cfg["mix"][k] ** 2) / nit[k] for k in clustered if nit.get(k))
+    var_c = sum((cfg["mix"][k] ** 2) * rel_var(k) for k in clustered)
     p_u = sum(v for k, v in cfg["mix"].items() if k not in clustered) or 1
     sd = {}
     for k, v in cfg["mix"].items():
-        own = (v * v / nit[k]) if nit.get(k) else 0
+        own = v * v * rel_var(k)
         sd[k] = 100 * ((own if k in clustered else own + (v / p_u) ** 2 * var_c) ** 0.5)
     out["window_mix_sd_pp"] = {k: round(x, 2) for k, x in sd.items()}
     off = [k for k, v in cfg["mix"].items() if T and out["buckets"] == "all" and not (k == "webhook" and empty_any)

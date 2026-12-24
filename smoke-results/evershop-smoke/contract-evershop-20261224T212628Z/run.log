@@ -1,0 +1,11 @@
+[21:26:28] run contract-evershop-20261224T212628Z topology=local ladder= plateau=300 warmup=120
+[21:26:28] restore snapshot
+[21:26:31] up
+[21:26:37] gateway + edge
+{"rtt_ms": {"n": 300, "p50": 0.146, "p95": 0.192, "max": 4.055}, "clock_skew_ms": {}}
+[21:26:41] idle 15s
+[21:26:56] k6 contract
+[21:26:59] k6 exit 0
+[21:26:59] cooldown 60s
+{"run": "contract-evershop-20261224T212628Z", "valid": true, "invalid_reasons": []}
+[21:28:00] done /home/claude/cwbh/results/contract-evershop-20261224T212628Z

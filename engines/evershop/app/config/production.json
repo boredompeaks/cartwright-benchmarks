@@ -1,0 +1,4 @@
+{
+  "system": { "extensions": [ { "name": "bench-gateway", "enabled": true, "resolve": "extensions/bench-gateway", "priority": 10 } ] },
+  "shop": { "currency": "INR", "language": "en" }
+}

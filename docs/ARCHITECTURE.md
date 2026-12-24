@@ -252,11 +252,17 @@ Vendure 3.6 (Node/TS/NestJS/GraphQL, job queue)
 - Native limiter: none.
 
 EverShop 2.4 (Node/Express/GraphQL+REST, event processor)
-- Run: `npm run start` production build; its event subscriber process runs in the app.
-- Payment: payment extension; webhook route in the extension.
-- Problems seen: a built-in per-IP request limiter (knee mode must switch it off; defense-native keeps it); malformed
-  JSON returns 500 (a real finding); SKUs and address fields need its own names.
-- Native limiter: yes (per IP).
+- Run: the official image pinned by digest plus the payment extension, production build made in the image; `evershop
+  start` is one web process that forks EverShop's event-subscriber and cron processes.
+- Payment: `engines/evershop/app/extensions/bench-gateway`, built like EverShop's own Stripe module: checkout makes the
+  order (payment pending), the intent comes from the order's total, and the shopper's return and the signed webhook both
+  read the intent and pay the order once under a row lock.
+- Seed: EverShop's own services (products, variant groups, customers, coupons) and its importOrder for history.
+- Problems seen: GraphQL resolver errors and refused coupons answer 500; malformed JSON answers 500 (a real finding);
+  createCart answers the cart uuid without hyphens; order numbers come from max(order_id)+1 and collide under concurrent
+  checkouts; no stock ledger (the seed records a baseline for the invariants).
+- Native limiter: yes, per client IP and hardcoded (/api 120 requests a minute), so it cannot be switched off in knee
+  mode. Every engine sees one client address per virtual user; requests over the limit are counted as shed.
 
 WooCommerce 11.4 on WordPress 7.2 (PHP 8.3-FPM, MySQL 8.4, Action Scheduler) — "Agency alternative" row
 - Run: PHP-FPM + OPcache, Redis object cache, HPOS on, real cron runner container for Action Scheduler.

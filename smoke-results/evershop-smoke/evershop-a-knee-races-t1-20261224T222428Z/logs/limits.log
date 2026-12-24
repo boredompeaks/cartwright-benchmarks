@@ -1,0 +1,1 @@
+evershop: built-in per-client-IP limiter (express-rate-limit, hardcoded: /api 120 per minute, pages 300 per minute, login and registration pages 8 per 15 minutes); cannot be switched off; requested off

@@ -1,0 +1,300 @@
+	Process 1510: UPDATE "product" SET "package_id" = $1 WHERE ("variant_group_id" = $2 AND "product_id" <> $3) RETURNING *
+	Process 1599: UPDATE "product" SET "uuid" = $1 WHERE ("product_id" = $2) RETURNING *
+2026-12-24 22:48:23.490 GMT [795] HINT:  See server log for query details.
+2026-12-24 22:48:23.490 GMT [795] CONTEXT:  while locking tuple (37,51) in relation "product"
+2026-12-24 22:48:23.490 GMT [795] STATEMENT:  UPDATE "product" SET "package_id" = $1 WHERE ("variant_group_id" = $2 AND "product_id" <> $3) RETURNING *
+2026-12-24 22:48:23.491 GMT [1599] LOG:  duration: 2975.548 ms  execute <unnamed>: UPDATE "product" SET "uuid" = $1 WHERE ("product_id" = $2) RETURNING *
+2026-12-24 22:48:23.491 GMT [1599] DETAIL:  Parameters: $1 = 'fd898a98-2462-47e6-84ee-4d642a0c5670', $2 = '107'
+2026-12-24 22:48:23.491 GMT [468] LOG:  duration: 945.965 ms  execute <unnamed>: UPDATE "product" SET "uuid" = $1 WHERE ("product_id" = $2) RETURNING *
+2026-12-24 22:48:23.491 GMT [468] DETAIL:  Parameters: $1 = 'd0d53cc2-3502-4577-a691-56c43031a3d6', $2 = '101'
+2026-12-24 22:48:24.491 GMT [1510] ERROR:  deadlock detected
+2026-12-24 22:48:24.491 GMT [1510] DETAIL:  Process 1510 waits for ShareLock on transaction 250910; blocked by process 1599.
+	Process 1599 waits for ShareLock on transaction 250911; blocked by process 468.
+	Process 468 waits for ExclusiveLock on tuple (2,3) of relation 43044 of database 42560; blocked by process 1510.
+	Process 1510: UPDATE "product" SET "package_id" = $1 WHERE ("variant_group_id" = $2 AND "product_id" <> $3) RETURNING *
+	Process 1599: UPDATE "product" SET "package_id" = $1 WHERE ("variant_group_id" = $2 AND "product_id" <> $3) RETURNING *
+	Process 468: UPDATE "product" SET "package_id" = $1 WHERE ("variant_group_id" = $2 AND "product_id" <> $3) RETURNING *
+2026-12-24 22:48:24.491 GMT [1510] HINT:  See server log for query details.
+2026-12-24 22:48:24.491 GMT [1510] CONTEXT:  while locking tuple (2,3) in relation "product"
+2026-12-24 22:48:24.491 GMT [1510] STATEMENT:  UPDATE "product" SET "package_id" = $1 WHERE ("variant_group_id" = $2 AND "product_id" <> $3) RETURNING *
+2026-12-24 22:48:24.492 GMT [1056] LOG:  duration: 2936.935 ms  execute <unnamed>: UPDATE "product" SET "uuid" = $1 WHERE ("product_id" = $2) RETURNING *
+2026-12-24 22:48:24.492 GMT [1056] DETAIL:  Parameters: $1 = '45762362-b4f0-4b41-9b33-c00ab100a0b4', $2 = '93'
+2026-12-24 22:48:24.501 GMT [1599] ERROR:  deadlock detected
+2026-12-24 22:48:24.501 GMT [1599] DETAIL:  Process 1599 waits for ShareLock on transaction 250911; blocked by process 468.
+	Process 468 waits for ShareLock on transaction 250910; blocked by process 1599.
+	Process 1599: UPDATE "product" SET "package_id" = $1 WHERE ("variant_group_id" = $2 AND "product_id" <> $3) RETURNING *
+	Process 468: UPDATE "product" SET "package_id" = $1 WHERE ("variant_group_id" = $2 AND "product_id" <> $3) RETURNING *
+2026-12-24 22:48:24.501 GMT [1599] HINT:  See server log for query details.
+2026-12-24 22:48:24.501 GMT [1599] CONTEXT:  while locking tuple (18,4) in relation "product"
+2026-12-24 22:48:24.501 GMT [1599] STATEMENT:  UPDATE "product" SET "package_id" = $1 WHERE ("variant_group_id" = $2 AND "product_id" <> $3) RETURNING *
+2026-12-24 22:48:25.504 GMT [468] ERROR:  deadlock detected
+2026-12-24 22:48:25.504 GMT [468] DETAIL:  Process 468 waits for ShareLock on transaction 250912; blocked by process 795.
+	Process 795 waits for ShareLock on transaction 250911; blocked by process 468.
+	Process 468: UPDATE "product" SET "package_id" = $1 WHERE ("variant_group_id" = $2 AND "product_id" <> $3) RETURNING *
+	Process 795: UPDATE "product" SET "package_id" = $1 WHERE ("variant_group_id" = $2 AND "product_id" <> $3) RETURNING *
+2026-12-24 22:48:25.504 GMT [468] HINT:  See server log for query details.
+2026-12-24 22:48:25.504 GMT [468] CONTEXT:  while locking tuple (32,12) in relation "product"
+2026-12-24 22:48:25.504 GMT [468] STATEMENT:  UPDATE "product" SET "package_id" = $1 WHERE ("variant_group_id" = $2 AND "product_id" <> $3) RETURNING *
+2026-12-24 22:48:26.505 GMT [1056] ERROR:  deadlock detected
+2026-12-24 22:48:26.505 GMT [1056] DETAIL:  Process 1056 waits for ShareLock on transaction 250912; blocked by process 795.
+	Process 795 waits for ExclusiveLock on tuple (37,51) of relation 43044 of database 42560; blocked by process 873.
+	Process 873 waits for ShareLock on transaction 250913; blocked by process 1056.
+	Process 1056: UPDATE "product" SET "package_id" = $1 WHERE ("variant_group_id" = $2 AND "product_id" <> $3) RETURNING *
+	Process 795: UPDATE "product" SET "package_id" = $1 WHERE ("variant_group_id" = $2 AND "product_id" <> $3) RETURNING *
+	Process 873: UPDATE "product" SET "uuid" = $1 WHERE ("product_id" = $2) RETURNING *
+2026-12-24 22:48:26.505 GMT [1056] HINT:  See server log for query details.
+2026-12-24 22:48:26.505 GMT [1056] CONTEXT:  while locking tuple (2,3) in relation "product"
+2026-12-24 22:48:26.505 GMT [1056] STATEMENT:  UPDATE "product" SET "package_id" = $1 WHERE ("variant_group_id" = $2 AND "product_id" <> $3) RETURNING *
+2026-12-24 22:48:26.506 GMT [873] LOG:  duration: 3966.342 ms  execute <unnamed>: UPDATE "product" SET "uuid" = $1 WHERE ("product_id" = $2) RETURNING *
+2026-12-24 22:48:26.506 GMT [873] DETAIL:  Parameters: $1 = '45762362-b4f0-4b41-9b33-c00ab100a0b4', $2 = '93'
+2026-12-24 22:48:27.506 GMT [795] ERROR:  deadlock detected
+2026-12-24 22:48:27.506 GMT [795] DETAIL:  Process 795 waits for ShareLock on transaction 250914; blocked by process 873.
+	Process 873 waits for ExclusiveLock on tuple (2,3) of relation 43044 of database 42560; blocked by process 468.
+	Process 468 waits for ShareLock on transaction 250912; blocked by process 795.
+	Process 795: UPDATE "product" SET "package_id" = $1 WHERE ("variant_group_id" = $2 AND "product_id" <> $3) RETURNING *
+	Process 873: UPDATE "product" SET "package_id" = $1 WHERE ("variant_group_id" = $2 AND "product_id" <> $3) RETURNING *
+	Process 468: UPDATE "product" SET "uuid" = $1 WHERE ("product_id" = $2) RETURNING *
+2026-12-24 22:48:27.506 GMT [795] HINT:  See server log for query details.
+2026-12-24 22:48:27.506 GMT [795] CONTEXT:  while locking tuple (37,51) in relation "product"
+2026-12-24 22:48:27.506 GMT [795] STATEMENT:  UPDATE "product" SET "package_id" = $1 WHERE ("variant_group_id" = $2 AND "product_id" <> $3) RETURNING *
+2026-12-24 22:48:27.506 GMT [1510] LOG:  duration: 2945.040 ms  execute <unnamed>: UPDATE "product" SET "uuid" = $1 WHERE ("product_id" = $2) RETURNING *
+2026-12-24 22:48:27.506 GMT [1510] DETAIL:  Parameters: $1 = 'd0d53cc2-3502-4577-a691-56c43031a3d6', $2 = '101'
+2026-12-24 22:48:27.507 GMT [1599] LOG:  duration: 2941.490 ms  execute <unnamed>: UPDATE "product" SET "uuid" = $1 WHERE ("product_id" = $2) RETURNING *
+2026-12-24 22:48:27.507 GMT [1599] DETAIL:  Parameters: $1 = '0ee790cf-cc1a-4464-98b1-1e0291fc86df', $2 = '113'
+2026-12-24 22:48:27.509 GMT [468] LOG:  duration: 1942.684 ms  execute <unnamed>: UPDATE "product" SET "uuid" = $1 WHERE ("product_id" = $2) RETURNING *
+2026-12-24 22:48:27.509 GMT [468] DETAIL:  Parameters: $1 = 'fd898a98-2462-47e6-84ee-4d642a0c5670', $2 = '107'
+2026-12-24 22:48:28.507 GMT [1056] ERROR:  deadlock detected
+2026-12-24 22:48:28.507 GMT [1056] DETAIL:  Process 1056 waits for ShareLock on transaction 250915; blocked by process 1510.
+	Process 1510 waits for ExclusiveLock on tuple (2,3) of relation 43044 of database 42560; blocked by process 873.
+	Process 873 waits for ShareLock on transaction 250917; blocked by process 468.
+	Process 468 waits for ExclusiveLock on tuple (18,4) of relation 43044 of database 42560; blocked by process 1056.
+	Process 1056: UPDATE "product" SET "uuid" = $1 WHERE ("product_id" = $2) RETURNING *
+	Process 1510: UPDATE "product" SET "package_id" = $1 WHERE ("variant_group_id" = $2 AND "product_id" <> $3) RETURNING *
+	Process 873: UPDATE "product" SET "package_id" = $1 WHERE ("variant_group_id" = $2 AND "product_id" <> $3) RETURNING *
+	Process 468: UPDATE "product" SET "package_id" = $1 WHERE ("variant_group_id" = $2 AND "product_id" <> $3) RETURNING *
+2026-12-24 22:48:28.507 GMT [1056] HINT:  See server log for query details.
+2026-12-24 22:48:28.507 GMT [1056] CONTEXT:  while locking tuple (18,4) in relation "product"
+2026-12-24 22:48:28.507 GMT [1056] STATEMENT:  UPDATE "product" SET "uuid" = $1 WHERE ("product_id" = $2) RETURNING *
+2026-12-24 22:48:28.509 GMT [873] ERROR:  deadlock detected
+2026-12-24 22:48:28.509 GMT [873] DETAIL:  Process 873 waits for ShareLock on transaction 250917; blocked by process 468.
+	Process 468 waits for ShareLock on transaction 250915; blocked by process 1510.
+	Process 1510 waits for ExclusiveLock on tuple (2,3) of relation 43044 of database 42560; blocked by process 873.
+	Process 873: UPDATE "product" SET "package_id" = $1 WHERE ("variant_group_id" = $2 AND "product_id" <> $3) RETURNING *
+	Process 468: UPDATE "product" SET "package_id" = $1 WHERE ("variant_group_id" = $2 AND "product_id" <> $3) RETURNING *
+	Process 1510: UPDATE "product" SET "package_id" = $1 WHERE ("variant_group_id" = $2 AND "product_id" <> $3) RETURNING *
+2026-12-24 22:48:28.509 GMT [873] HINT:  See server log for query details.
+2026-12-24 22:48:28.509 GMT [873] CONTEXT:  while locking tuple (2,3) in relation "product"
+2026-12-24 22:48:28.509 GMT [873] STATEMENT:  UPDATE "product" SET "package_id" = $1 WHERE ("variant_group_id" = $2 AND "product_id" <> $3) RETURNING *
+2026-12-24 22:48:28.539 GMT [1510] ERROR:  deadlock detected
+2026-12-24 22:48:28.539 GMT [1510] DETAIL:  Process 1510 waits for ExclusiveLock on tuple (2,3) of relation 43044 of database 42560; blocked by process 1599.
+	Process 1599 waits for ShareLock on transaction 250917; blocked by process 468.
+	Process 468 waits for ShareLock on transaction 250915; blocked by process 1510.
+	Process 1510: UPDATE "product" SET "package_id" = $1 WHERE ("variant_group_id" = $2 AND "product_id" <> $3) RETURNING *
+	Process 1599: UPDATE "product" SET "package_id" = $1 WHERE ("variant_group_id" = $2 AND "product_id" <> $3) RETURNING *
+	Process 468: UPDATE "product" SET "package_id" = $1 WHERE ("variant_group_id" = $2 AND "product_id" <> $3) RETURNING *
+2026-12-24 22:48:28.539 GMT [1510] HINT:  See server log for query details.
+2026-12-24 22:48:28.539 GMT [1510] STATEMENT:  UPDATE "product" SET "package_id" = $1 WHERE ("variant_group_id" = $2 AND "product_id" <> $3) RETURNING *
+2026-12-24 22:48:28.554 GMT [795] ERROR:  deadlock detected
+2026-12-24 22:48:28.554 GMT [795] DETAIL:  Process 795 waits for ExclusiveLock on tuple (2,3) of relation 43044 of database 42560; blocked by process 1599.
+	Process 1599 waits for ShareLock on transaction 250917; blocked by process 468.
+	Process 468 waits for ShareLock on transaction 250918; blocked by process 795.
+	Process 795: UPDATE "product" SET "package_id" = $1 WHERE ("variant_group_id" = $2 AND "product_id" <> $3) RETURNING *
+	Process 1599: UPDATE "product" SET "package_id" = $1 WHERE ("variant_group_id" = $2 AND "product_id" <> $3) RETURNING *
+	Process 468: UPDATE "product" SET "package_id" = $1 WHERE ("variant_group_id" = $2 AND "product_id" <> $3) RETURNING *
+2026-12-24 22:48:28.554 GMT [795] HINT:  See server log for query details.
+2026-12-24 22:48:28.554 GMT [795] STATEMENT:  UPDATE "product" SET "package_id" = $1 WHERE ("variant_group_id" = $2 AND "product_id" <> $3) RETURNING *
+2026-12-24 22:48:29.509 GMT [1599] ERROR:  deadlock detected
+2026-12-24 22:48:29.509 GMT [1599] DETAIL:  Process 1599 waits for ShareLock on transaction 250917; blocked by process 468.
+	Process 468 waits for ShareLock on transaction 250916; blocked by process 1599.
+	Process 1599: UPDATE "product" SET "package_id" = $1 WHERE ("variant_group_id" = $2 AND "product_id" <> $3) RETURNING *
+	Process 468: UPDATE "product" SET "package_id" = $1 WHERE ("variant_group_id" = $2 AND "product_id" <> $3) RETURNING *
+2026-12-24 22:48:29.509 GMT [1599] HINT:  See server log for query details.
+2026-12-24 22:48:29.509 GMT [1599] CONTEXT:  while locking tuple (2,3) in relation "product"
+2026-12-24 22:48:29.509 GMT [1599] STATEMENT:  UPDATE "product" SET "package_id" = $1 WHERE ("variant_group_id" = $2 AND "product_id" <> $3) RETURNING *
+2026-12-24 22:48:29.510 GMT [468] LOG:  duration: 1993.004 ms  execute <unnamed>: UPDATE "product" SET "package_id" = $1 WHERE ("variant_group_id" = $2 AND "product_id" <> $3) RETURNING *
+2026-12-24 22:48:29.510 GMT [468] DETAIL:  Parameters: $1 = '1', $2 = '23', $3 = '107'
+2026-12-24 22:48:29.598 GMT [1056] LOG:  duration: 1012.862 ms  execute <unnamed>: UPDATE "product" SET "uuid" = $1 WHERE ("product_id" = $2) RETURNING *
+2026-12-24 22:48:29.598 GMT [1056] DETAIL:  Parameters: $1 = 'd0d53cc2-3502-4577-a691-56c43031a3d6', $2 = '101'
+2026-12-24 22:48:29.599 GMT [873] LOG:  duration: 1015.875 ms  execute <unnamed>: UPDATE "product" SET "uuid" = $1 WHERE ("product_id" = $2) RETURNING *
+2026-12-24 22:48:29.599 GMT [873] DETAIL:  Parameters: $1 = 'fd898a98-2462-47e6-84ee-4d642a0c5670', $2 = '107'
+2026-12-24 22:48:30.620 GMT [1510] ERROR:  deadlock detected
+2026-12-24 22:48:30.620 GMT [1510] DETAIL:  Process 1510 waits for ShareLock on transaction 251256; blocked by process 873.
+	Process 873 waits for ShareLock on transaction 251255; blocked by process 1056.
+	Process 1056 waits for ExclusiveLock on tuple (2,64) of relation 43044 of database 42560; blocked by process 1510.
+	Process 1510: UPDATE "product" SET "package_id" = $1 WHERE ("variant_group_id" = $2 AND "product_id" <> $3) RETURNING *
+	Process 873: UPDATE "product" SET "package_id" = $1 WHERE ("variant_group_id" = $2 AND "product_id" <> $3) RETURNING *
+	Process 1056: UPDATE "product" SET "package_id" = $1 WHERE ("variant_group_id" = $2 AND "product_id" <> $3) RETURNING *
+2026-12-24 22:48:30.620 GMT [1510] HINT:  See server log for query details.
+2026-12-24 22:48:30.620 GMT [1510] CONTEXT:  while locking tuple (2,64) in relation "product"
+2026-12-24 22:48:30.620 GMT [1510] STATEMENT:  UPDATE "product" SET "package_id" = $1 WHERE ("variant_group_id" = $2 AND "product_id" <> $3) RETURNING *
+2026-12-24 22:48:30.650 GMT [873] ERROR:  deadlock detected
+2026-12-24 22:48:30.650 GMT [873] DETAIL:  Process 873 waits for ShareLock on transaction 251255; blocked by process 1056.
+	Process 1056 waits for ShareLock on transaction 251256; blocked by process 873.
+	Process 873: UPDATE "product" SET "package_id" = $1 WHERE ("variant_group_id" = $2 AND "product_id" <> $3) RETURNING *
+	Process 1056: UPDATE "product" SET "package_id" = $1 WHERE ("variant_group_id" = $2 AND "product_id" <> $3) RETURNING *
+2026-12-24 22:48:30.650 GMT [873] HINT:  See server log for query details.
+2026-12-24 22:48:30.650 GMT [873] CONTEXT:  while locking tuple (18,18) in relation "product"
+2026-12-24 22:48:30.650 GMT [873] STATEMENT:  UPDATE "product" SET "package_id" = $1 WHERE ("variant_group_id" = $2 AND "product_id" <> $3) RETURNING *
+2026-12-24 22:48:30.650 GMT [795] LOG:  duration: 1999.913 ms  execute <unnamed>: UPDATE "product" SET "uuid" = $1 WHERE ("product_id" = $2) RETURNING *
+2026-12-24 22:48:30.650 GMT [795] DETAIL:  Parameters: $1 = 'fd898a98-2462-47e6-84ee-4d642a0c5670', $2 = '107'
+2026-12-24 22:48:31.660 GMT [1056] ERROR:  deadlock detected
+2026-12-24 22:48:31.660 GMT [1056] DETAIL:  Process 1056 waits for ShareLock on transaction 251305; blocked by process 795.
+	Process 795 waits for ShareLock on transaction 251255; blocked by process 1056.
+	Process 1056: UPDATE "product" SET "package_id" = $1 WHERE ("variant_group_id" = $2 AND "product_id" <> $3) RETURNING *
+	Process 795: UPDATE "product" SET "package_id" = $1 WHERE ("variant_group_id" = $2 AND "product_id" <> $3) RETURNING *
+2026-12-24 22:48:31.660 GMT [1056] HINT:  See server log for query details.
+2026-12-24 22:48:31.660 GMT [1056] CONTEXT:  while locking tuple (2,64) in relation "product"
+2026-12-24 22:48:31.660 GMT [1056] STATEMENT:  UPDATE "product" SET "package_id" = $1 WHERE ("variant_group_id" = $2 AND "product_id" <> $3) RETURNING *
+2026-12-24 22:48:31.701 GMT [873] ERROR:  deadlock detected
+2026-12-24 22:48:31.701 GMT [873] DETAIL:  Process 873 waits for ShareLock on transaction 251278; blocked by process 468.
+	Process 468 waits for ShareLock on transaction 251305; blocked by process 795.
+	Process 795 waits for ExclusiveLock on tuple (32,18) of relation 43044 of database 42560; blocked by process 873.
+	Process 873: UPDATE "product" SET "uuid" = $1 WHERE ("product_id" = $2) RETURNING *
+	Process 468: UPDATE "product" SET "package_id" = $1 WHERE ("variant_group_id" = $2 AND "product_id" <> $3) RETURNING *
+	Process 795: UPDATE "product" SET "package_id" = $1 WHERE ("variant_group_id" = $2 AND "product_id" <> $3) RETURNING *
+2026-12-24 22:48:31.701 GMT [873] HINT:  See server log for query details.
+2026-12-24 22:48:31.701 GMT [873] CONTEXT:  while locking tuple (32,18) in relation "product"
+2026-12-24 22:48:31.701 GMT [873] STATEMENT:  UPDATE "product" SET "uuid" = $1 WHERE ("product_id" = $2) RETURNING *
+2026-12-24 22:48:32.661 GMT [468] ERROR:  deadlock detected
+2026-12-24 22:48:32.661 GMT [468] DETAIL:  Process 468 waits for ShareLock on transaction 251305; blocked by process 795.
+	Process 795 waits for ShareLock on transaction 251278; blocked by process 468.
+	Process 468: UPDATE "product" SET "package_id" = $1 WHERE ("variant_group_id" = $2 AND "product_id" <> $3) RETURNING *
+	Process 795: UPDATE "product" SET "package_id" = $1 WHERE ("variant_group_id" = $2 AND "product_id" <> $3) RETURNING *
+2026-12-24 22:48:32.661 GMT [468] HINT:  See server log for query details.
+2026-12-24 22:48:32.661 GMT [468] CONTEXT:  while locking tuple (2,64) in relation "product"
+2026-12-24 22:48:32.661 GMT [468] STATEMENT:  UPDATE "product" SET "package_id" = $1 WHERE ("variant_group_id" = $2 AND "product_id" <> $3) RETURNING *
+2026-12-24 22:48:32.685 GMT [1510] ERROR:  deadlock detected
+2026-12-24 22:48:32.685 GMT [1510] DETAIL:  Process 1510 waits for ShareLock on transaction 251304; blocked by process 1599.
+	Process 1599 waits for ShareLock on transaction 251305; blocked by process 795.
+	Process 795 waits for ExclusiveLock on tuple (37,14) of relation 43044 of database 42560; blocked by process 1510.
+	Process 1510: UPDATE "product" SET "uuid" = $1 WHERE ("product_id" = $2) RETURNING *
+	Process 1599: UPDATE "product" SET "package_id" = $1 WHERE ("variant_group_id" = $2 AND "product_id" <> $3) RETURNING *
+	Process 795: UPDATE "product" SET "package_id" = $1 WHERE ("variant_group_id" = $2 AND "product_id" <> $3) RETURNING *
+2026-12-24 22:48:32.685 GMT [1510] HINT:  See server log for query details.
+2026-12-24 22:48:32.685 GMT [1510] CONTEXT:  while locking tuple (37,14) in relation "product"
+2026-12-24 22:48:32.685 GMT [1510] STATEMENT:  UPDATE "product" SET "uuid" = $1 WHERE ("product_id" = $2) RETURNING *
+2026-12-24 22:48:33.662 GMT [1599] ERROR:  deadlock detected
+2026-12-24 22:48:33.662 GMT [1599] DETAIL:  Process 1599 waits for ShareLock on transaction 251305; blocked by process 795.
+	Process 795 waits for ShareLock on transaction 251304; blocked by process 1599.
+	Process 1599: UPDATE "product" SET "package_id" = $1 WHERE ("variant_group_id" = $2 AND "product_id" <> $3) RETURNING *
+	Process 795: UPDATE "product" SET "package_id" = $1 WHERE ("variant_group_id" = $2 AND "product_id" <> $3) RETURNING *
+2026-12-24 22:48:33.662 GMT [1599] HINT:  See server log for query details.
+2026-12-24 22:48:33.662 GMT [1599] CONTEXT:  while locking tuple (2,64) in relation "product"
+2026-12-24 22:48:33.662 GMT [1599] STATEMENT:  UPDATE "product" SET "package_id" = $1 WHERE ("variant_group_id" = $2 AND "product_id" <> $3) RETURNING *
+2026-12-24 22:48:33.665 GMT [795] LOG:  duration: 3001.576 ms  execute <unnamed>: UPDATE "product" SET "package_id" = $1 WHERE ("variant_group_id" = $2 AND "product_id" <> $3) RETURNING *
+2026-12-24 22:48:33.665 GMT [795] DETAIL:  Parameters: $1 = '1', $2 = '23', $3 = '107'
+2026-12-24 22:48:33.705 GMT [1056] LOG:  duration: 1984.686 ms  execute <unnamed>: UPDATE "product" SET "uuid" = $1 WHERE ("product_id" = $2) RETURNING *
+2026-12-24 22:48:33.705 GMT [1056] DETAIL:  Parameters: $1 = 'fd898a98-2462-47e6-84ee-4d642a0c5670', $2 = '107'
+2026-12-24 22:48:33.705 GMT [873] LOG:  duration: 1949.166 ms  execute <unnamed>: UPDATE "product" SET "uuid" = $1 WHERE ("product_id" = $2) RETURNING *
+2026-12-24 22:48:33.705 GMT [873] DETAIL:  Parameters: $1 = 'd3f1450f-8dbf-4aa4-8442-ddb65f1b03a4', $2 = '119'
+2026-12-24 22:48:33.706 GMT [1510] LOG:  duration: 972.406 ms  execute <unnamed>: UPDATE "product" SET "uuid" = $1 WHERE ("product_id" = $2) RETURNING *
+2026-12-24 22:48:33.706 GMT [1510] DETAIL:  Parameters: $1 = 'd0d53cc2-3502-4577-a691-56c43031a3d6', $2 = '101'
+2026-12-24 22:48:34.716 GMT [1599] ERROR:  deadlock detected
+2026-12-24 22:48:34.716 GMT [1599] DETAIL:  Process 1599 waits for ShareLock on transaction 251668; blocked by process 1510.
+	Process 1510 waits for ExclusiveLock on tuple (2,66) of relation 43044 of database 42560; blocked by process 873.
+	Process 873 waits for ShareLock on transaction 251666; blocked by process 1056.
+	Process 1056 waits for ExclusiveLock on tuple (18,20) of relation 43044 of database 42560; blocked by process 1599.
+	Process 1599: UPDATE "product" SET "uuid" = $1 WHERE ("product_id" = $2) RETURNING *
+	Process 1510: UPDATE "product" SET "package_id" = $1 WHERE ("variant_group_id" = $2 AND "product_id" <> $3) RETURNING *
+	Process 873: UPDATE "product" SET "package_id" = $1 WHERE ("variant_group_id" = $2 AND "product_id" <> $3) RETURNING *
+	Process 1056: UPDATE "product" SET "package_id" = $1 WHERE ("variant_group_id" = $2 AND "product_id" <> $3) RETURNING *
+2026-12-24 22:48:34.716 GMT [1599] HINT:  See server log for query details.
+2026-12-24 22:48:34.716 GMT [1599] CONTEXT:  while locking tuple (18,20) in relation "product"
+2026-12-24 22:48:34.716 GMT [1599] STATEMENT:  UPDATE "product" SET "uuid" = $1 WHERE ("product_id" = $2) RETURNING *
+2026-12-24 22:48:34.758 GMT [873] ERROR:  deadlock detected
+2026-12-24 22:48:34.758 GMT [873] DETAIL:  Process 873 waits for ShareLock on transaction 251666; blocked by process 1056.
+	Process 1056 waits for ShareLock on transaction 251668; blocked by process 1510.
+	Process 1510 waits for ExclusiveLock on tuple (2,66) of relation 43044 of database 42560; blocked by process 873.
+	Process 873: UPDATE "product" SET "package_id" = $1 WHERE ("variant_group_id" = $2 AND "product_id" <> $3) RETURNING *
+	Process 1056: UPDATE "product" SET "package_id" = $1 WHERE ("variant_group_id" = $2 AND "product_id" <> $3) RETURNING *
+	Process 1510: UPDATE "product" SET "package_id" = $1 WHERE ("variant_group_id" = $2 AND "product_id" <> $3) RETURNING *
+2026-12-24 22:48:34.758 GMT [873] HINT:  See server log for query details.
+2026-12-24 22:48:34.758 GMT [873] CONTEXT:  while locking tuple (2,66) in relation "product"
+2026-12-24 22:48:34.758 GMT [873] STATEMENT:  UPDATE "product" SET "package_id" = $1 WHERE ("variant_group_id" = $2 AND "product_id" <> $3) RETURNING *
+2026-12-24 22:48:34.759 GMT [468] LOG:  duration: 2052.116 ms  execute <unnamed>: UPDATE "product" SET "uuid" = $1 WHERE ("product_id" = $2) RETURNING *
+2026-12-24 22:48:34.759 GMT [468] DETAIL:  Parameters: $1 = 'd3f1450f-8dbf-4aa4-8442-ddb65f1b03a4', $2 = '119'
+2026-12-24 22:48:35.717 GMT [1056] ERROR:  deadlock detected
+2026-12-24 22:48:35.717 GMT [1056] DETAIL:  Process 1056 waits for ShareLock on transaction 251668; blocked by process 1510.
+	Process 1510 waits for ShareLock on transaction 251666; blocked by process 1056.
+	Process 1056: UPDATE "product" SET "package_id" = $1 WHERE ("variant_group_id" = $2 AND "product_id" <> $3) RETURNING *
+	Process 1510: UPDATE "product" SET "package_id" = $1 WHERE ("variant_group_id" = $2 AND "product_id" <> $3) RETURNING *
+2026-12-24 22:48:35.717 GMT [1056] HINT:  See server log for query details.
+2026-12-24 22:48:35.717 GMT [1056] CONTEXT:  while locking tuple (18,20) in relation "product"
+2026-12-24 22:48:35.717 GMT [1056] STATEMENT:  UPDATE "product" SET "package_id" = $1 WHERE ("variant_group_id" = $2 AND "product_id" <> $3) RETURNING *
+2026-12-24 22:48:35.773 GMT [468] ERROR:  deadlock detected
+2026-12-24 22:48:35.773 GMT [468] DETAIL:  Process 468 waits for ExclusiveLock on tuple (2,66) of relation 43044 of database 42560; blocked by process 795.
+	Process 795 waits for ShareLock on transaction 251668; blocked by process 1510.
+	Process 1510 waits for ShareLock on transaction 251693; blocked by process 468.
+	Process 468: UPDATE "product" SET "package_id" = $1 WHERE ("variant_group_id" = $2 AND "product_id" <> $3) RETURNING *
+	Process 795: UPDATE "product" SET "package_id" = $1 WHERE ("variant_group_id" = $2 AND "product_id" <> $3) RETURNING *
+	Process 1510: UPDATE "product" SET "package_id" = $1 WHERE ("variant_group_id" = $2 AND "product_id" <> $3) RETURNING *
+2026-12-24 22:48:35.773 GMT [468] HINT:  See server log for query details.
+2026-12-24 22:48:35.773 GMT [468] STATEMENT:  UPDATE "product" SET "package_id" = $1 WHERE ("variant_group_id" = $2 AND "product_id" <> $3) RETURNING *
+2026-12-24 22:48:36.717 GMT [795] ERROR:  deadlock detected
+2026-12-24 22:48:36.717 GMT [795] DETAIL:  Process 795 waits for ShareLock on transaction 251668; blocked by process 1510.
+	Process 1510 waits for ShareLock on transaction 251679; blocked by process 795.
+	Process 795: UPDATE "product" SET "package_id" = $1 WHERE ("variant_group_id" = $2 AND "product_id" <> $3) RETURNING *
+	Process 1510: UPDATE "product" SET "package_id" = $1 WHERE ("variant_group_id" = $2 AND "product_id" <> $3) RETURNING *
+2026-12-24 22:48:36.717 GMT [795] HINT:  See server log for query details.
+2026-12-24 22:48:36.717 GMT [795] CONTEXT:  while locking tuple (2,66) in relation "product"
+2026-12-24 22:48:36.717 GMT [795] STATEMENT:  UPDATE "product" SET "package_id" = $1 WHERE ("variant_group_id" = $2 AND "product_id" <> $3) RETURNING *
+2026-12-24 22:48:37.000 GMT [873] ERROR:  deadlock detected
+2026-12-24 22:48:37.000 GMT [873] DETAIL:  Process 873 waits for ExclusiveLock on tuple (2,66) of relation 43044 of database 42560; blocked by process 1599.
+	Process 1599 waits for ShareLock on transaction 251668; blocked by process 1510.
+	Process 1510 waits for ShareLock on transaction 252079; blocked by process 873.
+	Process 873: UPDATE "product" SET "package_id" = $1 WHERE ("variant_group_id" = $2 AND "product_id" <> $3) RETURNING *
+	Process 1599: UPDATE "product" SET "uuid" = $1 WHERE ("product_id" = $2) RETURNING *
+	Process 1510: UPDATE "product" SET "package_id" = $1 WHERE ("variant_group_id" = $2 AND "product_id" <> $3) RETURNING *
+2026-12-24 22:48:37.000 GMT [873] HINT:  See server log for query details.
+2026-12-24 22:48:37.000 GMT [873] STATEMENT:  UPDATE "product" SET "package_id" = $1 WHERE ("variant_group_id" = $2 AND "product_id" <> $3) RETURNING *
+2026-12-24 22:48:37.001 GMT [1510] LOG:  duration: 3236.577 ms  execute <unnamed>: UPDATE "product" SET "package_id" = $1 WHERE ("variant_group_id" = $2 AND "product_id" <> $3) RETURNING *
+2026-12-24 22:48:37.001 GMT [1510] DETAIL:  Parameters: $1 = '1', $2 = '23', $3 = '101'
+2026-12-24 22:48:37.060 GMT [1599] LOG:  duration: 2263.286 ms  execute <unnamed>: UPDATE "product" SET "uuid" = $1 WHERE ("product_id" = $2) RETURNING *
+2026-12-24 22:48:37.060 GMT [1599] DETAIL:  Parameters: $1 = 'fd898a98-2462-47e6-84ee-4d642a0c5670', $2 = '107'
+2026-12-24 22:48:37.061 GMT [795] LOG:  duration: 251.065 ms  execute <unnamed>: UPDATE "product" SET "uuid" = $1 WHERE ("product_id" = $2) RETURNING *
+2026-12-24 22:48:37.061 GMT [795] DETAIL:  Parameters: $1 = 'd3f1450f-8dbf-4aa4-8442-ddb65f1b03a4', $2 = '119'
+2026-12-24 22:48:37.062 GMT [1056] LOG:  duration: 1272.191 ms  execute <unnamed>: UPDATE "product" SET "uuid" = $1 WHERE ("product_id" = $2) RETURNING *
+2026-12-24 22:48:37.062 GMT [1056] DETAIL:  Parameters: $1 = '0ee790cf-cc1a-4464-98b1-1e0291fc86df', $2 = '113'
+2026-12-24 22:48:38.078 GMT [1056] ERROR:  deadlock detected
+2026-12-24 22:48:38.078 GMT [1056] DETAIL:  Process 1056 waits for ShareLock on transaction 252376; blocked by process 1599.
+	Process 1599 waits for ShareLock on transaction 252384; blocked by process 873.
+	Process 873 waits for ExclusiveLock on tuple (2,13) of relation 43044 of database 42560; blocked by process 1056.
+	Process 1056: UPDATE "product" SET "package_id" = $1 WHERE ("variant_group_id" = $2 AND "product_id" <> $3) RETURNING *
+	Process 1599: UPDATE "product" SET "package_id" = $1 WHERE ("variant_group_id" = $2 AND "product_id" <> $3) RETURNING *
+	Process 873: UPDATE "product" SET "package_id" = $1 WHERE ("variant_group_id" = $2 AND "product_id" <> $3) RETURNING *
+2026-12-24 22:48:38.078 GMT [1056] HINT:  See server log for query details.
+2026-12-24 22:48:38.078 GMT [1056] CONTEXT:  while locking tuple (2,13) in relation "product"
+2026-12-24 22:48:38.078 GMT [1056] STATEMENT:  UPDATE "product" SET "package_id" = $1 WHERE ("variant_group_id" = $2 AND "product_id" <> $3) RETURNING *
+2026-12-24 22:48:38.114 GMT [795] ERROR:  deadlock detected
+2026-12-24 22:48:38.114 GMT [795] DETAIL:  Process 795 waits for ExclusiveLock on tuple (2,13) of relation 43044 of database 42560; blocked by process 1510.
+	Process 1510 waits for ShareLock on transaction 252376; blocked by process 1599.
+	Process 1599 waits for ShareLock on transaction 252384; blocked by process 873.
+	Process 873 waits for ExclusiveLock on tuple (2,13) of relation 43044 of database 42560; blocked by process 795.
+	Process 795: UPDATE "product" SET "package_id" = $1 WHERE ("variant_group_id" = $2 AND "product_id" <> $3) RETURNING *
+	Process 1510: UPDATE "product" SET "uuid" = $1 WHERE ("product_id" = $2) RETURNING *
+	Process 1599: UPDATE "product" SET "package_id" = $1 WHERE ("variant_group_id" = $2 AND "product_id" <> $3) RETURNING *
+	Process 873: UPDATE "product" SET "package_id" = $1 WHERE ("variant_group_id" = $2 AND "product_id" <> $3) RETURNING *
+2026-12-24 22:48:38.114 GMT [795] HINT:  See server log for query details.
+2026-12-24 22:48:38.114 GMT [795] STATEMENT:  UPDATE "product" SET "package_id" = $1 WHERE ("variant_group_id" = $2 AND "product_id" <> $3) RETURNING *
+2026-12-24 22:48:38.114 GMT [1599] ERROR:  deadlock detected
+2026-12-24 22:48:38.114 GMT [1599] DETAIL:  Process 1599 waits for ShareLock on transaction 252384; blocked by process 873.
+	Process 873 waits for ExclusiveLock on tuple (2,13) of relation 43044 of database 42560; blocked by process 1510.
+	Process 1510 waits for ShareLock on transaction 252376; blocked by process 1599.
+	Process 1599: UPDATE "product" SET "package_id" = $1 WHERE ("variant_group_id" = $2 AND "product_id" <> $3) RETURNING *
+	Process 873: UPDATE "product" SET "package_id" = $1 WHERE ("variant_group_id" = $2 AND "product_id" <> $3) RETURNING *
+	Process 1510: UPDATE "product" SET "uuid" = $1 WHERE ("product_id" = $2) RETURNING *
+2026-12-24 22:48:38.114 GMT [1599] HINT:  See server log for query details.
+2026-12-24 22:48:38.114 GMT [1599] CONTEXT:  while locking tuple (18,21) in relation "product"
+2026-12-24 22:48:38.114 GMT [1599] STATEMENT:  UPDATE "product" SET "package_id" = $1 WHERE ("variant_group_id" = $2 AND "product_id" <> $3) RETURNING *
+2026-12-24 22:48:38.115 GMT [1510] LOG:  duration: 1012.152 ms  execute <unnamed>: UPDATE "product" SET "uuid" = $1 WHERE ("product_id" = $2) RETURNING *
+2026-12-24 22:48:38.115 GMT [1510] DETAIL:  Parameters: $1 = 'fd898a98-2462-47e6-84ee-4d642a0c5670', $2 = '107'
+2026-12-24 22:48:39.115 GMT [873] ERROR:  deadlock detected
+2026-12-24 22:48:39.115 GMT [873] DETAIL:  Process 873 waits for ShareLock on transaction 252418; blocked by process 1510.
+	Process 1510 waits for ShareLock on transaction 252384; blocked by process 873.
+	Process 873: UPDATE "product" SET "package_id" = $1 WHERE ("variant_group_id" = $2 AND "product_id" <> $3) RETURNING *
+	Process 1510: UPDATE "product" SET "package_id" = $1 WHERE ("variant_group_id" = $2 AND "product_id" <> $3) RETURNING *
+2026-12-24 22:48:39.115 GMT [873] HINT:  See server log for query details.
+2026-12-24 22:48:39.115 GMT [873] CONTEXT:  while locking tuple (2,13) in relation "product"
+2026-12-24 22:48:39.115 GMT [873] STATEMENT:  UPDATE "product" SET "package_id" = $1 WHERE ("variant_group_id" = $2 AND "product_id" <> $3) RETURNING *
+2026-12-24 22:48:39.116 GMT [1510] LOG:  duration: 993.689 ms  execute <unnamed>: UPDATE "product" SET "package_id" = $1 WHERE ("variant_group_id" = $2 AND "product_id" <> $3) RETURNING *
+2026-12-24 22:48:39.116 GMT [1510] DETAIL:  Parameters: $1 = '1', $2 = '23', $3 = '107'

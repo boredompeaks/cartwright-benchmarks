@@ -84,7 +84,7 @@ db_sample() {
 # an image that already holds the pinned node_modules (offline hosts); otherwise Dockerfile installs from the registry.
 app_image_build() {
   local img=$1 dir=$2 base=${3:-} h cur
-  h=$(cd "$dir" && find . \( -name node_modules -o -name .medusa -o -name dist \) -prune -o -type f -print | LC_ALL=C sort | xargs sha256sum | sha256sum | cut -c1-16)
+  h=$(cd "$dir" && find . \( -name node_modules -o -path ./.medusa -o -path ./dist \) -prune -o -type f -print | LC_ALL=C sort | xargs sha256sum | sha256sum | cut -c1-16)
   cur=$(docker image inspect -f '{{index .Config.Labels "bench.src"}}' "$img" 2>/dev/null || true)
   [ "$cur" = "$h" ] && { echo "[build] $img is current ($h)"; return 0; }
   echo "[build] $img from $dir ($h)"

@@ -1,14 +1,46 @@
 name: evershop
 category: lightweight self-hosted commerce (secondary comparison)
-status: adapter not built yet
-version: "2.4"
-stack: [node, express, graphql, postgres-17]
-api: REST + GraphQL
-run: { app: "production build, npm run start", worker: "event processor in the app process" }
-payment: "payment extension creates the intent at checkout and exposes its own webhook route"
-native_limiter: yes (per-IP request limiter); knee mode switches it off, defense-native keeps it
-backlog: pending rows in its event table
+status: adapter built; contract passes (62/62); one unreviewed smoke pass on smoke-scale data (Dec 25)
+version: "2.4.0"
+stack: [node 20, express, graphql, postgres-17]
+image: "official evershop/evershop:2.4.0 pinned by digest; local/evershop-bench adds the payment extension, config and seed script and makes the production build"
+api: "storefront GraphQL /api/graphql for reads; REST cart, coupon and checkout routes; bearer JWTs (/api/customer/tokens, /api/user/tokens); admin GraphQL /api/admin/graphql and REST product routes"
+run:
+  app: "evershop start: one web process; EverShop forks its own event-subscriber process (event table) and cron process from it"
+payment: "app/extensions/bench-gateway (built like EverShop's own Stripe module): checkout makes the order with payment_status pending; POST /api/bench/payment-intents makes the gateway intent from the order's own total (pending bench_gateway orders only, idempotency key = order uuid + amount); POST /api/bench/payment-confirm (the shopper's return) and POST /api/bench/webhook (HMAC verified, raw body) both read the intent at the gateway, check it succeeded with this order's uuid, total and currency, and record one payment under a FOR UPDATE lock on the order row: payment_transaction, bench_captured, markOrderPlaced"
+schema: "EverShop's own migrations, run by evershop start on an empty database during seeding; admin user by its user:create CLI"
+seed: "app/bench/seed.mjs through EverShop's services (createCategory, createAttribute, createProduct, createVariantGroup, addVariantItem, createCustomer, createCustomerAddress, createCoupon) and its importOrder for historical orders; tax rate, shipping zone and method and settings with the inserts the admin API makes; the seed waits for the event table to empty before the snapshot"
+native_limiter: "built in and hardcoded (express-rate-limit per client IP: /api 120 per minute, pages 300 per minute, login and registration pages 8 per 15 minutes); it cannot be switched off. Every engine sees one client address per virtual user (the edge forwards it), so a VU that sends more than 2 API requests per second is refused with 429 + Retry-After, counted as shed"
+backlog: "event table rows pending or processing (EverShop's subscriber process deletes a row when it is done)"
 known_problems:
-  - malformed JSON answers 500 (shows up as a fuzz leak; a finding, not an adapter bug)
-  - its own SKU and address field names
-parity_gaps: []
+  - "a GraphQL resolver error answers HTTP 500 with {error}; a refused coupon is such an error (\"Field resolvers returned different value\")"
+  - "createCart answers the cart uuid without hyphens; every other route takes the hyphenated uuid (the adapter formats it)"
+  - "ProductCollection.currentPage resolves to null with a page filter, so asking for it fails the query (the adapter does not ask)"
+  - "createCoupon inserts what it is given: a coupon without the condition objects the admin form sends is refused by every validator"
+  - "new order numbers are 10000 + max(order_id) + 1, read before the insert: two checkouts at the same moment can collide on ORDER_NUMBER_UNIQUE"
+parity_gaps:
+  - "no empty-cart call: a cart is made with its first item, so a new cart costs no request (as on Vendure)"
+  - "a signed-in customer has one cart (/api/cart/mine): a new cart removes what an earlier visit left, one DELETE per line (as on Vendure)"
+  - "the cart quantity update is relative (increase or decrease by n); the adapter tracks the line's quantity and sends one step"
+  - "no bulk product update: each variant is a product with its own PATCH, so the 100-SKU price or stock batch is 100 requests (Saleor and Medusa about 20, Vendure 1); EverShop's CSV import job is asynchronous and is not used"
+  - "no product export: adminExport reads every product's SKU, name and price in one admin GraphQL query instead"
+  - "bearer JWTs are stateless: logout is client-side only (as on Saleor and Medusa)"
+  - "one web process: EverShop has no cluster mode"
+  - "no stock ledger: invariants use a stock baseline the seed records (bench_stock_baseline)"
+  - "shipping is not taxed (no shipping tax class), as in the canonical dataset; Vendure taxes shipping at 18%"
+findings_from_smoke:
+  - "smoke (cgroup tier A, calibrated, 48/64/96 req/s, 60 s steps): valid; p95 103/153/4626 ms, p99 175/266/7562 ms; knee 64 req/s offered. At 96 the one web process is at 89% of a core and requests time out"
+  - "the uncalibrated probe sent admin at 28% of requests (each admin operation is up to 100 requests) and saturated at 16 req/s; calibration brings admin to its 2% share"
+  - "fuzz: malformed JSON on /api/carts and /api/graphql, and a cart line of quantity -5, answer 500"
+  - "ORDER_NUMBER_UNIQUE violations in the app log under load: two checkouts at the same moment get the same order number, and one fails with 500"
+  - "fixed-work admin check (30 operations a minute from one client): EverShop's limiter refused 2553 of 5937 requests (429); 374 failed, 23 of them Postgres deadlocks in updateProduct when two batches update the same products; per-operation p95 87 s"
+findings_from_races:
+  - "race run (k6, smoke data): 16 paid orders for a 5-unit item (stock -11), a single-use coupon on 2 paid orders, and one cart that became two orders"
+  - "VERIFIED by hand outside k6 (Dec 25, plain HTTP, one request per step, no retries; race_verification.py, output in evershop-smoke/race-verification):"
+  - "  one buyer at a time is correct: the 6th buyer of a 5-unit item is refused when adding to the cart"
+  - "  20 checkouts 40 ms apart for a 5-unit item: 6 orders made and all 6 paid; stock -1. The stock check reads the stock, the trigger takes it off later, and nothing stops it going below 0"
+  - "  20 checkouts at the same instant: 18 fail with ORDER_NUMBER_UNIQUE (500), which hides the oversell in that case"
+  - "  a cart submitted twice 30 ms apart: in one run 2 of 5 carts became two orders each; in another run 0 of 5 (timing-dependent); at the same instant the second submit fails on the order number"
+  - "  single-use coupon, one at a time: correct. Checked again at checkout; carts 2 and 3 were checked out without it, silently, at full price"
+  - "  single-use coupon on 10 carts checked out 40 ms apart: 2 orders paid with it (used_time 2)"
+  - "  an order that is never paid still uses up a single-use coupon and holds its stock: EverShop counts the use and takes the stock when checkout makes the order, and releases neither for a non-Stripe method"

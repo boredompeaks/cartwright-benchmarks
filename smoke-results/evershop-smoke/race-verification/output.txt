@@ -1,0 +1,35 @@
+== 1. one buyer at a time, RACE-04 (stock 5)
+0 order 12501 bench_captured qty after: 4
+1 order 12502 bench_captured qty after: 3
+2 order 12503 bench_captured qty after: 2
+3 order 12504 bench_captured qty after: 1
+4 order 12505 bench_captured qty after: 0
+5 add refused 500 {'error': {'status': 500, 'message': 'This item is out of stock'}}
+6 add refused 500 {'error': {'status': 500, 'message': 'This item is out of stock'}}
+== 2. 20 checkouts at the same moment, RACE-05 (stock 5), then each paid one at a time
+carts made: 20 refused at add: []
+orders made: 2 refused: ['(500, \'duplicate key value violates unique constraint "ORDER_NUMBER_UNIQUE"\')'] qty now: 3
+paid: 2 qty after paying: 3
+== 2b. 20 checkouts 40 ms apart, RACE-06 (stock 5), so that order numbers do not collide, then each paid
+orders made: 6 refused: ["(500, 'Order validation failed: Cart has errors')"] qty now: -1
+paid: 6 qty after paying: -1
+== 2c. one cart submitted twice at the same moment (double click)
+answers: [(500, 'duplicate key value violates unique constraint "ORDER_NUMBER_UNIQUE"'), 'order 12532'] orders for this cart: 1
+== 2d. five carts, each submitted twice 30 ms apart
+  cart 1 ['order 12533', '(500, \'duplicate key value violates unique constraint "ORDER_NUMBER_UN'] orders for this cart: 1
+  cart 2 ['order 12535', '(500, \'duplicate key value violates unique constraint "ORDER_NUMBER_UN'] orders for this cart: 1
+  cart 3 ['order 12537', '(500, \'duplicate key value violates unique constraint "ORDER_NUMBER_UN'] orders for this cart: 1
+  cart 4 ['order 12539', '(500, \'duplicate key value violates unique constraint "ORDER_NUMBER_UN'] orders for this cart: 1
+  cart 5 ['order 12541', '(500, \'duplicate key value violates unique constraint "ORDER_NUMBER_UN'] orders for this cart: 1
+== 3. a single-use coupon
+applied to 3 open carts: coupon 200 coupon 200 coupon 200
+  cart 1 checkout order 12543 coupon=ONCE003 bench_captured
+  cart 2 checkout order 12545 coupon=None bench_captured
+  cart 3 checkout order 12546 coupon=None bench_captured
+  used_time: 1
+  applied after the paid uses: coupon 500 Field resolvers returned different value - coupon, ONCE003, 
+== 3c. a single-use coupon on 10 carts, checked out 40 ms apart, then each paid
+  orders made: 8 with the coupon: 2 paid with it: 2 used_time: 2
+== 3b. a single-use coupon on an order that is never paid
+  unpaid order 12557 used_time: 1
+  another shopper applies it: coupon 500 Field resolvers returned different value - coupon, ONCE004, 

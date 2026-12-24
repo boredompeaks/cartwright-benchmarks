@@ -1,0 +1,3 @@
+time="2026-12-24T21:26:59Z" level=warning msg="FINDING fuzz POST /api/carts -> 500 (fail_leak); body \"{\\\"items\\\": [{\\\"sku\\\": \"" source=console
+time="2026-12-24T21:26:59Z" level=warning msg="FINDING fuzz POST /api/graphql -> 500 (fail_leak); body \"{\\\"a\\\":\\\"a\\\":\\\"a\\\":\\\"a\\\":\\\"a\\\":\\\"a\\\":\\\"a\\\":\\\"a\\\":\\\"a\\\":\\\"a\\\":\\\"a\\\":\\\"a\\\":\\\"a\\\":" source=console
+time="2026-12-24T21:26:59Z" level=warning msg="FINDING fuzz POST /api/carts -> 500 (fail_leak); body {\"items\":[{\"sku\":\"SKU-00002-S\",\"qty\":-5}]}" source=console

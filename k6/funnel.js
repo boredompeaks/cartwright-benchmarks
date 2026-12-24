@@ -1,6 +1,6 @@
 // Open-model combined-load funnel. One arrival-rate scenario per bucket; one adapter step per iteration.
 import { Counter } from 'k6/metrics';
-import { CFG, CALIB, H, GW, call, bindAdapter, setBucket, rnd, pick, chance, zipfSampler, uid, ordersCreated } from './lib/core.js';
+import { CFG, CALIB, H, GW, call, bindAdapter, setBucket, rnd, pick, chance, zipfSampler, uid, ordersCreated, journey } from './lib/core.js';
 const replayEmpty = new Counter('webhook_replay_empty');   // the gateway had no paid intent to replay yet
 import { funnelScenarios } from './lib/scenarios.js';
 
@@ -143,5 +143,7 @@ export function suite(A) {
     else A.adminExport(c, S.admin);
   }
 
-  return { options, browse, cart, checkout, auth, webhook, fuzz, admin, setup: () => (A.setup ? A.setup(ctx()) : {}) };
+  const J1 = { browse, cart, checkout, auth, webhook, fuzz, admin };
+  for (const k of Object.keys(J1)) J1[k] = journey(k, J1[k]);
+  return { options, ...J1, setup: () => (A.setup ? A.setup(ctx()) : {}) };
 }

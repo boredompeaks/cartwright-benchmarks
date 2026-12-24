@@ -1,0 +1,300 @@
+[31mError: No email service registered to send emails.[39m
+[31m    at sendEmail (file:///app/node_modules/@evershop/evershop/dist/lib/mail/emailHelper.js:161:31)[39m
+[31m    at sendCustomerWelcomeEmail (file:///app/node_modules/@evershop/evershop/dist/modules/customer/subscribers/customer_registered/sendWelcomeEmail.js:55:15)[39m
+[31m    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)[39m
+[31m    at async file:///app/node_modules/@evershop/evershop/dist/lib/event/callSubscibers.js:11:17[39m
+[31m    at async Promise.all (index 0)[39m
+[31m    at async callSubscribers (file:///app/node_modules/@evershop/evershop/dist/lib/event/callSubscibers.js:3:5)[39m
+[31m    at async executeSubscribers (file:///app/node_modules/@evershop/evershop/dist/lib/event/EventProcessor.js:17:13)[39m
+[31m❌[0m [31merror[0m: 
+[31mNo email service registered to send emails.[39m
+[31mError: No email service registered to send emails.[39m
+[31m    at sendEmail (file:///app/node_modules/@evershop/evershop/dist/lib/mail/emailHelper.js:161:31)[39m
+[31m    at sendCustomerWelcomeEmail (file:///app/node_modules/@evershop/evershop/dist/modules/customer/subscribers/customer_registered/sendWelcomeEmail.js:55:15)[39m
+[31m    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)[39m
+[31m    at async file:///app/node_modules/@evershop/evershop/dist/lib/event/callSubscibers.js:11:17[39m
+[31m    at async Promise.all (index 0)[39m
+[31m    at async callSubscribers (file:///app/node_modules/@evershop/evershop/dist/lib/event/callSubscibers.js:3:5)[39m
+[31m    at async executeSubscribers (file:///app/node_modules/@evershop/evershop/dist/lib/event/EventProcessor.js:17:13)[39m
+[31m❌[0m [31merror[0m: 
+[31mNo email service registered to send emails.[39m
+[31mError: No email service registered to send emails.[39m
+[31m    at sendEmail (file:///app/node_modules/@evershop/evershop/dist/lib/mail/emailHelper.js:161:31)[39m
+[31m    at sendCustomerWelcomeEmail (file:///app/node_modules/@evershop/evershop/dist/modules/customer/subscribers/customer_registered/sendWelcomeEmail.js:55:15)[39m
+[31m    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)[39m
+[31m    at async file:///app/node_modules/@evershop/evershop/dist/lib/event/callSubscibers.js:11:17[39m
+[31m    at async Promise.all (index 0)[39m
+[31m    at async callSubscribers (file:///app/node_modules/@evershop/evershop/dist/lib/event/callSubscibers.js:3:5)[39m
+[31m    at async executeSubscribers (file:///app/node_modules/@evershop/evershop/dist/lib/event/EventProcessor.js:17:13)[39m
+[31m❌[0m [31merror[0m: 
+[31mNo email service registered to send emails.[39m
+[31mError: No email service registered to send emails.[39m
+[31m    at sendEmail (file:///app/node_modules/@evershop/evershop/dist/lib/mail/emailHelper.js:161:31)[39m
+[31m    at sendCustomerWelcomeEmail (file:///app/node_modules/@evershop/evershop/dist/modules/customer/subscribers/customer_registered/sendWelcomeEmail.js:55:15)[39m
+[31m    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)[39m
+[31m    at async file:///app/node_modules/@evershop/evershop/dist/lib/event/callSubscibers.js:11:17[39m
+[31m    at async Promise.all (index 0)[39m
+[31m    at async callSubscribers (file:///app/node_modules/@evershop/evershop/dist/lib/event/callSubscibers.js:3:5)[39m
+[31m    at async executeSubscribers (file:///app/node_modules/@evershop/evershop/dist/lib/event/EventProcessor.js:17:13)[39m
+[31m❌[0m [31merror[0m: 
+[31mNo email service registered to send emails.[39m
+[31mError: No email service registered to send emails.[39m
+[31m    at sendEmail (file:///app/node_modules/@evershop/evershop/dist/lib/mail/emailHelper.js:161:31)[39m
+[31m    at sendCustomerWelcomeEmail (file:///app/node_modules/@evershop/evershop/dist/modules/customer/subscribers/customer_registered/sendWelcomeEmail.js:55:15)[39m
+[31m    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)[39m
+[31m    at async file:///app/node_modules/@evershop/evershop/dist/lib/event/callSubscibers.js:11:17[39m
+[31m    at async Promise.all (index 0)[39m
+[31m    at async callSubscribers (file:///app/node_modules/@evershop/evershop/dist/lib/event/callSubscibers.js:3:5)[39m
+[31m    at async executeSubscribers (file:///app/node_modules/@evershop/evershop/dist/lib/event/EventProcessor.js:17:13)[39m
+[31m❌[0m [31merror[0m: 
+[31mNo email service registered to send emails.[39m
+[31mError: No email service registered to send emails.[39m
+[31m    at sendEmail (file:///app/node_modules/@evershop/evershop/dist/lib/mail/emailHelper.js:161:31)[39m
+[31m    at sendCustomerWelcomeEmail (file:///app/node_modules/@evershop/evershop/dist/modules/customer/subscribers/customer_registered/sendWelcomeEmail.js:55:15)[39m
+[31m    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)[39m
+[31m    at async file:///app/node_modules/@evershop/evershop/dist/lib/event/callSubscibers.js:11:17[39m
+[31m    at async Promise.all (index 0)[39m
+[31m    at async callSubscribers (file:///app/node_modules/@evershop/evershop/dist/lib/event/callSubscibers.js:3:5)[39m
+[31m    at async executeSubscribers (file:///app/node_modules/@evershop/evershop/dist/lib/event/EventProcessor.js:17:13)[39m
+[31m❌[0m [31merror[0m: 
+[31mNo email service registered to send emails.[39m
+[31mError: No email service registered to send emails.[39m
+[31m    at sendEmail (file:///app/node_modules/@evershop/evershop/dist/lib/mail/emailHelper.js:161:31)[39m
+[31m    at sendCustomerWelcomeEmail (file:///app/node_modules/@evershop/evershop/dist/modules/customer/subscribers/customer_registered/sendWelcomeEmail.js:55:15)[39m
+[31m    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)[39m
+[31m    at async file:///app/node_modules/@evershop/evershop/dist/lib/event/callSubscibers.js:11:17[39m
+[31m    at async Promise.all (index 0)[39m
+[31m    at async callSubscribers (file:///app/node_modules/@evershop/evershop/dist/lib/event/callSubscibers.js:3:5)[39m
+[31m    at async executeSubscribers (file:///app/node_modules/@evershop/evershop/dist/lib/event/EventProcessor.js:17:13)[39m
+[31m❌[0m [31merror[0m: 
+[31mNo email service registered to send emails.[39m
+[31mError: No email service registered to send emails.[39m
+[31m    at sendEmail (file:///app/node_modules/@evershop/evershop/dist/lib/mail/emailHelper.js:161:31)[39m
+[31m    at sendCustomerWelcomeEmail (file:///app/node_modules/@evershop/evershop/dist/modules/customer/subscribers/customer_registered/sendWelcomeEmail.js:55:15)[39m
+[31m    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)[39m
+[31m    at async file:///app/node_modules/@evershop/evershop/dist/lib/event/callSubscibers.js:11:17[39m
+[31m    at async Promise.all (index 0)[39m
+[31m    at async callSubscribers (file:///app/node_modules/@evershop/evershop/dist/lib/event/callSubscibers.js:3:5)[39m
+[31m    at async executeSubscribers (file:///app/node_modules/@evershop/evershop/dist/lib/event/EventProcessor.js:17:13)[39m
+[31m❌[0m [31merror[0m: 
+[31mNo email service registered to send emails.[39m
+[31mError: No email service registered to send emails.[39m
+[31m    at sendEmail (file:///app/node_modules/@evershop/evershop/dist/lib/mail/emailHelper.js:161:31)[39m
+[31m    at sendCustomerWelcomeEmail (file:///app/node_modules/@evershop/evershop/dist/modules/customer/subscribers/customer_registered/sendWelcomeEmail.js:55:15)[39m
+[31m    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)[39m
+[31m    at async file:///app/node_modules/@evershop/evershop/dist/lib/event/callSubscibers.js:11:17[39m
+[31m    at async Promise.all (index 0)[39m
+[31m    at async callSubscribers (file:///app/node_modules/@evershop/evershop/dist/lib/event/callSubscibers.js:3:5)[39m
+[31m    at async executeSubscribers (file:///app/node_modules/@evershop/evershop/dist/lib/event/EventProcessor.js:17:13)[39m
+[31m❌[0m [31merror[0m: 
+[31mNo email service registered to send emails.[39m
+[31mError: No email service registered to send emails.[39m
+[31m    at sendEmail (file:///app/node_modules/@evershop/evershop/dist/lib/mail/emailHelper.js:161:31)[39m
+[31m    at sendCustomerWelcomeEmail (file:///app/node_modules/@evershop/evershop/dist/modules/customer/subscribers/customer_registered/sendWelcomeEmail.js:55:15)[39m
+[31m    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)[39m
+[31m    at async file:///app/node_modules/@evershop/evershop/dist/lib/event/callSubscibers.js:11:17[39m
+[31m    at async Promise.all (index 0)[39m
+[31m    at async callSubscribers (file:///app/node_modules/@evershop/evershop/dist/lib/event/callSubscibers.js:3:5)[39m
+[31m    at async executeSubscribers (file:///app/node_modules/@evershop/evershop/dist/lib/event/EventProcessor.js:17:13)[39m
+[31m❌[0m [31merror[0m: 
+[31mNo email service registered to send emails.[39m
+[31mError: No email service registered to send emails.[39m
+[31m    at sendEmail (file:///app/node_modules/@evershop/evershop/dist/lib/mail/emailHelper.js:161:31)[39m
+[31m    at sendCustomerWelcomeEmail (file:///app/node_modules/@evershop/evershop/dist/modules/customer/subscribers/customer_registered/sendWelcomeEmail.js:55:15)[39m
+[31m    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)[39m
+[31m    at async file:///app/node_modules/@evershop/evershop/dist/lib/event/callSubscibers.js:11:17[39m
+[31m    at async Promise.all (index 0)[39m
+[31m    at async callSubscribers (file:///app/node_modules/@evershop/evershop/dist/lib/event/callSubscibers.js:3:5)[39m
+[31m    at async executeSubscribers (file:///app/node_modules/@evershop/evershop/dist/lib/event/EventProcessor.js:17:13)[39m
+[31m❌[0m [31merror[0m: 
+[31mNo email service registered to send emails.[39m
+[31mError: No email service registered to send emails.[39m
+[31m    at sendEmail (file:///app/node_modules/@evershop/evershop/dist/lib/mail/emailHelper.js:161:31)[39m
+[31m    at sendCustomerWelcomeEmail (file:///app/node_modules/@evershop/evershop/dist/modules/customer/subscribers/customer_registered/sendWelcomeEmail.js:55:15)[39m
+[31m    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)[39m
+[31m    at async file:///app/node_modules/@evershop/evershop/dist/lib/event/callSubscibers.js:11:17[39m
+[31m    at async Promise.all (index 0)[39m
+[31m    at async callSubscribers (file:///app/node_modules/@evershop/evershop/dist/lib/event/callSubscibers.js:3:5)[39m
+[31m    at async executeSubscribers (file:///app/node_modules/@evershop/evershop/dist/lib/event/EventProcessor.js:17:13)[39m
+[31m❌[0m [31merror[0m: 
+[31mNo email service registered to send emails.[39m
+[31mError: No email service registered to send emails.[39m
+[31m    at sendEmail (file:///app/node_modules/@evershop/evershop/dist/lib/mail/emailHelper.js:161:31)[39m
+[31m    at sendCustomerWelcomeEmail (file:///app/node_modules/@evershop/evershop/dist/modules/customer/subscribers/customer_registered/sendWelcomeEmail.js:55:15)[39m
+[31m    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)[39m
+[31m    at async file:///app/node_modules/@evershop/evershop/dist/lib/event/callSubscibers.js:11:17[39m
+[31m    at async Promise.all (index 0)[39m
+[31m    at async callSubscribers (file:///app/node_modules/@evershop/evershop/dist/lib/event/callSubscibers.js:3:5)[39m
+[31m    at async executeSubscribers (file:///app/node_modules/@evershop/evershop/dist/lib/event/EventProcessor.js:17:13)[39m
+[31m❌[0m [31merror[0m: 
+[31mNo email service registered to send emails.[39m
+[31mError: No email service registered to send emails.[39m
+[31m    at sendEmail (file:///app/node_modules/@evershop/evershop/dist/lib/mail/emailHelper.js:161:31)[39m
+[31m    at sendCustomerWelcomeEmail (file:///app/node_modules/@evershop/evershop/dist/modules/customer/subscribers/customer_registered/sendWelcomeEmail.js:55:15)[39m
+[31m    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)[39m
+[31m    at async file:///app/node_modules/@evershop/evershop/dist/lib/event/callSubscibers.js:11:17[39m
+[31m    at async Promise.all (index 0)[39m
+[31m    at async callSubscribers (file:///app/node_modules/@evershop/evershop/dist/lib/event/callSubscibers.js:3:5)[39m
+[31m    at async executeSubscribers (file:///app/node_modules/@evershop/evershop/dist/lib/event/EventProcessor.js:17:13)[39m
+[31m❌[0m [31merror[0m: 
+[31mNo email service registered to send emails.[39m
+[31mError: No email service registered to send emails.[39m
+[31m    at sendEmail (file:///app/node_modules/@evershop/evershop/dist/lib/mail/emailHelper.js:161:31)[39m
+[31m    at sendCustomerWelcomeEmail (file:///app/node_modules/@evershop/evershop/dist/modules/customer/subscribers/customer_registered/sendWelcomeEmail.js:55:15)[39m
+[31m    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)[39m
+[31m    at async file:///app/node_modules/@evershop/evershop/dist/lib/event/callSubscibers.js:11:17[39m
+[31m    at async Promise.all (index 0)[39m
+[31m    at async callSubscribers (file:///app/node_modules/@evershop/evershop/dist/lib/event/callSubscibers.js:3:5)[39m
+[31m    at async executeSubscribers (file:///app/node_modules/@evershop/evershop/dist/lib/event/EventProcessor.js:17:13)[39m
+[31m❌[0m [31merror[0m: 
+[31mNo email service registered to send emails.[39m
+[31mError: No email service registered to send emails.[39m
+[31m    at sendEmail (file:///app/node_modules/@evershop/evershop/dist/lib/mail/emailHelper.js:161:31)[39m
+[31m    at sendCustomerWelcomeEmail (file:///app/node_modules/@evershop/evershop/dist/modules/customer/subscribers/customer_registered/sendWelcomeEmail.js:55:15)[39m
+[31m    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)[39m
+[31m    at async file:///app/node_modules/@evershop/evershop/dist/lib/event/callSubscibers.js:11:17[39m
+[31m    at async Promise.all (index 0)[39m
+[31m    at async callSubscribers (file:///app/node_modules/@evershop/evershop/dist/lib/event/callSubscibers.js:3:5)[39m
+[31m    at async executeSubscribers (file:///app/node_modules/@evershop/evershop/dist/lib/event/EventProcessor.js:17:13)[39m
+[31m❌[0m [31merror[0m: 
+[31mNo email service registered to send emails.[39m
+[31mError: No email service registered to send emails.[39m
+[31m    at sendEmail (file:///app/node_modules/@evershop/evershop/dist/lib/mail/emailHelper.js:161:31)[39m
+[31m    at sendCustomerWelcomeEmail (file:///app/node_modules/@evershop/evershop/dist/modules/customer/subscribers/customer_registered/sendWelcomeEmail.js:55:15)[39m
+[31m    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)[39m
+[31m    at async file:///app/node_modules/@evershop/evershop/dist/lib/event/callSubscibers.js:11:17[39m
+[31m    at async Promise.all (index 0)[39m
+[31m    at async callSubscribers (file:///app/node_modules/@evershop/evershop/dist/lib/event/callSubscibers.js:3:5)[39m
+[31m    at async executeSubscribers (file:///app/node_modules/@evershop/evershop/dist/lib/event/EventProcessor.js:17:13)[39m
+[31m❌[0m [31merror[0m: 
+[31mNo email service registered to send emails.[39m
+[31mError: No email service registered to send emails.[39m
+[31m    at sendEmail (file:///app/node_modules/@evershop/evershop/dist/lib/mail/emailHelper.js:161:31)[39m
+[31m    at sendCustomerWelcomeEmail (file:///app/node_modules/@evershop/evershop/dist/modules/customer/subscribers/customer_registered/sendWelcomeEmail.js:55:15)[39m
+[31m    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)[39m
+[31m    at async file:///app/node_modules/@evershop/evershop/dist/lib/event/callSubscibers.js:11:17[39m
+[31m    at async Promise.all (index 0)[39m
+[31m    at async callSubscribers (file:///app/node_modules/@evershop/evershop/dist/lib/event/callSubscibers.js:3:5)[39m
+[31m    at async executeSubscribers (file:///app/node_modules/@evershop/evershop/dist/lib/event/EventProcessor.js:17:13)[39m
+[31m❌[0m [31merror[0m: 
+[31mNo email service registered to send emails.[39m
+[31mError: No email service registered to send emails.[39m
+[31m    at sendEmail (file:///app/node_modules/@evershop/evershop/dist/lib/mail/emailHelper.js:161:31)[39m
+[31m    at sendCustomerWelcomeEmail (file:///app/node_modules/@evershop/evershop/dist/modules/customer/subscribers/customer_registered/sendWelcomeEmail.js:55:15)[39m
+[31m    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)[39m
+[31m    at async file:///app/node_modules/@evershop/evershop/dist/lib/event/callSubscibers.js:11:17[39m
+[31m    at async Promise.all (index 0)[39m
+[31m    at async callSubscribers (file:///app/node_modules/@evershop/evershop/dist/lib/event/callSubscibers.js:3:5)[39m
+[31m    at async executeSubscribers (file:///app/node_modules/@evershop/evershop/dist/lib/event/EventProcessor.js:17:13)[39m
+[31m❌[0m [31merror[0m: 
+[31mNo email service registered to send emails.[39m
+[31mError: No email service registered to send emails.[39m
+[31m    at sendEmail (file:///app/node_modules/@evershop/evershop/dist/lib/mail/emailHelper.js:161:31)[39m
+[31m    at sendCustomerWelcomeEmail (file:///app/node_modules/@evershop/evershop/dist/modules/customer/subscribers/customer_registered/sendWelcomeEmail.js:55:15)[39m
+[31m    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)[39m
+[31m    at async file:///app/node_modules/@evershop/evershop/dist/lib/event/callSubscibers.js:11:17[39m
+[31m    at async Promise.all (index 0)[39m
+[31m    at async callSubscribers (file:///app/node_modules/@evershop/evershop/dist/lib/event/callSubscibers.js:3:5)[39m
+[31m    at async executeSubscribers (file:///app/node_modules/@evershop/evershop/dist/lib/event/EventProcessor.js:17:13)[39m
+[31m❌[0m [31merror[0m: 
+[31mNo email service registered to send emails.[39m
+[31mError: No email service registered to send emails.[39m
+[31m    at sendEmail (file:///app/node_modules/@evershop/evershop/dist/lib/mail/emailHelper.js:161:31)[39m
+[31m    at sendCustomerWelcomeEmail (file:///app/node_modules/@evershop/evershop/dist/modules/customer/subscribers/customer_registered/sendWelcomeEmail.js:55:15)[39m
+[31m    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)[39m
+[31m    at async file:///app/node_modules/@evershop/evershop/dist/lib/event/callSubscibers.js:11:17[39m
+[31m    at async Promise.all (index 0)[39m
+[31m    at async callSubscribers (file:///app/node_modules/@evershop/evershop/dist/lib/event/callSubscibers.js:3:5)[39m
+[31m    at async executeSubscribers (file:///app/node_modules/@evershop/evershop/dist/lib/event/EventProcessor.js:17:13)[39m
+[31m❌[0m [31merror[0m: 
+[31mNo email service registered to send emails.[39m
+[31mError: No email service registered to send emails.[39m
+[31m    at sendEmail (file:///app/node_modules/@evershop/evershop/dist/lib/mail/emailHelper.js:161:31)[39m
+[31m    at sendCustomerWelcomeEmail (file:///app/node_modules/@evershop/evershop/dist/modules/customer/subscribers/customer_registered/sendWelcomeEmail.js:55:15)[39m
+[31m    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)[39m
+[31m    at async file:///app/node_modules/@evershop/evershop/dist/lib/event/callSubscibers.js:11:17[39m
+[31m    at async Promise.all (index 0)[39m
+[31m    at async callSubscribers (file:///app/node_modules/@evershop/evershop/dist/lib/event/callSubscibers.js:3:5)[39m
+[31m    at async executeSubscribers (file:///app/node_modules/@evershop/evershop/dist/lib/event/EventProcessor.js:17:13)[39m
+[31m❌[0m [31merror[0m: 
+[31mNo email service registered to send emails.[39m
+[31mError: No email service registered to send emails.[39m
+[31m    at sendEmail (file:///app/node_modules/@evershop/evershop/dist/lib/mail/emailHelper.js:161:31)[39m
+[31m    at sendCustomerWelcomeEmail (file:///app/node_modules/@evershop/evershop/dist/modules/customer/subscribers/customer_registered/sendWelcomeEmail.js:55:15)[39m
+[31m    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)[39m
+[31m    at async file:///app/node_modules/@evershop/evershop/dist/lib/event/callSubscibers.js:11:17[39m
+[31m    at async Promise.all (index 0)[39m
+[31m    at async callSubscribers (file:///app/node_modules/@evershop/evershop/dist/lib/event/callSubscibers.js:3:5)[39m
+[31m    at async executeSubscribers (file:///app/node_modules/@evershop/evershop/dist/lib/event/EventProcessor.js:17:13)[39m
+[31m❌[0m [31merror[0m: 
+[31mNo email service registered to send emails.[39m
+[31mError: No email service registered to send emails.[39m
+[31m    at sendEmail (file:///app/node_modules/@evershop/evershop/dist/lib/mail/emailHelper.js:161:31)[39m
+[31m    at sendCustomerWelcomeEmail (file:///app/node_modules/@evershop/evershop/dist/modules/customer/subscribers/customer_registered/sendWelcomeEmail.js:55:15)[39m
+[31m    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)[39m
+[31m    at async file:///app/node_modules/@evershop/evershop/dist/lib/event/callSubscibers.js:11:17[39m
+[31m    at async Promise.all (index 0)[39m
+[31m    at async callSubscribers (file:///app/node_modules/@evershop/evershop/dist/lib/event/callSubscibers.js:3:5)[39m
+[31m    at async executeSubscribers (file:///app/node_modules/@evershop/evershop/dist/lib/event/EventProcessor.js:17:13)[39m
+[31m❌[0m [31merror[0m: 
+[31mNo email service registered to send emails.[39m
+[31mError: No email service registered to send emails.[39m
+[31m    at sendEmail (file:///app/node_modules/@evershop/evershop/dist/lib/mail/emailHelper.js:161:31)[39m
+[31m    at sendCustomerWelcomeEmail (file:///app/node_modules/@evershop/evershop/dist/modules/customer/subscribers/customer_registered/sendWelcomeEmail.js:55:15)[39m
+[31m    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)[39m
+[31m    at async file:///app/node_modules/@evershop/evershop/dist/lib/event/callSubscibers.js:11:17[39m
+[31m    at async Promise.all (index 0)[39m
+[31m    at async callSubscribers (file:///app/node_modules/@evershop/evershop/dist/lib/event/callSubscibers.js:3:5)[39m
+[31m    at async executeSubscribers (file:///app/node_modules/@evershop/evershop/dist/lib/event/EventProcessor.js:17:13)[39m
+[31m❌[0m [31merror[0m: 
+[31mNo email service registered to send emails.[39m
+[31mError: No email service registered to send emails.[39m
+[31m    at sendEmail (file:///app/node_modules/@evershop/evershop/dist/lib/mail/emailHelper.js:161:31)[39m
+[31m    at sendCustomerWelcomeEmail (file:///app/node_modules/@evershop/evershop/dist/modules/customer/subscribers/customer_registered/sendWelcomeEmail.js:55:15)[39m
+[31m    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)[39m
+[31m    at async file:///app/node_modules/@evershop/evershop/dist/lib/event/callSubscibers.js:11:17[39m
+[31m    at async Promise.all (index 0)[39m
+[31m    at async callSubscribers (file:///app/node_modules/@evershop/evershop/dist/lib/event/callSubscibers.js:3:5)[39m
+[31m    at async executeSubscribers (file:///app/node_modules/@evershop/evershop/dist/lib/event/EventProcessor.js:17:13)[39m
+[31m❌[0m [31merror[0m: 
+[31mNo email service registered to send emails.[39m
+[31mError: No email service registered to send emails.[39m
+[31m    at sendEmail (file:///app/node_modules/@evershop/evershop/dist/lib/mail/emailHelper.js:161:31)[39m
+[31m    at sendCustomerWelcomeEmail (file:///app/node_modules/@evershop/evershop/dist/modules/customer/subscribers/customer_registered/sendWelcomeEmail.js:55:15)[39m
+[31m    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)[39m
+[31m    at async file:///app/node_modules/@evershop/evershop/dist/lib/event/callSubscibers.js:11:17[39m
+[31m    at async Promise.all (index 0)[39m
+[31m    at async callSubscribers (file:///app/node_modules/@evershop/evershop/dist/lib/event/callSubscibers.js:3:5)[39m
+[31m    at async executeSubscribers (file:///app/node_modules/@evershop/evershop/dist/lib/event/EventProcessor.js:17:13)[39m
+npm error path /app
+npm error command failed
+npm error signal SIGTERM
+npm error command sh -c evershop start
+npm error A complete log of this run can be found in: /root/.npm/_logs/2026-12-24T21_26_15_552Z-debug-0.log
+
+> evershop-docker@0.0.0 start
+> evershop start
+
+[33m⚠️ [0m [33mwarn[0m: 
+[33mIMAGE_ALLOWED_HOSTS is not set. The /images endpoint will not optimize external images — only local media/public/theme images are processed. Set IMAGE_ALLOWED_HOSTS to a comma-separated list of trusted hosts (e.g. "cdn.example.com,images.internal") to allow fetching external images. (When S3/Azure/GCS file storage is configured, its host is allowed automatically.)[39m
+[32m
+   ┌─────────────────────── EverShop ───────────────────────┐
+   │                                                        │
+   │   Your website is running at "http://localhost:3000"   │
+   │                                                        │
+   └────────────────────────────────────────────────────────┘
+[39m
+[33m⚠️ [0m [33mwarn[0m: 
+[33mIMAGE_ALLOWED_HOSTS is not set. The /images endpoint will not optimize external images — only local media/public/theme images are processed. Set IMAGE_ALLOWED_HOSTS to a comma-separated list of trusted hosts (e.g. "cdn.example.com,images.internal") to allow fetching external images. (When S3/Azure/GCS file storage is configured, its host is allowed automatically.)[39m
+[33m⚠️ [0m [33mwarn[0m: 
+[33mIMAGE_ALLOWED_HOSTS is not set. The /images endpoint will not optimize external images — only local media/public/theme images are processed. Set IMAGE_ALLOWED_HOSTS to a comma-separated list of trusted hosts (e.g. "cdn.example.com,images.internal") to allow fetching external images. (When S3/Azure/GCS file storage is configured, its host is allowed automatically.)[39m
+[31m❌[0m [31merror[0m: 
+[31mNo email service registered to send emails.[39m
+[31mError: No email service registered to send emails.[39m
+[31m    at sendEmail (file:///app/node_modules/@evershop/evershop/dist/lib/mail/emailHelper.js:161:31)[39m
+[31m    at sendOrderConfirmationEmail (file:///app/node_modules/@evershop/evershop/dist/modules/oms/subscribers/order_placed/sendOrderConfirmationEmail.js:120:19)[39m
+[31m    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)[39m
+[31m    at async file:///app/node_modules/@evershop/evershop/dist/lib/event/callSubscibers.js:11:17[39m
+[31m    at async Promise.all (index 0)[39m
+[31m    at async callSubscribers (file:///app/node_modules/@evershop/evershop/dist/lib/event/callSubscibers.js:3:5)[39m
+[31m    at async executeSubscribers (file:///app/node_modules/@evershop/evershop/dist/lib/event/EventProcessor.js:17:13)[39m

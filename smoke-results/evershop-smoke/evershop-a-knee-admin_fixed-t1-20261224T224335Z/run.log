@@ -1,0 +1,14 @@
+[22:43:35] run evershop-a-knee-admin_fixed-t1-20261224T224335Z topology=cgroup ladder=1 plateau=120 warmup=120
+cgroup bench-sut cpus=0-1 quota=200000us mem=2147483648
+cgroup bench-gw cpus=2 quota=100000us mem=1073741824
+cgroup bench-gen cpus=3-3 quota=100000us mem=8589934592
+[22:43:36] restore snapshot
+[22:43:41] up
+[22:43:47] gateway + edge
+{"rtt_ms": {"n": 300, "p50": 0.142, "p95": 0.219, "max": 4.861}, "clock_skew_ms": {}}
+[22:43:52] idle 15s
+[22:44:07] k6 admin_fixed
+[22:48:37] k6 exit 0
+[22:48:37] cooldown 60s
+{"run": "evershop-a-knee-admin_fixed-t1-20261224T224335Z", "valid": true, "invalid_reasons": [], "knee_offered_rps": null}
+[22:49:39] done /home/claude/cwbh/results/evershop-a-knee-admin_fixed-t1-20261224T224335Z

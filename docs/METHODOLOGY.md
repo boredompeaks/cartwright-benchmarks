@@ -69,7 +69,7 @@ the fuzz leak count, or the test fails.
 
 ## Not done yet
 
-- Saleor's, Medusa's and Vendure's adapters are built and smoke-tested. EverShop and WooCommerce adapters are still to build.
+- Saleor's, Medusa's, Vendure's and EverShop's adapters are built and smoke-tested. The WooCommerce adapter is still to build.
 - VM topology has not run yet. Its gates (RTT p95 ≤ 1 ms, clock skew ≤ 50 ms) are wired, and reports carry a
   "harness validity check, not for publication" banner until a reviewed `vm-validation.json` is committed after a reviewed
   VM campaign passes every gate. The first VM campaign is that check, not a publishable result.
@@ -107,3 +107,14 @@ the fuzz leak count, or the test fails.
   engine (default 30), with latency per operation and per request side by side. It answers whether an engine holds up
   under another engine's batch volume; it never feeds the headline tables.
 - **Single-bucket runs are diagnostics:** the mix and drift gates apply only when every bucket runs.
+
+## Dec 25 additions
+- **The mix gate allows for uneven journey sizes.** Each iteration now records how many requests it made
+  (`journey_requests`). A bucket's request share is a compound Poisson sum, so its variance under the planned mix is
+  share^2 x E[X^2] / (E[X]^2 x expected journeys), with E[X^2]/E[X]^2 from the recorded journey sizes and the expected
+  journey count from the calibration. Before, every journey of a bucket was taken to be the same size, which is right for
+  checkout but not for admin, where one operation is 1 request (an order list) or 100 (a 100-SKU batch on EverShop). An
+  EverShop calibrated probe that held every step to 64 req/s was rejected for that reason alone. Runs without
+  `journey_requests` keep the old equal-size estimate. The calibration drift test is unchanged.
+- **EverShop's built-in limiter stays on in every mode** (it is hardcoded). Its 429 answers are counted as shed. In the
+  fixed-work admin check it refuses most of a 100-request batch sent at 30 operations a minute from one client.

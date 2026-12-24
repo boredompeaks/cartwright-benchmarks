@@ -1,0 +1,42 @@
+# EverShop 2.4 production stack: `evershop start` (one web process; EverShop forks its own event-subscriber and cron
+# processes from it), Postgres 17 on the shared benchmark config. Host networking, one SUT host.
+name: bench-evershop
+x-env: &env
+  NODE_ENV: production
+  PORT: "3000"
+  EVERSHOP_HOME_URL: ${EVERSHOP_HOME_URL:-http://127.0.0.1:3000}
+  DB_HOST: 127.0.0.1
+  DB_PORT: "5432"
+  DB_NAME: evershop
+  DB_USER: evershop
+  DB_PASSWORD: ${EVERSHOP_DB_PASSWORD:?}
+  JWT_ADMIN_SECRET: ${JWT_ADMIN_SECRET:?}
+  JWT_ADMIN_REFRESH_SECRET: ${JWT_ADMIN_REFRESH_SECRET:?}
+  JWT_CUSTOMER_SECRET: ${JWT_CUSTOMER_SECRET:?}
+  JWT_CUSTOMER_REFRESH_SECRET: ${JWT_CUSTOMER_REFRESH_SECRET:?}
+  ORDER_TRACKING_TOKEN_SECRET: ${ORDER_TRACKING_TOKEN_SECRET:?}
+  CART_RECOVERY_TOKEN_SECRET: ${CART_RECOVERY_TOKEN_SECRET:?}
+  COOKIE_SECRET: ${COOKIE_SECRET:?}
+  # the edge proxy is the one hop in front: request.ip is the client address it forwards (EverShop's per-IP limiter keys on it)
+  TRUST_PROXY_HOPS: "1"
+  GATEWAY_URL: ${GATEWAY_URL:-http://127.0.0.1:9099}
+  MOCK_WEBHOOK_SECRET: ${MOCK_WEBHOOK_SECRET:-bench-webhook-secret}
+  BENCH_PUBLIC_URL: ${BENCH_PUBLIC_URL:-http://127.0.0.1:3000}
+services:
+  db:
+    image: postgres:17
+    network_mode: host
+    cgroup_parent: ${SUT_CGROUP:-}
+    environment: { POSTGRES_USER: evershop, POSTGRES_PASSWORD: "${EVERSHOP_DB_PASSWORD:?}", POSTGRES_DB: evershop }
+    command: ["postgres", "-c", "config_file=/etc/bench/postgresql.conf"]
+    volumes: ["../../common/postgresql.conf:/etc/bench/postgresql.conf:ro", "pgdata:/var/lib/postgresql/data"]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U evershop -h 127.0.0.1"], interval: 2s, retries: 60 }
+  app:
+    image: local/evershop-bench:2.4.0
+    pull_policy: never
+    network_mode: host
+    cgroup_parent: ${SUT_CGROUP:-}
+    environment: { <<: *env, ADMIN_EMAIL: "${ADMIN_EMAIL:-admin@bench.example}", ADMIN_PASSWORD: "${ADMIN_PASSWORD:?}", ADMIN_FULLNAME: Bench Admin }
+    depends_on: { db: { condition: service_healthy } }
+    volumes: ["${DATASET_DIR:-../../dataset/.generated}:/bench-data:ro"]
+volumes: { pgdata: {} }

@@ -1,0 +1,9 @@
+{
+ "browse": 1.0,
+ "fuzz": 1.0,
+ "cart": 2.771,
+ "auth": 4.871,
+ "admin": 64.5,
+ "checkout": 10.795,
+ "_from_run": "probe-evershop-a-knee-uncal"
+}

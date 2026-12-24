@@ -1,0 +1,45 @@
+{
+ "containers": {
+  "bench-evershop-app-1": {
+   "role": "app",
+   "cgroup": {
+    "v": 1,
+    "cpu": "/sys/fs/cgroup/cpuacct/docker/a80be9badb7c11bde93524306cb7b30f4737d9676484e222c052481379e88f29",
+    "mem": "/sys/fs/cgroup/memory/docker/a80be9badb7c11bde93524306cb7b30f4737d9676484e222c052481379e88f29"
+   }
+  },
+  "bench-evershop-db-1": {
+   "role": "db",
+   "cgroup": {
+    "v": 1,
+    "cpu": "/sys/fs/cgroup/cpuacct/docker/438d3b690e49cc916142fcd350e0392793af8af003f0753bf7ba11228df34137",
+    "mem": "/sys/fs/cgroup/memory/docker/438d3b690e49cc916142fcd350e0392793af8af003f0753bf7ba11228df34137"
+   }
+  },
+  "bench-edge": {
+   "role": "edge",
+   "cgroup": {
+    "v": 1,
+    "cpu": "/sys/fs/cgroup/cpuacct/docker/2582e9b44e90e8a96c0e786ec0901f283831941c70529b8b4e44c13ba7f25727",
+    "mem": "/sys/fs/cgroup/memory/docker/2582e9b44e90e8a96c0e786ec0901f283831941c70529b8b4e44c13ba7f25727"
+   }
+  },
+  "bench-gw": {
+   "role": "gateway",
+   "cgroup": {
+    "v": 1,
+    "cpu": "/sys/fs/cgroup/cpuacct/docker/4d600d3d255f4edc508d9565a140991f8aa52f066ab2d06f6ad763d6986c2a02",
+    "mem": "/sys/fs/cgroup/memory/docker/4d600d3d255f4edc508d9565a140991f8aa52f066ab2d06f6ad763d6986c2a02"
+   }
+  },
+  "bench-k6": {
+   "role": "loadgen",
+   "cgroup": {
+    "v": 1,
+    "cpu": "/sys/fs/cgroup/cpuacct/docker/a97560167752086fbf1e4d7dba874de77360e6e6505fad0156037967bfa01a4f",
+    "mem": "/sys/fs/cgroup/memory/docker/a97560167752086fbf1e4d7dba874de77360e6e6505fad0156037967bfa01a4f"
+   }
+  }
+ },
+ "ncpu": 4
+}

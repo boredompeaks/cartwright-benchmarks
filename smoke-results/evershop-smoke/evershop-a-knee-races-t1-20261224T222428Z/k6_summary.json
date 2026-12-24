@@ -1,0 +1,322 @@
+{
+    "root_group": {
+        "checks": {},
+        "name": "",
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {}
+    },
+    "metrics": {
+        "http_req_receiving": {
+            "max": 28.045202,
+            "p(50)": 0.0797205,
+            "p(95)": 0.15736019999999967,
+            "p(99)": 0.39610345
+        },
+        "http_req_sending": {
+            "p(50)": 0.0274765,
+            "p(95)": 10.31312704999998,
+            "p(99)": 39.41990547,
+            "max": 154.784353
+        },
+        "http_req_duration": {
+            "p(50)": 1557.685186,
+            "p(95)": 4181.5564357999965,
+            "p(99)": 5063.69527843,
+            "max": 11213.016688
+        },
+        "http_req_blocked": {
+            "p(95)": 111.36321324999972,
+            "p(99)": 185.93136393,
+            "max": 212.109813,
+            "p(50)": 0.006499
+        },
+        "lat": {
+            "p(95)": 4181.5564357999965,
+            "p(99)": 5063.69527843,
+            "max": 11213.016688,
+            "p(50)": 1557.685186
+        },
+        "http_req_connecting": {
+            "p(99)": 184.64058451000002,
+            "max": 212.052148,
+            "p(50)": 0,
+            "p(95)": 109.00401079999993
+        },
+        "race_outcomes": {
+            "count": 461,
+            "rate": 0.7537222800528789
+        },
+        "http_req_waiting": {
+            "p(99)": 5051.76687973,
+            "max": 11212.912322,
+            "p(50)": 1557.592404,
+            "p(95)": 4181.495127299997
+        },
+        "vus": {
+            "min": 0,
+            "max": 200,
+            "value": 47
+        },
+        "iteration_duration": {
+            "p(50)": 13493.513327,
+            "p(95)": 17348.359155,
+            "p(99)": 17955.8372546,
+            "max": 18114.631691
+        },
+        "iterations": {
+            "count": 511,
+            "rate": 0.8354709004490697
+        },
+        "http_req_failed": {
+            "passes": 498,
+            "fails": 2680,
+            "value": 0.15670232850849591
+        },
+        "data_sent": {
+            "count": 970300,
+            "rate": 1586.413727408478
+        },
+        "http_req_tls_handshaking": {
+            "p(99)": 0,
+            "max": 0,
+            "p(50)": 0,
+            "p(95)": 0
+        },
+        "http_reqs": {
+            "count": 3178,
+            "rate": 5.195942312381885
+        },
+        "data_received": {
+            "rate": 3036.1225068732224,
+            "count": 1856987
+        },
+        "http_req_duration{expected_response:true}": {
+            "p(50)": 1449.9674770000001,
+            "p(95)": 3745.3625740499983,
+            "p(99)": 5105.39568202,
+            "max": 11213.016688
+        },
+        "outcomes": {
+            "count": 3178,
+            "rate": 5.195942312381885
+        },
+        "vus_max": {
+            "value": 300,
+            "min": 300,
+            "max": 300
+        }
+    },
+    "setup_data": {
+        "race_variant": {
+            "price_minor": 49900,
+            "product_id": "487",
+            "sku": "RACE-01",
+            "uuid": "fa2c053f-9b2e-4e5f-85d7-fc9f0573e9ec",
+            "id": "487"
+        },
+        "restock_variant": {
+            "id": "491",
+            "price_minor": 49900,
+            "product_id": "491",
+            "sku": "RACE-02",
+            "uuid": "ef500039-23ad-4cfd-b498-026db1aceeb5"
+        },
+        "single": "ONCE001",
+        "dc": [],
+        "ds": [
+            {
+                "email": "guest+0-1798151099379@bench.example",
+                "id": "3f5ea731-bdcf-4c94-82bd-5df7100d66b4",
+                "lines": 1,
+                "qty": {
+                    "2cb7abb9-85e7-498f-84fd-1b317d6d0183": 1
+                }
+            },
+            {
+                "email": "guest+0-1798151099587@bench.example",
+                "id": "2a66f8f7-6c1a-4ac0-8c01-d92ca6981c77",
+                "lines": 1,
+                "qty": {
+                    "ea7722c1-b96e-4c91-8892-15ce550b5617": 1
+                }
+            },
+            {
+                "email": "guest+0-1798151099788@bench.example",
+                "id": "38c7c034-a40d-4246-bd04-bf9b322fe8a3",
+                "lines": 1,
+                "qty": {
+                    "946f3b64-4813-4ec5-8ab8-42940dde448b": 1
+                }
+            },
+            {
+                "email": "guest+0-1798151099959@bench.example",
+                "id": "cd800735-5751-4883-880b-430b4f987093",
+                "lines": 1,
+                "qty": {
+                    "e15da7b2-55c6-4211-b8bb-9cf41289f385": 1
+                }
+            },
+            {
+                "email": "guest+0-1798151100133@bench.example",
+                "id": "e7e73d41-66e2-4d76-9272-9439ef0f71be",
+                "lines": 1,
+                "qty": {
+                    "e8520a81-83e5-4652-b7b7-2ad305044893": 1
+                }
+            },
+            {
+                "email": "guest+0-1798151100288@bench.example",
+                "id": "55447a79-1d91-4e43-a019-4dc35b88aa41",
+                "lines": 1,
+                "qty": {
+                    "c47956bb-2f17-4459-a886-5c5a3b26effd": 1
+                }
+            },
+            {
+                "email": "guest+0-1798151100452@bench.example",
+                "id": "2c76ac5e-3a1f-41df-8c0f-9d25cdbb43be",
+                "lines": 1,
+                "qty": {
+                    "0a725db4-2a06-4048-b7de-2641dcc40a81": 1
+                }
+            },
+            {
+                "email": "guest+0-1798151100621@bench.example",
+                "id": "c82c5e53-ec2f-4ed4-b410-3d3c5d16131d",
+                "lines": 1,
+                "qty": {
+                    "c00bd56c-6229-426e-99d5-766f4e14aea0": 1
+                }
+            },
+            {
+                "lines": 1,
+                "qty": {
+                    "c0679152-2553-4be4-9e96-db91a3044b00": 1
+                },
+                "email": "guest+0-1798151100788@bench.example",
+                "id": "bbc6fcf8-7140-4fee-814a-23c2aac2978b"
+            },
+            {
+                "qty": {
+                    "dcac3681-068d-48c0-ae92-ab88d6a4db63": 1
+                },
+                "email": "guest+0-1798151100956@bench.example",
+                "id": "776dbadd-7703-4eab-ab4e-cacb517b77e8",
+                "lines": 1
+            },
+            {
+                "email": "guest+0-1798151101116@bench.example",
+                "id": "421651e4-74b0-437a-b4bb-a9fe9e11215d",
+                "lines": 1,
+                "qty": {
+                    "b1975aef-e019-43fd-9b1b-3308cf58ce9e": 1
+                }
+            },
+            {
+                "email": "guest+0-1798151101273@bench.example",
+                "id": "eead5114-dea9-4769-adf4-6c12c2902cee",
+                "lines": 1,
+                "qty": {
+                    "3e72e31e-86cd-4cb2-8d9c-dcba52d7eabb": 1
+                }
+            },
+            {
+                "email": "guest+0-1798151101422@bench.example",
+                "id": "3752fee8-e332-427a-bd1f-11637cb3635c",
+                "lines": 1,
+                "qty": {
+                    "84547040-b04c-4a40-9bba-4d64a34e3488": 1
+                }
+            },
+            {
+                "email": "guest+0-1798151101577@bench.example",
+                "id": "84e483b7-88df-4bfe-b83f-51e859a0b2ad",
+                "lines": 1,
+                "qty": {
+                    "c394937d-e76c-459c-889f-ef8e12f000b1": 1
+                }
+            },
+            {
+                "email": "guest+0-1798151101734@bench.example",
+                "id": "39916400-f509-4b6a-9250-44df985f4e57",
+                "lines": 1,
+                "qty": {
+                    "47195e5b-f488-46d8-9209-2a8c61d504ca": 1
+                }
+            },
+            {
+                "id": "b4beb3ab-00ea-4ad2-8436-f47ddbcb8553",
+                "lines": 1,
+                "qty": {
+                    "5f96cae9-57b3-48aa-b049-b664152df4e2": 1
+                },
+                "email": "guest+0-1798151101883@bench.example"
+            },
+            {
+                "email": "guest+0-1798151102111@bench.example",
+                "id": "592479ae-ba66-475d-a987-86ec54a0805e",
+                "lines": 1,
+                "qty": {
+                    "a29d2a7d-7f68-4a18-8183-3d806e868eea": 1
+                }
+            },
+            {
+                "email": "guest+0-1798151102268@bench.example",
+                "id": "7d63ca24-d349-47f3-8d71-b3ef30d8fdd6",
+                "lines": 1,
+                "qty": {
+                    "a8739b89-d6a8-49a7-a6f4-89aed47556a1": 1
+                }
+            },
+            {
+                "email": "guest+0-1798151102418@bench.example",
+                "id": "21db71f7-01cb-4524-b0e0-3d00f37d5aad",
+                "lines": 1,
+                "qty": {
+                    "4287e315-4f04-43d1-838d-a1a0b29ad88e": 1
+                }
+            },
+            {
+                "id": "9a4dcfdb-4e61-46bc-a1ce-0a50f4e51da4",
+                "lines": 1,
+                "qty": {
+                    "df64fab7-9792-4d93-b7c5-ce6bdef4f28d": 1
+                },
+                "email": "guest+0-1798151102576@bench.example"
+            },
+            {
+                "lines": 1,
+                "qty": {
+                    "4cbf2113-5ae7-4ac4-82ed-aa988bad427f": 1
+                },
+                "email": "guest+0-1798151102736@bench.example",
+                "id": "75b43a76-ae3c-4e0a-827f-206fbfd43477"
+            },
+            {
+                "email": "guest+0-1798151102890@bench.example",
+                "id": "fae7ff6d-3cb2-4d77-b066-a3d26d8c7cc3",
+                "lines": 1,
+                "qty": {
+                    "2a6fd24a-8c89-40c8-9a96-58c0ad943439": 1
+                }
+            },
+            {
+                "email": "guest+0-1798151103057@bench.example",
+                "id": "2b701b87-cf11-498c-809b-08cd7035ff7b",
+                "lines": 1,
+                "qty": {
+                    "c4d4914f-5d4b-4a69-8271-d617966e6d7f": 1
+                }
+            },
+            {
+                "id": "809e9e3c-fcfd-40ea-b0d1-30900e4277a9",
+                "lines": 1,
+                "qty": {
+                    "c569ef9f-4a71-41b4-b34c-52d9f59a288e": 1
+                },
+                "email": "guest+0-1798151103209@bench.example"
+            }
+        ]
+    }
+}
