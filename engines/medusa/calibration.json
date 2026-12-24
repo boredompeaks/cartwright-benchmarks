@@ -1,0 +1,9 @@
+{
+ "browse": 1.271,
+ "cart": 1.0,
+ "checkout": 1.205,
+ "auth": 1.519,
+ "fuzz": 1.0,
+ "admin": 5.925,
+ "_from_run": "md-smoke1"
+}

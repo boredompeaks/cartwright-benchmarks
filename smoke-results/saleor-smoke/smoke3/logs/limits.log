@@ -1,0 +1,1 @@
+saleor: no native API rate limiter (login attempt delay stays on in every mode); requested off

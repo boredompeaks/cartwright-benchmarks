@@ -1,0 +1,13 @@
+
+PostgreSQL Database directory appears to contain a database; Skipping initialization
+
+2026-12-24 20:24:58.130 GMT [1] LOG:  starting PostgreSQL 17.12 (Debian 17.12-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+2026-12-24 20:24:58.130 GMT [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2026-12-24 20:24:58.130 GMT [1] LOG:  could not create IPv6 socket for address "::": Address family not supported by protocol
+2026-12-24 20:24:58.131 GMT [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-12-24 20:24:58.134 GMT [27] LOG:  database system was shut down at 2026-12-24 20:16:30 GMT
+2026-12-24 20:24:58.140 GMT [1] LOG:  database system is ready to accept connections
+2026-12-24 20:25:00.865 GMT [25] LOG:  checkpoint starting: immediate force wait
+2026-12-24 20:25:00.870 GMT [25] LOG:  checkpoint complete: wrote 4 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.003 s, sync=0.001 s, total=0.006 s; sync files=5, longest=0.001 s, average=0.001 s; distance=9 kB, estimate=9 kB; lsn=0/5704DF0, redo lsn=0/5704D98
+2026-12-24 20:25:01.071 GMT [53] LOG:  duration: 209.593 ms  statement: DROP DATABASE saleor;
+2026-12-24 20:25:03.248 GMT [77] LOG:  duration: 344.434 ms  statement: vacuum analyze;

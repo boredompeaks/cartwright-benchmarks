@@ -1,0 +1,11 @@
+[14:27:06] run md-contract2 topology=local ladder= plateau=300 warmup=120
+[14:27:06] restore snapshot
+[14:27:13] up
+[14:27:21] gateway + edge
+{"rtt_ms": {"n": 300, "p50": 0.267, "p95": 0.331, "max": 2.126}, "clock_skew_ms": {}}
+[14:27:26] idle 15s
+[14:27:41] k6 contract
+[14:27:48] k6 exit 0
+[14:27:48] cooldown 60s
+{"run": "md-contract2", "valid": true, "invalid_reasons": []}
+[14:28:49] done /home/claude/cwbh/results/md-contract2

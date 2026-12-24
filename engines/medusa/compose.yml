@@ -1,0 +1,50 @@
+# Medusa 2.24 production stack: server and worker as separate processes (Medusa's worker-mode deployment), Postgres 17 on
+# the shared benchmark config, Redis for cache, event bus, workflow engine and locking. Host networking, one SUT host.
+name: bench-medusa
+x-env: &env
+  NODE_ENV: production
+  DATABASE_URL: postgres://medusa:${MEDUSA_DB_PASSWORD:?}@127.0.0.1:5432/medusa
+  REDIS_URL: redis://127.0.0.1:6379
+  JWT_SECRET: ${JWT_SECRET:?}
+  COOKIE_SECRET: ${COOKIE_SECRET:?}
+  STORE_CORS: http://127.0.0.1:9000
+  ADMIN_CORS: http://127.0.0.1:9000
+  AUTH_CORS: http://127.0.0.1:9000
+  GATEWAY_URL: ${GATEWAY_URL:-http://127.0.0.1:9099}
+  MOCK_WEBHOOK_SECRET: ${MOCK_WEBHOOK_SECRET:-bench-webhook-secret}
+  MEDUSA_PUBLIC_URL: ${MEDUSA_PUBLIC_URL:-http://127.0.0.1:9000}
+  MEDUSA_DISABLE_TELEMETRY: "true"
+services:
+  db:
+    image: postgres:17
+    network_mode: host
+    cgroup_parent: ${SUT_CGROUP:-}
+    environment: { POSTGRES_USER: medusa, POSTGRES_PASSWORD: "${MEDUSA_DB_PASSWORD:?}", POSTGRES_DB: medusa }
+    command: ["postgres", "-c", "config_file=/etc/bench/postgresql.conf"]
+    volumes: ["../../common/postgresql.conf:/etc/bench/postgresql.conf:ro", "pgdata:/var/lib/postgresql/data"]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U medusa -h 127.0.0.1"], interval: 2s, retries: 60 }
+  redis:
+    image: redis:8-alpine
+    network_mode: host
+    cgroup_parent: ${SUT_CGROUP:-}
+    command: ["redis-server", "--save", "", "--appendonly", "no", "--bind", "127.0.0.1", "--port", "6379"]
+    healthcheck: { test: ["CMD", "redis-cli", "ping"], interval: 2s, retries: 30 }
+  server:
+    image: local/medusa-bench:2.24.3
+    pull_policy: never
+    network_mode: host
+    cgroup_parent: ${SUT_CGROUP:-}
+    # Medusa's own cluster mode (medusa start --cluster): one server process per CPU the SUT cgroup allows, the counterpart
+    # of Saleor's uvicorn workers. Without it one Node process saturates one core (smoke1: 99% of a core at 10 req/s).
+    command: ["npx", "medusa", "start", "--cluster"]
+    environment: { <<: *env, MEDUSA_WORKER_MODE: server, PORT: "9000" }
+    depends_on: { db: { condition: service_healthy }, redis: { condition: service_healthy } }
+    volumes: ["${DATASET_DIR:-../../dataset/.generated}:/bench-data:ro"]
+  worker:
+    image: local/medusa-bench:2.24.3
+    pull_policy: never
+    network_mode: host
+    cgroup_parent: ${SUT_CGROUP:-}
+    environment: { <<: *env, MEDUSA_WORKER_MODE: worker, PORT: "9001" }
+    depends_on: { db: { condition: service_healthy }, redis: { condition: service_healthy } }
+volumes: { pgdata: {} }

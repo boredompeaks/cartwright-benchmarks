@@ -1,0 +1,2965 @@
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/site-packages/asgiref/sync.py", line 489, in thread_handler
+    raise exc_info[1]
+  File "/usr/local/lib/python3.12/site-packages/django/core/handlers/exception.py", line 42, in inner
+    response = await get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/asgiref/sync.py", line 489, in thread_handler
+    raise exc_info[1]
+  File "/usr/local/lib/python3.12/site-packages/django/core/handlers/base.py", line 253, in _get_response_async
+    response = await wrapped_callback(
+               ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/asgiref/sync.py", line 439, in __call__
+    ret = await asyncio.shield(exec_coro)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/asgiref/current_thread_executor.py", line 40, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/asgiref/sync.py", line 493, in thread_handler
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/django/views/decorators/csrf.py", line 65, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/django/views/generic/base.py", line 105, in view
+    return self.dispatch(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/saleor/webhook/observability/utils.py", line 183, in wrapper
+    response = method(self, request, *args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/saleor/graphql/views.py", line 181, in dispatch
+    return self.handle_query(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/saleor/graphql/views.py", line 279, in handle_query
+    response = self._handle_query(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/saleor/graphql/views.py", line 249, in _handle_query
+    result, status_code = self.get_response(request, data)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/saleor/graphql/views.py", line 321, in get_response
+    execution_result = self.execute_graphql_request(request, data)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/saleor/graphql/views.py", line 389, in execute_graphql_request
+    document, error = self.parse_query(query)
+                      ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/saleor/graphql/views.py", line 370, in parse_query
+    self.backend.document_from_string(self.schema, query),
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/backend/cache.py", line 76, in document_from_string
+    self.cache_map[key] = self.backend.document_from_string(
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/saleor/graphql/api.py", line 241, in document_from_string
+    document_ast = parse(document_string)
+                   ^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 64, in parse
+    return parse_document(parser)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 242, in parse_document
+    definitions.append(parse_definition(parser))
+                       ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 253, in parse_definition
+    return parse_operation_definition(parser)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 288, in parse_operation_definition
+    selection_set=parse_selection_set(parser),
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 220, in many
+    nodes = [parse_fn(parser)]
+             ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 368, in parse_selection
+    return parse_field(parser)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 389, in parse_field
+    selection_set=parse_selection_set(parser)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 358, in parse_selection_set
+    selections=many(parser, TokenKind.BRACE_L, parse_selection, TokenKind.BRACE_R),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 219, in many
+    expect(parser, open_kind)
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 160, in expect
+    advance(parser)
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/parser.py", line 132, in advance
+    parser.token = parser.lexer.next_token(prev_end)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/lexer.py", line 54, in next_token
+    token = read_token(self.source, reset_position)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/lexer.py", line 162, in read_token
+    position = position_after_whitespace(body, from_position)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/graphql/language/lexer.py", line 225, in position_after_whitespace
+    code = char_code_at(body, position)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RecursionError: maximum recursion depth exceeded

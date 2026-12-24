@@ -1,7 +1,0 @@
-{
-  "system": {
-    "session": {
-      "cookieSecret": "COOKIE_SECRET"
-    }
-  }
-}

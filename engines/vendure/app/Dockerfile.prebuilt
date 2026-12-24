@@ -1,0 +1,11 @@
+# Offline variant: layer this app over an image that already holds the same pinned node_modules
+# (docker build --build-arg BASE=<image> -f Dockerfile.prebuilt .). Same build and start steps as Dockerfile.
+ARG BASE
+FROM ${BASE}
+ENV NODE_ENV=production
+WORKDIR /app
+RUN rm -rf dist src
+COPY package.json tsconfig.json ./
+COPY src ./src
+RUN npx tsc -p tsconfig.json
+CMD ["node", "dist/index.js"]

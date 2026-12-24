@@ -1,3 +1,0 @@
-{"ts": "2026-01-01T00:00:00Z", "sut": {"cpu_usage_usec": 0, "memory": {"current": 314572800, "peak": 419430400}}}
-{"ts": "2026-01-01T00:01:00Z", "sut": {"cpu_usage_usec": 60000000, "memory": {"current": 314572800, "peak": 419430400}}}
-{"ts": "2026-01-01T00:02:00Z", "sut": {"cpu_usage_usec": 120000000, "memory": {"current": 314572800, "peak": 419430400}}}

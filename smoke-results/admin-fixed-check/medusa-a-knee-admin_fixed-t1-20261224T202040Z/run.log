@@ -1,0 +1,14 @@
+[20:20:40] run medusa-a-knee-admin_fixed-t1-20261224T202040Z topology=cgroup ladder=1 plateau=120 warmup=30
+cgroup bench-sut cpus=0-1 quota=200000us mem=2147483648
+cgroup bench-gw cpus=2 quota=100000us mem=1073741824
+cgroup bench-gen cpus=3-3 quota=100000us mem=8589934592
+[20:20:41] restore snapshot
+[20:20:47] up
+[20:21:05] gateway + edge
+{"rtt_ms": {"n": 300, "p50": 0.142, "p95": 0.189, "max": 1.579}, "clock_skew_ms": {}}
+[20:21:09] idle 15s
+[20:21:24] k6 admin_fixed
+[20:23:54] k6 exit 0
+[20:23:54] cooldown 60s
+{"run": "medusa-a-knee-admin_fixed-t1-20261224T202040Z", "valid": false, "invalid_reasons": ["realized mix off by more than 2 pp and 3 sd of sampling noise: browse 0% vs 58.0% (sd 0.16), cart 0% vs 19.0% (sd 0.05), checkout 0.0% vs 8.0% (sd 0.02), auth 0% vs 5.0% (sd 0.01), webhook 0.0% vs 5.0% (sd 0.01), fuzz 0% vs 3.0% (sd 0.01), admin 100.0% vs 2.0% (sd 0.27)"], "knee_offered_rps": 1.0, "mix_warning": "realized mix off by more than 2 pp and 3 sd of sampling noise: browse 0% vs 58.0% (sd 0.16), cart 0% vs 19.0% (sd 0.05), checkout 0.0% vs 8.0% (sd 0.02), auth 0% vs 5.0% (sd 0.01), webhook 0.0% vs 5.0% (sd 0.01), fuzz 0% vs 3.0% (sd 0.01), admin 100.0% vs 2.0% (sd 0.27)"}
+[20:24:55] done /home/claude/cwbh/results/medusa-a-knee-admin_fixed-t1-20261224T202040Z

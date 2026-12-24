@@ -1,0 +1,42 @@
+[16:29:39] run probe-vendure-a-knee topology=cgroup ladder=2,4,8,16,32,64,128,256 plateau=60 warmup=30
+cgroup bench-sut cpus=0-1 quota=200000us mem=2147483648
+cgroup bench-gw cpus=2 quota=100000us mem=1073741824
+cgroup bench-gen cpus=3-3 quota=100000us mem=8589934592
+[16:29:40] restore snapshot
+[16:29:46] up
+[16:29:53] gateway + edge
+{"rtt_ms": {"n": 300, "p50": 0.273, "p95": 0.384, "max": 2.132}, "clock_skew_ms": {}}
+[16:29:59] idle 15s
+[16:30:14] k6 funnel
+[16:39:00] k6 exit 0
+[16:39:00] cooldown 60s
+{"run": "probe-vendure-a-knee", "valid": false, "invalid_reasons": ["realized mix off by more than tolerance in at least one plateau (see stages[].mix_pct)"], "knee_offered_rps": 16.0, "mix_warning": "realized mix off by more than tolerance in at least one plateau (see stages[].mix_pct)"}
+[16:40:07] done /home/claude/cwbh/scripts/../results/_probes/probe-vendure-a-knee
+[16:55:57] run probe-vendure-a-knee topology=cgroup ladder=2,4,8,16,32,64,128,256 plateau=60 warmup=30
+cgroup bench-sut cpus=0-1 quota=200000us mem=2147483648
+cgroup bench-gw cpus=2 quota=100000us mem=1073741824
+cgroup bench-gen cpus=3-3 quota=100000us mem=8589934592
+[16:55:58] restore snapshot
+[16:56:04] up
+[16:56:13] gateway + edge
+{"rtt_ms": {"n": 300, "p50": 0.249, "p95": 0.33, "max": 4.509}, "clock_skew_ms": {}}
+[16:56:19] idle 15s
+[16:56:34] k6 funnel
+[17:05:23] k6 exit 0
+[17:05:23] cooldown 60s
+{"run": "probe-vendure-a-knee", "valid": false, "invalid_reasons": ["realized mix off by more than tolerance in at least one plateau (see stages[].mix_pct)"], "knee_offered_rps": 16.0, "mix_warning": "realized mix off by more than tolerance in at least one plateau (see stages[].mix_pct)"}
+[17:06:27] done /home/claude/cwbh/scripts/../results/_probes/probe-vendure-a-knee
+[17:35:49] run probe-vendure-a-knee topology=cgroup ladder=2,4,8,16,32,64,128,256 plateau=60 warmup=30
+cgroup bench-sut cpus=0-1 quota=200000us mem=2147483648
+cgroup bench-gw cpus=2 quota=100000us mem=1073741824
+cgroup bench-gen cpus=3-3 quota=100000us mem=8589934592
+[17:35:49] restore snapshot
+[17:35:55] up
+[17:36:02] gateway + edge
+{"rtt_ms": {"n": 300, "p50": 0.286, "p95": 0.36, "max": 1.518}, "clock_skew_ms": {}}
+[17:36:07] idle 15s
+[17:36:22] k6 funnel
+[17:45:03] k6 exit 0
+[17:45:03] cooldown 60s
+{"run": "probe-vendure-a-knee", "valid": true, "invalid_reasons": [], "knee_offered_rps": 16.0}
+[17:46:07] done /home/claude/cwbh/scripts/../results/_probes/probe-vendure-a-knee

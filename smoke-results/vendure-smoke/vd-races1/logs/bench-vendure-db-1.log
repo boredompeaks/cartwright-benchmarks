@@ -1,0 +1,300 @@
+2026-12-24 18:01:24.989 GMT [1243] LOG:  duration: 198.309 ms  execute <unnamed>: select pg_advisory_xact_lock(hashtext($1))
+2026-12-24 18:01:24.989 GMT [1243] DETAIL:  Parameters: $1 = 'pi_00000301'
+2026-12-24 18:01:25.042 GMT [1244] LOG:  duration: 237.694 ms  execute <unnamed>: select pg_advisory_xact_lock(hashtext($1))
+2026-12-24 18:01:25.042 GMT [1244] DETAIL:  Parameters: $1 = 'pi_00000301'
+2026-12-24 18:01:25.061 GMT [1241] LOG:  duration: 145.781 ms  execute <unnamed>: select pg_advisory_xact_lock(hashtext($1))
+2026-12-24 18:01:25.061 GMT [1241] DETAIL:  Parameters: $1 = 'pi_00000303'
+2026-12-24 18:01:25.189 GMT [1235] LOG:  duration: 168.179 ms  execute <unnamed>: select pg_advisory_xact_lock(hashtext($1))
+2026-12-24 18:01:25.189 GMT [1235] DETAIL:  Parameters: $1 = 'pi_00000299'
+2026-12-24 18:01:25.204 GMT [1238] LOG:  duration: 323.299 ms  execute <unnamed>: select pg_advisory_xact_lock(hashtext($1))
+2026-12-24 18:01:25.204 GMT [1238] DETAIL:  Parameters: $1 = 'pi_00000302'
+2026-12-24 18:01:25.238 GMT [1240] LOG:  duration: 205.132 ms  execute <unnamed>: select pg_advisory_xact_lock(hashtext($1))
+2026-12-24 18:01:25.238 GMT [1240] DETAIL:  Parameters: $1 = 'pi_00000299'
+2026-12-24 18:01:25.261 GMT [1236] LOG:  duration: 303.744 ms  execute <unnamed>: select pg_advisory_xact_lock(hashtext($1))
+2026-12-24 18:01:25.261 GMT [1236] DETAIL:  Parameters: $1 = 'pi_00000302'
+2026-12-24 18:01:25.335 GMT [1242] LOG:  duration: 154.328 ms  execute <unnamed>: select pg_advisory_xact_lock(hashtext($1))
+2026-12-24 18:01:25.335 GMT [1242] DETAIL:  Parameters: $1 = 'pi_00000304'
+2026-12-24 18:01:25.366 GMT [1244] LOG:  duration: 169.782 ms  execute <unnamed>: select pg_advisory_xact_lock(hashtext($1))
+2026-12-24 18:01:25.366 GMT [1244] DETAIL:  Parameters: $1 = 'pi_00000304'
+2026-12-24 18:02:17.948 GMT [1607] LOG:  duration: 262.168 ms  execute <unnamed>: select pg_advisory_xact_lock(hashtext($1))
+2026-12-24 18:02:17.948 GMT [1607] DETAIL:  Parameters: $1 = 'pi_00000042'
+2026-12-24 18:02:17.994 GMT [1605] LOG:  duration: 351.734 ms  execute <unnamed>: select pg_advisory_xact_lock(hashtext($1))
+2026-12-24 18:02:17.994 GMT [1605] DETAIL:  Parameters: $1 = 'pi_00000033'
+2026-12-24 18:02:18.071 GMT [1613] LOG:  duration: 373.872 ms  execute <unnamed>: select pg_advisory_xact_lock(hashtext($1))
+2026-12-24 18:02:18.071 GMT [1613] DETAIL:  Parameters: $1 = 'pi_00000042'
+2026-12-24 18:02:18.115 GMT [1610] LOG:  duration: 454.488 ms  execute <unnamed>: select pg_advisory_xact_lock(hashtext($1))
+2026-12-24 18:02:18.115 GMT [1610] DETAIL:  Parameters: $1 = 'pi_00000033'
+2026-12-24 18:02:18.194 GMT [1609] LOG:  duration: 493.860 ms  execute <unnamed>: select pg_advisory_xact_lock(hashtext($1))
+2026-12-24 18:02:18.194 GMT [1609] DETAIL:  Parameters: $1 = 'pi_00000042'
+2026-12-24 18:02:18.274 GMT [1611] LOG:  duration: 597.511 ms  execute <unnamed>: select pg_advisory_xact_lock(hashtext($1))
+2026-12-24 18:02:18.274 GMT [1611] DETAIL:  Parameters: $1 = 'pi_00000033'
+2026-12-24 18:02:18.406 GMT [1614] LOG:  duration: 701.590 ms  execute <unnamed>: select pg_advisory_xact_lock(hashtext($1))
+2026-12-24 18:02:18.406 GMT [1614] DETAIL:  Parameters: $1 = 'pi_00000042'
+2026-12-24 18:02:18.487 GMT [1612] LOG:  duration: 786.117 ms  execute <unnamed>: select pg_advisory_xact_lock(hashtext($1))
+2026-12-24 18:02:18.487 GMT [1612] DETAIL:  Parameters: $1 = 'pi_00000033'
+2026-12-24 18:02:18.851 GMT [1613] LOG:  duration: 496.644 ms  execute <unnamed>: select pg_advisory_xact_lock(hashtext($1))
+2026-12-24 18:02:18.851 GMT [1613] DETAIL:  Parameters: $1 = 'pi_00000048'
+2026-12-24 18:02:19.012 GMT [1610] LOG:  duration: 441.040 ms  execute <unnamed>: select pg_advisory_xact_lock(hashtext($1))
+2026-12-24 18:02:19.012 GMT [1610] DETAIL:  Parameters: $1 = 'pi_00000048'
+2026-12-24 18:02:19.159 GMT [1609] LOG:  duration: 484.520 ms  execute <unnamed>: select pg_advisory_xact_lock(hashtext($1))
+2026-12-24 18:02:19.159 GMT [1609] DETAIL:  Parameters: $1 = 'pi_00000048'
+2026-12-24 18:02:19.260 GMT [1611] LOG:  duration: 518.735 ms  execute <unnamed>: select pg_advisory_xact_lock(hashtext($1))
+2026-12-24 18:02:19.260 GMT [1611] DETAIL:  Parameters: $1 = 'pi_00000048'
+2026-12-24 18:02:19.376 GMT [1614] LOG:  duration: 549.226 ms  execute <unnamed>: select pg_advisory_xact_lock(hashtext($1))
+2026-12-24 18:02:19.376 GMT [1614] DETAIL:  Parameters: $1 = 'pi_00000048'
+2026-12-24 18:02:19.536 GMT [1612] LOG:  duration: 657.906 ms  execute <unnamed>: select pg_advisory_xact_lock(hashtext($1))
+2026-12-24 18:02:19.536 GMT [1612] DETAIL:  Parameters: $1 = 'pi_00000048'
+2026-12-24 18:02:19.707 GMT [1614] LOG:  duration: 52.730 ms  execute <unnamed>: select pg_advisory_xact_lock(hashtext($1))
+2026-12-24 18:02:19.707 GMT [1614] DETAIL:  Parameters: $1 = 'pi_00000024'
+2026-12-24 18:02:20.414 GMT [1610] LOG:  duration: 161.443 ms  execute <unnamed>: select pg_advisory_xact_lock(hashtext($1))
+2026-12-24 18:02:20.414 GMT [1610] DETAIL:  Parameters: $1 = 'pi_00000049'
+2026-12-24 18:02:20.477 GMT [1614] LOG:  duration: 77.049 ms  execute <unnamed>: select pg_advisory_xact_lock(hashtext($1))
+2026-12-24 18:02:20.477 GMT [1614] DETAIL:  Parameters: $1 = 'pi_00000049'
+2026-12-24 18:02:20.537 GMT [1611] LOG:  duration: 136.524 ms  execute <unnamed>: select pg_advisory_xact_lock(hashtext($1))
+2026-12-24 18:02:20.537 GMT [1611] DETAIL:  Parameters: $1 = 'pi_00000049'
+2026-12-24 18:02:20.681 GMT [1606] LOG:  duration: 262.174 ms  execute <unnamed>: select pg_advisory_xact_lock(hashtext($1))
+2026-12-24 18:02:20.681 GMT [1606] DETAIL:  Parameters: $1 = 'pi_00000049'
+2026-12-24 18:02:20.946 GMT [1613] LOG:  duration: 120.269 ms  execute <unnamed>: select pg_advisory_xact_lock(hashtext($1))
+2026-12-24 18:02:20.946 GMT [1613] DETAIL:  Parameters: $1 = 'pi_00000022'
+2026-12-24 18:02:21.022 GMT [1611] LOG:  duration: 170.707 ms  execute <unnamed>: select pg_advisory_xact_lock(hashtext($1))
+2026-12-24 18:02:21.022 GMT [1611] DETAIL:  Parameters: $1 = 'pi_00000022'
+2026-12-24 18:02:21.090 GMT [1606] LOG:  duration: 235.412 ms  execute <unnamed>: select pg_advisory_xact_lock(hashtext($1))
+2026-12-24 18:02:21.090 GMT [1606] DETAIL:  Parameters: $1 = 'pi_00000022'
+2026-12-24 18:02:21.180 GMT [1607] LOG:  duration: 311.834 ms  execute <unnamed>: select pg_advisory_xact_lock(hashtext($1))
+2026-12-24 18:02:21.180 GMT [1607] DETAIL:  Parameters: $1 = 'pi_00000022'
+2026-12-24 18:02:21.308 GMT [1610] LOG:  duration: 436.935 ms  execute <unnamed>: select pg_advisory_xact_lock(hashtext($1))
+2026-12-24 18:02:21.308 GMT [1610] DETAIL:  Parameters: $1 = 'pi_00000022'
+2026-12-24 18:02:21.543 GMT [1607] LOG:  duration: 70.242 ms  execute <unnamed>: select pg_advisory_xact_lock(hashtext($1))
+2026-12-24 18:02:21.543 GMT [1607] DETAIL:  Parameters: $1 = 'pi_00000028'
+2026-12-24 18:02:21.586 GMT [1609] LOG:  duration: 94.649 ms  execute <unnamed>: select pg_advisory_xact_lock(hashtext($1))
+2026-12-24 18:02:21.586 GMT [1609] DETAIL:  Parameters: $1 = 'pi_00000028'
+2026-12-24 18:02:21.659 GMT [1605] LOG:  duration: 167.705 ms  execute <unnamed>: select pg_advisory_xact_lock(hashtext($1))
+2026-12-24 18:02:21.659 GMT [1605] DETAIL:  Parameters: $1 = 'pi_00000028'
+2026-12-24 18:02:21.734 GMT [1610] LOG:  duration: 231.626 ms  execute <unnamed>: select pg_advisory_xact_lock(hashtext($1))
+2026-12-24 18:02:21.734 GMT [1610] DETAIL:  Parameters: $1 = 'pi_00000028'
+2026-12-24 18:02:21.798 GMT [1613] LOG:  duration: 293.447 ms  execute <unnamed>: select pg_advisory_xact_lock(hashtext($1))
+2026-12-24 18:02:21.798 GMT [1613] DETAIL:  Parameters: $1 = 'pi_00000028'
+2026-12-24 18:02:21.886 GMT [1612] LOG:  duration: 348.923 ms  execute <unnamed>: select pg_advisory_xact_lock(hashtext($1))
+2026-12-24 18:02:21.886 GMT [1612] DETAIL:  Parameters: $1 = 'pi_00000028'
+2026-12-24 18:02:22.064 GMT [1611] LOG:  duration: 120.603 ms  execute <unnamed>: select pg_advisory_xact_lock(hashtext($1))
+2026-12-24 18:02:22.064 GMT [1611] DETAIL:  Parameters: $1 = 'pi_00000020'
+2026-12-24 18:02:22.635 GMT [1609] LOG:  duration: 107.485 ms  execute <unnamed>: select pg_advisory_xact_lock(hashtext($1))
+2026-12-24 18:02:22.635 GMT [1609] DETAIL:  Parameters: $1 = 'pi_00000025'
+2026-12-24 18:02:22.744 GMT [1607] LOG:  duration: 88.682 ms  execute <unnamed>: select pg_advisory_xact_lock(hashtext($1))
+2026-12-24 18:02:22.744 GMT [1607] DETAIL:  Parameters: $1 = 'pi_00000025'
+2026-12-24 18:02:22.867 GMT [1605] LOG:  duration: 189.737 ms  execute <unnamed>: select pg_advisory_xact_lock(hashtext($1))
+2026-12-24 18:02:22.867 GMT [1605] DETAIL:  Parameters: $1 = 'pi_00000025'
+2026-12-24 18:02:23.321 GMT [1607] LOG:  duration: 100.404 ms  execute <unnamed>: select pg_advisory_xact_lock(hashtext($1))
+2026-12-24 18:02:23.321 GMT [1607] DETAIL:  Parameters: $1 = 'pi_00000050'
+2026-12-24 18:02:23.349 GMT [1610] LOG:  duration: 129.190 ms  execute <unnamed>: select pg_advisory_xact_lock(hashtext($1))
+2026-12-24 18:02:23.349 GMT [1610] DETAIL:  Parameters: $1 = 'pi_00000023'
+2026-12-24 18:02:23.377 GMT [1613] LOG:  duration: 124.911 ms  execute <unnamed>: select pg_advisory_xact_lock(hashtext($1))
+2026-12-24 18:02:23.377 GMT [1613] DETAIL:  Parameters: $1 = 'pi_00000050'
+2026-12-24 18:02:23.437 GMT [1608] LOG:  duration: 216.307 ms  execute <unnamed>: select pg_advisory_xact_lock(hashtext($1))
+2026-12-24 18:02:23.437 GMT [1608] DETAIL:  Parameters: $1 = 'pi_00000023'
+2026-12-24 18:02:23.502 GMT [1606] LOG:  duration: 268.110 ms  execute <unnamed>: select pg_advisory_xact_lock(hashtext($1))
+2026-12-24 18:02:23.502 GMT [1606] DETAIL:  Parameters: $1 = 'pi_00000023'
+2026-12-24 18:02:23.556 GMT [1611] LOG:  duration: 321.765 ms  execute <unnamed>: select pg_advisory_xact_lock(hashtext($1))
+2026-12-24 18:02:23.556 GMT [1611] DETAIL:  Parameters: $1 = 'pi_00000023'
+2026-12-24 18:02:23.608 GMT [1609] LOG:  duration: 368.294 ms  execute <unnamed>: select pg_advisory_xact_lock(hashtext($1))
+2026-12-24 18:02:23.608 GMT [1609] DETAIL:  Parameters: $1 = 'pi_00000023'
+2026-12-24 18:02:23.636 GMT [1614] LOG:  duration: 148.623 ms  execute <unnamed>: select pg_advisory_xact_lock(hashtext($1))
+2026-12-24 18:02:23.636 GMT [1614] DETAIL:  Parameters: $1 = 'pi_00000030'
+2026-12-24 18:02:23.644 GMT [1605] LOG:  duration: 391.350 ms  execute <unnamed>: select pg_advisory_xact_lock(hashtext($1))
+2026-12-24 18:02:23.644 GMT [1605] DETAIL:  Parameters: $1 = 'pi_00000023'
+2026-12-24 18:02:23.699 GMT [1612] LOG:  duration: 184.366 ms  execute <unnamed>: select pg_advisory_xact_lock(hashtext($1))
+2026-12-24 18:02:23.699 GMT [1612] DETAIL:  Parameters: $1 = 'pi_00000030'
+2026-12-24 18:02:23.758 GMT [1613] LOG:  duration: 235.045 ms  execute <unnamed>: select pg_advisory_xact_lock(hashtext($1))
+2026-12-24 18:02:23.758 GMT [1613] DETAIL:  Parameters: $1 = 'pi_00000030'
+2026-12-24 18:02:23.819 GMT [1608] LOG:  duration: 240.626 ms  execute <unnamed>: select pg_advisory_xact_lock(hashtext($1))
+2026-12-24 18:02:23.819 GMT [1608] DETAIL:  Parameters: $1 = 'pi_00000030'
+2026-12-24 18:02:23.885 GMT [1606] LOG:  duration: 276.632 ms  execute <unnamed>: select pg_advisory_xact_lock(hashtext($1))
+2026-12-24 18:02:23.885 GMT [1606] DETAIL:  Parameters: $1 = 'pi_00000030'
+2026-12-24 18:02:24.047 GMT [1614] LOG:  duration: 261.674 ms  execute <unnamed>: select pg_advisory_xact_lock(hashtext($1))
+2026-12-24 18:02:24.047 GMT [1614] DETAIL:  Parameters: $1 = 'pi_00000026'
+2026-12-24 18:02:24.125 GMT [1607] LOG:  duration: 273.581 ms  execute <unnamed>: select pg_advisory_xact_lock(hashtext($1))
+2026-12-24 18:02:24.125 GMT [1607] DETAIL:  Parameters: $1 = 'pi_00000026'
+2026-12-24 18:02:24.198 GMT [1612] LOG:  duration: 329.869 ms  execute <unnamed>: select pg_advisory_xact_lock(hashtext($1))
+2026-12-24 18:02:24.198 GMT [1612] DETAIL:  Parameters: $1 = 'pi_00000026'
+2026-12-24 18:02:24.266 GMT [1613] LOG:  duration: 395.213 ms  execute <unnamed>: select pg_advisory_xact_lock(hashtext($1))
+2026-12-24 18:02:24.266 GMT [1613] DETAIL:  Parameters: $1 = 'pi_00000026'
+2026-12-24 18:02:24.380 GMT [1608] LOG:  duration: 393.290 ms  execute <unnamed>: select pg_advisory_xact_lock(hashtext($1))
+2026-12-24 18:02:24.380 GMT [1608] DETAIL:  Parameters: $1 = 'pi_00000026'
+2026-12-24 18:02:24.413 GMT [1606] LOG:  duration: 350.256 ms  execute <unnamed>: select pg_advisory_xact_lock(hashtext($1))
+2026-12-24 18:02:24.413 GMT [1606] DETAIL:  Parameters: $1 = 'pi_00000026'
+2026-12-24 18:02:24.504 GMT [1607] LOG:  duration: 147.962 ms  execute <unnamed>: select pg_advisory_xact_lock(hashtext($1))
+2026-12-24 18:02:24.504 GMT [1607] DETAIL:  Parameters: $1 = 'pi_00000045'
+2026-12-24 18:02:24.526 GMT [1608] LOG:  duration: 54.313 ms  execute <unnamed>: select pg_advisory_xact_lock(hashtext($1))
+2026-12-24 18:02:24.526 GMT [1608] DETAIL:  Parameters: $1 = 'pi_00000011'
+2026-12-24 18:02:24.577 GMT [1610] LOG:  duration: 211.317 ms  execute <unnamed>: select pg_advisory_xact_lock(hashtext($1))
+2026-12-24 18:02:24.577 GMT [1610] DETAIL:  Parameters: $1 = 'pi_00000045'
+2026-12-24 18:02:24.595 GMT [1606] LOG:  duration: 96.098 ms  execute <unnamed>: select pg_advisory_xact_lock(hashtext($1))
+2026-12-24 18:02:24.595 GMT [1606] DETAIL:  Parameters: $1 = 'pi_00000011'
+2026-12-24 18:02:24.634 GMT [1609] LOG:  duration: 268.239 ms  execute <unnamed>: select pg_advisory_xact_lock(hashtext($1))
+2026-12-24 18:02:24.634 GMT [1609] DETAIL:  Parameters: $1 = 'pi_00000045'
+2026-12-24 18:02:24.720 GMT [1614] LOG:  duration: 349.634 ms  execute <unnamed>: select pg_advisory_xact_lock(hashtext($1))
+2026-12-24 18:02:24.720 GMT [1614] DETAIL:  Parameters: $1 = 'pi_00000045'
+2026-12-24 18:02:24.764 GMT [1611] LOG:  duration: 383.208 ms  execute <unnamed>: select pg_advisory_xact_lock(hashtext($1))
+2026-12-24 18:02:24.764 GMT [1611] DETAIL:  Parameters: $1 = 'pi_00000045'
+2026-12-24 18:02:24.817 GMT [1612] LOG:  duration: 431.852 ms  execute <unnamed>: select pg_advisory_xact_lock(hashtext($1))
+2026-12-24 18:02:24.817 GMT [1612] DETAIL:  Parameters: $1 = 'pi_00000045'
+2026-12-24 18:02:24.848 GMT [1607] LOG:  duration: 186.088 ms  execute <unnamed>: select pg_advisory_xact_lock(hashtext($1))
+2026-12-24 18:02:24.848 GMT [1607] DETAIL:  Parameters: $1 = 'pi_00000036'
+2026-12-24 18:02:24.909 GMT [1613] LOG:  duration: 207.997 ms  execute <unnamed>: select pg_advisory_xact_lock(hashtext($1))
+2026-12-24 18:02:24.909 GMT [1613] DETAIL:  Parameters: $1 = 'pi_00000036'
+2026-12-24 18:02:24.964 GMT [1610] LOG:  duration: 241.021 ms  execute <unnamed>: select pg_advisory_xact_lock(hashtext($1))
+2026-12-24 18:02:24.964 GMT [1610] DETAIL:  Parameters: $1 = 'pi_00000036'
+2026-12-24 18:02:25.014 GMT [1606] LOG:  duration: 256.647 ms  execute <unnamed>: select pg_advisory_xact_lock(hashtext($1))
+2026-12-24 18:02:25.014 GMT [1606] DETAIL:  Parameters: $1 = 'pi_00000036'
+2026-12-24 18:02:25.050 GMT [1609] LOG:  duration: 273.675 ms  execute <unnamed>: select pg_advisory_xact_lock(hashtext($1))
+2026-12-24 18:02:25.050 GMT [1609] DETAIL:  Parameters: $1 = 'pi_00000036'
+2026-12-24 18:02:25.073 GMT [1611] LOG:  duration: 132.740 ms  execute <unnamed>: select pg_advisory_xact_lock(hashtext($1))
+2026-12-24 18:02:25.073 GMT [1611] DETAIL:  Parameters: $1 = 'pi_00000044'
+2026-12-24 18:02:25.087 GMT [1614] LOG:  duration: 258.073 ms  execute <unnamed>: select pg_advisory_xact_lock(hashtext($1))
+2026-12-24 18:02:25.087 GMT [1614] DETAIL:  Parameters: $1 = 'pi_00000036'
+2026-12-24 18:02:25.106 GMT [1612] LOG:  duration: 130.921 ms  execute <unnamed>: select pg_advisory_xact_lock(hashtext($1))
+2026-12-24 18:02:25.106 GMT [1612] DETAIL:  Parameters: $1 = 'pi_00000044'
+2026-12-24 18:02:25.156 GMT [1608] LOG:  duration: 180.376 ms  execute <unnamed>: select pg_advisory_xact_lock(hashtext($1))
+2026-12-24 18:02:25.156 GMT [1608] DETAIL:  Parameters: $1 = 'pi_00000044'
+2026-12-24 18:02:25.173 GMT [1607] LOG:  duration: 191.648 ms  execute <unnamed>: select pg_advisory_xact_lock(hashtext($1))
+2026-12-24 18:02:25.173 GMT [1607] DETAIL:  Parameters: $1 = 'pi_00000044'
+2026-12-24 18:02:25.202 GMT [1613] LOG:  duration: 183.166 ms  execute <unnamed>: select pg_advisory_xact_lock(hashtext($1))
+2026-12-24 18:02:25.202 GMT [1613] DETAIL:  Parameters: $1 = 'pi_00000044'
+2026-12-24 18:02:25.222 GMT [1610] LOG:  duration: 167.938 ms  execute <unnamed>: select pg_advisory_xact_lock(hashtext($1))
+2026-12-24 18:02:25.222 GMT [1610] DETAIL:  Parameters: $1 = 'pi_00000044'
+2026-12-24 18:03:28.140 GMT [1975] LOG:  duration: 209.274 ms  execute <unnamed>: select pg_advisory_xact_lock(hashtext($1))
+2026-12-24 18:03:28.140 GMT [1975] DETAIL:  Parameters: $1 = 'pi_00000321'
+2026-12-24 18:03:28.140 GMT [1972] LOG:  duration: 71.887 ms  execute <unnamed>: UPDATE "stock_level" SET "stockAllocated" = $1, "updatedAt" = CURRENT_TIMESTAMP WHERE "id" IN ($2)
+2026-12-24 18:03:28.140 GMT [1972] DETAIL:  Parameters: $1 = '1', $2 = '502'
+2026-12-24 18:03:28.218 GMT [1977] LOG:  duration: 132.861 ms  execute <unnamed>: UPDATE "stock_level" SET "stockAllocated" = $1, "updatedAt" = CURRENT_TIMESTAMP WHERE "id" IN ($2)
+2026-12-24 18:03:28.218 GMT [1977] DETAIL:  Parameters: $1 = '1', $2 = '502'
+2026-12-24 18:03:28.219 GMT [1969] LOG:  duration: 252.748 ms  execute <unnamed>: select pg_advisory_xact_lock(hashtext($1))
+2026-12-24 18:03:28.219 GMT [1969] DETAIL:  Parameters: $1 = 'pi_00000313'
+2026-12-24 18:03:28.298 GMT [1976] LOG:  duration: 209.128 ms  execute <unnamed>: UPDATE "stock_level" SET "stockAllocated" = $1, "updatedAt" = CURRENT_TIMESTAMP WHERE "id" IN ($2)
+2026-12-24 18:03:28.298 GMT [1976] DETAIL:  Parameters: $1 = '1', $2 = '502'
+2026-12-24 18:03:28.301 GMT [1971] LOG:  duration: 329.244 ms  execute <unnamed>: select pg_advisory_xact_lock(hashtext($1))
+2026-12-24 18:03:28.301 GMT [1971] DETAIL:  Parameters: $1 = 'pi_00000318'
+2026-12-24 18:03:28.381 GMT [1968] LOG:  duration: 298.740 ms  execute <unnamed>: UPDATE "stock_level" SET "stockAllocated" = $1, "updatedAt" = CURRENT_TIMESTAMP WHERE "id" IN ($2)
+2026-12-24 18:03:28.381 GMT [1968] DETAIL:  Parameters: $1 = '1', $2 = '502'
+2026-12-24 18:03:28.457 GMT [1970] LOG:  duration: 230.794 ms  execute <unnamed>: UPDATE "stock_level" SET "stockAllocated" = $1, "updatedAt" = CURRENT_TIMESTAMP WHERE "id" IN ($2)
+2026-12-24 18:03:28.457 GMT [1970] DETAIL:  Parameters: $1 = '2', $2 = '502'
+2026-12-24 18:03:28.458 GMT [1974] LOG:  duration: 459.124 ms  execute <unnamed>: select pg_advisory_xact_lock(hashtext($1))
+2026-12-24 18:03:28.458 GMT [1974] DETAIL:  Parameters: $1 = 'pi_00000306'
+2026-12-24 18:03:28.557 GMT [1973] LOG:  duration: 460.426 ms  execute <unnamed>: UPDATE "stock_level" SET "stockAllocated" = $1, "updatedAt" = CURRENT_TIMESTAMP WHERE "id" IN ($2)
+2026-12-24 18:03:28.557 GMT [1973] DETAIL:  Parameters: $1 = '1', $2 = '502'
+2026-12-24 18:03:28.613 GMT [1977] LOG:  duration: 234.096 ms  execute <unnamed>: UPDATE "stock_level" SET "stockAllocated" = $1, "updatedAt" = CURRENT_TIMESTAMP WHERE "id" IN ($2)
+2026-12-24 18:03:28.613 GMT [1977] DETAIL:  Parameters: $1 = '2', $2 = '502'
+2026-12-24 18:03:28.613 GMT [1972] LOG:  duration: 347.369 ms  execute <unnamed>: select pg_advisory_xact_lock(hashtext($1))
+2026-12-24 18:03:28.613 GMT [1972] DETAIL:  Parameters: $1 = 'pi_00000328'
+2026-12-24 18:03:28.764 GMT [1969] LOG:  duration: 432.301 ms  execute <unnamed>: UPDATE "stock_level" SET "stockAllocated" = $1, "updatedAt" = CURRENT_TIMESTAMP WHERE "id" IN ($2)
+2026-12-24 18:03:28.764 GMT [1969] DETAIL:  Parameters: $1 = '2', $2 = '502'
+2026-12-24 18:03:28.814 GMT [1977] LOG:  duration: 65.773 ms  execute <unnamed>: UPDATE "stock_level" SET "stockAllocated" = $1, "updatedAt" = CURRENT_TIMESTAMP WHERE "id" IN ($2)
+2026-12-24 18:03:28.814 GMT [1977] DETAIL:  Parameters: $1 = '3', $2 = '502'
+2026-12-24 18:03:28.867 GMT [1970] LOG:  duration: 257.140 ms  execute <unnamed>: UPDATE "stock_level" SET "stockAllocated" = $1, "updatedAt" = CURRENT_TIMESTAMP WHERE "id" IN ($2)
+2026-12-24 18:03:28.867 GMT [1970] DETAIL:  Parameters: $1 = '3', $2 = '502'
+2026-12-24 18:03:28.916 GMT [1971] LOG:  duration: 401.833 ms  execute <unnamed>: UPDATE "stock_level" SET "stockAllocated" = $1, "updatedAt" = CURRENT_TIMESTAMP WHERE "id" IN ($2)
+2026-12-24 18:03:28.916 GMT [1971] DETAIL:  Parameters: $1 = '2', $2 = '502'
+2026-12-24 18:03:28.995 GMT [1976] LOG:  duration: 496.794 ms  execute <unnamed>: UPDATE "stock_level" SET "stockAllocated" = $1, "updatedAt" = CURRENT_TIMESTAMP WHERE "id" IN ($2)
+2026-12-24 18:03:28.995 GMT [1976] DETAIL:  Parameters: $1 = '2', $2 = '502'
+2026-12-24 18:03:29.077 GMT [1968] LOG:  duration: 511.090 ms  execute <unnamed>: UPDATE "stock_level" SET "stockAllocated" = $1, "updatedAt" = CURRENT_TIMESTAMP WHERE "id" IN ($2)
+2026-12-24 18:03:29.077 GMT [1968] DETAIL:  Parameters: $1 = '3', $2 = '502'
+2026-12-24 18:03:29.229 GMT [1972] LOG:  duration: 497.054 ms  execute <unnamed>: UPDATE "stock_level" SET "stockAllocated" = $1, "updatedAt" = CURRENT_TIMESTAMP WHERE "id" IN ($2)
+2026-12-24 18:03:29.229 GMT [1972] DETAIL:  Parameters: $1 = '3', $2 = '502'
+2026-12-24 18:03:29.308 GMT [1970] LOG:  duration: 282.180 ms  execute <unnamed>: UPDATE "stock_level" SET "stockAllocated" = $1, "updatedAt" = CURRENT_TIMESTAMP WHERE "id" IN ($2)
+2026-12-24 18:03:29.308 GMT [1970] DETAIL:  Parameters: $1 = '3', $2 = '502'
+2026-12-24 18:03:29.385 GMT [1974] LOG:  duration: 794.210 ms  execute <unnamed>: UPDATE "stock_level" SET "stockAllocated" = $1, "updatedAt" = CURRENT_TIMESTAMP WHERE "id" IN ($2)
+2026-12-24 18:03:29.385 GMT [1974] DETAIL:  Parameters: $1 = '3', $2 = '502'
+2026-12-24 18:03:29.482 GMT [1975] LOG:  duration: 1211.986 ms  execute <unnamed>: UPDATE "stock_level" SET "stockAllocated" = $1, "updatedAt" = CURRENT_TIMESTAMP WHERE "id" IN ($2)
+2026-12-24 18:03:29.482 GMT [1975] DETAIL:  Parameters: $1 = '2', $2 = '502'
+2026-12-24 18:03:29.544 GMT [1972] LOG:  duration: 158.375 ms  execute <unnamed>: UPDATE "stock_level" SET "stockAllocated" = $1, "updatedAt" = CURRENT_TIMESTAMP WHERE "id" IN ($2)
+2026-12-24 18:03:29.544 GMT [1972] DETAIL:  Parameters: $1 = '4', $2 = '502'
+2026-12-24 18:03:29.594 GMT [1977] LOG:  duration: 633.727 ms  execute <unnamed>: UPDATE "stock_level" SET "stockAllocated" = $1, "updatedAt" = CURRENT_TIMESTAMP WHERE "id" IN ($2)
+2026-12-24 18:03:29.594 GMT [1977] DETAIL:  Parameters: $1 = '4', $2 = '502'
+2026-12-24 18:03:29.652 GMT [1975] LOG:  duration: 52.880 ms  execute <unnamed>: UPDATE "stock_level" SET "stockAllocated" = $1, "updatedAt" = CURRENT_TIMESTAMP WHERE "id" IN ($2)
+2026-12-24 18:03:29.652 GMT [1975] DETAIL:  Parameters: $1 = '5', $2 = '502'
+2026-12-24 18:03:29.718 GMT [1974] LOG:  duration: 166.546 ms  execute <unnamed>: UPDATE "stock_level" SET "stockAllocated" = $1, "updatedAt" = CURRENT_TIMESTAMP WHERE "id" IN ($2)
+2026-12-24 18:03:29.718 GMT [1974] DETAIL:  Parameters: $1 = '3', $2 = '502'
+2026-12-24 18:03:29.765 GMT [1973] LOG:  duration: 930.471 ms  execute <unnamed>: UPDATE "stock_level" SET "stockAllocated" = $1, "updatedAt" = CURRENT_TIMESTAMP WHERE "id" IN ($2)
+2026-12-24 18:03:29.765 GMT [1973] DETAIL:  Parameters: $1 = '3', $2 = '502'
+2026-12-24 18:03:29.814 GMT [1977] LOG:  duration: 96.698 ms  execute <unnamed>: UPDATE "stock_level" SET "stockAllocated" = $1, "updatedAt" = CURRENT_TIMESTAMP WHERE "id" IN ($2)
+2026-12-24 18:03:29.814 GMT [1977] DETAIL:  Parameters: $1 = '5', $2 = '502'
+2026-12-24 18:03:29.875 GMT [1972] LOG:  duration: 200.546 ms  execute <unnamed>: UPDATE "stock_level" SET "stockAllocated" = $1, "updatedAt" = CURRENT_TIMESTAMP WHERE "id" IN ($2)
+2026-12-24 18:03:29.875 GMT [1972] DETAIL:  Parameters: $1 = '5', $2 = '502'
+2026-12-24 18:03:29.952 GMT [1968] LOG:  duration: 704.979 ms  execute <unnamed>: UPDATE "stock_level" SET "stockAllocated" = $1, "updatedAt" = CURRENT_TIMESTAMP WHERE "id" IN ($2)
+2026-12-24 18:03:29.952 GMT [1968] DETAIL:  Parameters: $1 = '4', $2 = '502'
+2026-12-24 18:03:30.007 GMT [1971] LOG:  duration: 933.360 ms  execute <unnamed>: UPDATE "stock_level" SET "stockAllocated" = $1, "updatedAt" = CURRENT_TIMESTAMP WHERE "id" IN ($2)
+2026-12-24 18:03:30.007 GMT [1971] DETAIL:  Parameters: $1 = '3', $2 = '502'
+2026-12-24 18:03:30.066 GMT [1974] LOG:  duration: 251.793 ms  execute <unnamed>: UPDATE "stock_level" SET "stockAllocated" = $1, "updatedAt" = CURRENT_TIMESTAMP WHERE "id" IN ($2)
+2026-12-24 18:03:30.066 GMT [1974] DETAIL:  Parameters: $1 = '4', $2 = '502'
+2026-12-24 18:03:30.126 GMT [1969] LOG:  duration: 1259.152 ms  execute <unnamed>: UPDATE "stock_level" SET "stockAllocated" = $1, "updatedAt" = CURRENT_TIMESTAMP WHERE "id" IN ($2)
+2026-12-24 18:03:30.126 GMT [1969] DETAIL:  Parameters: $1 = '3', $2 = '502'
+2026-12-24 18:03:30.177 GMT [1976] LOG:  duration: 871.955 ms  execute <unnamed>: UPDATE "stock_level" SET "stockAllocated" = $1, "updatedAt" = CURRENT_TIMESTAMP WHERE "id" IN ($2)
+2026-12-24 18:03:30.177 GMT [1976] DETAIL:  Parameters: $1 = '4', $2 = '502'
+2026-12-24 18:03:30.290 GMT [1977] LOG:  duration: 340.219 ms  execute <unnamed>: UPDATE "stock_level" SET "stockAllocated" = $1, "updatedAt" = CURRENT_TIMESTAMP WHERE "id" IN ($2)
+2026-12-24 18:03:30.290 GMT [1977] DETAIL:  Parameters: $1 = '6', $2 = '502'
+2026-12-24 18:03:30.349 GMT [1974] LOG:  duration: 143.314 ms  execute <unnamed>: UPDATE "stock_level" SET "stockAllocated" = $1, "updatedAt" = CURRENT_TIMESTAMP WHERE "id" IN ($2)
+2026-12-24 18:03:30.349 GMT [1974] DETAIL:  Parameters: $1 = '4', $2 = '502'
+2026-12-24 18:03:30.428 GMT [1969] LOG:  duration: 54.349 ms  execute <unnamed>: UPDATE "stock_level" SET "stockAllocated" = $1, "updatedAt" = CURRENT_TIMESTAMP WHERE "id" IN ($2)
+2026-12-24 18:03:30.428 GMT [1969] DETAIL:  Parameters: $1 = '7', $2 = '502'
+2026-12-24 18:03:30.495 GMT [1971] LOG:  duration: 374.446 ms  execute <unnamed>: UPDATE "stock_level" SET "stockAllocated" = $1, "updatedAt" = CURRENT_TIMESTAMP WHERE "id" IN ($2)
+2026-12-24 18:03:30.495 GMT [1971] DETAIL:  Parameters: $1 = '4', $2 = '502'
+2026-12-24 18:03:30.554 GMT [1973] LOG:  duration: 629.403 ms  execute <unnamed>: UPDATE "stock_level" SET "stockAllocated" = $1, "updatedAt" = CURRENT_TIMESTAMP WHERE "id" IN ($2)
+2026-12-24 18:03:30.554 GMT [1973] DETAIL:  Parameters: $1 = '6', $2 = '502'
+2026-12-24 18:03:30.623 GMT [1972] LOG:  duration: 590.250 ms  execute <unnamed>: UPDATE "stock_level" SET "stockAllocated" = $1, "updatedAt" = CURRENT_TIMESTAMP WHERE "id" IN ($2)
+2026-12-24 18:03:30.623 GMT [1972] DETAIL:  Parameters: $1 = '5', $2 = '502'
+2026-12-24 18:03:30.684 GMT [1968] LOG:  duration: 607.351 ms  execute <unnamed>: UPDATE "stock_level" SET "stockAllocated" = $1, "updatedAt" = CURRENT_TIMESTAMP WHERE "id" IN ($2)
+2026-12-24 18:03:30.684 GMT [1968] DETAIL:  Parameters: $1 = '4', $2 = '502'
+2026-12-24 18:03:30.741 GMT [1971] LOG:  duration: 95.559 ms  execute <unnamed>: UPDATE "stock_level" SET "stockAllocated" = $1, "updatedAt" = CURRENT_TIMESTAMP WHERE "id" IN ($2)
+2026-12-24 18:03:30.741 GMT [1971] DETAIL:  Parameters: $1 = '7', $2 = '502'
+2026-12-24 18:03:30.801 GMT [1977] LOG:  duration: 344.145 ms  execute <unnamed>: UPDATE "stock_level" SET "stockAllocated" = $1, "updatedAt" = CURRENT_TIMESTAMP WHERE "id" IN ($2)
+2026-12-24 18:03:30.801 GMT [1977] DETAIL:  Parameters: $1 = '5', $2 = '502'
+2026-12-24 18:03:30.888 GMT [1970] LOG:  duration: 1400.362 ms  execute <unnamed>: UPDATE "stock_level" SET "stockAllocated" = $1, "updatedAt" = CURRENT_TIMESTAMP WHERE "id" IN ($2)
+2026-12-24 18:03:30.888 GMT [1970] DETAIL:  Parameters: $1 = '4', $2 = '502'
+2026-12-24 18:03:30.975 GMT [1975] LOG:  duration: 1209.869 ms  execute <unnamed>: UPDATE "stock_level" SET "stockAllocated" = $1, "updatedAt" = CURRENT_TIMESTAMP WHERE "id" IN ($2)
+2026-12-24 18:03:30.975 GMT [1975] DETAIL:  Parameters: $1 = '6', $2 = '502'
+2026-12-24 18:03:31.039 GMT [1969] LOG:  duration: 460.147 ms  execute <unnamed>: UPDATE "stock_level" SET "stockAllocated" = $1, "updatedAt" = CURRENT_TIMESTAMP WHERE "id" IN ($2)
+2026-12-24 18:03:31.039 GMT [1969] DETAIL:  Parameters: $1 = '5', $2 = '502'
+2026-12-24 18:03:31.133 GMT [1973] LOG:  duration: 450.719 ms  execute <unnamed>: UPDATE "stock_level" SET "stockAllocated" = $1, "updatedAt" = CURRENT_TIMESTAMP WHERE "id" IN ($2)
+2026-12-24 18:03:31.133 GMT [1973] DETAIL:  Parameters: $1 = '7', $2 = '502'
+2026-12-24 18:03:31.201 GMT [1975] LOG:  duration: 81.351 ms  execute <unnamed>: UPDATE "stock_level" SET "stockAllocated" = $1, "updatedAt" = CURRENT_TIMESTAMP WHERE "id" IN ($2)
+2026-12-24 18:03:31.201 GMT [1975] DETAIL:  Parameters: $1 = '7', $2 = '502'
+2026-12-24 18:03:31.264 GMT [1974] LOG:  duration: 736.149 ms  execute <unnamed>: UPDATE "stock_level" SET "stockAllocated" = $1, "updatedAt" = CURRENT_TIMESTAMP WHERE "id" IN ($2)
+2026-12-24 18:03:31.264 GMT [1974] DETAIL:  Parameters: $1 = '8', $2 = '502'
+2026-12-24 18:03:31.328 GMT [1971] LOG:  duration: 311.383 ms  execute <unnamed>: UPDATE "stock_level" SET "stockAllocated" = $1, "updatedAt" = CURRENT_TIMESTAMP WHERE "id" IN ($2)
+2026-12-24 18:03:31.328 GMT [1971] DETAIL:  Parameters: $1 = '5', $2 = '502'
+2026-12-24 18:03:31.388 GMT [1972] LOG:  duration: 621.851 ms  execute <unnamed>: UPDATE "stock_level" SET "stockAllocated" = $1, "updatedAt" = CURRENT_TIMESTAMP WHERE "id" IN ($2)
+2026-12-24 18:03:31.388 GMT [1972] DETAIL:  Parameters: $1 = '5', $2 = '502'
+2026-12-24 18:03:31.463 GMT [1968] LOG:  duration: 492.976 ms  execute <unnamed>: UPDATE "stock_level" SET "stockAllocated" = $1, "updatedAt" = CURRENT_TIMESTAMP WHERE "id" IN ($2)
+2026-12-24 18:03:31.463 GMT [1968] DETAIL:  Parameters: $1 = '6', $2 = '502'
+2026-12-24 18:03:31.505 GMT [1973] LOG:  duration: 151.287 ms  execute <unnamed>: UPDATE "stock_level" SET "stockAllocated" = $1, "updatedAt" = CURRENT_TIMESTAMP WHERE "id" IN ($2)
+2026-12-24 18:03:31.505 GMT [1973] DETAIL:  Parameters: $1 = '9', $2 = '502'
+2026-12-24 18:03:31.585 GMT [1970] LOG:  duration: 406.889 ms  execute <unnamed>: UPDATE "stock_level" SET "stockAllocated" = $1, "updatedAt" = CURRENT_TIMESTAMP WHERE "id" IN ($2)
+2026-12-24 18:03:31.585 GMT [1970] DETAIL:  Parameters: $1 = '6', $2 = '502'
+2026-12-24 18:03:31.644 GMT [1977] LOG:  duration: 663.493 ms  execute <unnamed>: UPDATE "stock_level" SET "stockAllocated" = $1, "updatedAt" = CURRENT_TIMESTAMP WHERE "id" IN ($2)
+2026-12-24 18:03:31.644 GMT [1977] DETAIL:  Parameters: $1 = '5', $2 = '502'
+2026-12-24 18:03:31.710 GMT [1969] LOG:  duration: 479.155 ms  execute <unnamed>: UPDATE "stock_level" SET "stockAllocated" = $1, "updatedAt" = CURRENT_TIMESTAMP WHERE "id" IN ($2)
+2026-12-24 18:03:31.710 GMT [1969] DETAIL:  Parameters: $1 = '8', $2 = '502'
+2026-12-24 18:03:31.710 GMT [1974] LOG:  duration: 163.902 ms  execute <unnamed>: select pg_advisory_xact_lock(hashtext($1))
+2026-12-24 18:03:31.710 GMT [1974] DETAIL:  Parameters: $1 = 'pi_00000347'
+2026-12-24 18:03:31.768 GMT [1976] LOG:  duration: 1472.709 ms  execute <unnamed>: UPDATE "stock_level" SET "stockAllocated" = $1, "updatedAt" = CURRENT_TIMESTAMP WHERE "id" IN ($2)
+2026-12-24 18:03:31.768 GMT [1976] DETAIL:  Parameters: $1 = '5', $2 = '502'
+2026-12-24 18:03:31.769 GMT [1968] LOG:  duration: 163.923 ms  execute <unnamed>: select pg_advisory_xact_lock(hashtext($1))
+2026-12-24 18:03:31.769 GMT [1968] DETAIL:  Parameters: $1 = 'pi_00000341'
+2026-12-24 18:03:31.842 GMT [1971] LOG:  duration: 355.787 ms  execute <unnamed>: UPDATE "stock_level" SET "stockAllocated" = $1, "updatedAt" = CURRENT_TIMESTAMP WHERE "id" IN ($2)
+2026-12-24 18:03:31.842 GMT [1971] DETAIL:  Parameters: $1 = '6', $2 = '502'
+2026-12-24 18:03:31.843 GMT [1975] LOG:  duration: 470.395 ms  execute <unnamed>: select pg_advisory_xact_lock(hashtext($1))
+2026-12-24 18:03:31.843 GMT [1975] DETAIL:  Parameters: $1 = 'pi_00000346'
+2026-12-24 18:03:31.950 GMT [1977] LOG:  duration: 142.317 ms  execute <unnamed>: UPDATE "stock_level" SET "stockAllocated" = $1, "updatedAt" = CURRENT_TIMESTAMP WHERE "id" IN ($2)
+2026-12-24 18:03:31.950 GMT [1977] DETAIL:  Parameters: $1 = '9', $2 = '502'
+2026-12-24 18:03:31.950 GMT [1973] LOG:  duration: 318.812 ms  execute <unnamed>: select pg_advisory_xact_lock(hashtext($1))
+2026-12-24 18:03:31.950 GMT [1973] DETAIL:  Parameters: $1 = 'pi_00000336'
+2026-12-24 18:03:32.149 GMT [1970] LOG:  duration: 431.050 ms  execute <unnamed>: UPDATE "stock_level" SET "stockAllocated" = $1, "updatedAt" = CURRENT_TIMESTAMP WHERE "id" IN ($2)
+2026-12-24 18:03:32.149 GMT [1970] DETAIL:  Parameters: $1 = '6', $2 = '502'
+2026-12-24 18:03:32.149 GMT [1974] LOG:  duration: 348.609 ms  execute <unnamed>: select pg_advisory_xact_lock(hashtext($1))
+2026-12-24 18:03:32.149 GMT [1974] DETAIL:  Parameters: $1 = 'pi_00000351'
+2026-12-24 18:03:32.233 GMT [1969] LOG:  duration: 376.282 ms  execute <unnamed>: UPDATE "stock_level" SET "stockAllocated" = $1, "updatedAt" = CURRENT_TIMESTAMP WHERE "id" IN ($2)
+2026-12-24 18:03:32.233 GMT [1969] DETAIL:  Parameters: $1 = '6', $2 = '502'
+2026-12-24 18:03:32.234 GMT [1972] LOG:  duration: 528.689 ms  execute <unnamed>: select pg_advisory_xact_lock(hashtext($1))
+2026-12-24 18:03:32.234 GMT [1972] DETAIL:  Parameters: $1 = 'pi_00000355'
+2026-12-24 18:03:32.288 GMT [1968] LOG:  duration: 429.125 ms  execute <unnamed>: select pg_advisory_xact_lock(hashtext($1))
+2026-12-24 18:03:32.288 GMT [1968] DETAIL:  Parameters: $1 = 'pi_00000361'

@@ -1,0 +1,15 @@
+
+PostgreSQL Database directory appears to contain a database; Skipping initialization
+
+2026-12-24 14:29:09.497 GMT [1] LOG:  starting PostgreSQL 17.12 (Debian 17.12-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+2026-12-24 14:29:09.498 GMT [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2026-12-24 14:29:09.498 GMT [1] LOG:  could not create IPv6 socket for address "::": Address family not supported by protocol
+2026-12-24 14:29:09.499 GMT [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-12-24 14:29:09.502 GMT [28] LOG:  database system was shut down at 2026-12-24 14:28:50 GMT
+2026-12-24 14:29:09.511 GMT [1] LOG:  database system is ready to accept connections
+2026-12-24 14:29:12.281 GMT [26] LOG:  checkpoint starting: immediate force wait
+2026-12-24 14:29:12.289 GMT [26] LOG:  checkpoint complete: wrote 5 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.004 s, sync=0.002 s, total=0.009 s; sync files=4, longest=0.001 s, average=0.001 s; distance=9 kB, estimate=9 kB; lsn=0/6F0ADA8, redo lsn=0/6F0AD50
+2026-12-24 14:29:12.600 GMT [54] LOG:  duration: 321.789 ms  statement: DROP DATABASE medusa;
+2026-12-24 14:29:13.242 GMT [63] LOG:  duration: 53.349 ms  statement: COPY public.order_item (id, order_id, version, item_id, quantity, raw_quantity, fulfilled_quantity, raw_fulfilled_quantity, shipped_quantity, raw_shipped_quantity, return_requested_quantity, raw_return_requested_quantity, return_received_quantity, raw_return_received_quantity, return_dismissed_quantity, raw_return_dismissed_quantity, written_off_quantity, raw_written_off_quantity, metadata, created_at, updated_at, deleted_at, delivered_quantity, raw_delivered_quantity, unit_price, raw_unit_price, compare_at_unit_price, raw_compare_at_unit_price) FROM stdin;
+	
+2026-12-24 14:29:15.734 GMT [77] LOG:  duration: 838.859 ms  statement: vacuum analyze;

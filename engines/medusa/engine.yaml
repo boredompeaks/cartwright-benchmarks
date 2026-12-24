@@ -1,0 +1,26 @@
+name: medusa
+category: self-hosted headless commerce (primary comparison)
+status: adapter built; contract passes (62/62); one unreviewed smoke pass on smoke-scale data (Dec 24)
+version: "2.24.3"
+stack: [node 22, typescript, postgres-17, redis-8]
+api: REST (store + admin)
+run:
+  server: "medusa start --cluster (one server process per SUT CPU), MEDUSA_WORKER_MODE=server"
+  worker: "medusa start, MEDUSA_WORKER_MODE=worker (subscribers, workflows, scheduled jobs)"
+  redis: "cache, event bus, workflow engine, locking (Medusa's production modules)"
+payment: "app/src/modules/bench-gateway: initiatePayment creates the intent (idempotency key = payment session id); authorizePayment reads it; the gateway webhook at /hooks/payment/bench-gateway_gateway is verified (HMAC, 300 s) and lets Medusa's processPaymentWorkflow capture and complete the cart if the shopper never did"
+native_limiter: none
+backlog: "BullMQ jobs waiting, active, prioritized or delayed (the repeating workflows-cleaner job excluded) + carts with a captured payment and no order"
+known_problems:
+  - "every store request needs the publishable API key header (the adapter sends it; the fuzzer checks a request without it is refused)"
+  - "without cluster mode one Node process saturates one core: smoke1 showed 99% of a core at 10 req/s; cluster mode is Medusa's own start option, so it is on"
+parity_gaps:
+  - "no price-range filter in the store product API: the filter request is category + newest first (Saleor's adds a price range)"
+  - "logout: bearer JWTs are stateless, no server-side revocation (same as Saleor)"
+  - "the home page is two requests (category tree + product row); Saleor's GraphQL does both in one. Calibration counts requests per iteration, so the offered request rate stays the same"
+  - "Medusa's webhook route answers 200 before the worker processes the event, so a processing failure is not retried by the gateway; the shopper's own cart completion still reads the intent"
+findings_from_smoke:
+  - "amounts can carry more than the currency's two decimals (19902.352 INR after a percent coupon) while the gateway charges whole paise; invariants compare in paise and report the count as info_sub_paisa_amounts"
+  - "smoke3 (cgroup tier A, calibrated, steps 4/7/10 req/s): valid, all steps hold the SLO, knee at the top step; invariants 0"
+  - "smoke2 (steps 5/10/20): 10 req/s p95 501 ms (just over 500), 20 req/s collapses (p95 ~9.9 s, 8% fail); server 168% of 2 cores at 20 req/s"
+  - "faults run (every intent faulted, checkout + browse at 8 req/s): 7 of 7 recovered (http_500, bad_signature, duplicate, delayed, out_of_order); timeout fault not drawn"

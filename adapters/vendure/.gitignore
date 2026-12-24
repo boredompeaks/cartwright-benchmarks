@@ -1,7 +1,0 @@
-.env
-fixtures/.seed.json
-fixtures/handles.json
-fixtures/.snapshots/
-runtime/
-coverage/
-*.log

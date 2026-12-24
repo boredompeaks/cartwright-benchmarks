@@ -1,0 +1,1 @@
+{"engine": "vendure", "version": "3.6.0", "build": "engines/vendure/app (package.json pins exact versions)", "images": {"local/vendure-bench:3.6.0": "sha256:6e5a04adf314f03f5bdb7b8b48b13f1e7bc8099fd62b73b7f4a4ebf7a776a7d5", "postgres:17": "sha256:00bac32e99d4924150fa2a55aa5ae7ef0cea493b04f9484af55219ca20152a57"}}

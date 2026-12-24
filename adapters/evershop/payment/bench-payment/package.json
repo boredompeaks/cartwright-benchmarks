@@ -1,7 +1,0 @@
-{
-  "name": "bench-payment",
-  "version": "1.0.0",
-  "private": true,
-  "type": "module",
-  "description": "Benchmark-only EverShop payment method. Never ships to a real store."
-}

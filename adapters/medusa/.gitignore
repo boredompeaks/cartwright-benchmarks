@@ -1,8 +1,0 @@
-.env
-fixtures/.seed.json
-fixtures/.snapshots/
-fixtures/medusa-app/node_modules/
-fixtures/medusa-app/.medusa/
-fixtures/medusa-app/dist/
-
-fixtures/handles.json

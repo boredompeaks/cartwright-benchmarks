@@ -1,0 +1,61 @@
+{
+ "containers": {
+  "bench-medusa-server-1": {
+   "role": "app",
+   "cgroup": {
+    "v": 1,
+    "cpu": "/sys/fs/cgroup/cpuacct/bench-sut/46c98fa2150852f261b89b63e32b36795227257fecf29f4b6f0d204fa7bfab5b",
+    "mem": "/sys/fs/cgroup/memory/bench-sut/46c98fa2150852f261b89b63e32b36795227257fecf29f4b6f0d204fa7bfab5b"
+   }
+  },
+  "bench-medusa-worker-1": {
+   "role": "worker",
+   "cgroup": {
+    "v": 1,
+    "cpu": "/sys/fs/cgroup/cpuacct/bench-sut/6f40b0364b90b98fc6d9f447e7e0a8927e98980de0a2b877967cde222aee1315",
+    "mem": "/sys/fs/cgroup/memory/bench-sut/6f40b0364b90b98fc6d9f447e7e0a8927e98980de0a2b877967cde222aee1315"
+   }
+  },
+  "bench-medusa-db-1": {
+   "role": "db",
+   "cgroup": {
+    "v": 1,
+    "cpu": "/sys/fs/cgroup/cpuacct/bench-sut/3ca3fb1f60ca5611417a61bd9d536507b71a52bd8befbef54e7813e97b2ab3c3",
+    "mem": "/sys/fs/cgroup/memory/bench-sut/3ca3fb1f60ca5611417a61bd9d536507b71a52bd8befbef54e7813e97b2ab3c3"
+   }
+  },
+  "bench-medusa-redis-1": {
+   "role": "cache",
+   "cgroup": {
+    "v": 1,
+    "cpu": "/sys/fs/cgroup/cpuacct/bench-sut/4b517eb8fa43c563eb1e13b30f54f28b8ef1c4a902c12cbb226b33b8345adc1f",
+    "mem": "/sys/fs/cgroup/memory/bench-sut/4b517eb8fa43c563eb1e13b30f54f28b8ef1c4a902c12cbb226b33b8345adc1f"
+   }
+  },
+  "bench-edge": {
+   "role": "edge",
+   "cgroup": {
+    "v": 1,
+    "cpu": "/sys/fs/cgroup/cpuacct/bench-sut/063467f66ee097b94815a9aff3ddd4a370d2b4c54b9a819a1c60ff5181b6d196",
+    "mem": "/sys/fs/cgroup/memory/bench-sut/063467f66ee097b94815a9aff3ddd4a370d2b4c54b9a819a1c60ff5181b6d196"
+   }
+  },
+  "bench-gw": {
+   "role": "gateway",
+   "cgroup": {
+    "v": 1,
+    "cpu": "/sys/fs/cgroup/cpuacct/bench-gw/373de1fc65119de88c82f580414a3aa969679ccb45329b6502644ddffcf7f3e8",
+    "mem": "/sys/fs/cgroup/memory/bench-gw/373de1fc65119de88c82f580414a3aa969679ccb45329b6502644ddffcf7f3e8"
+   }
+  },
+  "bench-k6": {
+   "role": "loadgen",
+   "cgroup": {
+    "v": 1,
+    "cpu": "/sys/fs/cgroup/cpuacct/bench-gen/f14bd379c6339ecc98b827c9ca7553b0a7c9e04328f911e914fceaf84a0ea26f",
+    "mem": "/sys/fs/cgroup/memory/bench-gen/f14bd379c6339ecc98b827c9ca7553b0a7c9e04328f911e914fceaf84a0ea26f"
+   }
+  }
+ },
+ "ncpu": 4
+}

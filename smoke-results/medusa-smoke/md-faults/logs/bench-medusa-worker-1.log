@@ -1,0 +1,15 @@
+{"activity_id":"01MAM8EY8KABZGN157ER3JYJPW","config":{},"level":"info","message":"Creating server","timestamp":"2026-12-24 14:49:40"}
+{"level":"info","message":"Connection to Redis in module 'event-bus-redis' established","timestamp":"2026-12-24 14:49:42"}
+{"level":"info","message":"Redis cache connection established successfully","timestamp":"2026-12-24 14:49:42"}
+{"level":"info","message":"[Workflow-engine-redis] Connection to Redis in module 'workflow-engine-redis' established","timestamp":"2026-12-24 14:49:43"}
+{"level":"info","message":"Redis cache is ready to accept commands","timestamp":"2026-12-24 14:49:43"}
+{"level":"info","message":"Redis cache connection test successful","timestamp":"2026-12-24 14:49:43"}
+{"level":"info","message":"Connection to Redis in \"locking-redis\" provider established","timestamp":"2026-12-24 14:49:43"}
+{"level":"info","message":"[Workflow-engine-redis] Connection to Redis PubSub in module 'workflow-engine-redis' established","timestamp":"2026-12-24 14:49:43"}
+{"activity_id":"01MAM8EY8KABZGN157ER3JYJPW","duration":6679,"level":"info","message":"Server is ready on port: 9001","timestamp":"2026-12-24 14:49:47"}
+{"level":"info","message":"Processing payment.webhook_received (priority: 100) which has 1 subscribers","timestamp":"2026-12-24 14:50:52"}
+{"level":"info","message":"Processing payment.webhook_received (priority: 100) which has 1 subscribers","timestamp":"2026-12-24 14:50:53"}
+{"level":"info","message":"Processing payment.webhook_received (priority: 100) which has 1 subscribers","timestamp":"2026-12-24 14:51:25"}
+{"level":"info","message":"Processing payment.webhook_received (priority: 100) which has 1 subscribers","timestamp":"2026-12-24 14:51:35"}
+{"level":"info","message":"Processing payment.webhook_received (priority: 100) which has 1 subscribers","timestamp":"2026-12-24 14:51:55"}
+{"level":"info","message":"Processing payment.webhook_received (priority: 100) which has 1 subscribers","timestamp":"2026-12-24 14:52:25"}

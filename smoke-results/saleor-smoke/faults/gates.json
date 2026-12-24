@@ -1,0 +1,33 @@
+{
+ "invalid": [],
+ "checks": {
+  "counts": {
+   "got": {
+    "products": 100,
+    "variants": 500,
+    "customers": 250,
+    "orders": 2500,
+    "coupons": 100,
+    "stock_units": 50000050
+   },
+   "want": {
+    "products": 100,
+    "variants": 500,
+    "customers": 250,
+    "orders": 2500,
+    "coupons": 100
+   }
+  },
+  "loadgen_cpu_hot_seconds": 0,
+  "orders_with_unknown_intent": 0,
+  "net": {
+   "rtt_ms": {
+    "n": 300,
+    "p50": 0.101,
+    "p95": 0.131,
+    "max": 1.041
+   },
+   "clock_skew_ms": {}
+  }
+ }
+}

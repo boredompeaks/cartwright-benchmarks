@@ -1,0 +1,5 @@
+info 12/24/26, 5:46 PM - [Vendure Worker] Bootstrapping Vendure Worker (pid: 1)... 
+info 12/24/26, 5:46 PM - [Vendure Worker] Vendure Worker is ready 
+info 12/24/26, 5:46 PM - [JobQueue] Starting queue: apply-collection-filters 
+info 12/24/26, 5:46 PM - [JobQueue] Starting queue: clean-sessions 
+info 12/24/26, 5:46 PM - [JobQueue] Starting queue: update-search-index 

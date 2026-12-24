@@ -1,0 +1,38 @@
+{
+ "run": "vd-races1",
+ "ladder": [],
+ "buckets": "all",
+ "engine": "vendure",
+ "tier": "a",
+ "mode": "knee",
+ "trial": 1,
+ "suite": "races",
+ "valid": true,
+ "invalid_reasons": [],
+ "k6_exit": 0,
+ "races": {
+  "double_capture:done": 7,
+  "double_capture:error": 43,
+  "double_submit:lost": 50,
+  "double_submit:won": 50,
+  "last_units:lost": 2,
+  "last_units:prep_failed": 96,
+  "last_units:won": 102,
+  "restock_vs_buy:lost": 1,
+  "restock_vs_buy:restocked": 1,
+  "restock_vs_buy:won": 59,
+  "single_use_coupon:won": 100
+ },
+ "invariants": {
+  "negative_stock_rows": 0,
+  "oversold_units": 0,
+  "duplicate_captures": 0,
+  "coupon_overburns": 1,
+  "orphan_reservations": 0,
+  "ledger_mismatch_rows": 3,
+  "duplicate_orders_per_cart": 0,
+  "info_orders_total": 2864,
+  "info_settled_payments": 364,
+  "info_orders_waiting_for_payment": 0
+ }
+}

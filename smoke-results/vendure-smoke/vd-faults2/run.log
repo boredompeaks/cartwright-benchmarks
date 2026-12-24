@@ -1,0 +1,14 @@
+[15:52:37] run vd-faults2 topology=cgroup ladder=8 plateau=120 warmup=30
+cgroup bench-sut cpus=0-1 quota=200000us mem=2147483648
+cgroup bench-gw cpus=2 quota=100000us mem=1073741824
+cgroup bench-gen cpus=3-3 quota=100000us mem=8589934592
+[15:52:37] restore snapshot
+[15:52:43] up
+[15:52:51] gateway + edge
+{"rtt_ms": {"n": 300, "p50": 0.285, "p95": 0.348, "max": 2.09}, "clock_skew_ms": {}}
+[15:52:55] idle 15s
+[15:53:10] k6 funnel
+[15:55:41] k6 exit 0
+[15:55:41] cooldown 60s
+{"run": "vd-faults2", "valid": false, "invalid_reasons": ["realized mix off by more than tolerance in at least one plateau (see stages[].mix_pct)"], "knee_offered_rps": 8.0, "mix_warning": "realized mix off by more than tolerance in at least one plateau (see stages[].mix_pct)"}
+[15:56:42] done /home/claude/cwbh/results/vd-faults2

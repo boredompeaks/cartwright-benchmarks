@@ -1,0 +1,9 @@
+HTTP/1.1 500 Internal Server Error
+date: Thu, 24 Dec 2026 14:09:51 GMT
+content-length: 145
+content-type: text/html; charset=utf-8
+cross-origin-opener-policy: same-origin
+referrer-policy: same-origin
+x-content-type-options: nosniff
+access-control-allow-credentials: true
+

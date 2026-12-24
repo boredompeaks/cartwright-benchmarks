@@ -1,14 +1,6 @@
-FROM node:20-alpine
-
+FROM node:22-alpine
 WORKDIR /app
-
-COPY package.json ./
-COPY server.js ./
-COPY lib ./lib
-
-ENV MOCK_GATEWAY_HOST=0.0.0.0 \
-    MOCK_GATEWAY_PORT=9099
-
+COPY package.json gateway.js ./
+USER node
 EXPOSE 9099
-
-CMD ["node", "server.js"]
+CMD ["node", "gateway.js"]

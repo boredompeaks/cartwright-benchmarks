@@ -1,16 +1,2 @@
-{
-  "name": "cartwright-mock-gateway",
-  "version": "1.0.0",
-  "private": true,
-  "description": "Zero-dependency deterministic mock payment gateway for the cartwright benchmark",
-  "type": "commonjs",
-  "main": "server.js",
-  "engines": {
-    "node": ">=20"
-  },
-  "scripts": {
-    "start": "node server.js",
-    "test": "node --test"
-  },
-  "license": "UNLICENSED"
-}
+{ "name": "bench-mock-gateway", "private": true, "version": "1.0.0", "main": "gateway.js",
+  "scripts": { "start": "node gateway.js", "test": "node --test test/*.test.js" }, "engines": { "node": ">=20" } }

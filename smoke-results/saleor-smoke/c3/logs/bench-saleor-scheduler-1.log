@@ -1,0 +1,14 @@
+/app/saleor/settings.py:205: UserWarning: ENABLE_SSL is ignored on URL generation if PUBLIC_URL is set.
+  warnings.warn(
+celery beat v5.5.3 (immunity) is starting.
+{"asctime": "2026-12-24T06:42:22Z", "levelname": "WARNING", "lineno": 112, "message": "/app/saleor/core/jwt_manager.py:8: AuthlibDeprecationWarning: authlib.jose module is deprecated, please use joserfc instead.\nIt will be compatible before version 2.0.0.\n  from authlib.jose import JsonWebKey\n", "name": "py.warnings", "pathname": "/usr/local/lib/python3.12/warnings.py", "process": 1, "threadName": "MainThread", "hostname": "vm", "level": "WARNING"}
+__    -    ... __   -        _
+LocalTime -> 2026-12-24 06:42:27
+Configuration ->
+    . broker -> redis://127.0.0.1:6379/0
+    . loader -> celery.loaders.app.AppLoader
+    . scheduler -> saleor.schedulers.schedulers.DatabaseScheduler
+
+    . logfile -> [stderr]@%WARNING
+    . maxinterval -> 5.00 minutes (300s)
+{"asctime": "2026-12-24T06:42:28Z", "levelname": "INFO", "lineno": 511, "message": "DatabaseScheduler: Schedule changed.", "name": "django_celery_beat.schedulers", "pathname": "/usr/local/lib/python3.12/site-packages/django_celery_beat/schedulers.py", "process": 1, "threadName": "MainThread", "hostname": "vm", "level": "INFO"}

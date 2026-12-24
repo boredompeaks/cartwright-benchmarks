@@ -1,0 +1,14 @@
+[17:58:00] run vd-races1 topology=cgroup ladder= plateau=300 warmup=120
+cgroup bench-sut cpus=0-1 quota=200000us mem=2147483648
+cgroup bench-gw cpus=2 quota=100000us mem=1073741824
+cgroup bench-gen cpus=3-3 quota=100000us mem=8589934592
+[17:58:01] restore snapshot
+[17:58:07] up
+[17:58:15] gateway + edge
+{"rtt_ms": {"n": 300, "p50": 0.255, "p95": 0.318, "max": 2.44}, "clock_skew_ms": {}}
+[17:58:20] idle 15s
+[17:58:35] k6 races
+[18:03:37] k6 exit 0
+[18:03:37] cooldown 60s
+{"run": "vd-races1", "valid": true, "invalid_reasons": []}
+[18:04:39] done /home/claude/cwbh/results/vd-races1

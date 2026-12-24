@@ -1,9 +1,0 @@
-.env
-fixtures/.snapshot/
-fixtures/__pycache__/
-__pycache__/
-*.pyc
-node_modules/
-
-fixtures/handles.json
-fixtures/dataset-metadata.json

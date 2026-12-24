@@ -1,0 +1,4 @@
+# Fill in before publishing; leave empty and the cost columns stay blank. One entry per tier, with the source.
+tiers:
+  a: { instance: "", monthly_usd: null, source_url: "", checked_on: "" }
+  b: { instance: "", monthly_usd: null, source_url: "", checked_on: "" }

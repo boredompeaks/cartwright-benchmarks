@@ -1,0 +1,9 @@
+{
+ "browse": 1.0,
+ "auth": 4.686,
+ "cart": 3.023,
+ "fuzz": 1.0,
+ "checkout": 9.255,
+ "admin": 1.583,
+ "_from_run": "probe-vendure-a-knee-uncal"
+}

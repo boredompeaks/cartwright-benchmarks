@@ -1,0 +1,81 @@
+# Saleor 3.23 production stack. Host networking: every service is on the SUT host, as on a real single-host deploy.
+# The image is built from the 3.23.55 tag (ghcr.io was unreachable here); its CMD is upstream's (uvicorn, 2 workers).
+name: bench-saleor
+x-env: &env
+  DEBUG: "False"
+  SECRET_KEY: ${SALEOR_SECRET_KEY:?}
+  RSA_PRIVATE_KEY: ${RSA_PRIVATE_KEY:?}
+  DATABASE_URL: postgres://saleor:${SALEOR_DB_PASSWORD:?}@127.0.0.1:5432/saleor
+  CELERY_BROKER_URL: redis://127.0.0.1:6379/0
+  CACHE_URL: redis://127.0.0.1:6379/1
+  EMAIL_URL: console://
+  DEFAULT_FROM_EMAIL: bench@example.invalid
+  ALLOWED_HOSTS: localhost,127.0.0.1
+  ALLOWED_CLIENT_HOSTS: localhost,127.0.0.1
+  PUBLIC_URL: http://127.0.0.1:8000
+  ENABLE_SSL: "False"
+  SEND_USAGE_TELEMETRY: "False"
+  DEFAULT_CHANNEL_SLUG: default-channel
+  DEFAULT_COUNTRY: IN
+  DEFAULT_CURRENCY: INR
+  # the payment app runs on the same host; Saleor blocks loopback webhook targets unless told otherwise
+  HTTP_IP_FILTER_ALLOW_LOOPBACK_IPS: "True"
+services:
+  db:
+    image: postgres:17
+    network_mode: host
+    cgroup_parent: ${SUT_CGROUP:-}
+    environment: { POSTGRES_USER: saleor, POSTGRES_PASSWORD: "${SALEOR_DB_PASSWORD:?}", POSTGRES_DB: saleor }
+    command: ["postgres", "-c", "config_file=/etc/bench/postgresql.conf"]
+    volumes: ["../../common/postgresql.conf:/etc/bench/postgresql.conf:ro", "pgdata:/var/lib/postgresql/data"]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U saleor -h 127.0.0.1"], interval: 2s, retries: 60 }
+  redis:
+    image: redis:8-alpine
+    network_mode: host
+    cgroup_parent: ${SUT_CGROUP:-}
+    command: ["redis-server", "--save", "", "--appendonly", "no", "--bind", "127.0.0.1", "--port", "6379"]
+    healthcheck: { test: ["CMD", "redis-cli", "ping"], interval: 2s, retries: 30 }
+  api:
+    image: local/saleor:3.23.55
+    pull_policy: never
+    network_mode: host
+    cgroup_parent: ${SUT_CGROUP:-}
+    # upstream's own command line, with uvicorn's worker count set to the tier's SUT CPUs (upstream ships 2, tier A's count)
+    command: ["uvicorn", "saleor.asgi:application", "--host=0.0.0.0", "--port=8000", "--workers=${SUT_CPUS:-2}", "--lifespan=auto", "--ws=none",
+              "--no-server-header", "--no-access-log", "--timeout-keep-alive=35", "--timeout-graceful-shutdown=30", "--limit-max-requests=10000"]
+    environment: *env
+    depends_on: { db: { condition: service_healthy }, redis: { condition: service_healthy } }
+    volumes: ["./seed:/bench-seed:ro", "${DATASET_DIR:-../../dataset/.generated}:/bench-data:ro"]
+  worker:
+    image: local/saleor:3.23.55
+    pull_policy: never
+    network_mode: host
+    cgroup_parent: ${SUT_CGROUP:-}
+    environment: *env
+    command: ["celery", "--app", "saleor.celeryconf:app", "worker", "-E", "--loglevel=WARNING"]
+    depends_on: { db: { condition: service_healthy }, redis: { condition: service_healthy } }
+  scheduler:
+    image: local/saleor:3.23.55
+    pull_policy: never
+    network_mode: host
+    cgroup_parent: ${SUT_CGROUP:-}
+    environment: *env
+    command: ["celery", "--app", "saleor.celeryconf:app", "beat", "--scheduler", "saleor.schedulers.schedulers.DatabaseScheduler", "--loglevel=WARNING"]
+    depends_on: { db: { condition: service_healthy }, redis: { condition: service_healthy } }
+  payment-app:
+    image: node:22-alpine
+    network_mode: host
+    cgroup_parent: ${SUT_CGROUP:-}
+    working_dir: /app
+    command: ["node", "server.js"]
+    environment:
+      PORT: "3001"
+      SALEOR_API_URL: http://127.0.0.1:8000/graphql/
+      GATEWAY_URL: ${GATEWAY_URL:-http://127.0.0.1:9099}
+      APP_PUBLIC_URL: ${APP_PUBLIC_URL:-http://127.0.0.1:3001}
+      MOCK_WEBHOOK_SECRET: ${MOCK_WEBHOOK_SECRET:-bench-webhook-secret}
+      APP_TOKEN_FILE: /state/app_token
+    volumes:
+      - ./payment-app:/app:ro
+      - ${STATE_DIR:-./.state}:/state:ro
+volumes: { pgdata: {} }

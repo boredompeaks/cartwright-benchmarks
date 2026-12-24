@@ -1,0 +1,51 @@
+{"activity_id":"01MAM7QTD1YRHF1Q8JCYAY14G6","config":{},"level":"info","message":"Creating server","timestamp":"2026-12-24 14:37:02"}
+{"level":"info","message":"Connection to Redis in module 'event-bus-redis' established","timestamp":"2026-12-24 14:37:04"}
+{"level":"info","message":"[Workflow-engine-redis] Connection to Redis in module 'workflow-engine-redis' established","timestamp":"2026-12-24 14:37:04"}
+{"level":"info","message":"Redis cache connection established successfully","timestamp":"2026-12-24 14:37:04"}
+{"level":"info","message":"[Workflow-engine-redis] Connection to Redis PubSub in module 'workflow-engine-redis' established","timestamp":"2026-12-24 14:37:05"}
+{"level":"info","message":"Connection to Redis in \"locking-redis\" provider established","timestamp":"2026-12-24 14:37:05"}
+{"level":"info","message":"Redis cache is ready to accept commands","timestamp":"2026-12-24 14:37:05"}
+{"level":"info","message":"Redis cache connection test successful","timestamp":"2026-12-24 14:37:05"}
+{"activity_id":"01MAM7QTD1YRHF1Q8JCYAY14G6","duration":5638,"level":"info","message":"Server is ready on port: 9001","timestamp":"2026-12-24 14:37:08"}
+{"level":"info","message":"Processing payment.webhook_received (priority: 100) which has 1 subscribers","timestamp":"2026-12-24 14:38:47"}
+{"level":"info","message":"Processing payment.webhook_received (priority: 100) which has 1 subscribers","timestamp":"2026-12-24 14:38:55"}
+{"level":"info","message":"Processing payment.webhook_received (priority: 100) which has 1 subscribers","timestamp":"2026-12-24 14:38:59"}
+{"level":"info","message":"Processing payment.webhook_received (priority: 100) which has 1 subscribers","timestamp":"2026-12-24 14:39:03"}
+{"level":"info","message":"Processing payment.webhook_received (priority: 100) which has 1 subscribers","timestamp":"2026-12-24 14:39:43"}
+{"level":"info","message":"Processing payment.webhook_received (priority: 100) which has 1 subscribers","timestamp":"2026-12-24 14:39:50"}
+{"level":"info","message":"Processing payment.webhook_received (priority: 100) which has 1 subscribers","timestamp":"2026-12-24 14:39:57"}
+{"level":"info","message":"Processing payment.webhook_received (priority: 100) which has 1 subscribers","timestamp":"2026-12-24 14:39:59"}
+{"level":"info","message":"Processing payment.webhook_received (priority: 100) which has 1 subscribers","timestamp":"2026-12-24 14:40:00"}
+{"level":"info","message":"Processing payment.webhook_received (priority: 100) which has 1 subscribers","timestamp":"2026-12-24 14:40:02"}
+{"level":"info","message":"Processing payment.webhook_received (priority: 100) which has 1 subscribers","timestamp":"2026-12-24 14:40:04"}
+{"level":"info","message":"Processing payment.webhook_received (priority: 100) which has 1 subscribers","timestamp":"2026-12-24 14:40:06"}
+{"level":"info","message":"Processing payment.webhook_received (priority: 100) which has 1 subscribers","timestamp":"2026-12-24 14:40:12"}
+{"level":"info","message":"Processing payment.webhook_received (priority: 100) which has 1 subscribers","timestamp":"2026-12-24 14:40:16"}
+{"level":"info","message":"Processing payment.webhook_received (priority: 100) which has 1 subscribers","timestamp":"2026-12-24 14:40:18"}
+{"level":"info","message":"Processing payment.webhook_received (priority: 100) which has 1 subscribers","timestamp":"2026-12-24 14:40:30"}
+{"level":"info","message":"Processing payment.webhook_received (priority: 100) which has 1 subscribers","timestamp":"2026-12-24 14:40:36"}
+{"level":"info","message":"Processing payment.webhook_received (priority: 100) which has 1 subscribers","timestamp":"2026-12-24 14:40:36"}
+{"level":"info","message":"Processing payment.webhook_received (priority: 100) which has 1 subscribers","timestamp":"2026-12-24 14:40:38"}
+{"level":"info","message":"Processing payment.webhook_received (priority: 100) which has 1 subscribers","timestamp":"2026-12-24 14:40:44"}
+{"level":"info","message":"Processing payment.webhook_received (priority: 100) which has 1 subscribers","timestamp":"2026-12-24 14:40:46"}
+{"level":"info","message":"Processing payment.webhook_received (priority: 100) which has 1 subscribers","timestamp":"2026-12-24 14:40:48"}
+{"level":"info","message":"Processing payment.webhook_received (priority: 100) which has 1 subscribers","timestamp":"2026-12-24 14:40:49"}
+{"level":"info","message":"Processing payment.webhook_received (priority: 100) which has 1 subscribers","timestamp":"2026-12-24 14:40:51"}
+{"level":"info","message":"Processing payment.webhook_received (priority: 100) which has 1 subscribers","timestamp":"2026-12-24 14:40:52"}
+{"level":"info","message":"Processing payment.webhook_received (priority: 100) which has 1 subscribers","timestamp":"2026-12-24 14:40:58"}
+{"level":"info","message":"Processing payment.webhook_received (priority: 100) which has 1 subscribers","timestamp":"2026-12-24 14:41:02"}
+{"level":"info","message":"Processing payment.webhook_received (priority: 100) which has 1 subscribers","timestamp":"2026-12-24 14:41:02"}
+{"level":"info","message":"Processing payment.webhook_received (priority: 100) which has 1 subscribers","timestamp":"2026-12-24 14:41:02"}
+{"level":"info","message":"Processing payment.webhook_received (priority: 100) which has 1 subscribers","timestamp":"2026-12-24 14:41:29"}
+{"level":"info","message":"Processing payment.webhook_received (priority: 100) which has 1 subscribers","timestamp":"2026-12-24 14:41:29"}
+{"level":"info","message":"Processing payment.webhook_received (priority: 100) which has 1 subscribers","timestamp":"2026-12-24 14:41:30"}
+{"level":"info","message":"Processing payment.webhook_received (priority: 100) which has 1 subscribers","timestamp":"2026-12-24 14:41:30"}
+{"level":"info","message":"Processing payment.webhook_received (priority: 100) which has 1 subscribers","timestamp":"2026-12-24 14:41:37"}
+{"level":"info","message":"Processing payment.webhook_received (priority: 100) which has 1 subscribers","timestamp":"2026-12-24 14:41:37"}
+{"level":"info","message":"Processing payment.webhook_received (priority: 100) which has 1 subscribers","timestamp":"2026-12-24 14:41:37"}
+{"level":"info","message":"Processing payment.webhook_received (priority: 100) which has 1 subscribers","timestamp":"2026-12-24 14:41:45"}
+{"level":"info","message":"Processing payment.webhook_received (priority: 100) which has 1 subscribers","timestamp":"2026-12-24 14:41:45"}
+{"level":"info","message":"Processing payment.webhook_received (priority: 100) which has 1 subscribers","timestamp":"2026-12-24 14:41:45"}
+{"level":"info","message":"Processing payment.webhook_received (priority: 100) which has 1 subscribers","timestamp":"2026-12-24 14:41:45"}
+{"level":"info","message":"Processing payment.webhook_received (priority: 100) which has 1 subscribers","timestamp":"2026-12-24 14:41:45"}
+{"level":"info","message":"Processing payment.webhook_received (priority: 100) which has 1 subscribers","timestamp":"2026-12-24 14:41:45"}

@@ -1,0 +1,1 @@
+time="2026-12-24T15:55:05Z" level=warning msg="Request Failed" error="Post \"http://127.0.0.1:9099/v1/intents/pi_00000007/confirm\": request timeout"

@@ -1,0 +1,14 @@
+[14:29:07] run md-smoke1 topology=cgroup ladder=5,10,20 plateau=60 warmup=60
+cgroup bench-sut cpus=0-1 quota=200000us mem=2147483648
+cgroup bench-gw cpus=2 quota=100000us mem=1073741824
+cgroup bench-gen cpus=3-3 quota=100000us mem=8589934592
+[14:29:08] restore snapshot
+[14:29:16] up
+[14:29:26] gateway + edge
+{"rtt_ms": {"n": 300, "p50": 0.257, "p95": 0.335, "max": 2.543}, "clock_skew_ms": {}}
+[14:29:30] idle 15s
+[14:29:45] k6 funnel
+[14:34:11] k6 exit 0
+[14:34:11] cooldown 60s
+{"run": "md-smoke1", "valid": false, "invalid_reasons": ["realized mix off by more than tolerance in at least one plateau (see stages[].mix_pct)"], "knee_offered_rps": 5.0, "mix_warning": "realized mix off by more than tolerance in at least one plateau (see stages[].mix_pct)"}
+[14:35:12] done /home/claude/cwbh/results/md-smoke1

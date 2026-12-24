@@ -1,376 +1,147 @@
 'use strict';
-
 const test = require('node:test');
-const assert = require('node:assert/strict');
-const crypto = require('node:crypto');
+const assert = require('node:assert');
+const http = require('http');
+const { createGateway, sign, verify, prng, lognormalMs, FAULTS } = require('../gateway');
 
-const { createGateway } = require('../lib/gateway');
-const { canonicalJson, faultFor, sampleLatencyMs } = require('../lib/determinism');
+const noSleep = () => Promise.resolve();
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
-const FAST_ENV = {
-  MOCK_LATENCY_P50_MS: '0',
-  MOCK_LATENCY_P95_MS: '0',
-  MOCK_TIMEOUT_MIN_MS: '0',
-  MOCK_TIMEOUT_MAX_MS: '0',
-  MOCK_DUPLICATE_DELAY_MIN_MS: '5',
-  MOCK_DUPLICATE_DELAY_MAX_MS: '5',
-};
-
-async function start(t, env = {}) {
-  const gateway = createGateway({ env: { ...FAST_ENV, ...env } });
-  await new Promise((resolve) => gateway.server.listen(0, '127.0.0.1', resolve));
-  const { port } = gateway.server.address();
-  t.after(async () => {
-    await gateway.close();
-  });
-  return { gateway, base: `http://127.0.0.1:${port}` };
-}
-
-async function call(base, method, path, { body, rawBody, headers } = {}) {
-  const init = { method, headers: { ...(headers || {}) } };
-  if (rawBody !== undefined) {
-    init.body = rawBody;
-    init.headers['content-type'] = init.headers['content-type'] || 'application/json';
-  } else if (body !== undefined) {
-    init.body = JSON.stringify(body);
-    init.headers['content-type'] = 'application/json';
-  }
-  const res = await fetch(base + path, init);
-  const text = await res.text();
-  return { status: res.status, body: text ? JSON.parse(text) : null };
-}
-
-function createBody(overrides = {}) {
-  return {
-    amount_minor: 6899,
-    currency: 'INR',
-    order_ref: 'order_bench_1',
-    idempotency_key: 'idem-1',
-    ...overrides,
+test('fault sequence is deterministic and ~3%', async () => {
+  const run = async () => {
+    const g = createGateway({ sleep: noSleep, post: async () => 200, config: { seed: 42 } });
+    const f = [];
+    for (let i = 0; i < 20000; i++) { const [, it] = await g.route('POST', '/v1/intents', { amount_minor: 100, currency: 'INR', reference: 'r' + i }, {}); f.push(g.state().intents.get(it.id).fault); }
+    g.reset(); return f;
   };
+  const a = await run(), b = await run();
+  assert.deepStrictEqual(a, b);
+  const rate = a.filter(Boolean).length / a.length;
+  assert.ok(rate > 0.025 && rate < 0.035, 'rate ' + rate);
+  for (const k of FAULTS) assert.ok(a.includes(k), 'fault ' + k + ' never drawn');
+});
+
+test('latency profile matches p50 120 / p95 350', () => {
+  const xs = []; for (let i = 0; i < 50000; i++) xs.push(lognormalMs(120, 350, prng(1, i, 0), prng(1, i, 1)));
+  xs.sort((x, y) => x - y);
+  const q = (p) => xs[Math.floor(p * xs.length)];
+  assert.ok(Math.abs(q(0.5) - 120) < 6, 'p50 ' + q(0.5));
+  assert.ok(Math.abs(q(0.95) - 350) < 20, 'p95 ' + q(0.95));
+});
+
+test('signature round trip and tamper', () => {
+  const body = '{"a":1}', t = Math.floor(Date.now() / 1000);
+  const h = sign('s', body, t);
+  assert.ok(verify('s', body, h));
+  assert.ok(!verify('s', body + ' ', h));
+  assert.ok(!verify('x', body, h));
+  assert.ok(!verify('s', body, sign('s', body, t - 1000)));
+});
+
+test('idempotency key returns the same intent; bad input rejected', async () => {
+  const g = createGateway({ sleep: noSleep, post: async () => 200 });
+  const [, a] = await g.route('POST', '/v1/intents', { amount_minor: 500, currency: 'INR' }, { 'idempotency-key': 'k1' });
+  const [, b] = await g.route('POST', '/v1/intents', { amount_minor: 500, currency: 'INR' }, { 'idempotency-key': 'k1' });
+  assert.strictEqual(a.id, b.id);
+  assert.strictEqual((await g.route('POST', '/v1/intents', { amount_minor: -1, currency: 'INR' }, {}))[0], 400);
+  assert.strictEqual((await g.route('POST', '/v1/intents', { amount_minor: 1, currency: 'inr' }, {}))[0], 400);
+});
+
+function forced(fault, extra = {}) {
+  const sent = [];
+  const g = createGateway({ sleep: noSleep, post: async (url, body, h) => { sent.push({ body: JSON.parse(body), sig: h['x-mock-signature'] }); return extra.status ? extra.status(sent.length) : 200; },
+    config: { fault_rate: 1, faults: [fault], bad_sig_resend_ms: 30, client_timeout_ms: 5 } });
+  return { g, sent };
+}
+async function payOne(g) {
+  const [, it] = await g.route('POST', '/v1/intents', { amount_minor: 1000, currency: 'INR', reference: 'o1', webhook_url: 'http://x/hook' }, {});
+  return it.id;
 }
 
-function findOrderRef(predicate, prefix = 'order') {
-  for (let i = 0; i < 100000; i += 1) {
-    const ref = `${prefix}_${i}`;
-    if (predicate(faultFor(ref, 1, { rate: 1, seed: '42' }))) return ref;
-  }
-  throw new Error('no order_ref found for predicate');
-}
-
-function verifyEventSignature(event, secret = 'mock-gateway-secret') {
-  const { signature, ...payload } = event;
-  const expected = crypto
-    .createHmac('sha256', secret)
-    .update(canonicalJson(payload))
-    .digest('hex');
-  assert.equal(signature, expected, 'event signature must match HMAC of canonical JSON');
-}
-
-test('health endpoint and unknown route', async (t) => {
-  const { base } = await start(t);
-  const health = await call(base, 'GET', '/health');
-  assert.equal(health.status, 200);
-  assert.deepEqual(health.body, { status: 'ok' });
-
-  const missing = await call(base, 'GET', '/nope');
-  assert.equal(missing.status, 404);
-  assert.equal(missing.body.error.code, 'not_found');
+test('http_500: first confirm 500, retry succeeds, one capture', async () => {
+  const { g } = forced('http_500');
+  const id = await payOne(g);
+  assert.strictEqual((await g.route('POST', `/v1/intents/${id}/confirm`, {}, {}))[0], 500);
+  assert.strictEqual((await g.route('POST', `/v1/intents/${id}/confirm`, {}, {}))[1].status, 'succeeded');
+  await g.route('POST', `/v1/intents/${id}/confirm`, {}, {});
+  assert.strictEqual(g.state().intents.get(id).captures, 1);
 });
 
-test('create validates input and is idempotent', async (t) => {
-  const { base } = await start(t);
-
-  for (const [label, body] of [
-    ['amount', createBody({ amount_minor: 0 })],
-    ['currency', createBody({ currency: '  ' })],
-    ['order_ref', createBody({ order_ref: '' })],
-  ]) {
-    const res = await call(base, 'POST', '/v1/intents', { body });
-    assert.equal(res.status, 400, `${label} should be rejected`);
-    assert.match(res.body.error.code, /^invalid_/);
-  }
-
-  const noKey = createBody();
-  delete noKey.idempotency_key;
-  const missingKey = await call(base, 'POST', '/v1/intents', { body: noKey });
-  assert.equal(missingKey.status, 400);
-  assert.equal(missingKey.body.error.code, 'missing_idempotency_key');
-
-  const badJson = await call(base, 'POST', '/v1/intents', { rawBody: '{' });
-  assert.equal(badJson.status, 400);
-  assert.equal(badJson.body.error.code, 'invalid_json');
-
-  const first = await call(base, 'POST', '/v1/intents', { body: createBody() });
-  assert.equal(first.status, 201);
-  assert.match(first.body.id, /^pi_/);
-  assert.equal(first.body.status, 'requires_payment');
-  assert.equal(first.body.amount_minor, 6899);
-  assert.equal(first.body.currency, 'INR');
-
-  const second = await call(base, 'POST', '/v1/intents', { body: createBody() });
-  assert.deepEqual(second.body, first.body);
-
-  const events = await call(base, 'GET', '/v1/events?since=0');
-  assert.equal(events.body.events.length, 1);
-  assert.equal(events.body.events[0].type, 'intent.created');
-  assert.equal(events.body.events[0].payment_id, null);
-  verifyEventSignature(events.body.events[0]);
+test('duplicate: two identical succeeded events', async () => {
+  const { g, sent } = forced('duplicate');
+  const id = await payOne(g); await g.route('POST', `/v1/intents/${id}/confirm`, {}, {});
+  await wait(2200);
+  assert.strictEqual(sent.length, 2);
+  assert.strictEqual(sent[0].body.id, sent[1].body.id);
 });
 
-test('idempotency header works without a body key', async (t) => {
-  const { base } = await start(t);
-  const body = createBody();
-  delete body.idempotency_key;
-  const res = await call(base, 'POST', '/v1/intents', {
-    body,
-    headers: { 'Idempotency-Key': 'header-key' },
-  });
-  assert.equal(res.status, 201);
-  assert.equal(res.body.idempotency_key, 'header-key');
+test('out_of_order: captured before succeeded', async () => {
+  const { g, sent } = forced('out_of_order');
+  const id = await payOne(g); await g.route('POST', `/v1/intents/${id}/confirm`, {}, {});
+  await wait(700);
+  assert.deepStrictEqual(sent.map((s) => s.body.type), ['payment_intent.captured', 'payment_intent.succeeded']);
 });
 
-test('confirm is idempotent and never double-captures', async (t) => {
-  const { gateway, base } = await start(t);
-  const created = await call(base, 'POST', '/v1/intents', { body: createBody() });
-  const id = created.body.id;
-
-  const confirm = (key) =>
-    call(base, 'POST', `/v1/intents/${id}/confirm`, {
-      body: { idempotency_key: key, payment_ref: 'pref-1' },
-    });
-
-  const first = await confirm('pay-key-1');
-  assert.equal(first.status, 200);
-  assert.equal(first.body.status, 'succeeded');
-  assert.match(first.body.payment_id, /^pay_/);
-  assert.equal(first.body.duplicate, false);
-
-  const replay = await confirm('pay-key-1');
-  assert.deepEqual(replay.body, first.body);
-
-  const otherKey = await confirm('pay-key-2');
-  assert.equal(otherKey.status, 200);
-  assert.equal(otherKey.body.payment_id, first.body.payment_id);
-  assert.equal(otherKey.body.duplicate, true);
-
-  const events = await call(base, 'GET', '/v1/events?since=0');
-  const captured = events.body.events.filter((event) => event.type === 'payment.captured');
-  assert.equal(captured.length, 1, 'exactly one capture event');
-  verifyEventSignature(captured[0]);
-
-  const intent = gateway.state.intents.get(id);
-  assert.equal(intent.captured_amount_minor, 6899);
-  assert.equal(gateway.state.stats.captures, 1);
-
-  const fetched = await call(base, 'GET', `/v1/intents/${id}`);
-  assert.equal(fetched.status, 200);
-  assert.equal(fetched.body.status, 'succeeded');
-  assert.equal(fetched.body.payment_id, first.body.payment_id);
-
-  const missingKey = await call(base, 'POST', `/v1/intents/${id}/confirm`, { body: {} });
-  assert.equal(missingKey.status, 400);
-
-  const unknown = await call(base, 'POST', '/v1/intents/pi_nope/confirm', {
-    body: { idempotency_key: 'x' },
-  });
-  assert.equal(unknown.status, 404);
+test('bad_signature: first fails verify, resend verifies', async () => {
+  const { g, sent } = forced('bad_signature');
+  const id = await payOne(g); await g.route('POST', `/v1/intents/${id}/confirm`, {}, {});
+  await wait(100);
+  assert.strictEqual(sent.length, 2);
+  const s = g.state().cfg.secret;
+  assert.ok(!verify(s, JSON.stringify(sent[0].body), sent[0].sig));
+  assert.ok(verify(s, JSON.stringify(sent[1].body), sent[1].sig));
 });
 
-test('fault schedule is deterministic for the same order_ref and attempt', () => {
-  for (const ref of ['a', 'b', 'c', 'order_42']) {
-    for (let attempt = 1; attempt <= 5; attempt += 1) {
-      const one = faultFor(ref, attempt, { rate: 0.03, seed: '42' });
-      const two = faultFor(ref, attempt, { rate: 0.03, seed: '42' });
-      assert.equal(one, two);
-    }
-  }
-  assert.equal(faultFor('anything', 1, { rate: 0, seed: '42' }), null);
-  assert.ok(faultFor('anything', 1, { rate: 1, seed: '42' }));
+test('timeout: money moves even though client times out', async () => {
+  const { g, sent } = forced('timeout');
+  const id = await payOne(g);
+  const [, r] = await g.route('POST', `/v1/intents/${id}/confirm`, {}, {});
+  assert.strictEqual(r.status, 'succeeded');
+  await wait(20);
+  assert.strictEqual(sent.length, 1);
 });
 
-test('injected http_500 is deterministic and counted', async (t) => {
-  const orderRef = findOrderRef((cls) => cls === 'http_500');
-  const { base } = await start(t, { MOCK_FAULT_RATE: '1' });
-  const created = await call(base, 'POST', '/v1/intents', {
-    body: createBody({ order_ref: orderRef, idempotency_key: 'k-500' }),
-  });
-  const res = await call(base, 'POST', `/v1/intents/${created.body.id}/confirm`, {
-    body: { idempotency_key: 'c-500' },
-  });
-  assert.equal(res.status, 500);
-  assert.equal(res.body.error.code, 'injected_http_500');
-
-  const stats = await call(base, 'GET', '/v1/stats');
-  assert.equal(stats.body.faults.by_class.http_500, 1);
-  assert.equal(stats.body.faults.scheduled, 1);
+test('webhook retried after receiver 500, over real HTTP', async () => {
+  let hits = 0;
+  const rx = http.createServer((q, s) => { q.resume(); q.on('end', () => { hits++; s.writeHead(hits === 1 ? 500 : 200); s.end(); }); });
+  await new Promise((r) => rx.listen(0, '127.0.0.1', r));
+  const g = createGateway({ sleep: noSleep, config: { fault_rate: 0 } });
+  const [, it] = await g.route('POST', '/v1/intents', { amount_minor: 1000, currency: 'INR', reference: 'o', webhook_url: `http://127.0.0.1:${rx.address().port}/h` }, {});
+  await g.route('POST', `/v1/intents/${it.id}/confirm`, {}, {});
+  await wait(1500);
+  const d = g.state().deliveries;
+  assert.deepStrictEqual(d.map((x) => x.status), [500, 200]);
+  g.reset(); rx.close();
 });
 
-test('injected timeout_504 sleeps the configured bound then returns 504', async (t) => {
-  const orderRef = findOrderRef((cls) => cls === 'timeout_504');
-  const { base } = await start(t, {
-    MOCK_FAULT_RATE: '1',
-    MOCK_TIMEOUT_MIN_MS: '0',
-    MOCK_TIMEOUT_MAX_MS: '0',
-  });
-  const created = await call(base, 'POST', '/v1/intents', {
-    body: createBody({ order_ref: orderRef, idempotency_key: 'k-504' }),
-  });
-  const started = Date.now();
-  const res = await call(base, 'POST', `/v1/intents/${created.body.id}/confirm`, {
-    body: { idempotency_key: 'c-504' },
-  });
-  const elapsed = Date.now() - started;
-  assert.equal(res.status, 504);
-  assert.equal(res.body.error.code, 'injected_timeout_504');
-  assert.ok(elapsed < 1000, `expected fast timeout with env 0, took ${elapsed}ms`);
-
-  const stats = await call(base, 'GET', '/v1/stats');
-  assert.equal(stats.body.faults.by_class.timeout_504, 1);
+test('refund cannot exceed capture; redeliver replays', async () => {
+  const { g, sent } = forced('none');
+  g.reset({ fault_rate: 0 });
+  const id = await payOne(g); await g.route('POST', `/v1/intents/${id}/confirm`, {}, {});
+  assert.strictEqual((await g.route('POST', `/v1/intents/${id}/refund`, { amount_minor: 2000 }, {}))[0], 400);
+  assert.strictEqual((await g.route('POST', `/v1/intents/${id}/refund`, { amount_minor: 400 }, {}))[0], 200);
+  const [, r] = await g.route('POST', '/v1/admin/redeliver', { n: 3 }, {});
+  assert.strictEqual(r.sent, 3);
+  await wait(20);
+  assert.ok(sent.length >= 4);
 });
 
-test('delayed_duplicate succeeds and queues a duplicate event', async (t) => {
-  const orderRef = findOrderRef((cls) => cls === 'delayed_duplicate');
-  const { base } = await start(t, { MOCK_FAULT_RATE: '1' });
-  const created = await call(base, 'POST', '/v1/intents', {
-    body: createBody({ order_ref: orderRef, idempotency_key: 'k-dup' }),
-  });
-  const res = await call(base, 'POST', `/v1/intents/${created.body.id}/confirm`, {
-    body: { idempotency_key: 'c-dup' },
-  });
-  assert.equal(res.status, 200);
-  assert.equal(res.body.status, 'succeeded');
-
-  let events = await call(base, 'GET', '/v1/events?since=0');
-  let captured = events.body.events.filter((event) => event.type === 'payment.captured');
-  assert.equal(captured.length, 1);
-
-  await new Promise((resolve) => setTimeout(resolve, 60));
-
-  events = await call(base, 'GET', '/v1/events?since=0');
-  captured = events.body.events.filter((event) => event.type === 'payment.captured');
-  assert.equal(captured.length, 2, 'duplicate event must be delivered later');
-  assert.equal(captured[1].duplicate_of, captured[0].event_id);
-  assert.equal(captured[1].payment_id, captured[0].payment_id);
-  verifyEventSignature(captured[1]);
+test('barrier releases all parties together; late arrivals pass', async () => {
+  const g = createGateway({ sleep: noSleep, post: async () => 200 });
+  const ps = [1, 2, 3].map(() => g.route('POST', '/v1/barrier/w1', { parties: 3 }, {}));
+  const out = await Promise.all(ps);
+  assert.ok(out.every(([st, b]) => st === 200 && b.released && b.arrived === 3));
+  const [, late] = await g.route('POST', '/v1/barrier/w1', { parties: 3 }, {});
+  assert.ok(late.late);
+  const [, to] = await g.route('POST', '/v1/barrier/w2', { parties: 5, timeout_ms: 20 }, {});
+  assert.ok(to.timed_out);
 });
 
-test('latency sampling is deterministic and bounded', () => {
-  const config = { p50: 120, p95: 350, max: 1000 };
-  assert.equal(
-    sampleLatencyMs('order|idem', config, 'seed'),
-    sampleLatencyMs('order|idem', config, 'seed'),
-  );
-
-  const values = [];
-  for (let i = 0; i < 3000; i += 1) {
-    const value = sampleLatencyMs(`o${i}|k${i}`, config, 'seed');
-    assert.ok(Number.isInteger(value));
-    assert.ok(value >= 0 && value <= 1000, `latency ${value} outside bounds`);
-    values.push(value);
-  }
-  values.sort((a, b) => a - b);
-  const median = values[Math.floor(values.length * 0.5)];
-  const p95 = values[Math.floor(values.length * 0.95)];
-  assert.ok(median >= 80 && median <= 170, `median ${median} should be near 120`);
-  assert.ok(p95 >= 250 && p95 <= 470, `p95 ${p95} should be near 350`);
-
-  assert.equal(sampleLatencyMs('x', { p50: 0, p95: 0, max: 0 }, 'seed'), 0);
-  assert.equal(sampleLatencyMs('x', { p50: 120, p95: 350, max: 0 }, 'seed'), 0);
-});
-
-test('events support since cursors and reject bad cursors', async (t) => {
-  const { base } = await start(t);
-  for (let i = 1; i <= 3; i += 1) {
-    await call(base, 'POST', '/v1/intents', {
-      body: createBody({ order_ref: `order_${i}`, idempotency_key: `idem_${i}` }),
-    });
-  }
-
-  const all = await call(base, 'GET', '/v1/events?since=0');
-  assert.equal(all.body.events.length, 3);
-  assert.deepEqual(
-    all.body.events.map((event) => event.seq),
-    [1, 2, 3],
-  );
-  assert.equal(all.body.next_cursor, 3);
-
-  const after = await call(base, 'GET', '/v1/events?since=2');
-  assert.equal(after.body.events.length, 1);
-  assert.equal(after.body.events[0].seq, 3);
-
-  const bad = await call(base, 'GET', '/v1/events?since=-1');
-  assert.equal(bad.status, 400);
-  assert.equal(bad.body.error.code, 'invalid_since');
-});
-
-test('admin reset clears intents, events and counters', async (t) => {
-  const { gateway, base } = await start(t);
-  const created = await call(base, 'POST', '/v1/intents', { body: createBody() });
-  await call(base, 'POST', `/v1/intents/${created.body.id}/confirm`, {
-    body: { idempotency_key: 'confirm-1' },
-  });
-  assert.equal(gateway.state.intents.size, 1);
-
-  const reset = await call(base, 'POST', '/v1/admin/reset');
-  assert.equal(reset.status, 200);
-  assert.equal(reset.body.status, 'ok');
-  assert.equal(gateway.state.intents.size, 0);
-
-  const fetched = await call(base, 'GET', `/v1/intents/${created.body.id}`);
-  assert.equal(fetched.status, 404);
-
-  const events = await call(base, 'GET', '/v1/events?since=0');
-  assert.deepEqual(events.body.events, []);
-  assert.equal(events.body.next_cursor, 0);
-
-  const stats = await call(base, 'GET', '/v1/stats');
-  assert.equal(stats.body.captures, 0);
-  assert.equal(stats.body.events.emitted, 0);
-  assert.equal(stats.body.faults.scheduled, 0);
-
-  const recreated = await call(base, 'POST', '/v1/intents', { body: createBody() });
-  assert.equal(recreated.status, 201);
-});
-
-test('refund is idempotent and validates the refundable amount', async (t) => {
-  const { base } = await start(t);
-  const created = await call(base, 'POST', '/v1/intents', { body: createBody() });
-  const id = created.body.id;
-
-  const early = await call(base, 'POST', `/v1/intents/${id}/refund`, {
-    body: { amount_minor: 100, idempotency_key: 'r-early' },
-  });
-  assert.equal(early.status, 409);
-  assert.equal(early.body.error.code, 'intent_not_captured');
-
-  await call(base, 'POST', `/v1/intents/${id}/confirm`, {
-    body: { idempotency_key: 'confirm-1' },
-  });
-
-  const refund = (amount, key) =>
-    call(base, 'POST', `/v1/intents/${id}/refund`, {
-      body: { amount_minor: amount, idempotency_key: key },
-    });
-
-  const partial = await refund(100, 'r-1');
-  assert.equal(partial.status, 200);
-  assert.equal(partial.body.status, 'partially_refunded');
-  assert.match(partial.body.refund_id, /^re_/);
-
-  const replay = await refund(100, 'r-1');
-  assert.deepEqual(replay.body, partial.body);
-
-  const rest = await refund(6799, 'r-2');
-  assert.equal(rest.status, 200);
-  assert.equal(rest.body.status, 'refunded');
-
-  const over = await refund(1, 'r-3');
-  assert.equal(over.status, 400);
-  assert.equal(over.body.error.code, 'refund_exceeds_captured');
-
-  const events = await call(base, 'GET', '/v1/events?since=0');
-  const refunded = events.body.events.filter((event) => event.type === 'payment.refunded');
-  assert.equal(refunded.length, 2);
-  verifyEventSignature(refunded[0]);
+test('redeliver copies of one intent event', async () => {
+  const { g, sent } = forced('none'); g.reset({ fault_rate: 0 });
+  const id = await payOne(g); await g.route('POST', `/v1/intents/${id}/confirm`, {}, {});
+  const [, r] = await g.route('POST', '/v1/admin/redeliver', { intent_id: id, copies: 5 }, {});
+  assert.strictEqual(r.sent, 5); await wait(20);
+  assert.strictEqual(new Set(sent.map((s) => s.body.id)).size, 1);
+  assert.strictEqual(sent.length, 6);
 });

@@ -1,0 +1,37 @@
+# Vendure 3.6 production stack: API server and worker as separate processes (Vendure's documented deployment), Postgres 17
+# on the shared benchmark config, database job queue and search index (Vendure's defaults). Host networking, one SUT host.
+name: bench-vendure
+x-env: &env
+  NODE_ENV: production
+  DB_PASSWORD: ${VENDURE_DB_PASSWORD:?}
+  SUPERADMIN_USERNAME: superadmin
+  SUPERADMIN_PASSWORD: ${SUPERADMIN_PASSWORD:?}
+  COOKIE_SECRET: ${COOKIE_SECRET:?}
+  GATEWAY_URL: ${GATEWAY_URL:-http://127.0.0.1:9099}
+  MOCK_WEBHOOK_SECRET: ${MOCK_WEBHOOK_SECRET:-bench-webhook-secret}
+  VENDURE_PUBLIC_URL: ${VENDURE_PUBLIC_URL:-http://127.0.0.1:3000}
+services:
+  db:
+    image: postgres:17
+    network_mode: host
+    cgroup_parent: ${SUT_CGROUP:-}
+    environment: { POSTGRES_USER: vendure, POSTGRES_PASSWORD: "${VENDURE_DB_PASSWORD:?}", POSTGRES_DB: vendure }
+    command: ["postgres", "-c", "config_file=/etc/bench/postgresql.conf"]
+    volumes: ["../../common/postgresql.conf:/etc/bench/postgresql.conf:ro", "pgdata:/var/lib/postgresql/data"]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U vendure -h 127.0.0.1"], interval: 2s, retries: 60 }
+  server:
+    image: local/vendure-bench:3.6.0
+    pull_policy: never
+    network_mode: host
+    cgroup_parent: ${SUT_CGROUP:-}
+    environment: { <<: *env, PORT: "3000" }
+    depends_on: { db: { condition: service_healthy } }
+    volumes: ["${DATASET_DIR:-../../dataset/.generated}:/bench-data:ro"]
+  worker:
+    image: local/vendure-bench:3.6.0
+    pull_policy: never
+    network_mode: host
+    cgroup_parent: ${SUT_CGROUP:-}
+    environment: { <<: *env, VENDURE_WORKER: "1" }
+    depends_on: { db: { condition: service_healthy } }
+volumes: { pgdata: {} }

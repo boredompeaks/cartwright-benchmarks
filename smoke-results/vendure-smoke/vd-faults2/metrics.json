@@ -1,0 +1,491 @@
+{
+ "run": "vd-faults2",
+ "ladder": [
+  8.0
+ ],
+ "buckets": "checkout,browse",
+ "engine": "vendure",
+ "tier": "a",
+ "mode": "knee",
+ "trial": 1,
+ "suite": "funnel",
+ "valid": false,
+ "invalid_reasons": [
+  "realized mix off by more than tolerance in at least one plateau (see stages[].mix_pct)"
+ ],
+ "k6_exit": 0,
+ "stages": [
+  {
+   "step": 0,
+   "offered_rps": 8.0,
+   "start": 1798127631.130612,
+   "end": 1798127741.130612,
+   "aggregate": {
+    "n": 567,
+    "rps": 5.155,
+    "ok_rps": 5.109,
+    "p50": 17.55074,
+    "p95": 104.00568659999978,
+    "p99": 214.69303640000004,
+    "p999": 326.0642325799989,
+    "ok_pct": 99.11816578483246,
+    "rejected_pct": 0.8818342151675485,
+    "shed_pct": 0.0,
+    "true_fail_pct": 0.0,
+    "unexpected_4xx_pct": 0.0,
+    "leak": 0,
+    "dropped": 0,
+    "dropped_pct": 0.0
+   },
+   "aggregate_all": {
+    "n": 567,
+    "rps": 5.155,
+    "ok_rps": 5.109,
+    "p50": 17.55074,
+    "p95": 104.00568659999978,
+    "p99": 214.69303640000004,
+    "p999": 326.0642325799989,
+    "ok_pct": 99.11816578483246,
+    "rejected_pct": 0.8818342151675485,
+    "shed_pct": 0.0,
+    "true_fail_pct": 0.0,
+    "unexpected_4xx_pct": 0.0,
+    "leak": 0,
+    "dropped": 0,
+    "dropped_pct": 0.0
+   },
+   "passes_slo_all": true,
+   "webhook_replays_empty": 0,
+   "by_cls": {
+    "auth_login": {
+     "n": 3,
+     "rps": 0.027,
+     "ok_rps": 0.027,
+     "p50": 310.055114,
+     "p95": 343.253747,
+     "p99": 346.2047366,
+     "p999": 346.86870926,
+     "ok_pct": 100.0,
+     "rejected_pct": 0.0,
+     "shed_pct": 0.0,
+     "true_fail_pct": 0.0,
+     "unexpected_4xx_pct": 0.0,
+     "leak": 0,
+     "dropped": 0,
+     "dropped_pct": 0.0
+    },
+    "browse_cached": {
+     "n": 342,
+     "rps": 3.109,
+     "ok_rps": 3.109,
+     "p50": 20.258294,
+     "p95": 41.91191944999999,
+     "p99": 53.88152813999995,
+     "p999": 74.88786652099982,
+     "ok_pct": 100.0,
+     "rejected_pct": 0.0,
+     "shed_pct": 0.0,
+     "true_fail_pct": 0.0,
+     "unexpected_4xx_pct": 0.0,
+     "leak": 0,
+     "dropped": 0,
+     "dropped_pct": 0.0
+    },
+    "browse_uncached": {
+     "n": 139,
+     "rps": 1.264,
+     "ok_rps": 1.264,
+     "p50": 9.935794,
+     "p95": 13.999927,
+     "p99": 16.109690360000005,
+     "p999": 20.404625891999977,
+     "ok_pct": 100.0,
+     "rejected_pct": 0.0,
+     "shed_pct": 0.0,
+     "true_fail_pct": 0.0,
+     "unexpected_4xx_pct": 0.0,
+     "leak": 0,
+     "dropped": 0,
+     "dropped_pct": 0.0
+    },
+    "cart_get": {
+     "n": 3,
+     "rps": 0.027,
+     "ok_rps": 0.027,
+     "p50": 26.325401,
+     "p95": 28.535207,
+     "p99": 28.7316342,
+     "p999": 28.775830319999997,
+     "ok_pct": 100.0,
+     "rejected_pct": 0.0,
+     "shed_pct": 0.0,
+     "true_fail_pct": 0.0,
+     "unexpected_4xx_pct": 0.0,
+     "leak": 0,
+     "dropped": 0,
+     "dropped_pct": 0.0
+    },
+    "cart_mutation": {
+     "n": 8,
+     "rps": 0.073,
+     "ok_rps": 0.073,
+     "p50": 118.6357355,
+     "p95": 126.23891275,
+     "p99": 126.82068975,
+     "p999": 126.951589575,
+     "ok_pct": 100.0,
+     "rejected_pct": 0.0,
+     "shed_pct": 0.0,
+     "true_fail_pct": 0.0,
+     "unexpected_4xx_pct": 0.0,
+     "leak": 0,
+     "dropped": 0,
+     "dropped_pct": 0.0
+    },
+    "checkout_internal": {
+     "n": 44,
+     "rps": 0.4,
+     "ok_rps": 0.355,
+     "p50": 85.933796,
+     "p95": 215.1699425,
+     "p99": 246.34058543999998,
+     "p999": 259.56804884400003,
+     "ok_pct": 88.63636363636364,
+     "rejected_pct": 11.363636363636363,
+     "shed_pct": 0.0,
+     "true_fail_pct": 0.0,
+     "unexpected_4xx_pct": 0.0,
+     "leak": 0,
+     "dropped": 0,
+     "dropped_pct": 0.0
+    },
+    "search": {
+     "n": 28,
+     "rps": 0.255,
+     "ok_rps": 0.255,
+     "p50": 22.8865245,
+     "p95": 27.61557045,
+     "p99": 30.52723537,
+     "p999": 31.377144636999994,
+     "ok_pct": 100.0,
+     "rejected_pct": 0.0,
+     "shed_pct": 0.0,
+     "true_fail_pct": 0.0,
+     "unexpected_4xx_pct": 0.0,
+     "leak": 0,
+     "dropped": 0,
+     "dropped_pct": 0.0
+    },
+    "payment_gateway": {
+     "n": 9,
+     "rps": 0.082,
+     "ok_rps": 0.064,
+     "p50": 153.841082,
+     "p95": 6150.185321599996,
+     "p99": 9230.05768832,
+     "p999": 9923.028970832,
+     "ok_pct": 77.77777777777777,
+     "rejected_pct": 0.0,
+     "shed_pct": 0.0,
+     "true_fail_pct": 22.22222222222222,
+     "unexpected_4xx_pct": 0.0,
+     "leak": 0,
+     "dropped": 0,
+     "dropped_pct": 0.0
+    },
+    "webhook": {
+     "n": 11,
+     "first_attempts": 11,
+     "retries": 0,
+     "retry_pct": 0.0,
+     "rps": 0.1,
+     "p50": 30,
+     "p95": 195.5,
+     "p99": 226.3,
+     "p999": 233.23000000000002,
+     "true_fail_pct": 0.0,
+     "rejected_pct": 9.090909090909092
+    }
+   },
+   "passes_slo": true,
+   "mix_pct": {
+    "browse": 86.71,
+    "checkout": 13.29,
+    "webhook": 0.0
+   },
+   "mix_max_dev_pp": 28.71,
+   "orders_per_min_db": 4.36,
+   "paid_orders_per_min_db": 4.36,
+   "resources": {
+    "app": {
+     "cpu_avg": 12.0,
+     "cpu_peak": 43.8,
+     "rss_peak_mb": 195.3,
+     "mem_peak_mb": 208.7,
+     "oom": 0
+    },
+    "worker": {
+     "cpu_avg": 3.8,
+     "cpu_peak": 13.0,
+     "rss_peak_mb": 80.8,
+     "mem_peak_mb": 89.6,
+     "oom": 0
+    },
+    "db": {
+     "cpu_avg": 12.0,
+     "cpu_peak": 23.2,
+     "rss_peak_mb": 49.4,
+     "mem_peak_mb": 150.8,
+     "oom": 0
+    },
+    "edge": {
+     "cpu_avg": 0.2,
+     "cpu_peak": 0.3,
+     "rss_peak_mb": 2.5,
+     "mem_peak_mb": 3.6,
+     "oom": 0
+    },
+    "gateway": {
+     "cpu_avg": 0.1,
+     "cpu_peak": 1.2,
+     "rss_peak_mb": 11.1,
+     "mem_peak_mb": 18.4,
+     "oom": 0
+    },
+    "loadgen": {
+     "cpu_avg": 1.6,
+     "cpu_peak": 3.1,
+     "rss_peak_mb": 23.4,
+     "mem_peak_mb": 24.5,
+     "oom": 0
+    },
+    "sut_total_rss_peak_mb": 323.8
+   }
+  }
+ ],
+ "req_per_iter": {
+  "browse": 1.0,
+  "checkout": 1.238
+ },
+ "knee_offered_rps": 8.0,
+ "knee_all_traffic_rps": 8.0,
+ "fuzz_findings": {
+  "requests": 0,
+  "fail_5xx_or_timeout": 0,
+  "leaks": 0
+ },
+ "knee_step": 0,
+ "window_mix_pct": {
+  "browse": 86.71,
+  "checkout": 13.29,
+  "webhook": 0.0
+ },
+ "window_mix_max_dev_pp": 28.71,
+ "mix_warning": "realized mix off by more than tolerance in at least one plateau (see stages[].mix_pct)",
+ "idle": {
+  "app": {
+   "cpu_avg": 0.1,
+   "cpu_peak": 0.6,
+   "rss_peak_mb": 188.5,
+   "mem_peak_mb": 201.3,
+   "oom": 0
+  },
+  "worker": {
+   "cpu_avg": 4.3,
+   "cpu_peak": 7.3,
+   "rss_peak_mb": 95.8,
+   "mem_peak_mb": 104.6,
+   "oom": 0
+  },
+  "db": {
+   "cpu_avg": 6.5,
+   "cpu_peak": 12.0,
+   "rss_peak_mb": 29.5,
+   "mem_peak_mb": 128.6,
+   "oom": 0
+  },
+  "edge": {
+   "cpu_avg": 0.0,
+   "cpu_peak": 0.0,
+   "rss_peak_mb": 2.4,
+   "mem_peak_mb": 3.4,
+   "oom": 0
+  },
+  "gateway": {
+   "cpu_avg": 0.2,
+   "cpu_peak": 3.0,
+   "rss_peak_mb": 9.9,
+   "mem_peak_mb": 11.0,
+   "oom": 0
+  },
+  "sut_total_rss_peak_mb": 313.1
+ },
+ "window": {
+  "resources": {
+   "app": {
+    "cpu_avg": 12.2,
+    "cpu_peak": 43.8,
+    "rss_peak_mb": 195.3,
+    "mem_peak_mb": 208.7,
+    "oom": 0
+   },
+   "worker": {
+    "cpu_avg": 4.0,
+    "cpu_peak": 20.0,
+    "rss_peak_mb": 80.8,
+    "mem_peak_mb": 89.6,
+    "oom": 0
+   },
+   "db": {
+    "cpu_avg": 12.0,
+    "cpu_peak": 23.2,
+    "rss_peak_mb": 49.4,
+    "mem_peak_mb": 150.8,
+    "oom": 0
+   },
+   "edge": {
+    "cpu_avg": 0.2,
+    "cpu_peak": 0.3,
+    "rss_peak_mb": 2.5,
+    "mem_peak_mb": 3.6,
+    "oom": 0
+   },
+   "gateway": {
+    "cpu_avg": 0.1,
+    "cpu_peak": 1.2,
+    "rss_peak_mb": 11.1,
+    "mem_peak_mb": 18.4,
+    "oom": 0
+   },
+   "loadgen": {
+    "cpu_avg": 1.6,
+    "cpu_peak": 3.1,
+    "rss_peak_mb": 23.4,
+    "mem_peak_mb": 24.5,
+    "oom": 0
+   },
+   "sut_total_rss_peak_mb": 323.8
+  },
+  "db_conns": {
+   "avg": 9.7,
+   "peak": 12
+  },
+  "lock_wait_ms_sampled": 0,
+  "orders": 8,
+  "paid_orders": 8
+ },
+ "db": {
+  "engine": "pg",
+  "ins": 143,
+  "upd": 331,
+  "del": 0,
+  "dead_tuples": 188,
+  "autovacuum": 0,
+  "cache_hit_pct": 100.0,
+  "seq_scan_flags": [
+   {
+    "table": "job_record",
+    "seq_scan": 3330,
+    "idx_scan": 41,
+    "seq_tup_read": 3382351
+   }
+  ],
+  "wal_bytes": 245435,
+  "deadlocks": 0,
+  "rollbacks": 0,
+  "conflicts": 0,
+  "settings": {
+   "effective_cache_size": "196608",
+   "fsync": "on",
+   "full_page_writes": "on",
+   "max_connections": "200",
+   "max_wal_size": "2048",
+   "random_page_cost": "1.1",
+   "shared_buffers": "65536",
+   "synchronous_commit": "on",
+   "wal_level": "replica",
+   "work_mem": "8192"
+  },
+  "slow_queries_gt50ms": 0,
+  "slow_top3": [],
+  "ins_per_1k_orders": 17875.0,
+  "upd_per_1k_orders": 41375.0,
+  "del_per_1k_orders": 0.0,
+  "wal_bytes_per_1k_orders": 30679375
+ },
+ "invariants": {
+  "negative_stock_rows": 0,
+  "oversold_units": 0,
+  "duplicate_captures": 0,
+  "coupon_overburns": 0,
+  "orphan_reservations": 0,
+  "ledger_mismatch_rows": 0,
+  "duplicate_orders_per_cart": 0,
+  "info_orders_total": 2510,
+  "info_settled_payments": 10,
+  "info_orders_waiting_for_payment": 0
+ },
+ "webhook_recovery": {
+  "faulted": 10,
+  "recovered": 10,
+  "rate_pct": 100.0,
+  "by_fault": {
+   "out_of_order": [
+    1,
+    1
+   ],
+   "delayed": [
+    4,
+    4
+   ],
+   "duplicate": [
+    2,
+    2
+   ],
+   "bad_signature": [
+    1,
+    1
+   ],
+   "timeout": [
+    1,
+    1
+   ],
+   "http_500": [
+    1,
+    1
+   ]
+  }
+ },
+ "gateway_stats": {
+  "intents": 10,
+  "succeeded": 10,
+  "by_fault": {
+   "out_of_order": 1,
+   "delayed": 4,
+   "duplicate": 2,
+   "bad_signature": 1,
+   "timeout": 1,
+   "http_500": 1
+  },
+  "events": 12,
+  "deliveries": 14,
+  "delivery_failures": 1,
+  "references_charged_more_than_once": 0,
+  "config": {
+   "seed": 42,
+   "profile": "spec",
+   "fault_rate": 1,
+   "secret": "bench-webhook-secret",
+   "client_timeout_ms": 10000,
+   "faults": [
+    "timeout",
+    "http_500",
+    "duplicate",
+    "delayed",
+    "out_of_order",
+    "bad_signature"
+   ],
+   "bad_sig_resend_ms": 10000
+  }
+ }
+}

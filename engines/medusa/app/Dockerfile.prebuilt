@@ -1,0 +1,12 @@
+# Offline variant: layer this app over an image that already holds the same pinned node_modules
+# (docker build --build-arg BASE=<image> -f Dockerfile.prebuilt .). Same build and start steps as Dockerfile.
+ARG BASE
+FROM ${BASE}
+ENV NODE_ENV=production npm_config_update_notifier=false
+WORKDIR /app
+RUN rm -rf src dist .medusa medusa-config.ts medusa-config.js
+COPY package.json package-lock.json medusa-config.ts tsconfig.json ./
+COPY src ./src
+RUN npx medusa build && ln -s /app/node_modules .medusa/server/node_modules
+WORKDIR /app/.medusa/server
+CMD ["npx", "medusa", "start"]

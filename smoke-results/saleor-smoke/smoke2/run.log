@@ -1,0 +1,14 @@
+[06:42:54] run smoke2 topology=cgroup ladder=5,10,20 plateau=60 warmup=60
+cgroup bench-sut cpus=0-1 quota=200000us mem=2147483648
+cgroup bench-gw cpus=2 quota=100000us mem=1073741824
+cgroup bench-gen cpus=3-3 quota=100000us mem=8589934592
+[06:42:54] restore snapshot
+[06:42:59] up
+[06:43:19] gateway + edge
+{"rtt_ms": {"n": 300, "p50": 0.11, "p95": 0.156, "max": 2.105}, "clock_skew_ms": {}}
+[06:43:23] idle 5s
+[06:43:28] k6 funnel
+[06:47:29] k6 exit 0
+[06:47:29] cooldown 60s
+{"run": "smoke2", "valid": false, "invalid_reasons": ["realized mix off by more than tolerance in at least one plateau (see stages[].mix_pct)"], "knee_offered_rps": null, "mix_warning": "realized mix off by more than tolerance in at least one plateau (see stages[].mix_pct)"}
+[06:48:30] done /tmp/sal/smoke2

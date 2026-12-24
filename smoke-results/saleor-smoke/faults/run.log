@@ -1,0 +1,14 @@
+[06:58:30] run faults topology=cgroup ladder=30 plateau=120 warmup=10
+cgroup bench-sut cpus=0-1 quota=200000us mem=2147483648
+cgroup bench-gw cpus=2 quota=100000us mem=1073741824
+cgroup bench-gen cpus=3-3 quota=100000us mem=8589934592
+[06:58:31] restore snapshot
+[06:58:36] up
+[06:58:53] gateway + edge
+{"rtt_ms": {"n": 300, "p50": 0.101, "p95": 0.131, "max": 1.041}, "clock_skew_ms": {}}
+[06:58:57] idle 2s
+[06:58:59] k6 funnel
+[07:01:09] k6 exit 0
+[07:01:09] cooldown 90s
+{"run": "faults", "valid": false, "invalid_reasons": ["realized mix off by more than tolerance in at least one plateau (see stages[].mix_pct)"], "knee_offered_rps": 30.0, "mix_warning": "realized mix off by more than tolerance in at least one plateau (see stages[].mix_pct)"}
+[07:02:41] done /tmp/sal/faults

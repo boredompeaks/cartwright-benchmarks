@@ -1,0 +1,53 @@
+{
+ "containers": {
+  "bench-vendure-server-1": {
+   "role": "app",
+   "cgroup": {
+    "v": 1,
+    "cpu": "/sys/fs/cgroup/cpuacct/bench-sut/10dde88c857744681b03e5af317da88dd1ac20f8375ca495ddeee45c081c2bab",
+    "mem": "/sys/fs/cgroup/memory/bench-sut/10dde88c857744681b03e5af317da88dd1ac20f8375ca495ddeee45c081c2bab"
+   }
+  },
+  "bench-vendure-worker-1": {
+   "role": "worker",
+   "cgroup": {
+    "v": 1,
+    "cpu": "/sys/fs/cgroup/cpuacct/bench-sut/66a8270a459bb3a8ec9cdeaa48adc958bc48abf6ea706684b14dd14eb0fdc2f2",
+    "mem": "/sys/fs/cgroup/memory/bench-sut/66a8270a459bb3a8ec9cdeaa48adc958bc48abf6ea706684b14dd14eb0fdc2f2"
+   }
+  },
+  "bench-vendure-db-1": {
+   "role": "db",
+   "cgroup": {
+    "v": 1,
+    "cpu": "/sys/fs/cgroup/cpuacct/bench-sut/2d1f2243ffcf7adab316101e1a34982f12c2465cb4749cd8724c107b44f817a3",
+    "mem": "/sys/fs/cgroup/memory/bench-sut/2d1f2243ffcf7adab316101e1a34982f12c2465cb4749cd8724c107b44f817a3"
+   }
+  },
+  "bench-edge": {
+   "role": "edge",
+   "cgroup": {
+    "v": 1,
+    "cpu": "/sys/fs/cgroup/cpuacct/bench-sut/7c27953db4b5b704846b07627f765d1effe91a0d1c695d20c0629a7b1d06abd0",
+    "mem": "/sys/fs/cgroup/memory/bench-sut/7c27953db4b5b704846b07627f765d1effe91a0d1c695d20c0629a7b1d06abd0"
+   }
+  },
+  "bench-gw": {
+   "role": "gateway",
+   "cgroup": {
+    "v": 1,
+    "cpu": "/sys/fs/cgroup/cpuacct/bench-gw/d850106efdc7ac920f738a18b245367585af2ae58fad8c6ffd6ef709e4ba7874",
+    "mem": "/sys/fs/cgroup/memory/bench-gw/d850106efdc7ac920f738a18b245367585af2ae58fad8c6ffd6ef709e4ba7874"
+   }
+  },
+  "bench-k6": {
+   "role": "loadgen",
+   "cgroup": {
+    "v": 1,
+    "cpu": "/sys/fs/cgroup/cpuacct/bench-gen/548ea764e56250bff1d2d7154902d417d09836489c1a9c4a13c30ecc576bdf06",
+    "mem": "/sys/fs/cgroup/memory/bench-gen/548ea764e56250bff1d2d7154902d417d09836489c1a9c4a13c30ecc576bdf06"
+   }
+  }
+ },
+ "ncpu": 4
+}

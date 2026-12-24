@@ -1,9 +1,0 @@
-# Tier A overlay: 2 vCPU / 4 GiB / no swap (enforced by the runner cgroup).
-# Values are explicit so a caller cannot inherit a Tier B file by accident.
-services:
-  db:
-    mem_limit: 1024m
-    memswap_limit: 1024m
-  evershop:
-    mem_limit: 2304m
-    memswap_limit: 2304m

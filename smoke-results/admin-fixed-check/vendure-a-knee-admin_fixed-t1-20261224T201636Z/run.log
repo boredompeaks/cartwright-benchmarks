@@ -1,0 +1,14 @@
+[20:16:36] run vendure-a-knee-admin_fixed-t1-20261224T201636Z topology=cgroup ladder=1 plateau=120 warmup=30
+cgroup bench-sut cpus=0-1 quota=200000us mem=2147483648
+cgroup bench-gw cpus=2 quota=100000us mem=1073741824
+cgroup bench-gen cpus=3-3 quota=100000us mem=8589934592
+[20:16:36] restore snapshot
+[20:16:41] up
+[20:16:47] gateway + edge
+{"rtt_ms": {"n": 300, "p50": 0.149, "p95": 0.191, "max": 1.884}, "clock_skew_ms": {}}
+[20:16:51] idle 15s
+[20:17:06] k6 admin_fixed
+[20:19:37] k6 exit 0
+[20:19:37] cooldown 60s
+{"run": "vendure-a-knee-admin_fixed-t1-20261224T201636Z", "valid": true, "invalid_reasons": [], "knee_offered_rps": 1.0}
+[20:20:38] done /home/claude/cwbh/results/vendure-a-knee-admin_fixed-t1-20261224T201636Z

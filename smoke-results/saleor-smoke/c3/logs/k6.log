@@ -1,0 +1,1 @@
+time="2026-12-24T06:42:37Z" level=warning msg="FINDING fuzz POST /graphql/ -> 500 (fail_leak); body {\"query\":\"{ __typename { a { a { a { a { a { a { a { a { a { a { a { a { a { a {" source=console

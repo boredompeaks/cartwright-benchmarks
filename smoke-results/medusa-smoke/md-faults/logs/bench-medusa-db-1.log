@@ -1,0 +1,14 @@
+
+PostgreSQL Database directory appears to contain a database; Skipping initialization
+
+2026-12-24 14:49:28.508 GMT [1] LOG:  starting PostgreSQL 17.12 (Debian 17.12-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+2026-12-24 14:49:28.510 GMT [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2026-12-24 14:49:28.511 GMT [1] LOG:  could not create IPv6 socket for address "::": Address family not supported by protocol
+2026-12-24 14:49:28.513 GMT [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-12-24 14:49:28.519 GMT [28] LOG:  database system was shut down at 2026-12-24 14:49:14 GMT
+2026-12-24 14:49:28.539 GMT [1] LOG:  database system is ready to accept connections
+2026-12-24 14:49:31.135 GMT [26] LOG:  checkpoint starting: immediate force wait
+2026-12-24 14:49:31.142 GMT [26] LOG:  checkpoint complete: wrote 5 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.003 s, sync=0.002 s, total=0.008 s; sync files=4, longest=0.001 s, average=0.001 s; distance=9 kB, estimate=9 kB; lsn=0/C1145C0, redo lsn=0/C114568
+2026-12-24 14:49:31.413 GMT [55] LOG:  duration: 283.347 ms  statement: DROP DATABASE medusa;
+2026-12-24 14:49:31.539 GMT [57] LOG:  duration: 82.368 ms  statement: CREATE DATABASE medusa;
+2026-12-24 14:49:34.182 GMT [78] LOG:  duration: 701.173 ms  statement: vacuum analyze;

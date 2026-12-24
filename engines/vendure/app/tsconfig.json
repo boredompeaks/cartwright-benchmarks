@@ -1,0 +1,3 @@
+{ "compilerOptions": { "module": "commonjs", "target": "es2022", "lib": ["es2022", "dom"], "outDir": "./dist", "rootDir": "./src",
+  "experimentalDecorators": true, "emitDecoratorMetadata": true, "esModuleInterop": true, "skipLibCheck": true, "strictPropertyInitialization": false,
+  "strict": false, "sourceMap": false, "declaration": false }, "include": ["src/**/*.ts"] }

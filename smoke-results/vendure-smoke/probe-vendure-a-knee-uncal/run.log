@@ -1,0 +1,42 @@
+[16:19:18] run probe-vendure-a-knee-uncal topology=cgroup ladder=2,4,8,16,32,64,128,256 plateau=60 warmup=30
+cgroup bench-sut cpus=0-1 quota=200000us mem=2147483648
+cgroup bench-gw cpus=2 quota=100000us mem=1073741824
+cgroup bench-gen cpus=3-3 quota=100000us mem=8589934592
+[16:19:19] restore snapshot
+[16:19:25] up
+[16:19:32] gateway + edge
+{"rtt_ms": {"n": 300, "p50": 0.233, "p95": 0.304, "max": 1.701}, "clock_skew_ms": {}}
+[16:19:37] idle 15s
+[16:19:52] k6 funnel
+[16:28:33] k6 exit 0
+[16:28:33] cooldown 60s
+{"run": "probe-vendure-a-knee-uncal", "valid": false, "invalid_reasons": ["realized mix off by more than tolerance in at least one plateau (see stages[].mix_pct)"], "knee_offered_rps": null, "mix_warning": "realized mix off by more than tolerance in at least one plateau (see stages[].mix_pct)"}
+[16:29:37] done /home/claude/cwbh/scripts/../results/_probes/probe-vendure-a-knee-uncal
+[16:45:35] run probe-vendure-a-knee-uncal topology=cgroup ladder=2,4,8,16,32,64,128,256 plateau=60 warmup=30
+cgroup bench-sut cpus=0-1 quota=200000us mem=2147483648
+cgroup bench-gw cpus=2 quota=100000us mem=1073741824
+cgroup bench-gen cpus=3-3 quota=100000us mem=8589934592
+[16:45:36] restore snapshot
+[16:45:42] up
+[16:45:49] gateway + edge
+{"rtt_ms": {"n": 300, "p50": 0.219, "p95": 0.348, "max": 1.91}, "clock_skew_ms": {}}
+[16:45:54] idle 15s
+[16:46:09] k6 funnel
+[16:54:50] k6 exit 0
+[16:54:50] cooldown 60s
+{"run": "probe-vendure-a-knee-uncal", "valid": false, "invalid_reasons": ["realized mix off by more than tolerance in at least one plateau (see stages[].mix_pct)"], "knee_offered_rps": 32.0, "mix_warning": "realized mix off by more than tolerance in at least one plateau (see stages[].mix_pct)"}
+[16:55:55] done /home/claude/cwbh/scripts/../results/_probes/probe-vendure-a-knee-uncal
+[17:25:10] run probe-vendure-a-knee-uncal topology=cgroup ladder=2,4,8,16,32,64,128,256 plateau=60 warmup=30
+cgroup bench-sut cpus=0-1 quota=200000us mem=2147483648
+cgroup bench-gw cpus=2 quota=100000us mem=1073741824
+cgroup bench-gen cpus=3-3 quota=100000us mem=8589934592
+[17:25:11] restore snapshot
+[17:25:17] up
+[17:25:24] gateway + edge
+{"rtt_ms": {"n": 300, "p50": 0.238, "p95": 0.294, "max": 1.489}, "clock_skew_ms": {}}
+[17:25:29] idle 15s
+[17:25:44] k6 funnel
+[17:34:34] k6 exit 0
+[17:34:34] cooldown 60s
+{"run": "probe-vendure-a-knee-uncal", "valid": false, "invalid_reasons": ["realized mix off by more than tolerance in at least one plateau (see stages[].mix_pct)"], "knee_offered_rps": 8.0, "mix_warning": "realized mix off by more than tolerance in at least one plateau (see stages[].mix_pct)"}
+[17:35:38] done /home/claude/cwbh/scripts/../results/_probes/probe-vendure-a-knee-uncal

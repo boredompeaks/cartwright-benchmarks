@@ -1,0 +1,16 @@
+name: woocommerce
+category: monolith / plugin baseline ("agency alternative" row)
+status: adapter not built yet
+version: "11.4 on WordPress 7.2"
+stack: [php-8.3-fpm, opcache, mysql-8.4, redis-object-cache]
+api: Store API + WC REST
+run: { app: "PHP-FPM + nginx, OPcache, HPOS on", worker: "real cron runner for Action Scheduler" }
+payment: "WC_Payment_Gateway creates the intent in process_payment; woocommerce_api_<id> callback verifies the webhook and calls payment_complete once"
+native_limiter: Store API rate limiting exists, off by default
+backlog: pending Action Scheduler actions
+known_problems:
+  - Store API needs the Cart-Token / Nonce from a cart GET first
+  - plugins must be in the image, not only in the DB snapshot
+  - MySQL counters differ from PostgreSQL's; Table C labels them
+parity_gaps:
+  - "MySQL 8.4 instead of PostgreSQL 17 (WooCommerce does not run on PostgreSQL)"

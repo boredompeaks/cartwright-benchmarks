@@ -1,0 +1,11 @@
+[06:42:14] run c3 topology=local ladder= plateau=300 warmup=120
+[06:42:14] restore snapshot
+[06:42:19] up
+[06:42:29] gateway + edge
+{"rtt_ms": {"n": 300, "p50": 0.095, "p95": 0.149, "max": 1.405}, "clock_skew_ms": {}}
+[06:42:33] idle 1s
+[06:42:34] k6 contract
+[06:42:38] k6 exit 0
+[06:42:38] cooldown 5s
+{"run": "c3", "valid": true, "invalid_reasons": []}
+[06:42:43] done /tmp/sal/c3

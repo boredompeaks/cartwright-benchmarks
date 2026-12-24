@@ -1,0 +1,35 @@
+name: saleor
+category: self-hosted headless commerce (primary comparison)
+status: adapter built; contract passes; one unreviewed smoke pass on the 5 % smoke dataset (not a result)
+version: "3.23.55"
+stack: [python, django, graphql, postgres-17, redis-8, celery]
+api: GraphQL
+run:
+  app: "upstream image CMD: uvicorn, 2 workers (image built from the 3.23.55 tag; ghcr.io unreachable from the build host)"
+  worker: "celery worker"
+  scheduler: "celery beat (DatabaseScheduler)"
+  payment_app: "engines/saleor/payment-app (Node, on the SUT host, counted in the SUT's CPU and memory)"
+payment: >-
+  Transactions API with a payment app: TRANSACTION_INITIALIZE_SESSION creates the gateway intent server-side and answers
+  CHARGE_ACTION_REQUIRED; the shopper confirms at the gateway; transactionProcess asks the app for the intent's state
+  (CHARGE_SUCCESS); checkoutComplete creates the order. Gateway webhooks reach the app, which verifies the signature and
+  calls transactionEventReport (Saleor dedupes on pspReference). Channel auto-completes fully paid checkouts after 1 minute
+  as the backstop for shoppers who pay and leave.
+tax: "FLAT_RATES strategy, India 18 %"
+shipping: "one flat price-based method, INR 49"
+native_limiter: none (login attempt delay only)
+backlog: celery queue length in Redis
+calibration: "admin bulk price is 20 requests per operation (per-product bulk mutation); see calibration.json"
+known_problems:
+  - "staff tokens lack HANDLE_PAYMENTS; only the app may report payment events"
+  - "LOGIN_ATTEMPT_DELAYED throttles repeated fresh logins"
+  - "a document may hold at most 4 mutations, so 100-SKU price updates are 20 per-product bulk mutations"
+  - "staff see orders only through a permission group with channel access (seed creates one)"
+  - "migrations create a Default Warehouse; the seed removes it"
+findings_from_smoke:
+  - "a 300-level nested GraphQL query answers HTTP 500 (Django Internal Server Error): a correctness finding in Tables A and D; under the original all-traffic knee rule it fails every step. Cause: RecursionError in graphql-core's parser; depth >= 240 gives 500, <= 239 gives a 400"
+  - "smoke and faults runs each had one checkout charged but not ordered: a harness bug (run ended before Saleor's auto-completion tick); fixed by counting paid, unordered checkouts as backlog"
+parity_gaps:
+  - "logout is client-side only: Saleor JWTs are stateless, so the auth bucket's logout step sends no request"
+  - "the payment app does not verify Saleor's JWS signature on sync webhooks (loopback on the SUT host)"
+  - "the order is created after payment (Saleor's checkout flow); other engines create it before payment"

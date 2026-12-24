@@ -1,0 +1,20 @@
+# MODE=defense-edge: identical limits for every engine. 429 per shopper IP; 503 + Retry-After when the global budget is spent.
+limit_req_zone $binary_remote_addr zone=perip:20m rate=${EDGE_PER_IP_RPS}r/s;
+limit_req_zone $server_name zone=global:1m rate=${EDGE_GLOBAL_RPS}r/s;
+limit_conn_zone $binary_remote_addr zone=connip:20m;
+upstream sut { server ${UPSTREAM} max_conns=${EDGE_MAX_CONNS}; keepalive 256; }
+server {
+  listen 8080 reuseport backlog=4096;
+  keepalive_timeout 75s; keepalive_requests 10000;
+  include /etc/nginx/bench/common.inc;
+  limit_conn connip 20;
+  limit_req_status 429; limit_conn_status 429;
+  location = /__edge_health { return 204; }
+  location / {
+    limit_req zone=perip burst=20 nodelay;            # both zones here: nginx drops inherited limit_req if a level sets its own
+    limit_req zone=global burst=${EDGE_GLOBAL_BURST};
+    error_page 429 = @shed;
+    proxy_pass http://sut;
+  }
+  location @shed { add_header Retry-After 1 always; return 429 '{"error":"shed"}'; }
+}

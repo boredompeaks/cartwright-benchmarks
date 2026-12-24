@@ -1,0 +1,16 @@
+info 12/24/26, 5:58 PM - [Vendure Server] Bootstrapping Vendure Server (pid: 1)... 
+info 12/24/26, 5:58 PM - [RoutesResolver] HealthController {/health}: 
+info 12/24/26, 5:58 PM - [RouterExplorer] Mapped {/health, GET} route 
+info 12/24/26, 5:58 PM - [RoutesResolver] BenchWebhookController {/bench-payments}: 
+info 12/24/26, 5:58 PM - [RouterExplorer] Mapped {/bench-payments/webhook, POST} route 
+info 12/24/26, 5:58 PM - [GraphQLModule] Mapped {/shop-api, POST} route 
+info 12/24/26, 5:58 PM - [GraphQLModule] Mapped {/admin-api, POST} route 
+info 12/24/26, 5:58 PM - [NestApplication] Nest application successfully started 
+info 12/24/26, 5:58 PM - [Vendure Server] ================================================ 
+info 12/24/26, 5:58 PM - [Vendure Server] Vendure server (v3.6.0) now running on port 3000 
+info 12/24/26, 5:58 PM - [Vendure Server] ------------------------------------------------ 
+info 12/24/26, 5:58 PM - [Vendure Server] Shop API:  http://0.0.0.0:3000/shop-api 
+info 12/24/26, 5:58 PM - [Vendure Server] Admin API: http://0.0.0.0:3000/admin-api 
+info 12/24/26, 5:58 PM - [Vendure Server] ================================================ 
+info 12/24/26, 5:58 PM - [Vendure Server] Anonymous telemetry is enabled to help us improve Vendure. 
+info 12/24/26, 5:58 PM - [Vendure Server] To disable, set VENDURE_DISABLE_TELEMETRY=true. 

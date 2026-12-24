@@ -1,0 +1,53 @@
+{
+ "containers": {
+  "bench-vendure-server-1": {
+   "role": "app",
+   "cgroup": {
+    "v": 1,
+    "cpu": "/sys/fs/cgroup/cpuacct/docker/19fa798cabe1e9352da238a91b8069b366a1d245f7f832ad5a05c08fd43bff25",
+    "mem": "/sys/fs/cgroup/memory/docker/19fa798cabe1e9352da238a91b8069b366a1d245f7f832ad5a05c08fd43bff25"
+   }
+  },
+  "bench-vendure-worker-1": {
+   "role": "worker",
+   "cgroup": {
+    "v": 1,
+    "cpu": "/sys/fs/cgroup/cpuacct/docker/8873aeb38863a1c7f0ba2a84674d477ae9756317af2972cbf8951b046df88a88",
+    "mem": "/sys/fs/cgroup/memory/docker/8873aeb38863a1c7f0ba2a84674d477ae9756317af2972cbf8951b046df88a88"
+   }
+  },
+  "bench-vendure-db-1": {
+   "role": "db",
+   "cgroup": {
+    "v": 1,
+    "cpu": "/sys/fs/cgroup/cpuacct/docker/787150bcbd1b5c8702a5e1a27896314666be1a2330c1a0577d49ea028b1b3bfa",
+    "mem": "/sys/fs/cgroup/memory/docker/787150bcbd1b5c8702a5e1a27896314666be1a2330c1a0577d49ea028b1b3bfa"
+   }
+  },
+  "bench-edge": {
+   "role": "edge",
+   "cgroup": {
+    "v": 1,
+    "cpu": "/sys/fs/cgroup/cpuacct/docker/a9bfa26ececf44aa7ad4d8380ccc7b22d93f1bce35a0abbba9a0f0642e734a6c",
+    "mem": "/sys/fs/cgroup/memory/docker/a9bfa26ececf44aa7ad4d8380ccc7b22d93f1bce35a0abbba9a0f0642e734a6c"
+   }
+  },
+  "bench-gw": {
+   "role": "gateway",
+   "cgroup": {
+    "v": 1,
+    "cpu": "/sys/fs/cgroup/cpuacct/docker/ad99087ad5abc4c7609c92cc22ce24557d826c7f9f4fd3bb4d047d9156bb7a71",
+    "mem": "/sys/fs/cgroup/memory/docker/ad99087ad5abc4c7609c92cc22ce24557d826c7f9f4fd3bb4d047d9156bb7a71"
+   }
+  },
+  "bench-k6": {
+   "role": "loadgen",
+   "cgroup": {
+    "v": 1,
+    "cpu": "/sys/fs/cgroup/cpuacct/docker/ad358c5dc3fd12834605da57b20c3660d8dbd82419a2c313e931b8abb804343a",
+    "mem": "/sys/fs/cgroup/memory/docker/ad358c5dc3fd12834605da57b20c3660d8dbd82419a2c313e931b8abb804343a"
+   }
+  }
+ },
+ "ncpu": 4
+}

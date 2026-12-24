@@ -1,0 +1,33 @@
+name: vendure
+category: self-hosted headless commerce (primary comparison)
+status: adapter built; contract passes (62/62); one unreviewed smoke pass on smoke-scale data (Dec 24)
+version: "3.6.0"
+stack: [node 22, typescript, nestjs, graphql, postgres-17]
+api: GraphQL (shop-api, admin-api), bearer sessions in the vendure-auth-token header
+run:
+  server: "node dist/index.js (one process; Vendure documents horizontal scaling by more instances behind a load balancer, not a cluster flag)"
+  worker: "same image, VENDURE_WORKER=1: database job queue (search index, collection filters) and scheduler"
+payment: "app/src/plugins/bench-gateway.ts: createBenchPaymentIntent (shop mutation) makes the intent server-side; addPaymentToOrder with method bench-gateway settles only after reading a succeeded intent of this order and amount; POST /bench-payments/webhook verifies the HMAC signature and settles the order if it is still waiting; both paths hold a Postgres advisory lock on the intent id and skip if it is already paid"
+schema: "Vendure's own entities, created by TypeORM synchronize in the seed step only; server and worker run with synchronize off"
+native_limiter: none
+backlog: "job_record rows PENDING, RUNNING or RETRYING (the seed waits for all collection and search jobs before the snapshot)"
+known_problems:
+  - "ErrorResult unions answer HTTP 200; the adapter reads errorCode as an application error"
+  - "collections hold products only through facet filters, applied by jobs; the snapshot is taken after they finish"
+  - "seeding is slower than Saleor and Medusa (about 3 min at smoke scale, mostly index jobs); expect roughly 20x at full scale"
+parity_gaps:
+  - "no price-range filter in the default (database) search; the filter request is the category ordered by price. Vendure's Elasticsearch plugin has one but is not part of the default stack"
+  - "no cart-create call: the active order appears with the first item, so a guest cart costs no request; calibration counts requests per iteration"
+  - "a signed-in customer has one active order: a new cart empties it with removeAllOrderLines (and returns an unpaid order to AddingItems first)"
+  - "no product export: adminExport reads every variant's SKU, name and price in one query instead"
+  - "one server process: Vendure has no cluster flag. Saleor runs 2 uvicorn workers and Medusa runs one process per CPU on tier A; Vendure's documented route is more instances behind a load balancer, which this single-host stack does not add. In smoke the server used at most 60% of one core at 20 req/s, so one process was not the limit"
+  - "duplicate_orders_per_cart is always 0: the cart is the order"
+findings_from_smoke:
+  - "smoke2 (cgroup tier A, calibrated, 5/10/20 req/s): valid; p95 126/203/275 ms, p99 1235/1638/1398 ms; the 10 req/s step misses the p99 limit, so the conservative knee is 5"
+  - "the p99 comes from admin_bulk: Vendure updates the 100-SKU batch in one mutation, which takes 1.6-2.4 s"
+  - "faults run (every intent faulted): 10 of 10 recovered, all six fault types incl. timeout"
+findings_from_races:
+  - "VERIFIED by hand outside k6 (Dec 24, no client retries, one request per step): Vendure checks stock when an item is added and when the order moves to ArrangingPayment, not when payment settles. 20 carts for a 5-unit item sent that transition at the same moment: all 20 were accepted, and all 20 then settled when paid one at a time; stockAllocated stayed at 5. One at a time, the 6th buyer is refused (INSUFFICIENT_STOCK_ERROR)."
+  - "VERIFIED by hand, no concurrency needed: a single-use coupon (usageLimit 1) is checked when it is applied. Applied to 3 open carts before any was paid, all 3 orders settled with it. Applied after a paid use, it is refused (COUPON_CODE_LIMIT_ERROR)."
+  - "the race run on smoke data (vd-races1) showed the same: 104 units of a 5-unit item on paid orders, one single-use coupon on 100 orders"
+  - "the verification scripts and their output are in vendure-smoke/race-verification"

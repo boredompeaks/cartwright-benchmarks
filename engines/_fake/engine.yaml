@@ -1,0 +1,5 @@
+name: fake
+category: harness self-test (never published)
+api: REST
+parity_gaps:
+  - "in-memory store, no database: Table C is empty by design"

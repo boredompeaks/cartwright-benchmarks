@@ -1,0 +1,18 @@
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+INFO:     Started parent process [1]
+/app/saleor/settings.py:205: UserWarning: ENABLE_SSL is ignored on URL generation if PUBLIC_URL is set.
+  warnings.warn(
+/app/saleor/settings.py:205: UserWarning: ENABLE_SSL is ignored on URL generation if PUBLIC_URL is set.
+  warnings.warn(
+{"asctime": "2026-12-24T20:25:08Z", "levelname": "WARNING", "lineno": 112, "message": "/app/saleor/core/jwt_manager.py:8: AuthlibDeprecationWarning: authlib.jose module is deprecated, please use joserfc instead.\nIt will be compatible before version 2.0.0.\n  from authlib.jose import JsonWebKey\n", "name": "py.warnings", "pathname": "/usr/local/lib/python3.12/warnings.py", "process": 9, "threadName": "MainThread", "hostname": "vm", "level": "WARNING"}
+{"asctime": "2026-12-24T20:25:09Z", "levelname": "WARNING", "lineno": 112, "message": "/app/saleor/core/jwt_manager.py:8: AuthlibDeprecationWarning: authlib.jose module is deprecated, please use joserfc instead.\nIt will be compatible before version 2.0.0.\n  from authlib.jose import JsonWebKey\n", "name": "py.warnings", "pathname": "/usr/local/lib/python3.12/warnings.py", "process": 8, "threadName": "MainThread", "hostname": "vm", "level": "WARNING"}
+{"asctime": "2026-12-24T20:25:16Z", "levelname": "INFO", "lineno": 74, "message": "Telemetry instrumentors enabled: psycopg, celery, redis, botocore, threading", "name": "saleor.core.telemetry", "pathname": "/app/saleor/core/telemetry/__init__.py", "process": 8, "threadName": "MainThread", "hostname": "vm", "level": "INFO"}
+{"asctime": "2026-12-24T20:25:17Z", "levelname": "INFO", "lineno": 74, "message": "Telemetry instrumentors enabled: psycopg, celery, redis, botocore, threading", "name": "saleor.core.telemetry", "pathname": "/app/saleor/core/telemetry/__init__.py", "process": 9, "threadName": "MainThread", "hostname": "vm", "level": "INFO"}
+INFO:     Started server process [8]
+INFO:     Waiting for application startup.
+INFO:     ASGI 'lifespan' protocol appears unsupported.
+INFO:     Application startup complete.
+INFO:     Started server process [9]
+INFO:     Waiting for application startup.
+INFO:     ASGI 'lifespan' protocol appears unsupported.
+INFO:     Application startup complete.

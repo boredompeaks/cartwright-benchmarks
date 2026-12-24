@@ -1,0 +1,14 @@
+[17:46:09] run vendure-a-knee-funnel-t1-20261224T174608Z topology=cgroup ladder=12.0,16.0,24.0 plateau=60 warmup=30
+cgroup bench-sut cpus=0-1 quota=200000us mem=2147483648
+cgroup bench-gw cpus=2 quota=100000us mem=1073741824
+cgroup bench-gen cpus=3-3 quota=100000us mem=8589934592
+[17:46:10] restore snapshot
+[17:46:15] up
+[17:46:25] gateway + edge
+{"rtt_ms": {"n": 300, "p50": 0.145, "p95": 0.225, "max": 3.861}, "clock_skew_ms": {}}
+[17:46:30] idle 15s
+[17:46:45] k6 funnel
+[17:50:15] k6 exit 0
+[17:50:15] cooldown 60s
+{"run": "vendure-a-knee-funnel-t1-20261224T174608Z", "valid": false, "invalid_reasons": ["realized mix off by more than tolerance in at least one plateau (see stages[].mix_pct)"], "knee_offered_rps": 24.0, "mix_warning": "realized mix off by more than tolerance in at least one plateau (see stages[].mix_pct)"}
+[17:51:17] done /home/claude/cwbh/results/vendure-a-knee-funnel-t1-20261224T174608Z

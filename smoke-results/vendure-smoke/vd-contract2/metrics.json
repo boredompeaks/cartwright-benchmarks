@@ -1,0 +1,413 @@
+{
+ "run": "vd-contract2",
+ "ladder": [],
+ "buckets": "all",
+ "engine": "vendure",
+ "tier": "a",
+ "mode": "knee",
+ "trial": 0,
+ "suite": "contract",
+ "valid": true,
+ "invalid_reasons": [],
+ "k6_exit": 0,
+ "contract": {
+  "name": "",
+  "path": "",
+  "id": "d41d8cd98f00b204e9800998ecf8427e",
+  "groups": {},
+  "checks": {
+   "implements bodyError": {
+    "id": "a1a70441eea7a1c5694192ac63c4d0c1",
+    "passes": 1,
+    "fails": 0,
+    "name": "implements bodyError",
+    "path": "::implements bodyError"
+   },
+   "implements home": {
+    "name": "implements home",
+    "path": "::implements home",
+    "id": "248bcf5d71b2e4396ed659cf62e71d38",
+    "passes": 1,
+    "fails": 0
+   },
+   "implements list": {
+    "fails": 0,
+    "name": "implements list",
+    "path": "::implements list",
+    "id": "411d182e3d10943bbfed2baa43f3340d",
+    "passes": 1
+   },
+   "implements filter": {
+    "id": "03a3337fc88c8f442120638518d23abd",
+    "passes": 1,
+    "fails": 0,
+    "name": "implements filter",
+    "path": "::implements filter"
+   },
+   "implements search": {
+    "passes": 1,
+    "fails": 0,
+    "name": "implements search",
+    "path": "::implements search",
+    "id": "93ec6892a20f497143375ea13b73cd3f"
+   },
+   "implements pdp": {
+    "path": "::implements pdp",
+    "id": "f844acf2892315c92fc9eae33c941277",
+    "passes": 1,
+    "fails": 0,
+    "name": "implements pdp"
+   },
+   "implements cartCreate": {
+    "name": "implements cartCreate",
+    "path": "::implements cartCreate",
+    "id": "bf39f030f2d47fc247e07f8fd10c00e8",
+    "passes": 1,
+    "fails": 0
+   },
+   "implements cartGet": {
+    "name": "implements cartGet",
+    "path": "::implements cartGet",
+    "id": "2983ebe5632f495b911ddcaaba369219",
+    "passes": 1,
+    "fails": 0
+   },
+   "implements cartAdd": {
+    "name": "implements cartAdd",
+    "path": "::implements cartAdd",
+    "id": "f59af199e6c0a0eac36e31c24aaf8782",
+    "passes": 1,
+    "fails": 0
+   },
+   "implements cartUpdate": {
+    "name": "implements cartUpdate",
+    "path": "::implements cartUpdate",
+    "id": "3c03d2ecc2d942ef641dcd9f201b34d3",
+    "passes": 1,
+    "fails": 0
+   },
+   "implements cartRemove": {
+    "name": "implements cartRemove",
+    "path": "::implements cartRemove",
+    "id": "7daadf37f1afa5c6eadc738f6e895c46",
+    "passes": 1,
+    "fails": 0
+   },
+   "implements login": {
+    "name": "implements login",
+    "path": "::implements login",
+    "id": "43b46bd4c5eb1d1d5b6af8e56a01f458",
+    "passes": 1,
+    "fails": 0
+   },
+   "implements refresh": {
+    "name": "implements refresh",
+    "path": "::implements refresh",
+    "id": "bce58b981cd1d7481afc2268aa80a810",
+    "passes": 1,
+    "fails": 0
+   },
+   "implements logout": {
+    "name": "implements logout",
+    "path": "::implements logout",
+    "id": "2aa4abe969122c678fec5fc226b22996",
+    "passes": 1,
+    "fails": 0
+   },
+   "implements profile": {
+    "name": "implements profile",
+    "path": "::implements profile",
+    "id": "d6c767d34995689eb7c34b31e50e148e",
+    "passes": 1,
+    "fails": 0
+   },
+   "implements setAddress": {
+    "path": "::implements setAddress",
+    "id": "dee88182bf7dbeaa6568cfb5299a580e",
+    "passes": 1,
+    "fails": 0,
+    "name": "implements setAddress"
+   },
+   "implements shippingQuote": {
+    "name": "implements shippingQuote",
+    "path": "::implements shippingQuote",
+    "id": "b9ab71c5b4048112937890f27a2fc046",
+    "passes": 1,
+    "fails": 0
+   },
+   "implements applyCoupon": {
+    "name": "implements applyCoupon",
+    "path": "::implements applyCoupon",
+    "id": "776efc3f574c0a2cf3d5c1feefcf5130",
+    "passes": 1,
+    "fails": 0
+   },
+   "implements checkout": {
+    "name": "implements checkout",
+    "path": "::implements checkout",
+    "id": "c002c1aeaa06f08339b3d24acc213dfd",
+    "passes": 1,
+    "fails": 0
+   },
+   "implements adminLogin": {
+    "name": "implements adminLogin",
+    "path": "::implements adminLogin",
+    "id": "4d2ed699481fbb1e935592afda480eab",
+    "passes": 1,
+    "fails": 0
+   },
+   "implements adminBulkPrice": {
+    "name": "implements adminBulkPrice",
+    "path": "::implements adminBulkPrice",
+    "id": "513677a8b5442eaf44f059ad90a396c0",
+    "passes": 1,
+    "fails": 0
+   },
+   "implements adminBulkStock": {
+    "fails": 0,
+    "name": "implements adminBulkStock",
+    "path": "::implements adminBulkStock",
+    "id": "be628c4370770dd959c1d605d3183e92",
+    "passes": 1
+   },
+   "implements adminOrderList": {
+    "name": "implements adminOrderList",
+    "path": "::implements adminOrderList",
+    "id": "b90c7bbe45aa5e44bd68d8ec50d06556",
+    "passes": 1,
+    "fails": 0
+   },
+   "implements adminExport": {
+    "name": "implements adminExport",
+    "path": "::implements adminExport",
+    "id": "dbf3872f5b4104e666d196fc9036f388",
+    "passes": 1,
+    "fails": 0
+   },
+   "implements fuzzTargets": {
+    "passes": 1,
+    "fails": 0,
+    "name": "implements fuzzTargets",
+    "path": "::implements fuzzTargets",
+    "id": "175f2deae53f90d92e267455c6cbd54e"
+   },
+   "home": {
+    "id": "f55eb66156c7d05104505c362878691e",
+    "passes": 1,
+    "fails": 0,
+    "name": "home",
+    "path": "::home"
+   },
+   "list page 1": {
+    "name": "list page 1",
+    "path": "::list page 1",
+    "id": "7bc5c8d74fc9119275d67ab261379332",
+    "passes": 1,
+    "fails": 0
+   },
+   "list by category": {
+    "name": "list by category",
+    "path": "::list by category",
+    "id": "536ee888a07a13547b3faf8ae787a6f9",
+    "passes": 1,
+    "fails": 0
+   },
+   "filter": {
+    "fails": 0,
+    "name": "filter",
+    "path": "::filter",
+    "id": "22f9446c7f233bfaed8fdba87d612b0d",
+    "passes": 1
+   },
+   "search": {
+    "id": "26b8520e2af4331315c3a77500b7a2a4",
+    "passes": 1,
+    "fails": 0,
+    "name": "search",
+    "path": "::search"
+   },
+   "pdp": {
+    "name": "pdp",
+    "path": "::pdp",
+    "id": "e124664bd58bb1151f1231ca852f6732",
+    "passes": 1,
+    "fails": 0
+   },
+   "login returns a session": {
+    "path": "::login returns a session",
+    "id": "5cea12251a243f13fbc1db6c089c6639",
+    "passes": 1,
+    "fails": 0,
+    "name": "login returns a session"
+   },
+   "profile": {
+    "fails": 0,
+    "name": "profile",
+    "path": "::profile",
+    "id": "3910467d3a5a4c38ae1745ce5750ae19",
+    "passes": 1
+   },
+   "refresh returns a session": {
+    "name": "refresh returns a session",
+    "path": "::refresh returns a session",
+    "id": "42932952cf135c6c56a9da1773923a19",
+    "passes": 1,
+    "fails": 0
+   },
+   "wrong password is refused": {
+    "name": "wrong password is refused",
+    "path": "::wrong password is refused",
+    "id": "ede94212b65b5c21e7d2b6e22d6ad404",
+    "passes": 1,
+    "fails": 0
+   },
+   "cartCreate returns a cart": {
+    "name": "cartCreate returns a cart",
+    "path": "::cartCreate returns a cart",
+    "id": "96ae57a8a98c4e7e26174f1b282c05d8",
+    "passes": 1,
+    "fails": 0
+   },
+   "cartAdd returns a line": {
+    "passes": 1,
+    "fails": 0,
+    "name": "cartAdd returns a line",
+    "path": "::cartAdd returns a line",
+    "id": "85a8aaef9f495c52bfa59e1a800a75de"
+   },
+   "cartUpdate": {
+    "id": "ae9ab0aafae310a4e3b0084059b53de3",
+    "passes": 1,
+    "fails": 0,
+    "name": "cartUpdate",
+    "path": "::cartUpdate"
+   },
+   "cartRemove": {
+    "fails": 0,
+    "name": "cartRemove",
+    "path": "::cartRemove",
+    "id": "c5fdcabd8171dff49dd00a077dd8fb59",
+    "passes": 1
+   },
+   "cartGet": {
+    "passes": 1,
+    "fails": 0,
+    "name": "cartGet",
+    "path": "::cartGet",
+    "id": "5c31c5c6b6189d0105bec9a4c20dbcce"
+   },
+   "setAddress": {
+    "fails": 0,
+    "name": "setAddress",
+    "path": "::setAddress",
+    "id": "7a472d33d38bb3b12267913020875c18",
+    "passes": 1
+   },
+   "shippingQuote": {
+    "fails": 0,
+    "name": "shippingQuote",
+    "path": "::shippingQuote",
+    "id": "45a856d6ade27102e9dab08d762e1557",
+    "passes": 1
+   },
+   "applyCoupon accepts a valid code": {
+    "id": "9e2fcb9e3da9cdac27a13dc62e660dbe",
+    "passes": 1,
+    "fails": 0,
+    "name": "applyCoupon accepts a valid code",
+    "path": "::applyCoupon accepts a valid code"
+   },
+   "applyCoupon refuses an unknown code": {
+    "name": "applyCoupon refuses an unknown code",
+    "path": "::applyCoupon refuses an unknown code",
+    "id": "8d9ae81fc344e0a03a04e8682f929cec",
+    "passes": 1,
+    "fails": 0
+   },
+   "checkout returns a gateway intent": {
+    "name": "checkout returns a gateway intent",
+    "path": "::checkout returns a gateway intent",
+    "id": "1be0440592a20764e0046d83587ca0c8",
+    "passes": 1,
+    "fails": 0
+   },
+   "gateway confirm": {
+    "name": "gateway confirm",
+    "path": "::gateway confirm",
+    "id": "389a0da5f869f4e0494ecdb870cc0431",
+    "passes": 1,
+    "fails": 0
+   },
+   "an order exists after payment": {
+    "name": "an order exists after payment",
+    "path": "::an order exists after payment",
+    "id": "0a7cd7f50474eef39b90144803c5fb9b",
+    "passes": 1,
+    "fails": 0
+   },
+   "adminLogin": {
+    "fails": 0,
+    "name": "adminLogin",
+    "path": "::adminLogin",
+    "id": "1a577fcd1023befc3e48ab8e4ae5d25f",
+    "passes": 1
+   },
+   "adminBulkPrice": {
+    "fails": 0,
+    "name": "adminBulkPrice",
+    "path": "::adminBulkPrice",
+    "id": "2553a6028fb9160fd70acec7f4cdf26d",
+    "passes": 1
+   },
+   "adminBulkStock": {
+    "fails": 0,
+    "name": "adminBulkStock",
+    "path": "::adminBulkStock",
+    "id": "63628934e3cbabe4be7aa45741979dbc",
+    "passes": 1
+   },
+   "adminOrderList": {
+    "name": "adminOrderList",
+    "path": "::adminOrderList",
+    "id": "f7e61eaade3396d319de2edfc83decc9",
+    "passes": 1,
+    "fails": 0
+   },
+   "adminExport": {
+    "name": "adminExport",
+    "path": "::adminExport",
+    "id": "7e625f3d392ac34cad1ca137694fa8ac",
+    "passes": 1,
+    "fails": 0
+   },
+   "fuzz targets: at least 8": {
+    "id": "1c16b3a8495793d9e79662f6d69dbb40",
+    "passes": 1,
+    "fails": 0,
+    "name": "fuzz targets: at least 8",
+    "path": "::fuzz targets: at least 8"
+   },
+   "fuzz target POST /shop-api gets an answer": {
+    "passes": 7,
+    "fails": 0,
+    "name": "fuzz target POST /shop-api gets an answer",
+    "path": "::fuzz target POST /shop-api gets an answer",
+    "id": "a591b08521815cb6546cc480d21131da"
+   },
+   "fuzz target POST /admin-api gets an answer": {
+    "name": "fuzz target POST /admin-api gets an answer",
+    "path": "::fuzz target POST /admin-api gets an answer",
+    "id": "04277e53d10d9c4ad0c5853ff2c83f96",
+    "passes": 1,
+    "fails": 0
+   },
+   "contract ran to the end": {
+    "path": "::contract ran to the end",
+    "id": "65b4b797c00b83d96b7f73ca63e14ee2",
+    "passes": 1,
+    "fails": 0,
+    "name": "contract ran to the end"
+   }
+  }
+ }
+}

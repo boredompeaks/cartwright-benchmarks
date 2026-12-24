@@ -1,0 +1,11 @@
+[15:36:51] run vd-contract2 topology=local ladder= plateau=300 warmup=120
+[15:36:51] restore snapshot
+[15:36:56] up
+[15:37:02] gateway + edge
+{"rtt_ms": {"n": 300, "p50": 0.231, "p95": 0.287, "max": 1.364}, "clock_skew_ms": {}}
+[15:37:07] idle 15s
+[15:37:22] k6 contract
+[15:37:26] k6 exit 0
+[15:37:26] cooldown 60s
+{"run": "vd-contract2", "valid": true, "invalid_reasons": []}
+[15:38:27] done /home/claude/cwbh/results/vd-contract2

@@ -1,0 +1,14 @@
+name: evershop
+category: lightweight self-hosted commerce (secondary comparison)
+status: adapter not built yet
+version: "2.4"
+stack: [node, express, graphql, postgres-17]
+api: REST + GraphQL
+run: { app: "production build, npm run start", worker: "event processor in the app process" }
+payment: "payment extension creates the intent at checkout and exposes its own webhook route"
+native_limiter: yes (per-IP request limiter); knee mode switches it off, defense-native keeps it
+backlog: pending rows in its event table
+known_problems:
+  - malformed JSON answers 500 (shows up as a fuzz leak; a finding, not an adapter bug)
+  - its own SKU and address field names
+parity_gaps: []

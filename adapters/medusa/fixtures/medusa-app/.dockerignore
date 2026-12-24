@@ -1,6 +1,0 @@
-node_modules
-.medusa
-dist
-.env
-.env.*
-npm-debug.log*

@@ -1,4 +1,0 @@
-{"ts": "2026-01-01T00:00:00Z", "name": "bench-web-1", "service": "backend", "cpu_pct": 40.0, "mem_used_bytes": 104857600}
-{"ts": "2026-01-01T00:00:00Z", "name": "bench-db-1", "service": "db", "cpu_pct": 10.0, "mem_used_bytes": 52428800}
-{"ts": "2026-01-01T00:01:00Z", "name": "bench-web-1", "service": "backend", "cpu_pct": 70.0, "mem_used_bytes": 125829120}
-{"ts": "2026-01-01T00:01:00Z", "name": "bench-db-1", "service": "db", "cpu_pct": 20.0, "mem_used_bytes": 62914560}
