@@ -1,5 +1,5 @@
 name: vendure
-category: self-hosted headless commerce (primary comparison)
+category: self-hosted headless commerce (Node/TS/GraphQL)
 status: adapter built; contract passes (62/62); one unreviewed smoke pass on smoke-scale data (Dec 24)
 version: "3.6.0"
 stack: [node 22, typescript, nestjs, graphql, postgres-17]

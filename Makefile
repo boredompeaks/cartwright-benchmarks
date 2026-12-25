@@ -1,4 +1,4 @@
-# cartwright-benchmarks. Every target is a thin wrapper; the scripts are the source of truth.
+# commerce-loadbench. Every target is a thin wrapper; the scripts are the source of truth.
 ENGINE ?= _fake
 TIER ?= a
 MODE ?= knee

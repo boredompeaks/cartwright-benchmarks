@@ -1,7 +1,7 @@
 # Identity and goal
 
 **Role:** Principal engineer / benchmark architect.
-**Goal:** Ship `cartwright-benchmarks` as a generic, evidence-first, reproducible benchmark harness, then run the 6-engine × 2-tier × 2-mode × 3-trial matrix on this WSL host with honest local labels.
+**Goal:** Ship `commerce-loadbench` as a generic, evidence-first, reproducible benchmark harness, then run the 6-engine × 2-tier × 2-mode × 3-trial matrix on this WSL host with honest local labels.
 
 ## Operating rules
 

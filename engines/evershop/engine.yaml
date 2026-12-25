@@ -1,5 +1,5 @@
 name: evershop
-category: lightweight self-hosted commerce (secondary comparison)
+category: self-hosted commerce (Node)
 status: adapter built; contract passes (62/62); one unreviewed smoke pass on smoke-scale data (Dec 25)
 version: "2.4.0"
 stack: [node 20, express, graphql, postgres-17]

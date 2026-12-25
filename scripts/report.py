@@ -391,6 +391,7 @@ def run(d):
     wo = [o for o in orders if w0 <= (o.get("created_at") or 0) <= w1]
     out["window"]["orders"] = len(wo); out["window"]["paid_orders"] = sum(1 for o in wo if o.get("paid_at"))
     out["db"] = db_diff(jload(os.path.join(d, "catalog_before.json")), jload(os.path.join(d, "catalog_after.json")), man.get("db_kind", "pg"), len(wo))
+    out["db_kind"] = man.get("db_kind", "pg")
     out["invariants"] = jload(os.path.join(d, "invariants.json"))
     out["webhook_recovery"] = recovery(gw, orders)
     out["gateway_stats"] = (gw or {}).get("stats")
@@ -454,6 +455,7 @@ def aggregate(results, outdir):
                        "db_conns_peak": agg([m["window"].get("db_conns", {}).get("peak") for m in ms]),
                        "db_max_connections": ((ms[0].get("db") or {}).get("settings") or {}).get("max_connections"),
                        "wal_bytes_per_1k_orders": agg([(m["db"] or {}).get("wal_bytes_per_1k_orders") for m in ms]),
+                       "db_kind": ms[0].get("db_kind", "pg"),   # PostgreSQL WAL and MySQL redo bytes are not comparable
                        "orders_per_min_per_gb": eff, "monthly_usd": price, "cost_per_100k_orders_usd": cost100k,
                        "oom_kills": sum(sum(v.get("oom", 0) for k, v in m["window"]["resources"].items() if isinstance(v, dict)) for m in ms)})
         dbs = [m["db"] or {} for m in ms]
@@ -496,27 +498,28 @@ def aggregate(results, outdir):
         y = os.path.join(ROOT, "engines", e, "engine.yaml")
         if os.path.exists(y): gaps[e] = load_yaml(y).get("parity_gaps", [])
     T["E"]["parity_gaps"] = gaps
-    base = cfg.get("baseline"); T["E"]["where_baseline_lost"] = where_lost(T, base)
+    T["E"]["leaders"] = leaders(T)
     os.makedirs(outdir, exist_ok=True)
     jsave(T, os.path.join(outdir, "tables.json"))
     open(os.path.join(outdir, "REPORT.md"), "w").write(markdown(T, cfg))
     return T
 
-def where_lost(T, base):
-    if not base: return []
+def leaders(T):
+    """For each metric, tier and mode: every engine's median, best first. No engine is favoured; a reader can rank any one."""
     out = []
     lower_better = {"p95": "A", "p99": "A", "peak_rss_total_mb": "B", "idle_rss_mb": "B", "wal_bytes_per_1k_orders": "B"}
     higher_better = {"orders_per_min_per_gb": "B", "knee_offered_rps": "A"}
     for metric, tab in {**lower_better, **higher_better}.items():
         rows = [r for r in T[tab] if r.get(metric) and (tab != "A" or r["class"] == "aggregate")]
-        for tier_mode in {(r["tier"], r["mode"]) for r in rows}:
-            rr = {r["engine"]: r[metric]["median"] for r in rows if (r["tier"], r["mode"]) == tier_mode}
-            if base not in rr: continue
-            for e, v in rr.items():
-                worse = v < rr[base] if metric in lower_better else v > rr[base]
-                if e != base and worse:
-                    out.append({"metric": metric, "tier": tier_mode[0], "mode": tier_mode[1], "baseline": rr[base], "winner": e, "winner_value": v,
-                                "ratio": round(rr[base] / v, 2) if v else None})
+        # write-ahead bytes are ranked only among engines on the same database: PostgreSQL WAL and MySQL redo differ in kind
+        grp = (lambda r: r.get("db_kind", "pg")) if metric == "wal_bytes_per_1k_orders" else (lambda r: None)
+        for tier_mode, g in sorted({((r["tier"], r["mode"]), grp(r)) for r in rows}, key=str):
+            rr = {r["engine"]: r[metric]["median"] for r in rows
+                  if (r["tier"], r["mode"]) == tier_mode and grp(r) == g and r[metric].get("median") is not None}
+            if len(rr) < 2: continue
+            ranked = sorted(rr.items(), key=lambda kv: kv[1], reverse=metric in higher_better)
+            out.append({"metric": metric + (f" [{g}]" if g else ""), "tier": tier_mode[0], "mode": tier_mode[1],
+                        "better": "lower" if metric in lower_better else "higher", "ranked": [{"engine": e, "value": v} for e, v in ranked]})
     return out
 
 def markdown(T, cfg):
@@ -543,7 +546,7 @@ def markdown(T, cfg):
     table("Table B: unit economics", T["B"], [("Engine", "engine", 0), ("Tier", "tier", 0), ("Mode", "mode", 0), ("Idle RSS MB", "idle_rss_mb", 0),
           ("App", "peak_rss_app_mb", 0), ("Worker", "peak_rss_worker_mb", 0), ("Cache", "peak_rss_cache_mb", 0), ("DB", "peak_rss_db_mb", 0), ("Total peak", "peak_rss_total_mb", 0),
           ("CPU avg %core", "cpu_avg_pct_core", 0), ("CPU peak %core", "cpu_peak_pct_core", 0), ("Conns avg", "db_conns_avg", 0), ("Conns peak", "db_conns_peak", 0),
-          ("max_connections", "db_max_connections", 0), ("WAL B/1k orders", "wal_bytes_per_1k_orders", 0), ("Orders/min per GB", "orders_per_min_per_gb", 1),
+          ("max_connections", "db_max_connections", 0), ("Database", "db_kind", 0), ("WAL/redo B per 1k orders", "wal_bytes_per_1k_orders", 0), ("Orders/min per GB", "orders_per_min_per_gb", 1),
           ("$/month", "monthly_usd", 0), ("$ per 100k orders", "cost_per_100k_orders_usd", 2), ("OOM kills", "oom_kills", 0)])
     table("Table C: database health (window diff)", T["C"], [("Engine", "engine", 0), ("Tier", "tier", 0), ("Mode", "mode", 0), ("DB", "db_engine", 0),
           ("ins/1k orders", "ins_per_1k_orders", 0), ("upd/1k", "upd_per_1k_orders", 0), ("del/1k", "del_per_1k_orders", 0), ("Dead tuples", "dead_tuples", 0),
@@ -571,9 +574,10 @@ def markdown(T, cfg):
     L += ["", "Parity gaps declared by each adapter:", ""]
     for e, g in sorted(T["E"]["parity_gaps"].items()):
         for x in g: L.append(f"- {e}: {x}")
-    L += ["", "Where the baseline lost (generated):", ""]
-    for w in T["E"]["where_baseline_lost"]: L.append(f"- {w['metric']} ({w['tier']}/{w['mode']}): {w['winner']} {w['winner_value']:.1f} vs baseline {w['baseline']:.1f}")
-    if not T["E"]["where_baseline_lost"]: L.append("- (no baseline results, or the baseline lost nowhere)")
+    L += ["", "Engines ranked per metric (generated; medians over valid trials):", ""]
+    for w in T["E"]["leaders"]:
+        L.append(f"- {w['metric']} ({w['tier']}/{w['mode']}, {w['better']} is better): " + ", ".join(f"{x['engine']} {x['value']:.1f}" for x in w["ranked"]))
+    if not T["E"]["leaders"]: L.append("- (fewer than two engines with results for any metric)")
     return "\n".join(L) + "\n"
 
 if __name__ == "__main__":

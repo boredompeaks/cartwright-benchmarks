@@ -1,4 +1,4 @@
-# cartwright-benchmarks: architecture
+# commerce-loadbench: architecture
 
 Status: design for a reusable, publishable harness. Nothing here is a result.
 
@@ -33,7 +33,7 @@ can never be mixed with VM runs in one comparison.
 ## 3. Repository layout
 
 ```
-cartwright-benchmarks/
+commerce-loadbench/
 ├── Makefile                     make run ENGINE=saleor TIER=a MODE=knee TRIALS=3
 ├── bench.yaml                   tiers, ladder, plateau, SLOs, mix, fault rates (one source of truth)
 ├── dataset/generate.py          canonical JSON, seed=42, + SHA256
@@ -222,9 +222,8 @@ Before/after: `pg_stat_user_tables`, `pg_statio_user_tables`, `pg_stat_database`
 
 `report.py` reads only `results/` and `bench.yaml`. Tables A–E as in the spec plus:
 - per-trial values and median with min–max, never a single trial;
-- ratios against a baseline engine chosen in `bench.yaml` (Cartwright when present, otherwise none);
+- every engine ranked per metric (p95, p99, memory, WAL per order, orders per minute per GB, knee) from the same medians, generated, not written; no engine is a baseline;
 - cost columns from `prices.yaml` (instance type, $/month, source URL, date); blank if prices.yaml is empty;
-- "Where it lost": every metric where the baseline is worse than any competitor, generated, not written.
 
 ## 12. Per-engine plan, known problems, parity gaps
 
@@ -264,7 +263,7 @@ EverShop 2.4 (Node/Express/GraphQL+REST, event processor)
 - Native limiter: yes, per client IP and hardcoded (/api 120 requests a minute), so it cannot be switched off in knee
   mode. Every engine sees one client address per virtual user; requests over the limit are counted as shed.
 
-WooCommerce 11.4.1 on WordPress 7.2 (PHP 8.3, Apache mod_php, MySQL 8.4, Action Scheduler) — "Agency alternative" row
+WooCommerce 11.4.1 on WordPress 7.2 (PHP 8.3, Apache mod_php, MySQL 8.4, Action Scheduler)
 - Run: the official WordPress image (Apache with mod_php) + OPcache, Redis object cache, HPOS on, a cron container that runs
   wp-cron.php every 10 s for Action Scheduler. WooCommerce and Redis Object Cache come from wordpress.org zips, sha256 pinned.
 - Payment: a `WC_Payment_Gateway` plugin; `process_payment` makes the intent; the webhook (`woocommerce_api_<id>`, HMAC) and
@@ -274,7 +273,7 @@ WooCommerce 11.4.1 on WordPress 7.2 (PHP 8.3, Apache mod_php, MySQL 8.4, Action 
   wp-login.php and use the wp_rest nonce. Admin: WC REST v3 with an Application Password; the price batch is one variations
   batch per product.
 
-Cartwright main at 66d1a46 (Django 5 + DRF, gunicorn, PostgreSQL 17, Redis, Celery worker and beat) — baseline row
+Cartwright main at 66d1a46 (Django 5 + DRF, gunicorn, PostgreSQL 17, Redis, Celery worker and beat)
 - Run: Cartwright's own backend Dockerfile, built from the pinned commit, with a thin overlay (`bench` app: settings, one URL,
   the payment adapter and the seed commands). Production settings, DEBUG off; TLS redirect and secure cookies off because the
   edge speaks plain HTTP. Workers and admission control get the SUT's CPU count.

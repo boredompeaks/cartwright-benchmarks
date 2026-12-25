@@ -1,4 +1,4 @@
-# cartwright-benchmarks
+# commerce-loadbench
 
 A reusable, open benchmark harness for self-hosted headless commerce engines. Same data, same edge, same database
 config, same hardware envelope for every engine; every published number is computed by `scripts/report.py` from raw files.
@@ -60,3 +60,8 @@ ARCHITECTURE section 4), then `make prepare ENGINE=<x>` until it passes. It fail
 `upstream`, `provenance`), on a hook output of the wrong shape (counts, the seven invariant keys, handles, a numeric
 backlog), on an adapter method that throws, a coupon that should be refused, a checkout without a gateway intent, or a
 fuzz request that leaks. The same shape checks run on every trial.
+
+## License
+
+MIT, see [LICENSE](LICENSE). It covers this harness: the scripts, adapters, plugins and docs here. The engines under test
+are fetched at pinned versions and keep their own licences.

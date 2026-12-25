@@ -1,5 +1,5 @@
 name: medusa
-category: self-hosted headless commerce (primary comparison)
+category: self-hosted headless commerce (Node/TS)
 status: adapter built; contract passes (62/62); one unreviewed smoke pass on smoke-scale data (Dec 24)
 version: "2.24.3"
 stack: [node 22, typescript, postgres-17, redis-8]

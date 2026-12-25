@@ -33,7 +33,6 @@ journey:                 # branching inside buckets (spec section 3)
   auth: { reuse: 0.80, fresh: 0.20, refresh: 0.3, logout: 0.05 }
 zipf_s: 1.1
 modes: [knee, defense-native, defense-edge]
-baseline: cartwright        # ratios are computed against this engine when its results exist
 # Until a reviewed VM campaign passes every gate, reports carry a "harness validity check, not for publication" banner.
 races:
   last_units: { vus: 200, stock: 5 }

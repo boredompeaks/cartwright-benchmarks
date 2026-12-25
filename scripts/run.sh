@@ -6,7 +6,7 @@ set -euo pipefail
 # The body is a function so bash parses the whole file before running it (editing a running script is then safe).
 main() {
 # one trial at a time per host: container names are fixed, and parallel trials would share CPUs anyway
-exec 9>/tmp/cartwright-bench.lock; flock -n 9 || { echo "another trial is running on this host" >&2; exit 3; }
+exec 9>/tmp/commerce-loadbench.lock; flock -n 9 || { echo "another trial is running on this host" >&2; exit 3; }
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 E=$1 TIER=$2 MODE=$3 TRIAL=$4 SUITE=${5:-funnel}
 TOPOLOGY=${TOPOLOGY:-cgroup}

@@ -1,5 +1,5 @@
 name: saleor
-category: self-hosted headless commerce (primary comparison)
+category: self-hosted headless commerce (Python/GraphQL)
 status: adapter built; contract passes; one unreviewed smoke pass on the 5 % smoke dataset (not a result)
 version: "3.23.55"
 stack: [python, django, graphql, postgres-17, redis-8, celery]

@@ -1,5 +1,5 @@
 name: woocommerce
-category: monolith / plugin baseline ("agency alternative" row)
+category: monolith / plugin (WordPress)
 status: adapter built; contract passes (62/62); one unreviewed smoke pass on smoke-scale data (Dec 25)
 version: "WooCommerce 11.4.1 on WordPress 7.2 (PHP 8.3)"
 stack: [php-8.3 apache mod_php, opcache, mysql-8.4, redis-8 object cache]

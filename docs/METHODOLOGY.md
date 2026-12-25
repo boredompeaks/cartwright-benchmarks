@@ -20,7 +20,7 @@
 | Knee and defense modes | `MODE=knee | defense-native | defense-edge`, adapter `limits on|off` | built |
 | Tables A–E | `report.py` | built, tested on synthetic and fake-engine runs |
 | Knee definition | `report.py passes()`; conservative knee across trials | built |
-| Auto-computed ratios | `report.py where_lost` and ratio columns | built |
+| Per-metric ranking of all engines | `report.py leaders`; no engine is favoured | built |
 
 ## Where the spec was tightened (and why)
 
