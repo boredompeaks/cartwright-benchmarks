@@ -96,3 +96,15 @@ class T(unittest.TestCase):
         self.assertEqual(report.pct([1, 2, 3, 4], 0.5), 2.5); self.assertIsNone(report.pct([], .5))
 
 if __name__ == "__main__": unittest.main()
+
+
+def test_webhook_shed_needs_retry_after_on_503():
+    from report import wh_shed, undelivered
+    assert wh_shed({"status": 429})
+    assert wh_shed({"status": 503, "retry_after": "1"})
+    assert not wh_shed({"status": 503})                       # older records: no header recorded, stays a failure
+    assert not wh_shed({"status": 500, "retry_after": "1"})
+    assert not wh_shed({"status": 429, "bad_signature": True})
+    d = [{"event_id": "a", "attempt": 0, "status": 503, "retry_after": "1"}, {"event_id": "a", "attempt": 1, "status": 200},
+         {"event_id": "b", "attempt": 0, "status": 503, "retry_after": "1"}]
+    assert undelivered(d, d) == 1

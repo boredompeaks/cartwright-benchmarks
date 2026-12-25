@@ -1,0 +1,59 @@
+/docker-entrypoint.sh: /docker-entrypoint.d/ is not empty, will attempt to perform configuration
+/docker-entrypoint.sh: Looking for shell scripts in /docker-entrypoint.d/
+/docker-entrypoint.sh: Launching /docker-entrypoint.d/10-listen-on-ipv6-by-default.sh
+10-listen-on-ipv6-by-default.sh: info: ipv6 not available
+/docker-entrypoint.sh: Sourcing /docker-entrypoint.d/15-local-resolvers.envsh
+/docker-entrypoint.sh: Launching /docker-entrypoint.d/20-envsubst-on-templates.sh
+/docker-entrypoint.sh: Launching /docker-entrypoint.d/30-tune-worker-processes.sh
+/docker-entrypoint.sh: Configuration complete; ready for start up
+2026/12/25 19:37:22 [notice] 1#1: using the "epoll" event method
+2026/12/25 19:37:22 [notice] 1#1: nginx/1.27.5
+2026/12/25 19:37:22 [notice] 1#1: built by gcc 14.2.0 (Alpine 14.2.0) 
+2026/12/25 19:37:22 [notice] 1#1: OS: Linux 6.18.44-fc-v5705
+2026/12/25 19:37:22 [notice] 1#1: getrlimit(RLIMIT_NOFILE): 20000:20000
+2026/12/25 19:37:22 [notice] 1#1: start worker processes
+2026/12/25 19:37:22 [notice] 1#1: start worker process 20
+2026/12/25 19:37:22 [notice] 1#1: start worker process 21
+2026/12/25 19:37:22 [notice] 1#1: start worker process 22
+2026/12/25 19:37:22 [notice] 1#1: start worker process 23
+127.0.0.1 - - [25/Dec/2026:19:37:22 +0000] "GET /__edge_health HTTP/1.1" 204 0 "-" "curl/8.5.0" "-"
+127.0.0.1 - - [25/Dec/2026:19:37:22 +0000] "GET /__edge_health HTTP/1.1" 204 0 "-" "curl/8.5.0" "-"
+10.64.30.239 - - [25/Dec/2026:19:37:39 +0000] "GET /api/v1/store/products/?page=1 HTTP/1.1" 200 17442 "-" "Grafana k6/2.4.0" "10.64.30.239"
+10.64.30.239 - - [25/Dec/2026:19:37:39 +0000] "GET /api/v1/store/products/?page=1&ordering=name HTTP/1.1" 200 23226 "-" "Grafana k6/2.4.0" "10.64.30.239"
+10.64.30.239 - - [25/Dec/2026:19:37:39 +0000] "GET /api/v1/store/products/?page=1&ordering=name&category=category-011 HTTP/1.1" 200 6835 "-" "Grafana k6/2.4.0" "10.64.30.239"
+10.64.30.239 - - [25/Dec/2026:19:37:39 +0000] "GET /api/v1/store/products/?category=category-012&min_price=1000&max_price=50000&ordering=price HTTP/1.1" 200 2978 "-" "Grafana k6/2.4.0" "10.64.30.239"
+10.64.30.239 - - [25/Dec/2026:19:37:40 +0000] "GET /api/v1/store/products/?search=amber HTTP/1.1" 200 7808 "-" "Grafana k6/2.4.0" "10.64.30.239"
+10.64.30.239 - - [25/Dec/2026:19:37:40 +0000] "GET /api/v1/store/products/product-00002/ HTTP/1.1" 200 951 "-" "Grafana k6/2.4.0" "10.64.30.239"
+10.64.30.239 - - [25/Dec/2026:19:37:40 +0000] "POST /api/v1/account/storefront/login/ HTTP/1.1" 200 244 "-" "Grafana k6/2.4.0" "10.64.30.239"
+10.64.30.239 - - [25/Dec/2026:19:37:40 +0000] "GET /api/v1/account/addresses/ HTTP/1.1" 200 162 "-" "Grafana k6/2.4.0" "10.64.30.239"
+10.64.30.239 - - [25/Dec/2026:19:37:40 +0000] "POST /api/v1/account/token/refresh/ HTTP/1.1" 200 244 "-" "Grafana k6/2.4.0" "10.64.30.239"
+10.64.30.239 - - [25/Dec/2026:19:37:40 +0000] "POST /api/v1/account/logout/ HTTP/1.1" 200 25 "-" "Grafana k6/2.4.0" "10.64.30.239"
+10.64.30.239 - - [25/Dec/2026:19:37:40 +0000] "POST /api/v1/account/storefront/login/ HTTP/1.1" 401 102 "-" "Grafana k6/2.4.0" "10.64.30.239"
+10.64.30.239 - - [25/Dec/2026:19:37:40 +0000] "GET /api/v1/store/cart/ HTTP/1.1" 200 77 "-" "Grafana k6/2.4.0" "10.64.30.239"
+10.64.30.239 - - [25/Dec/2026:19:37:40 +0000] "POST /api/v1/store/cart/ HTTP/1.1" 201 1170 "-" "Grafana k6/2.4.0" "10.64.30.239"
+10.64.30.239 - - [25/Dec/2026:19:37:40 +0000] "POST /api/v1/store/cart/ HTTP/1.1" 201 2226 "-" "Grafana k6/2.4.0" "10.64.30.239"
+10.64.30.239 - - [25/Dec/2026:19:37:40 +0000] "PATCH /api/v1/store/cart/1/ HTTP/1.1" 200 2226 "-" "Grafana k6/2.4.0" "10.64.30.239"
+10.64.30.239 - - [25/Dec/2026:19:37:40 +0000] "DELETE /api/v1/store/cart/2/ HTTP/1.1" 200 1170 "-" "Grafana k6/2.4.0" "10.64.30.239"
+10.64.30.239 - - [25/Dec/2026:19:37:40 +0000] "GET /api/v1/store/cart/ HTTP/1.1" 200 1170 "-" "Grafana k6/2.4.0" "10.64.30.239"
+10.64.30.239 - - [25/Dec/2026:19:37:40 +0000] "GET /api/v1/store/shipping/estimate/?pincode=400001&state=MH HTTP/1.1" 200 219 "-" "Grafana k6/2.4.0" "10.64.30.239"
+10.64.30.239 - - [25/Dec/2026:19:37:40 +0000] "POST /api/v1/store/cart/coupon/ HTTP/1.1" 200 1176 "-" "Grafana k6/2.4.0" "10.64.30.239"
+10.64.30.239 - - [25/Dec/2026:19:37:40 +0000] "POST /api/v1/store/cart/coupon/ HTTP/1.1" 400 70 "-" "Grafana k6/2.4.0" "10.64.30.239"
+10.64.30.239 - - [25/Dec/2026:19:37:40 +0000] "POST /api/v1/store/orders/checkout/ HTTP/1.1" 201 1137 "-" "Grafana k6/2.4.0" "10.64.30.239"
+10.64.30.239 - - [25/Dec/2026:19:37:40 +0000] "POST /api/v1/store/orders/payment/ HTTP/1.1" 200 128 "-" "Grafana k6/2.4.0" "10.64.30.239"
+10.64.30.239 - - [25/Dec/2026:19:37:41 +0000] "POST /api/v1/store/orders/payment/verify/ HTTP/1.1" 200 116 "-" "Grafana k6/2.4.0" "10.64.30.239"
+10.64.30.239 - - [25/Dec/2026:19:37:41 +0000] "POST /api/v1/account/login/ HTTP/1.1" 200 258 "-" "Grafana k6/2.4.0" "10.64.30.239"
+10.64.30.239 - - [25/Dec/2026:19:37:41 +0000] "PATCH /api/v1/store/products/product-00002/ HTTP/1.1" 200 955 "-" "Grafana k6/2.4.0" "10.64.30.239"
+10.64.30.239 - - [25/Dec/2026:19:37:41 +0000] "PATCH /api/v1/store/products/product-00052/ HTTP/1.1" 200 970 "-" "Grafana k6/2.4.0" "10.64.30.239"
+10.64.30.239 - - [25/Dec/2026:19:37:41 +0000] "PATCH /api/v1/store/products/product-00073/ HTTP/1.1" 200 969 "-" "Grafana k6/2.4.0" "10.64.30.239"
+10.64.30.239 - - [25/Dec/2026:19:37:41 +0000] "GET /api/v1/store/products/product-00023/ HTTP/1.1" 200 962 "-" "Grafana k6/2.4.0" "10.64.30.239"
+10.64.30.239 - - [25/Dec/2026:19:37:41 +0000] "POST /api/v1/admin/products/bulk-stock/ HTTP/1.1" 201 294 "-" "Grafana k6/2.4.0" "10.64.30.239"
+10.64.30.239 - - [25/Dec/2026:19:37:41 +0000] "GET /api/v1/admin/orders/?page=1&page_size=50 HTTP/1.1" 200 57680 "-" "Grafana k6/2.4.0" "10.64.30.239"
+10.64.30.239 - - [25/Dec/2026:19:37:41 +0000] "GET /api/v1/store/products/?page=1 HTTP/1.1" 200 17442 "-" "Grafana k6/2.4.0" "10.64.30.239"
+10.64.30.239 - - [25/Dec/2026:19:37:41 +0000] "POST /api/v1/store/cart/ HTTP/1.1" 400 113 "-" "Grafana k6/2.4.0" "10.64.30.239"
+10.64.30.239 - - [25/Dec/2026:19:37:41 +0000] "POST /api/v1/store/cart/ HTTP/1.1" 400 119 "-" "Grafana k6/2.4.0" "10.64.30.239"
+10.64.30.239 - - [25/Dec/2026:19:37:41 +0000] "GET /api/v1/store/products/?search='%20OR%201%3D1--xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx HTTP/1.1" 400 112 "-" "Grafana k6/2.4.0" "10.64.30.239"
+10.64.30.239 - - [25/Dec/2026:19:37:41 +0000] "GET /api/v1/admin/orders/ HTTP/1.1" 403 102 "-" "Grafana k6/2.4.0" "10.64.30.239"
+10.64.30.239 - - [25/Dec/2026:19:37:41 +0000] "POST /api/v1/store/cart/ HTTP/1.1" 403 84 "-" "Grafana k6/2.4.0" "10.64.30.239"
+10.64.30.239 - - [25/Dec/2026:19:37:41 +0000] "POST /api/v1/account/storefront/login/ HTTP/1.1" 401 102 "-" "Grafana k6/2.4.0" "10.64.30.239"
+10.64.30.239 - - [25/Dec/2026:19:37:41 +0000] "GET /api/v1/admin/products/bulk-price/ HTTP/1.1" 403 102 "-" "Grafana k6/2.4.0" "10.64.30.239"
+10.64.30.239 - - [25/Dec/2026:19:37:41 +0000] "GET /api/v1/store/products/?page=1000000 HTTP/1.1" 200 11989 "-" "Grafana k6/2.4.0" "10.64.30.239"

@@ -135,3 +135,14 @@ the fuzz leak count, or the test fails.
 - **Fuzz 5xx are counted apart from leaks.** A 5xx on hostile input with nothing internal in its body is `fail_500`
   (Table D "Fuzz 5xx/timeouts"); a stack trace, SQL or error internals in the body, whatever the status, is a leak
   (Table D "Fuzz leaks"). Runs before Dec 25 recorded every fuzz 5xx as a leak.
+- **The knee mode switches native limiters off where an engine allows it.** With Cartwright's limiters on, every probe step
+  to 256 req/s offered met the SLO, because 94% of requests were refused fast and shed is not an SLO failure. That number
+  would be a limiter setting, not capacity. Shedding is measured in the defense-native mode and shown as shed % and goodput.
+  EverShop's limiter is hardcoded and stays on in every mode.
+- **The mix and drift gates leave out steps that shed 1% or more.** A refused request ends its journey early, so the mix of
+  a shedding step drifts from the plan by design. Those steps are still judged on the SLO and reported with their shed share.
+
+- **Webhook refusals under load count as shed.** The mock gateway now records each delivery's Retry-After. A delivery
+  answered 429, or 503 with Retry-After, is shed for the webhook class too, and the gateway retries it on its fixed
+  provider schedule. Each step also reports how many payment events were never delivered after every retry. Deliveries
+  recorded before Dec 25 have no Retry-After, so their 503s stay failures.

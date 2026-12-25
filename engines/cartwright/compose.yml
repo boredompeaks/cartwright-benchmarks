@@ -1,0 +1,91 @@
+# Cartwright (main at the pinned commit): gunicorn gthread web (Cartwright's own start script and worker budget), Celery
+# worker and beat, PostgreSQL 17 (the shared bench config, as every PostgreSQL engine), Redis. Host networking, one SUT host.
+# Settings are Cartwright's documented environment variables; the values that differ from its production defaults are the
+# ones a plain-HTTP deployment behind one proxy needs (TLS ends at the edge), each named below. .state/limits.env is written
+# by hooks.sh limits(): empty (Cartwright's own limiters, as shipped) or, in the modes that run with native limiters off,
+# admission control off and every rate limit raised out of reach.
+name: bench-cartwright
+x-env: &env
+  DJANGO_SETTINGS_MODULE: bench.settings
+  DJANGO_ENV: production
+  DJANGO_DEBUG: "false"
+  DJANGO_SECRET_KEY: ${CW_SECRET_KEY:?}
+  TOTP_ENCRYPTION_KEY: ${CW_TOTP_KEY:?}
+  DATABASE_URL: postgres://cartwright:${CW_DB_PASSWORD:?}@127.0.0.1:5432/cartwright?sslmode=disable
+  REDIS_URL: redis://127.0.0.1:6379/0
+  CELERY_BROKER_URL: redis://127.0.0.1:6379/0
+  DJANGO_ALLOWED_HOSTS: localhost,127.0.0.1
+  CSRF_TRUSTED_ORIGINS: http://127.0.0.1:8080,http://localhost:8080
+  CORS_ALLOWED_ORIGINS: http://127.0.0.1:8080
+  FRONTEND_URL: http://127.0.0.1:8080
+  # plain HTTP behind the bench edge: no HTTPS redirect, no HSTS, cookies not marked Secure (as Cartwright's compose
+  # documents for a plain-HTTP run); one proxy in front, so the client address is the last X-Forwarded-For entry
+  SECURE_SSL_REDIRECT: "false"
+  SECURE_HSTS_SECONDS: "0"
+  SESSION_COOKIE_SECURE: "false"
+  CSRF_COOKIE_SECURE: "false"
+  NUM_PROXIES: "1"
+  # one gunicorn worker per CPU the SUT may use (Cartwright's auto budget reads a cgroup CPU quota, not a cpuset), and
+  # its admission control sized to the same CPUs; threads stay Cartwright's own choice
+  GUNICORN_WORKERS: ${SUT_CPUS:-2}
+  ADMISSION_CPU_CORES: ${SUT_CPUS:-2}
+  PORT: "3000"
+  PRODUCTS_PAGE_SIZE: "24"
+  DEFAULT_CURRENCY: INR
+  TAX_POLICY_ENABLED: "true"
+  TAX_DEFAULT_COUNTRY: IN
+  TAX_SELLER_JURISDICTION: IN-MH
+  EMAIL_BACKEND: django.core.mail.backends.dummy.EmailBackend
+  ALERT_RECIPIENTS: ops@bench.example
+  DEFAULT_FROM_EMAIL: bench@bench.example
+  PAYMENT_PROVIDER_ADAPTER: bench.gateway.BenchAdapter
+  RAZORPAY_KEY_ID: bench
+  RAZORPAY_KEY_SECRET: ${CW_PROVIDER_SECRET:?}
+  RAZORPAY_WEBHOOK_SECRET: ${CW_WEBHOOK_SECRET:?}
+  GATEWAY_URL: ${GATEWAY_URL:-http://127.0.0.1:9099}
+  MOCK_WEBHOOK_SECRET: ${MOCK_WEBHOOK_SECRET:-bench-webhook-secret}
+  BENCH_PUBLIC_URL: ${BENCH_PUBLIC_URL:-http://127.0.0.1:3000}
+  PROMETHEUS_MULTIPROC_DIR: /tmp/cartwright-metrics
+services:
+  db:
+    image: postgres:17
+    network_mode: host
+    cgroup_parent: ${SUT_CGROUP:-}
+    environment: { POSTGRES_USER: cartwright, POSTGRES_PASSWORD: "${CW_DB_PASSWORD:?}", POSTGRES_DB: cartwright }
+    command: ["postgres", "-c", "config_file=/etc/bench/postgresql.conf"]
+    volumes: ["../../common/postgresql.conf:/etc/bench/postgresql.conf:ro", "pgdata:/var/lib/postgresql/data"]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U cartwright -h 127.0.0.1"], interval: 2s, retries: 60 }
+  redis:
+    image: redis:8-alpine@sha256:7c001f908c1ff6b7cb87fabf75dce17abea4de0f4a4a1e26d94a43a7c2a4ddb2
+    network_mode: host
+    cgroup_parent: ${SUT_CGROUP:-}
+    command: ["redis-server", "--save", "", "--appendonly", "no", "--bind", "127.0.0.1", "--port", "6379"]
+    healthcheck: { test: ["CMD", "redis-cli", "ping"], interval: 2s, retries: 30 }
+  web:
+    image: local/cartwright-bench:66d1a46
+    pull_policy: never
+    network_mode: host
+    cgroup_parent: ${SUT_CGROUP:-}
+    environment: *env
+    env_file: [{ path: .state/limits.env, required: false }]
+    depends_on: { db: { condition: service_healthy }, redis: { condition: service_healthy } }
+    volumes: ["${DATASET_DIR:-../../dataset/.generated}:/bench-data:ro"]
+  worker:
+    image: local/cartwright-bench:66d1a46
+    pull_policy: never
+    network_mode: host
+    cgroup_parent: ${SUT_CGROUP:-}
+    environment: *env
+    env_file: [{ path: .state/limits.env, required: false }]
+    command: ["celery", "-A", "config", "worker", "-l", "info"]
+    depends_on: { db: { condition: service_healthy }, redis: { condition: service_healthy } }
+  beat:
+    image: local/cartwright-bench:66d1a46
+    pull_policy: never
+    network_mode: host
+    cgroup_parent: ${SUT_CGROUP:-}
+    environment: *env
+    env_file: [{ path: .state/limits.env, required: false }]
+    command: ["celery", "-A", "config", "beat", "-l", "info", "--schedule", "/tmp/celerybeat-schedule"]
+    depends_on: { db: { condition: service_healthy }, redis: { condition: service_healthy } }
+volumes: { pgdata: {} }

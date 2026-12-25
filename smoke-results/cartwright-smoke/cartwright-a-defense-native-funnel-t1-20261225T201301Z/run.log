@@ -1,0 +1,14 @@
+[20:13:01] run cartwright-a-defense-native-funnel-t1-20261225T201301Z topology=cgroup ladder=48,96,192 plateau=60 warmup=120
+cgroup bench-sut cpus=0-1 quota=200000us mem=2147483648
+cgroup bench-gw cpus=2 quota=100000us mem=1073741824
+cgroup bench-gen cpus=3-3 quota=100000us mem=8589934592
+[20:13:01] restore snapshot
+[20:13:05] up
+[20:13:13] gateway + edge
+{"rtt_ms": {"n": 300, "p50": 0.115, "p95": 0.165, "max": 1.096}, "clock_skew_ms": {}}
+[20:13:16] idle 15s
+[20:13:31] k6 funnel
+[20:18:32] k6 exit 0
+[20:18:32] cooldown 60s
+{"run": "cartwright-a-defense-native-funnel-t1-20261225T201301Z", "valid": true, "invalid_reasons": [], "knee_offered_rps": 192.0}
+[20:19:34] done /home/claude/cwbh/results/cartwright-a-defense-native-funnel-t1-20261225T201301Z

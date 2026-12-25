@@ -1,0 +1,11 @@
+[19:37:11] run contract-cartwright-20261225T193711Z topology=local ladder= plateau=120 warmup=120
+[19:37:11] restore snapshot
+[19:37:15] up
+[19:37:20] gateway + edge
+{"rtt_ms": {"n": 300, "p50": 0.106, "p95": 0.16, "max": 1.128}, "clock_skew_ms": {}}
+[19:37:24] idle 15s
+[19:37:39] k6 contract
+[19:37:41] k6 exit 0
+[19:37:41] cooldown 60s
+{"run": "contract-cartwright-20261225T193711Z", "valid": true, "invalid_reasons": []}
+[19:38:42] done /home/claude/cwbh/results/contract-cartwright-20261225T193711Z

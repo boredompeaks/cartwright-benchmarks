@@ -4,6 +4,7 @@
 set -uo pipefail
 ROOT=$(cd "$(dirname "$0")/.." && pwd); OUT=${OUT:-/tmp/cwb-e2e-$$}; mkdir -p "$OUT"
 export TOPOLOGY=local IDLE_S=2 COOLDOWN_S=10 RESULTS=$OUT
+unset DATASET SCALE   # the fake engine restores the full canonical dataset; a smoke-scale DATASET left in the shell would fail its count check
 fail=0
 expect() { local d=$1 py=$2 msg=$3; if python3 -c "import json,sys;m=json.load(open('$d/metrics.json'));sys.exit(0 if ($py) else 1)"; then echo "PASS $msg"; else echo "FAIL $msg ($d)"; fail=1; fi; }
 last() { ls -d "$OUT"/_fake-*"$1"* | tail -1; }
@@ -16,7 +17,10 @@ LADDER=20,40 PLATEAU_S=30 WARMUP_S=10 RUN_ID=e2e-funnel bash "$ROOT/scripts/run.
 D=$OUT/e2e-funnel
 expect "$D" "m['valid']" "clean funnel run is valid"
 expect "$D" "all(s['aggregate']['n'] > 0 for s in m['stages'])" "every plateau has traffic"
-expect "$D" "m['stages'][-1]['mix_max_dev_pp'] < 2" "realized mix within 2 points of the spec"
+# A 20 s step holds about 35 cart journeys, so one bucket's share has a sampling SD of 3-4 points: a fixed 2-point check
+# here can fail with nothing wrong (3.9 points on a valid Dec 25 run). Check the bench's own noise-aware mix gate, plus a coarse bound
+# that a broken mix (a bucket missing or doubled) cannot pass.
+expect "$D" "not any('mix' in r for r in m.get('invalid_reasons', [])) and m['stages'][-1]['mix_max_dev_pp'] < 8" "realized mix passes the mix gate"
 expect "$D" "all(v == 0 for k, v in m['invariants'].items() if k not in ('orders_total','orders_paid'))" "invariants clean"
 expect "$D" "m['window']['paid_orders'] > 0" "orders were placed and paid"
 expect "$D" "'webhook' in m['stages'][0]['by_cls'] and m['stages'][0]['by_cls']['webhook']['n'] > 0" "webhooks delivered and measured"

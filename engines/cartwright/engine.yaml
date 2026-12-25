@@ -1,0 +1,53 @@
+name: cartwright
+category: the project's own engine (self-hosted headless commerce, Python)
+status: adapter built; contract passes (62/62); one unreviewed smoke pass on smoke-scale data (Dec 25)
+version: "main at 66d1a46 (Dec 25, 2026)"
+stack: [python 3.15, django + drf, gunicorn gthread, celery worker + beat, postgres-17, redis-8]
+image: "Cartwright's own backend/Dockerfile at the pinned commit (app/SOURCE), unchanged; local/cartwright-bench adds the bench app (payment adapter, webhook bridge, seed commands) and selects bench.settings (Cartwright's config.settings plus that app)"
+api: "v1 REST: /api/v1/store (catalogue, session cart with CSRF, checkout with a required Idempotency-Key, payment, verify), /api/v1/account (customer JWTs; refresh token in an HttpOnly cookie), /api/v1/admin and the staff product write route (staff JWTs; staff sign-in needs a TOTP device, trusted once per run)"
+run:
+  app: "Cartwright's own start script: gunicorn gthread, one worker per SUT CPU (GUNICORN_WORKERS), threads from Cartwright's connection budget; admission control sized to the SUT CPUs (ADMISSION_CPU_CORES)"
+  worker: "Celery worker (notification outbox, shipping bookings, reservation expiry) and Celery beat, as Cartwright's compose runs them"
+payment: "app/bench/gateway.py implements Cartwright's ProviderAdapter (orders/provider.py) for the mock gateway: the gateway order, the payment and the refund target are the intent; the shopper's verify step proves the payment with the intent's client secret, and Cartwright's core reads the payment back and binds id, order, integer amount and captured status. app/bench/webhook.py checks the gateway's signature, rewrites the event in the provider shape Cartwright's webhook reads, signs it with Cartwright's own webhook secret and calls Cartwright's webhook view in the same process: recording, de-duplication, the order lock and the capture are Cartwright's code"
+schema: "Cartwright's migrations (manage.py migrate, as scripts/release.sh runs them) and its TOTP backfill"
+seed: "app/bench/management/commands/bench_seed.py through Cartwright's models and services: products and variants (stock opened with Product.adjust_stock, so the ledger holds every unit), users with addresses, coupons, IN-GST tax policies (IGST 18%, CGST 9% + SGST 9% in the seller's state, exclusive, shipping untaxed), shipping by Cartwright's seed_shipping_methods, historical orders delivered and paid"
+native_limiter: "two, both built in and on by default, both left on: (1) adaptive admission control (common/admission.py): per-class concurrency slots that shrink when latency rises, refusing with 503 + Retry-After; (2) DRF rate limits per client (cart 60/min, checkout 60/min, coupon 10/min, auth 10/min, payment 10/min, webhook 120/min), 429 + Retry-After. The harness counts both as shed, not as failures"
+backlog: "Celery tasks queued plus notification outbox rows not yet delivered"
+known_problems:
+  - "the automatic worker budget and admission control read the CPU limit from a cgroup quota only; under a cpuset (docker --cpuset-cpus, Kubernetes static CPU manager) os.cpu_count() reports every host core: on the 2-CPU tier it would size for 4. The bench sets GUNICORN_WORKERS and ADMISSION_CPU_CORES to the SUT's CPUs"
+  - "a production boot refuses to start without SENTRY_DSN and ALERT_RECIPIENTS (ops.E001, ops.E002); the bench sets ALERT_RECIPIENTS and silences ops.E001, Cartwright's documented bypass"
+  - "every staff login needs a TOTP device; the bench enrolls one and marks it trusted each run (accounts.mfa_trust), as an operator's browser is after one MFA login"
+  - "the shopper's return after the webhook already paid the order answers 400 'This order has already been processed'; a client reads the order to learn it is paid"
+  - "a product PATCH that sends its variants' own SKUs back is refused (the nested serializer checks SKU uniqueness against the variant itself); variants are matched by name"
+  - "bulk stock takes deltas, not quantities: two lines for one variant in a batch add up, and two admins setting the same stock at once can refuse each other"
+  - "the DRF rate limits count in each gunicorn worker's memory (LocMem), so the effective limit is the rate times the number of workers"
+  - "with limiters on, the per-address auth limit (10 a minute) refuses logins from a virtual user that signs in more often than that; the harness gives each virtual user one address, so this counts against Cartwright as it does on EverShop"
+
+parity_gaps:
+  - "the address goes with the checkout request: setAddress sends nothing (Cartwright has no separate address step)"
+  - "checkout is two requests: the order, then its payment intent (POST /orders/payment)"
+  - "a variant price is set through its product: the 100-SKU price batch is one product PATCH per product (about 20 requests, as on Saleor and Medusa); bulk-price takes only single-variant products"
+  - "bulk stock is one request of deltas; the client reads the 4 products' current stock first (5 requests)"
+  - "no product export: adminExport reads the catalogue's first page"
+  - "no profile endpoint: the profile read is the account's saved addresses"
+  - "the checkout's Idempotency-Key is one per cart, as Cartwright's contract requires: a resubmit of the same cart is the same submission"
+  - "PostgreSQL 17 from the same image as the other PostgreSQL engines (Cartwright's compose pins postgres:17-alpine)"
+  - "no brands: Cartwright's catalogue has no brand field"
+  - "sandbox only: the base image was built without the PostgreSQL client from apt.postgresql.org (unreachable here); it is used only by Cartwright's backup commands"
+findings_from_smoke:
+  - "knee mode, limiters off (cgroup tier A, calibrated, 48/64/96 req/s, 60 s steps, Dec 25): valid; p95 56/87/291 ms, p99 275/258/642 ms; knee 96 req/s offered, the highest step measured. The probe collapses between 64 and 128 req/s offered (10 s timeouts at 128)"
+  - "defense-native mode, limiters on as shipped (48/96/192 req/s, rerun after webhook shed accounting, Dec 25): valid; shed 0.6/2.0/14.7 % (429 and 503, each with Retry-After), goodput 42/79/106 req/s, p95 61/79/110 ms, p99 265/252/332 ms, no true failures; paid orders 22/47/60 a minute. Past its capacity Cartwright refuses the excess quickly instead of timing out. An earlier run of the same ladder shed 22.6 % at 192 with goodput 82 req/s: under overload the split between shed and served moves a lot from run to run"
+  - "webhooks under overload: at 192 req/s admission control answered 13 of 1445 deliveries with 503 and Retry-After 2; the gateway retried each and all were delivered (0 undelivered). They count as shed, not failures, as for any request"
+  - "with limiters off, the only 429s are fuzz logins with one hostile username: Cartwright's per-account failed-login backoff (accounts/login_backoff.py) is a brute-force guard, not a load limiter, and stays on"
+  - "the first probe with limiters on held every step to 256 req/s offered by the SLO alone, while refusing 94 % of requests at 256 (6 % answered). The knee mode runs with native limiters off, as the design says; shedding is reported in the defense mode and in Table A's shed and goodput columns"
+  - "fuzz: 367 fuzz requests on the held steps, no 5xx, no timeouts, no leaks"
+  - "fixed-work admin check (30 operations a minute from one client): 55 operations, 321 requests, all answered; per-operation p50 63 ms, p95 1.1 s. The 100-SKU price batch is 20 product PATCHes, the stock batch 1 request after reading the products"
+findings_from_races:
+  - "race run (k6, smoke data): no oversell, no coupon overburn, no double capture, no cart that became two orders; 5 of 200 last-unit buyers won, 1 of 100 single-use coupon buyers"
+  - "VERIFIED by hand outside k6 (Dec 25, plain HTTP, guest checkouts, limiters on; race_verification.py, output in cartwright-smoke/race-verification):"
+  - "  one buyer at a time is correct: the 6th buyer of a 5-unit item is refused when adding to the cart"
+  - "  20 checkouts at the same instant, and 20 checkouts 40 ms apart, for a 5-unit item: 5 orders each time, the others refused (409, item no longer available, and once 503 from admission control); Cartwright reserves the units at checkout and the sale takes them when the order is paid"
+  - "  a cart submitted twice with the same Idempotency-Key, at the same instant or 30 ms apart: one order. Submitted twice with a new key each time (a client that mints a key per click), at the same instant or 30 ms apart: two orders, both payable (3 of 3 carts). The replayed answer did not carry the guest order token"
+  - "  single-use coupon: once one order is placed with it, the other open carts' checkouts are refused (usage limit); 10 checkouts 40 ms apart: 1 order with the coupon, the others refused"
+  - "  an order that is never paid holds its units and its coupon (another shopper's apply is refused) until the reservation expires"
+

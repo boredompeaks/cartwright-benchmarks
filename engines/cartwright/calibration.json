@@ -1,0 +1,9 @@
+{
+ "browse": 4.825,
+ "auth": 4.051,
+ "cart": 3.765,
+ "admin": 8.995,
+ "checkout": 9.527,
+ "fuzz": 1.0,
+ "_from_run": "probe-cartwright-a-knee-uncal"
+}

@@ -1,0 +1,9 @@
+{
+ "probe_run": "probe-cartwright-a-knee",
+ "probe_knee": 64.0,
+ "ladder": [
+  48.0,
+  64.0,
+  96.0
+ ]
+}

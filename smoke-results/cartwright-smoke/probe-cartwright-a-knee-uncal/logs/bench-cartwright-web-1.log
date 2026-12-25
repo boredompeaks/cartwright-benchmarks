@@ -1,0 +1,300 @@
+INFO 2026-12-25 18:26:22,491 common.audit request_id=403f840baaa444afa699babb01403305 audit catalogue.updated id=1976 actor=bench-admin order=None request_id=403f840baaa444afa699babb01403305 detail={'action': 'updated', 'model': 'products.product', 'object_id': '59', 'object_repr': 'Indigo Bottle 00059'}
+INFO 2026-12-25 18:26:22,494 orders.webhooks request_id=916db62dbad44c45a7951454fd3f5190 Payment webhook evt_00000205: replay of an already-recorded event (refused)
+127.0.0.1 - - [25/Dec/2026:18:26:22 +0000] "POST /api/v1/webhooks/bench/ HTTP/1.1" 200 48 "-" "-"
+127.0.0.1 - - [25/Dec/2026:18:26:22 +0000] "PATCH /api/v1/store/products/product-00059/ HTTP/1.1" 200 962 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 18:26:22,502 orders.webhooks request_id=5a0046add65b4b77865459bbdd3e28a2 Payment webhook evt_00000205: replay of an already-recorded event (refused)
+INFO 2026-12-25 18:26:22,503 orders.webhooks request_id=bb924c5814984de6a1822f3f5eee1e9f Payment webhook evt_00000205: replay of an already-recorded event (refused)
+127.0.0.1 - - [25/Dec/2026:18:26:22 +0000] "POST /api/v1/webhooks/bench/ HTTP/1.1" 200 48 "-" "-"
+127.0.0.1 - - [25/Dec/2026:18:26:22 +0000] "GET /health/ HTTP/1.1" 200 150 "-" "Python-urllib/3.15"
+127.0.0.1 - - [25/Dec/2026:18:26:22 +0000] "POST /api/v1/webhooks/bench/ HTTP/1.1" 200 48 "-" "-"
+INFO 2026-12-25 18:26:22,518 orders.webhooks request_id=94562ba41e3e4fa7aeb2fc0e79793168 Payment webhook evt_00000205: replay of an already-recorded event (refused)
+127.0.0.1 - - [25/Dec/2026:18:26:22 +0000] "POST /api/v1/webhooks/bench/ HTTP/1.1" 200 48 "-" "-"
+INFO 2026-12-25 18:26:22,524 orders.webhooks request_id=7ae87e547dfc4196ae88bbdfd8b48f35 Payment webhook evt_00000205: replay of an already-recorded event (refused)
+127.0.0.1 - - [25/Dec/2026:18:26:22 +0000] "POST /api/v1/webhooks/bench/ HTTP/1.1" 200 48 "-" "-"
+INFO 2026-12-25 18:26:22,532 orders.webhooks request_id=7f13a788290e4c64920054eee823b890 Payment webhook evt_00000205: replay of an already-recorded event (refused)
+127.0.0.1 - - [25/Dec/2026:18:26:22 +0000] "POST /api/v1/webhooks/bench/ HTTP/1.1" 200 48 "-" "-"
+INFO 2026-12-25 18:26:22,539 orders.webhooks request_id=4be78c062a4f46c69d901a61748409df Payment webhook evt_00000205: replay of an already-recorded event (refused)
+127.0.0.1 - - [25/Dec/2026:18:26:22 +0000] "POST /api/v1/webhooks/bench/ HTTP/1.1" 200 48 "-" "-"
+INFO 2026-12-25 18:26:22,543 orders.webhooks request_id=09cc276c958345a5a6c43356d073cc66 Payment webhook evt_00000205: replay of an already-recorded event (refused)
+127.0.0.1 - - [25/Dec/2026:18:26:22 +0000] "POST /api/v1/webhooks/bench/ HTTP/1.1" 200 48 "-" "-"
+INFO 2026-12-25 18:26:22,548 orders.webhooks request_id=f2ab93595bef4a74890d3e2b0ad455f9 Payment webhook evt_00000205: replay of an already-recorded event (refused)
+INFO 2026-12-25 18:26:22,553 common.audit request_id=142d874e3d77493685d0506ba3b32664 audit catalogue.updated id=1977 actor=bench-admin order=None request_id=142d874e3d77493685d0506ba3b32664 detail={'action': 'updated', 'model': 'products.product', 'object_id': '61', 'object_repr': 'Amber Planter 00061'}
+127.0.0.1 - - [25/Dec/2026:18:26:22 +0000] "POST /api/v1/webhooks/bench/ HTTP/1.1" 200 48 "-" "-"
+INFO 2026-12-25 18:26:22,553 orders.webhooks request_id=971cc79f0e5f4d1886927d2926bf50fa Payment webhook evt_00000205: replay of an already-recorded event (refused)
+INFO 2026-12-25 18:26:22,559 orders.webhooks request_id=6a6963edad654025970a081371533ebf Payment webhook evt_00000205: replay of an already-recorded event (refused)
+127.0.0.1 - - [25/Dec/2026:18:26:22 +0000] "POST /api/v1/webhooks/bench/ HTTP/1.1" 200 48 "-" "-"
+127.0.0.1 - - [25/Dec/2026:18:26:22 +0000] "POST /api/v1/webhooks/bench/ HTTP/1.1" 200 48 "-" "-"
+127.0.0.1 - - [25/Dec/2026:18:26:22 +0000] "PATCH /api/v1/store/products/product-00061/ HTTP/1.1" 200 966 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 18:26:22,568 orders.webhooks request_id=736ac1376189421f8a4531a3490ca725 Payment webhook evt_00000205: replay of an already-recorded event (refused)
+127.0.0.1 - - [25/Dec/2026:18:26:22 +0000] "POST /api/v1/webhooks/bench/ HTTP/1.1" 200 48 "-" "-"
+INFO 2026-12-25 18:26:22,578 orders.webhooks request_id=d316afca239146a3a4dd5e271f3cdab1 Payment webhook evt_00000205: replay of an already-recorded event (refused)
+INFO 2026-12-25 18:26:22,581 orders.webhooks request_id=2cd39b31fa654bbc968d28cf8baf0baa Payment webhook evt_00000205: replay of an already-recorded event (refused)
+127.0.0.1 - - [25/Dec/2026:18:26:22 +0000] "POST /api/v1/webhooks/bench/ HTTP/1.1" 200 48 "-" "-"
+INFO 2026-12-25 18:26:22,585 orders.webhooks request_id=b0854d1ef1f0485db8d2b5e403d84505 Payment webhook evt_00000205: replay of an already-recorded event (refused)
+127.0.0.1 - - [25/Dec/2026:18:26:22 +0000] "POST /api/v1/webhooks/bench/ HTTP/1.1" 200 48 "-" "-"
+INFO 2026-12-25 18:26:22,588 orders.webhooks request_id=60f376b0130640d3a00dd40c97992c74 Payment webhook evt_00000205: replay of an already-recorded event (refused)
+127.0.0.1 - - [25/Dec/2026:18:26:22 +0000] "POST /api/v1/webhooks/bench/ HTTP/1.1" 200 48 "-" "-"
+INFO 2026-12-25 18:26:22,595 orders.webhooks request_id=4646a7ca855d414c8530b1fb58ad4665 Payment webhook evt_00000205: replay of an already-recorded event (refused)
+127.0.0.1 - - [25/Dec/2026:18:26:22 +0000] "POST /api/v1/webhooks/bench/ HTTP/1.1" 200 48 "-" "-"
+127.0.0.1 - - [25/Dec/2026:18:26:22 +0000] "POST /api/v1/webhooks/bench/ HTTP/1.1" 200 48 "-" "-"
+INFO 2026-12-25 18:26:22,607 orders.webhooks request_id=62878da1bf1044898a3688e6a64fdb9a Payment webhook evt_00000205: replay of an already-recorded event (refused)
+127.0.0.1 - - [25/Dec/2026:18:26:22 +0000] "POST /api/v1/webhooks/bench/ HTTP/1.1" 200 48 "-" "-"
+INFO 2026-12-25 18:26:22,618 orders.webhooks request_id=9d5cce1866ae47ce8afca1c3868c0fbd Payment webhook evt_00000205: replay of an already-recorded event (refused)
+INFO 2026-12-25 18:26:22,620 orders.webhooks request_id=3dd99d435c1e4d77bae561d26cef2327 Payment webhook evt_00000205: replay of an already-recorded event (refused)
+127.0.0.1 - - [25/Dec/2026:18:26:22 +0000] "POST /api/v1/webhooks/bench/ HTTP/1.1" 200 48 "-" "-"
+INFO 2026-12-25 18:26:22,629 orders.webhooks request_id=1bfadeabda0c4ccd9ab28655a54a41b8 Payment webhook evt_00000205: replay of an already-recorded event (refused)
+127.0.0.1 - - [25/Dec/2026:18:26:22 +0000] "POST /api/v1/webhooks/bench/ HTTP/1.1" 200 48 "-" "-"
+INFO 2026-12-25 18:26:22,631 orders.webhooks request_id=92c49a02ef994e4894be13b0116dacd2 Payment webhook evt_00000201: replay of an already-recorded event (applied)
+INFO 2026-12-25 18:26:22,634 orders.webhooks request_id=45487976be68418c8fbfb51616af02e5 Payment webhook evt_00000205: replay of an already-recorded event (refused)
+127.0.0.1 - - [25/Dec/2026:18:26:22 +0000] "POST /api/v1/webhooks/bench/ HTTP/1.1" 200 48 "-" "-"
+127.0.0.1 - - [25/Dec/2026:18:26:22 +0000] "POST /api/v1/webhooks/bench/ HTTP/1.1" 200 48 "-" "-"
+127.0.0.1 - - [25/Dec/2026:18:26:22 +0000] "POST /api/v1/webhooks/bench/ HTTP/1.1" 200 48 "-" "-"
+127.0.0.1 - - [25/Dec/2026:18:26:22 +0000] "PATCH /api/v1/store/products/product-00019/ HTTP/1.1" 401 210 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 18:26:22,653 common.audit request_id=fdcc761ffcb446abb1e695b8502f5a3c audit catalogue.updated id=1978 actor=bench-admin order=None request_id=fdcc761ffcb446abb1e695b8502f5a3c detail={'action': 'updated', 'model': 'products.product', 'object_id': '62', 'object_repr': 'Mint Saree 00062'}
+INFO 2026-12-25 18:26:22,659 orders.webhooks request_id=f0c53c33a0dc450aa34be2bd8abf4cb4 Payment webhook evt_00000201: replay of an already-recorded event (applied)
+INFO 2026-12-25 18:26:22,661 orders.webhooks request_id=f91aa8a65ea248a6a84d0e26a4416f7e Payment webhook evt_00000205: replay of an already-recorded event (refused)
+127.0.0.1 - - [25/Dec/2026:18:26:22 +0000] "PATCH /api/v1/store/products/product-00062/ HTTP/1.1" 200 962 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:26:22 +0000] "POST /api/v1/webhooks/bench/ HTTP/1.1" 200 48 "-" "-"
+127.0.0.1 - - [25/Dec/2026:18:26:22 +0000] "POST /api/v1/webhooks/bench/ HTTP/1.1" 200 48 "-" "-"
+INFO 2026-12-25 18:26:22,671 orders.webhooks request_id=63a50d5f1ea74350980038df720581a3 Payment webhook evt_00000205: replay of an already-recorded event (refused)
+INFO 2026-12-25 18:26:22,673 orders.webhooks request_id=433c6387ecad469bafe06a664c0c7cee Payment webhook evt_00000205: replay of an already-recorded event (refused)
+127.0.0.1 - - [25/Dec/2026:18:26:22 +0000] "POST /api/v1/webhooks/bench/ HTTP/1.1" 200 48 "-" "-"
+127.0.0.1 - - [25/Dec/2026:18:26:22 +0000] "PATCH /api/v1/store/products/product-00094/ HTTP/1.1" 401 210 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 18:26:22,681 orders.webhooks request_id=6c6f75e58001414293908d079a9d5126 Payment webhook evt_00000205: replay of an already-recorded event (refused)
+127.0.0.1 - - [25/Dec/2026:18:26:22 +0000] "POST /api/v1/webhooks/bench/ HTTP/1.1" 200 48 "-" "-"
+127.0.0.1 - - [25/Dec/2026:18:26:22 +0000] "POST /api/v1/webhooks/bench/ HTTP/1.1" 200 48 "-" "-"
+INFO 2026-12-25 18:26:22,692 orders.webhooks request_id=8a3a6d81035d474aa715a7ea4751b79b Payment webhook evt_00000205: replay of an already-recorded event (refused)
+127.0.0.1 - - [25/Dec/2026:18:26:22 +0000] "POST /api/v1/webhooks/bench/ HTTP/1.1" 200 48 "-" "-"
+INFO 2026-12-25 18:26:22,697 orders.webhooks request_id=fe8468157fc74517bb2d08a4cf0979e8 Payment webhook evt_00000205: replay of an already-recorded event (refused)
+INFO 2026-12-25 18:26:22,701 common.audit request_id=0be7106f49be41788e0fafdb8ecd7572 audit catalogue.updated id=1979 actor=bench-admin order=None request_id=0be7106f49be41788e0fafdb8ecd7572 detail={'action': 'updated', 'model': 'products.product', 'object_id': '69', 'object_repr': 'Onyx Notebook 00069'}
+127.0.0.1 - - [25/Dec/2026:18:26:22 +0000] "PATCH /api/v1/store/products/product-00069/ HTTP/1.1" 200 962 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:26:22 +0000] "POST /api/v1/webhooks/bench/ HTTP/1.1" 200 48 "-" "-"
+127.0.0.1 - - [25/Dec/2026:18:26:22 +0000] "PATCH /api/v1/store/products/product-00051/ HTTP/1.1" 401 210 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 18:26:22,721 orders.webhooks request_id=ff039b6670b640998932421dbf767089 Payment webhook evt_00000205: replay of an already-recorded event (refused)
+127.0.0.1 - - [25/Dec/2026:18:26:22 +0000] "POST /api/v1/webhooks/bench/ HTTP/1.1" 200 48 "-" "-"
+127.0.0.1 - - [25/Dec/2026:18:26:22 +0000] "PATCH /api/v1/store/products/product-00080/ HTTP/1.1" 401 210 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 18:26:22,739 orders.webhooks request_id=bb5fe4af68b842b9b87a1c12eabe10bb Payment webhook evt_00000205: replay of an already-recorded event (refused)
+INFO 2026-12-25 18:26:22,743 orders.webhooks request_id=59d1b265a5df4d6eac2608efdf10f3b3 Payment webhook evt_00000205: replay of an already-recorded event (refused)
+127.0.0.1 - - [25/Dec/2026:18:26:22 +0000] "POST /api/v1/webhooks/bench/ HTTP/1.1" 200 48 "-" "-"
+127.0.0.1 - - [25/Dec/2026:18:26:22 +0000] "POST /api/v1/webhooks/bench/ HTTP/1.1" 200 48 "-" "-"
+INFO 2026-12-25 18:26:22,748 orders.webhooks request_id=1a59bff6c4734e5ba23c6f0627394cf1 Payment webhook evt_00000205: replay of an already-recorded event (refused)
+127.0.0.1 - - [25/Dec/2026:18:26:22 +0000] "POST /api/v1/webhooks/bench/ HTTP/1.1" 200 48 "-" "-"
+INFO 2026-12-25 18:26:22,751 orders.webhooks request_id=dd2f69fd282147b7ac6b9e83348c3ecb Payment webhook evt_00000205: replay of an already-recorded event (refused)
+INFO 2026-12-25 18:26:22,756 common.audit request_id=cbdf9953507b4aefaa25a7d9f7f3c607 audit catalogue.updated id=1980 actor=bench-admin order=None request_id=cbdf9953507b4aefaa25a7d9f7f3c607 detail={'action': 'updated', 'model': 'products.product', 'object_id': '73', 'object_repr': 'Onyx Dupatta 00073'}
+127.0.0.1 - - [25/Dec/2026:18:26:22 +0000] "POST /api/v1/webhooks/bench/ HTTP/1.1" 200 48 "-" "-"
+127.0.0.1 - - [25/Dec/2026:18:26:22 +0000] "GET /api/v1/account/addresses/ HTTP/1.1" 200 163 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 18:26:22,758 orders.webhooks request_id=72693491b4184586b3b80eadd7b35417 Payment webhook evt_00000205: replay of an already-recorded event (refused)
+127.0.0.1 - - [25/Dec/2026:18:26:22 +0000] "PATCH /api/v1/store/products/product-00038/ HTTP/1.1" 401 210 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 18:26:22,762 orders.webhooks request_id=9511756e169749819a23273c0da40f8e Payment webhook evt_00000205: replay of an already-recorded event (refused)
+127.0.0.1 - - [25/Dec/2026:18:26:22 +0000] "PATCH /api/v1/store/products/product-00073/ HTTP/1.1" 200 960 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:26:22 +0000] "POST /api/v1/webhooks/bench/ HTTP/1.1" 200 48 "-" "-"
+127.0.0.1 - - [25/Dec/2026:18:26:22 +0000] "PATCH /api/v1/store/products/product-00073/ HTTP/1.1" 401 210 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:26:22 +0000] "POST /api/v1/webhooks/bench/ HTTP/1.1" 200 48 "-" "-"
+127.0.0.1 - - [25/Dec/2026:18:26:22 +0000] "GET /api/v1/account/addresses/ HTTP/1.1" 200 164 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:26:22 +0000] "GET /api/v1/account/addresses/ HTTP/1.1" 200 167 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:26:22 +0000] "PATCH /api/v1/store/products/product-00036/ HTTP/1.1" 401 210 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:26:22 +0000] "PATCH /api/v1/store/products/product-00052/ HTTP/1.1" 401 210 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:26:22 +0000] "PATCH /api/v1/store/products/product-00085/ HTTP/1.1" 401 210 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:26:22 +0000] "PATCH /api/v1/store/products/product-00096/ HTTP/1.1" 401 210 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:26:22 +0000] "PATCH /api/v1/store/products/product-00039/ HTTP/1.1" 401 210 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:26:22 +0000] "PATCH /api/v1/store/products/product-00080/ HTTP/1.1" 401 210 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:26:22 +0000] "GET /api/v1/account/addresses/ HTTP/1.1" 200 164 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:26:22 +0000] "GET /api/v1/account/addresses/ HTTP/1.1" 200 163 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:26:22 +0000] "PATCH /api/v1/store/products/product-00055/ HTTP/1.1" 401 210 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:26:22 +0000] "PATCH /api/v1/store/products/product-00047/ HTTP/1.1" 401 210 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:26:22 +0000] "PATCH /api/v1/store/products/product-00040/ HTTP/1.1" 401 210 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:26:22 +0000] "PATCH /api/v1/store/products/product-00097/ HTTP/1.1" 401 210 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:26:22 +0000] "PATCH /api/v1/store/products/product-00088/ HTTP/1.1" 401 210 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:26:22 +0000] "PATCH /api/v1/store/products/product-00056/ HTTP/1.1" 401 210 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:26:22 +0000] "PATCH /api/v1/store/products/product-00052/ HTTP/1.1" 401 210 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:26:22 +0000] "PATCH /api/v1/store/products/product-00085/ HTTP/1.1" 401 210 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:26:22 +0000] "PATCH /api/v1/store/products/product-00044/ HTTP/1.1" 401 210 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:26:22 +0000] "PATCH /api/v1/store/products/product-00096/ HTTP/1.1" 401 210 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:26:22 +0000] "PATCH /api/v1/store/products/product-00058/ HTTP/1.1" 401 210 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:26:22 +0000] "PATCH /api/v1/store/products/product-00093/ HTTP/1.1" 401 210 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:26:22 +0000] "PATCH /api/v1/store/products/product-00046/ HTTP/1.1" 401 210 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:26:22 +0000] "PATCH /api/v1/store/products/product-00060/ HTTP/1.1" 401 210 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:26:22 +0000] "PATCH /api/v1/store/products/product-00059/ HTTP/1.1" 401 210 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:26:22 +0000] "PATCH /api/v1/store/products/product-00097/ HTTP/1.1" 401 210 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:26:22 +0000] "PATCH /api/v1/store/products/product-00059/ HTTP/1.1" 401 210 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:26:22 +0000] "PATCH /api/v1/store/products/product-00069/ HTTP/1.1" 401 210 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:26:22 +0000] "PATCH /api/v1/store/products/product-00095/ HTTP/1.1" 401 210 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:26:22 +0000] "PATCH /api/v1/store/products/product-00065/ HTTP/1.1" 401 210 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:26:22 +0000] "PATCH /api/v1/store/products/product-00062/ HTTP/1.1" 401 210 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:26:22 +0000] "PATCH /api/v1/store/products/product-00100/ HTTP/1.1" 401 210 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:26:22 +0000] "PATCH /api/v1/store/products/product-00097/ HTTP/1.1" 401 210 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:26:22 +0000] "PATCH /api/v1/store/products/product-00071/ HTTP/1.1" 401 210 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:26:22 +0000] "PATCH /api/v1/store/products/product-00069/ HTTP/1.1" 401 210 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:26:22 +0000] "PATCH /api/v1/store/products/product-00073/ HTTP/1.1" 401 210 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:26:22 +0000] "PATCH /api/v1/store/products/product-00065/ HTTP/1.1" 401 210 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:26:22 +0000] "PATCH /api/v1/store/products/product-00074/ HTTP/1.1" 401 210 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:26:22 +0000] "PATCH /api/v1/store/products/product-00069/ HTTP/1.1" 401 210 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:26:22 +0000] "PATCH /api/v1/store/products/product-00073/ HTTP/1.1" 401 210 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:26:22 +0000] "PATCH /api/v1/store/products/product-00073/ HTTP/1.1" 401 210 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:26:22 +0000] "PATCH /api/v1/store/products/product-00075/ HTTP/1.1" 401 210 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:26:22 +0000] "PATCH /api/v1/store/products/product-00080/ HTTP/1.1" 401 210 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:26:22 +0000] "PATCH /api/v1/store/products/product-00086/ HTTP/1.1" 401 210 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:26:22 +0000] "PATCH /api/v1/store/products/product-00084/ HTTP/1.1" 401 210 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:26:22 +0000] "PATCH /api/v1/store/products/product-00083/ HTTP/1.1" 401 210 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:26:22 +0000] "PATCH /api/v1/store/products/product-00097/ HTTP/1.1" 401 210 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:26:22 +0000] "PATCH /api/v1/store/products/product-00092/ HTTP/1.1" 401 210 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:26:22 +0000] "PATCH /api/v1/store/products/product-00087/ HTTP/1.1" 401 210 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:26:22 +0000] "PATCH /api/v1/store/products/product-00094/ HTTP/1.1" 401 210 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:26:22 +0000] "PATCH /api/v1/store/products/product-00094/ HTTP/1.1" 401 210 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:26:22 +0000] "PATCH /api/v1/store/products/product-00095/ HTTP/1.1" 401 210 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:26:22 +0000] "PATCH /api/v1/store/products/product-00095/ HTTP/1.1" 401 210 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:26:22 +0000] "PATCH /api/v1/store/products/product-00100/ HTTP/1.1" 401 210 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 18:26:22,885 common.audit request_id=fea1188cfe3c42ebb65765a41fa3f292 audit catalogue.updated id=1981 actor=bench-admin order=None request_id=fea1188cfe3c42ebb65765a41fa3f292 detail={'action': 'updated', 'model': 'products.product', 'object_id': '85', 'object_repr': 'Plum Pen 00085'}
+127.0.0.1 - - [25/Dec/2026:18:26:22 +0000] "PATCH /api/v1/store/products/product-00085/ HTTP/1.1" 200 958 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 18:26:22,931 common.audit request_id=bbb2fa8e8c074eef92b24fcda826d9e4 audit catalogue.updated id=1982 actor=bench-admin order=None request_id=bbb2fa8e8c074eef92b24fcda826d9e4 detail={'action': 'updated', 'model': 'products.product', 'object_id': '56', 'object_repr': 'Amber Kurta 00056'}
+127.0.0.1 - - [25/Dec/2026:18:26:22 +0000] "PATCH /api/v1/store/products/product-00056/ HTTP/1.1" 200 962 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 18:26:22,968 common.audit request_id=b936f18f9faf4e0bb47461a560360629 audit catalogue.updated id=1983 actor=bench-admin order=None request_id=b936f18f9faf4e0bb47461a560360629 detail={'action': 'updated', 'model': 'products.product', 'object_id': '84', 'object_repr': 'Maroon Sneaker 00084'}
+127.0.0.1 - - [25/Dec/2026:18:26:22 +0000] "PATCH /api/v1/store/products/product-00084/ HTTP/1.1" 200 966 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 18:26:23,004 common.audit request_id=fff171788cec47ef879a436c9e789e0a audit catalogue.updated id=1984 actor=bench-admin order=None request_id=fff171788cec47ef879a436c9e789e0a detail={'action': 'updated', 'model': 'products.product', 'object_id': '59', 'object_repr': 'Indigo Bottle 00059'}
+127.0.0.1 - - [25/Dec/2026:18:26:23 +0000] "PATCH /api/v1/store/products/product-00059/ HTTP/1.1" 200 962 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 18:26:23,055 common.audit request_id=b06d8f71b5cc429a9f62d4eacc33ec61 audit catalogue.updated id=1985 actor=bench-admin order=None request_id=b06d8f71b5cc429a9f62d4eacc33ec61 detail={'action': 'updated', 'model': 'products.product', 'object_id': '18', 'object_repr': 'Coral Wallet 00018'}
+127.0.0.1 - - [25/Dec/2026:18:26:23 +0000] "PATCH /api/v1/store/products/product-00018/ HTTP/1.1" 200 958 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 18:26:23,102 common.audit request_id=c5a586ea77154421afa0af2df52053a6 audit catalogue.updated id=1986 actor=bench-admin order=None request_id=c5a586ea77154421afa0af2df52053a6 detail={'action': 'updated', 'model': 'products.product', 'object_id': '93', 'object_repr': 'Indigo Sneaker 00093'}
+127.0.0.1 - - [25/Dec/2026:18:26:23 +0000] "PATCH /api/v1/store/products/product-00093/ HTTP/1.1" 200 966 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 18:26:23,148 common.audit request_id=5807fc6c51ac4f92b27b603645cac898 audit catalogue.updated id=1987 actor=bench-admin order=None request_id=5807fc6c51ac4f92b27b603645cac898 detail={'action': 'updated', 'model': 'products.product', 'object_id': '58', 'object_repr': 'Mint Bottle 00058'}
+127.0.0.1 - - [25/Dec/2026:18:26:23 +0000] "PATCH /api/v1/store/products/product-00058/ HTTP/1.1" 200 962 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 18:26:23,182 common.audit request_id=2ae8c006ea58440dbecc1afb3bd7855a audit catalogue.updated id=1988 actor=bench-admin order=None request_id=2ae8c006ea58440dbecc1afb3bd7855a detail={'action': 'updated', 'model': 'products.product', 'object_id': '94', 'object_repr': 'Plum Tote 00094'}
+127.0.0.1 - - [25/Dec/2026:18:26:23 +0000] "PATCH /api/v1/store/products/product-00094/ HTTP/1.1" 200 959 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 18:26:23,218 common.audit request_id=580ef63cb8df488db18bf527d6ccee66 audit catalogue.updated id=1989 actor=bench-admin order=None request_id=580ef63cb8df488db18bf527d6ccee66 detail={'action': 'updated', 'model': 'products.product', 'object_id': '62', 'object_repr': 'Mint Saree 00062'}
+127.0.0.1 - - [25/Dec/2026:18:26:23 +0000] "PATCH /api/v1/store/products/product-00062/ HTTP/1.1" 200 962 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 18:26:23,264 common.audit request_id=804c1d5aad7445b584ccafe8fb8f9c5f audit catalogue.updated id=1990 actor=bench-admin order=None request_id=804c1d5aad7445b584ccafe8fb8f9c5f detail={'action': 'updated', 'model': 'products.product', 'object_id': '20', 'object_repr': 'Slate Bottle 00020'}
+127.0.0.1 - - [25/Dec/2026:18:26:23 +0000] "PATCH /api/v1/store/products/product-00020/ HTTP/1.1" 200 960 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 18:26:23,312 common.audit request_id=13a0a67f604c458fb52b6a6f280ed1d7 audit catalogue.updated id=1991 actor=bench-admin order=None request_id=13a0a67f604c458fb52b6a6f280ed1d7 detail={'action': 'updated', 'model': 'products.product', 'object_id': '94', 'object_repr': 'Plum Tote 00094'}
+127.0.0.1 - - [25/Dec/2026:18:26:23 +0000] "PATCH /api/v1/store/products/product-00094/ HTTP/1.1" 200 959 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 18:26:23,355 common.audit request_id=2073c3b6c9aa4cbe9ad5e1d735693128 audit catalogue.updated id=1992 actor=bench-admin order=None request_id=2073c3b6c9aa4cbe9ad5e1d735693128 detail={'action': 'updated', 'model': 'products.product', 'object_id': '59', 'object_repr': 'Indigo Bottle 00059'}
+127.0.0.1 - - [25/Dec/2026:18:26:23 +0000] "PATCH /api/v1/store/products/product-00059/ HTTP/1.1" 200 962 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 18:26:23,395 common.audit request_id=aebee015b3274f80af92fd54e1636922 audit catalogue.updated id=1993 actor=bench-admin order=None request_id=aebee015b3274f80af92fd54e1636922 detail={'action': 'updated', 'model': 'products.product', 'object_id': '97', 'object_repr': 'Ochre Tote 00097'}
+127.0.0.1 - - [25/Dec/2026:18:26:23 +0000] "PATCH /api/v1/store/products/product-00097/ HTTP/1.1" 200 959 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 18:26:23,428 common.audit request_id=4a21900d0d3a425ab9648ae74e1c2318 audit catalogue.updated id=1994 actor=bench-admin order=None request_id=4a21900d0d3a425ab9648ae74e1c2318 detail={'action': 'updated', 'model': 'products.product', 'object_id': '65', 'object_repr': 'Jade Shirt 00065'}
+127.0.0.1 - - [25/Dec/2026:18:26:23 +0000] "PATCH /api/v1/store/products/product-00065/ HTTP/1.1" 200 960 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 18:26:23,470 common.audit request_id=ccb305ca8d2749659d0dfedb1b9befbe audit catalogue.updated id=1995 actor=bench-admin order=None request_id=ccb305ca8d2749659d0dfedb1b9befbe detail={'action': 'updated', 'model': 'products.product', 'object_id': '37', 'object_repr': 'Ochre Candle 00037'}
+127.0.0.1 - - [25/Dec/2026:18:26:23 +0000] "PATCH /api/v1/store/products/product-00037/ HTTP/1.1" 200 964 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 18:26:23,514 common.audit request_id=a2f4bf7143a848768aa213ece031bc2b audit catalogue.updated id=1996 actor=bench-admin order=None request_id=a2f4bf7143a848768aa213ece031bc2b detail={'action': 'updated', 'model': 'products.product', 'object_id': '96', 'object_repr': 'Ochre Sandal 00096'}
+127.0.0.1 - - [25/Dec/2026:18:26:23 +0000] "PATCH /api/v1/store/products/product-00096/ HTTP/1.1" 200 959 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 18:26:23,554 common.audit request_id=ce08a6a563bc443194c3f73b8ab66a6b audit catalogue.updated id=1997 actor=bench-admin order=None request_id=ce08a6a563bc443194c3f73b8ab66a6b detail={'action': 'updated', 'model': 'products.product', 'object_id': '65', 'object_repr': 'Jade Shirt 00065'}
+127.0.0.1 - - [25/Dec/2026:18:26:23 +0000] "PATCH /api/v1/store/products/product-00065/ HTTP/1.1" 200 960 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 18:26:23,601 common.audit request_id=2ac7e7afe5bb4b60a77bf6d8621e1f4a audit catalogue.updated id=1998 actor=bench-admin order=None request_id=2ac7e7afe5bb4b60a77bf6d8621e1f4a detail={'action': 'updated', 'model': 'products.product', 'object_id': '69', 'object_repr': 'Onyx Notebook 00069'}
+127.0.0.1 - - [25/Dec/2026:18:26:23 +0000] "PATCH /api/v1/store/products/product-00069/ HTTP/1.1" 200 962 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 18:26:23,649 common.audit request_id=15def122bf1d474a97788a61b8dd3e2f audit catalogue.updated id=1999 actor=bench-admin order=None request_id=15def122bf1d474a97788a61b8dd3e2f detail={'action': 'updated', 'model': 'products.product', 'object_id': '40', 'object_repr': 'Jade Soap 00040'}
+127.0.0.1 - - [25/Dec/2026:18:26:23 +0000] "PATCH /api/v1/store/products/product-00040/ HTTP/1.1" 200 961 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 18:26:23,693 common.audit request_id=f9911f99e64a4dc0940fe955d8661986 audit catalogue.updated id=2000 actor=bench-admin order=None request_id=f9911f99e64a4dc0940fe955d8661986 detail={'action': 'updated', 'model': 'products.product', 'object_id': '69', 'object_repr': 'Onyx Notebook 00069'}
+127.0.0.1 - - [25/Dec/2026:18:26:23 +0000] "PATCH /api/v1/store/products/product-00069/ HTTP/1.1" 200 962 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 18:26:23,739 common.audit request_id=d2a02a8049d84572ac7e89ba61f2882a audit catalogue.updated id=2001 actor=bench-admin order=None request_id=d2a02a8049d84572ac7e89ba61f2882a detail={'action': 'updated', 'model': 'products.product', 'object_id': '73', 'object_repr': 'Onyx Dupatta 00073'}
+127.0.0.1 - - [25/Dec/2026:18:26:23 +0000] "PATCH /api/v1/store/products/product-00073/ HTTP/1.1" 200 960 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 18:26:23,787 common.audit request_id=f86554b29f5d40cc9a1388c2c0d81fc6 audit catalogue.updated id=2002 actor=bench-admin order=None request_id=f86554b29f5d40cc9a1388c2c0d81fc6 detail={'action': 'updated', 'model': 'products.product', 'object_id': '49', 'object_repr': 'Rust Cushion 00049'}
+127.0.0.1 - - [25/Dec/2026:18:26:23 +0000] "PATCH /api/v1/store/products/product-00049/ HTTP/1.1" 200 964 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 18:26:23,832 common.audit request_id=f316070b38bc4ad8987d07c26dfbfbc7 audit catalogue.updated id=2003 actor=bench-admin order=None request_id=f316070b38bc4ad8987d07c26dfbfbc7 detail={'action': 'updated', 'model': 'products.product', 'object_id': '73', 'object_repr': 'Onyx Dupatta 00073'}
+127.0.0.1 - - [25/Dec/2026:18:26:23 +0000] "PATCH /api/v1/store/products/product-00073/ HTTP/1.1" 200 960 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 18:26:23,875 common.audit request_id=26f8b79ce8ab4157a16460c1d1e2973f audit catalogue.updated id=2004 actor=bench-admin order=None request_id=26f8b79ce8ab4157a16460c1d1e2973f detail={'action': 'updated', 'model': 'products.product', 'object_id': '74', 'object_repr': 'Jade Wallet 00074'}
+127.0.0.1 - - [25/Dec/2026:18:26:23 +0000] "PATCH /api/v1/store/products/product-00074/ HTTP/1.1" 200 964 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 18:26:23,919 common.audit request_id=e9e253c6c9e34cdab2b583fa215e7013 audit catalogue.updated id=2005 actor=bench-admin order=None request_id=e9e253c6c9e34cdab2b583fa215e7013 detail={'action': 'updated', 'model': 'products.product', 'object_id': '52', 'object_repr': 'Slate Dupatta 00052'}
+127.0.0.1 - - [25/Dec/2026:18:26:23 +0000] "PATCH /api/v1/store/products/product-00052/ HTTP/1.1" 200 961 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 18:26:23,969 common.audit request_id=0ea851ea9bed461a9aaffd49fa7885d7 audit catalogue.updated id=2006 actor=bench-admin order=None request_id=0ea851ea9bed461a9aaffd49fa7885d7 detail={'action': 'updated', 'model': 'products.product', 'object_id': '84', 'object_repr': 'Maroon Sneaker 00084'}
+127.0.0.1 - - [25/Dec/2026:18:26:23 +0000] "PATCH /api/v1/store/products/product-00084/ HTTP/1.1" 200 966 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 18:26:24,017 common.audit request_id=a09f30df8f084af280a3a5eaae32b8d6 audit catalogue.updated id=2007 actor=bench-admin order=None request_id=a09f30df8f084af280a3a5eaae32b8d6 detail={'action': 'updated', 'model': 'products.product', 'object_id': '77', 'object_repr': 'Jade Kurta 00077'}
+127.0.0.1 - - [25/Dec/2026:18:26:24 +0000] "PATCH /api/v1/store/products/product-00077/ HTTP/1.1" 200 961 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 18:26:24,063 common.audit request_id=9aefed24e3444e6cbbbbba93a0c0a493 audit catalogue.updated id=2008 actor=bench-admin order=None request_id=9aefed24e3444e6cbbbbba93a0c0a493 detail={'action': 'updated', 'model': 'products.product', 'object_id': '58', 'object_repr': 'Mint Bottle 00058'}
+127.0.0.1 - - [25/Dec/2026:18:26:24 +0000] "PATCH /api/v1/store/products/product-00058/ HTTP/1.1" 200 962 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 18:26:24,123 common.audit request_id=42a484558c5c47bc8df1c1fab43dafcd audit catalogue.updated id=2009 actor=bench-admin order=None request_id=42a484558c5c47bc8df1c1fab43dafcd detail={'action': 'updated', 'model': 'products.product', 'object_id': '85', 'object_repr': 'Plum Pen 00085'}
+127.0.0.1 - - [25/Dec/2026:18:26:24 +0000] "PATCH /api/v1/store/products/product-00085/ HTTP/1.1" 200 958 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 18:26:24,164 common.audit request_id=dfcfd17cab924ee4bfc40cbace90b8c9 audit catalogue.updated id=2010 actor=bench-admin order=None request_id=dfcfd17cab924ee4bfc40cbace90b8c9 detail={'action': 'updated', 'model': 'products.product', 'object_id': '79', 'object_repr': 'Ivory Pen 00079'}
+127.0.0.1 - - [25/Dec/2026:18:26:24 +0000] "PATCH /api/v1/store/products/product-00079/ HTTP/1.1" 200 962 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 18:26:24,207 common.audit request_id=0fb2cc8b3e6d4ff28bc79d575479f8fc audit catalogue.updated id=2011 actor=bench-admin order=None request_id=0fb2cc8b3e6d4ff28bc79d575479f8fc detail={'action': 'updated', 'model': 'products.product', 'object_id': '59', 'object_repr': 'Indigo Bottle 00059'}
+127.0.0.1 - - [25/Dec/2026:18:26:24 +0000] "PATCH /api/v1/store/products/product-00059/ HTTP/1.1" 200 962 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 18:26:24,250 common.audit request_id=b451981f90cb408a8815b43d81a1cddb audit catalogue.updated id=2012 actor=bench-admin order=None request_id=b451981f90cb408a8815b43d81a1cddb detail={'action': 'updated', 'model': 'products.product', 'object_id': '94', 'object_repr': 'Plum Tote 00094'}
+127.0.0.1 - - [25/Dec/2026:18:26:24 +0000] "PATCH /api/v1/store/products/product-00094/ HTTP/1.1" 200 959 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 18:26:24,295 common.audit request_id=bd34a0cf850e475099241f589769c79e audit catalogue.updated id=2013 actor=bench-admin order=None request_id=bd34a0cf850e475099241f589769c79e detail={'action': 'updated', 'model': 'products.product', 'object_id': '80', 'object_repr': 'Lilac Sandal 00080'}
+127.0.0.1 - - [25/Dec/2026:18:26:24 +0000] "PATCH /api/v1/store/products/product-00080/ HTTP/1.1" 200 964 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 18:26:24,340 common.audit request_id=4a3ac03a820841a5b628d548c5f0dee3 audit catalogue.updated id=2014 actor=bench-admin order=None request_id=4a3ac03a820841a5b628d548c5f0dee3 detail={'action': 'updated', 'model': 'products.product', 'object_id': '69', 'object_repr': 'Onyx Notebook 00069'}
+127.0.0.1 - - [25/Dec/2026:18:26:24 +0000] "PATCH /api/v1/store/products/product-00069/ HTTP/1.1" 200 962 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 18:26:24,386 common.audit request_id=2f6d05faca2741d7b3505dae34518800 audit catalogue.updated id=2015 actor=bench-admin order=None request_id=2f6d05faca2741d7b3505dae34518800 detail={'action': 'updated', 'model': 'products.product', 'object_id': '100', 'object_repr': 'Amber Lamp 00100'}
+127.0.0.1 - - [25/Dec/2026:18:26:24 +0000] "PATCH /api/v1/store/products/product-00100/ HTTP/1.1" 200 964 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 18:26:24,427 common.audit request_id=ab999905629a49e88114747ddbf25b5f audit catalogue.updated id=2016 actor=bench-admin order=None request_id=ab999905629a49e88114747ddbf25b5f detail={'action': 'updated', 'model': 'products.product', 'object_id': '87', 'object_repr': 'Onyx Pen 00087'}
+127.0.0.1 - - [25/Dec/2026:18:26:24 +0000] "PATCH /api/v1/store/products/product-00087/ HTTP/1.1" 200 956 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 18:26:24,476 common.audit request_id=ae8fcb3b3a794bde9c7070be3bcd4bec audit catalogue.updated id=2017 actor=bench-admin order=None request_id=ae8fcb3b3a794bde9c7070be3bcd4bec detail={'action': 'updated', 'model': 'products.product', 'object_id': '73', 'object_repr': 'Onyx Dupatta 00073'}
+127.0.0.1 - - [25/Dec/2026:18:26:24 +0000] "PATCH /api/v1/store/products/product-00073/ HTTP/1.1" 200 960 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 18:26:24,526 common.audit request_id=8499e371f3014190bc1eea072e6b0bf6 audit catalogue.updated id=2018 actor=bench-admin order=None request_id=8499e371f3014190bc1eea072e6b0bf6 detail={'action': 'updated', 'model': 'products.product', 'object_id': '97', 'object_repr': 'Ochre Tote 00097'}
+127.0.0.1 - - [25/Dec/2026:18:26:24 +0000] "PATCH /api/v1/store/products/product-00097/ HTTP/1.1" 200 959 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 18:26:24,567 common.audit request_id=28915bffe21c414d87e9706b6e6b8a0d audit catalogue.updated id=2019 actor=bench-admin order=None request_id=28915bffe21c414d87e9706b6e6b8a0d detail={'action': 'updated', 'model': 'products.product', 'object_id': '80', 'object_repr': 'Lilac Sandal 00080'}
+127.0.0.1 - - [25/Dec/2026:18:26:24 +0000] "PATCH /api/v1/store/products/product-00080/ HTTP/1.1" 200 964 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 18:26:24,612 orders.webhooks request_id=a8939bec19a943209c8c645eb043ebac Payment webhook evt_00000205: replay of an already-recorded event (refused)
+127.0.0.1 - - [25/Dec/2026:18:26:24 +0000] "POST /api/v1/webhooks/bench/ HTTP/1.1" 200 48 "-" "-"
+INFO 2026-12-25 18:26:24,622 common.audit request_id=7d2092c62cc54900a2444d1271b4275c audit catalogue.updated id=2020 actor=bench-admin order=None request_id=7d2092c62cc54900a2444d1271b4275c detail={'action': 'updated', 'model': 'products.product', 'object_id': '95', 'object_repr': 'Ivory Bottle 00095'}
+127.0.0.1 - - [25/Dec/2026:18:26:24 +0000] "PATCH /api/v1/store/products/product-00095/ HTTP/1.1" 200 961 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 18:26:24,671 common.audit request_id=2c02689103454941adda3e2252d127af audit catalogue.updated id=2021 actor=bench-admin order=None request_id=2c02689103454941adda3e2252d127af detail={'action': 'updated', 'model': 'products.product', 'object_id': '97', 'object_repr': 'Ochre Tote 00097'}
+127.0.0.1 - - [25/Dec/2026:18:26:24 +0000] "PATCH /api/v1/store/products/product-00097/ HTTP/1.1" 200 959 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 18:26:24,715 common.audit request_id=4a05996baa1f4f10a8a66aa92aec796e audit catalogue.updated id=2022 actor=bench-admin order=None request_id=4a05996baa1f4f10a8a66aa92aec796e detail={'action': 'updated', 'model': 'products.product', 'object_id': '100', 'object_repr': 'Amber Lamp 00100'}
+127.0.0.1 - - [25/Dec/2026:18:26:24 +0000] "PATCH /api/v1/store/products/product-00100/ HTTP/1.1" 200 964 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 18:26:25,032 orders.webhooks request_id=9624778aaec1494b8bf3a2494324dbcb Payment webhook evt_00000205: replay of an already-recorded event (refused)
+127.0.0.1 - - [25/Dec/2026:18:26:25 +0000] "POST /api/v1/webhooks/bench/ HTTP/1.1" 200 48 "-" "-"
+INFO 2026-12-25 18:26:25,106 orders.webhooks request_id=7d5b2e6fa8b14cec97384cccecc4d0e3 Payment webhook evt_00000205: replay of an already-recorded event (refused)
+127.0.0.1 - - [25/Dec/2026:18:26:25 +0000] "POST /api/v1/webhooks/bench/ HTTP/1.1" 200 48 "-" "-"
+INFO 2026-12-25 18:26:25,186 orders.webhooks request_id=0b6130dd73504be2969df8e7a03789ac Payment webhook evt_00000205: replay of an already-recorded event (refused)
+127.0.0.1 - - [25/Dec/2026:18:26:25 +0000] "POST /api/v1/webhooks/bench/ HTTP/1.1" 200 48 "-" "-"
+INFO 2026-12-25 18:26:25,661 orders.webhooks request_id=cabd61f7fc144871af5c748fd653cd6a Payment webhook evt_00000205: replay of an already-recorded event (refused)
+127.0.0.1 - - [25/Dec/2026:18:26:25 +0000] "POST /api/v1/webhooks/bench/ HTTP/1.1" 200 48 "-" "-"
+INFO 2026-12-25 18:26:25,734 orders.webhooks request_id=4265c7f0cc1a43719db2b13bfd435c7a Payment webhook evt_00000205: replay of an already-recorded event (refused)
+127.0.0.1 - - [25/Dec/2026:18:26:25 +0000] "POST /api/v1/webhooks/bench/ HTTP/1.1" 200 48 "-" "-"
+INFO 2026-12-25 18:26:25,820 orders.webhooks request_id=ecf12a99d869481f9a4ce4fbc3aa69b1 Payment webhook evt_00000205: replay of an already-recorded event (refused)
+127.0.0.1 - - [25/Dec/2026:18:26:25 +0000] "POST /api/v1/webhooks/bench/ HTTP/1.1" 200 48 "-" "-"
+INFO 2026-12-25 18:26:26,440 orders.webhooks request_id=7aba00752d7c4ea1b397bf8ae0078c03 Payment webhook evt_00000205: replay of an already-recorded event (refused)
+127.0.0.1 - - [25/Dec/2026:18:26:26 +0000] "POST /api/v1/webhooks/bench/ HTTP/1.1" 200 48 "-" "-"
+INFO 2026-12-25 18:26:26,910 orders.webhooks request_id=798ec430ad69486fb314cdd7a387740c Payment webhook evt_00000205: replay of an already-recorded event (refused)
+127.0.0.1 - - [25/Dec/2026:18:26:26 +0000] "POST /api/v1/webhooks/bench/ HTTP/1.1" 200 48 "-" "-"
+INFO 2026-12-25 18:26:26,983 orders.webhooks request_id=17e016139bd947d2b114a38bc830c7d0 Payment webhook evt_00000205: replay of an already-recorded event (refused)
+127.0.0.1 - - [25/Dec/2026:18:26:26 +0000] "POST /api/v1/webhooks/bench/ HTTP/1.1" 200 48 "-" "-"
+INFO 2026-12-25 18:26:27,059 orders.webhooks request_id=05a4dd2b114f4c79b8fc6c1c584a16e9 Payment webhook evt_00000205: replay of an already-recorded event (refused)
+127.0.0.1 - - [25/Dec/2026:18:26:27 +0000] "POST /api/v1/webhooks/bench/ HTTP/1.1" 200 48 "-" "-"
+INFO 2026-12-25 18:26:27,140 orders.webhooks request_id=9cacd575ce9a4c72968ccafa8db6d974 Payment webhook evt_00000205: replay of an already-recorded event (refused)
+127.0.0.1 - - [25/Dec/2026:18:26:27 +0000] "POST /api/v1/webhooks/bench/ HTTP/1.1" 200 48 "-" "-"
+INFO 2026-12-25 18:26:27,220 orders.webhooks request_id=e5e92866af794f6197147c4a6431041d Payment webhook evt_00000205: replay of an already-recorded event (refused)
+127.0.0.1 - - [25/Dec/2026:18:26:27 +0000] "POST /api/v1/webhooks/bench/ HTTP/1.1" 200 48 "-" "-"
+INFO 2026-12-25 18:26:27,296 orders.webhooks request_id=2c8cc9681b8941ec93ca557bd7d316a8 Payment webhook evt_00000205: replay of an already-recorded event (refused)
+127.0.0.1 - - [25/Dec/2026:18:26:27 +0000] "POST /api/v1/webhooks/bench/ HTTP/1.1" 200 48 "-" "-"
+INFO 2026-12-25 18:26:27,374 orders.webhooks request_id=b273fc6aec1a4b87b94bd62aa0bd5495 Payment webhook evt_00000205: replay of an already-recorded event (refused)
+127.0.0.1 - - [25/Dec/2026:18:26:27 +0000] "POST /api/v1/webhooks/bench/ HTTP/1.1" 200 48 "-" "-"
+INFO 2026-12-25 18:26:27,456 orders.webhooks request_id=2e13b036e6354b1680c65639b54bedbe Payment webhook evt_00000205: replay of an already-recorded event (refused)
+127.0.0.1 - - [25/Dec/2026:18:26:27 +0000] "POST /api/v1/webhooks/bench/ HTTP/1.1" 200 48 "-" "-"
+INFO 2026-12-25 18:26:28,072 orders.webhooks request_id=9286c16bd1bf400a813e2221771d338b Payment webhook evt_00000205: replay of an already-recorded event (refused)
+127.0.0.1 - - [25/Dec/2026:18:26:28 +0000] "POST /api/v1/webhooks/bench/ HTTP/1.1" 200 48 "-" "-"
+INFO 2026-12-25 18:26:29,513 orders.webhooks request_id=a80794393e58434c9c41a9950d7855be Payment webhook evt_00000205: replay of an already-recorded event (refused)
+127.0.0.1 - - [25/Dec/2026:18:26:29 +0000] "POST /api/v1/webhooks/bench/ HTTP/1.1" 200 48 "-" "-"
+INFO 2026-12-25 18:26:29,620 orders.webhooks request_id=b0a76a0d810644c08a4f8a71855cfd10 Payment webhook evt_00000205: replay of an already-recorded event (refused)
+127.0.0.1 - - [25/Dec/2026:18:26:29 +0000] "POST /api/v1/webhooks/bench/ HTTP/1.1" 200 48 "-" "-"
+INFO 2026-12-25 18:26:29,847 orders.webhooks request_id=3313a83af4254293ac0f970ffadde309 Payment webhook evt_00000205: replay of an already-recorded event (refused)
+127.0.0.1 - - [25/Dec/2026:18:26:29 +0000] "POST /api/v1/webhooks/bench/ HTTP/1.1" 200 48 "-" "-"
+INFO 2026-12-25 18:26:29,960 orders.webhooks request_id=8ba0ba6aa27f4851acca73392eb399c5 Payment webhook evt_00000205: replay of an already-recorded event (refused)
+127.0.0.1 - - [25/Dec/2026:18:26:29 +0000] "POST /api/v1/webhooks/bench/ HTTP/1.1" 200 48 "-" "-"
+INFO 2026-12-25 18:26:30,175 orders.webhooks request_id=3688e6f1d3bd40f6b357f4bc55f2e646 Payment webhook evt_00000205: replay of an already-recorded event (refused)
+127.0.0.1 - - [25/Dec/2026:18:26:30 +0000] "POST /api/v1/webhooks/bench/ HTTP/1.1" 200 48 "-" "-"
+INFO 2026-12-25 18:26:30,394 orders.webhooks request_id=0ab34f3a473a4e17a5d3078acc975355 Payment webhook evt_00000205: replay of an already-recorded event (refused)
+127.0.0.1 - - [25/Dec/2026:18:26:30 +0000] "POST /api/v1/webhooks/bench/ HTTP/1.1" 200 48 "-" "-"
+INFO 2026-12-25 18:26:30,815 orders.webhooks request_id=24bd6bb2c6ae40b684e612c71cea8cd2 Payment webhook evt_00000205: replay of an already-recorded event (refused)
+127.0.0.1 - - [25/Dec/2026:18:26:30 +0000] "POST /api/v1/webhooks/bench/ HTTP/1.1" 200 48 "-" "-"
+INFO 2026-12-25 18:26:30,915 orders.webhooks request_id=8c00379583104b88aade7997e9ce05d6 Payment webhook evt_00000205: replay of an already-recorded event (refused)
+127.0.0.1 - - [25/Dec/2026:18:26:30 +0000] "POST /api/v1/webhooks/bench/ HTTP/1.1" 200 48 "-" "-"
+INFO 2026-12-25 18:26:31,014 orders.webhooks request_id=de4867e0c1b34d31893c33fff4a0dfe5 Payment webhook evt_00000205: replay of an already-recorded event (refused)
+127.0.0.1 - - [25/Dec/2026:18:26:31 +0000] "POST /api/v1/webhooks/bench/ HTTP/1.1" 200 48 "-" "-"
+INFO 2026-12-25 18:26:34,753 orders.webhooks request_id=0a62b1118090440181245c3271ada09a Payment webhook evt_00000205: replay of an already-recorded event (refused)
+127.0.0.1 - - [25/Dec/2026:18:26:34 +0000] "POST /api/v1/webhooks/bench/ HTTP/1.1" 200 48 "-" "-"
+INFO 2026-12-25 18:26:34,836 orders.webhooks request_id=e90c5da2109240e69afbcf56f740c3eb Payment webhook evt_00000205: replay of an already-recorded event (refused)
+127.0.0.1 - - [25/Dec/2026:18:26:34 +0000] "POST /api/v1/webhooks/bench/ HTTP/1.1" 200 48 "-" "-"
+INFO 2026-12-25 18:26:34,929 orders.webhooks request_id=adc8c586193346b8bd8d747d05b3370a Payment webhook evt_00000205: replay of an already-recorded event (refused)
+127.0.0.1 - - [25/Dec/2026:18:26:34 +0000] "POST /api/v1/webhooks/bench/ HTTP/1.1" 200 48 "-" "-"
+INFO 2026-12-25 18:26:35,003 orders.webhooks request_id=0ca1968c3c2f4b16bd4ae8a5c2956f4c Payment webhook evt_00000205: replay of an already-recorded event (refused)
+127.0.0.1 - - [25/Dec/2026:18:26:35 +0000] "POST /api/v1/webhooks/bench/ HTTP/1.1" 200 48 "-" "-"
+INFO 2026-12-25 18:26:35,080 orders.webhooks request_id=d610f393761e4e3283e2cf666ef8212d Payment webhook evt_00000205: replay of an already-recorded event (refused)
+127.0.0.1 - - [25/Dec/2026:18:26:35 +0000] "POST /api/v1/webhooks/bench/ HTTP/1.1" 200 48 "-" "-"
+INFO 2026-12-25 18:26:35,162 orders.webhooks request_id=29520bc7708c4e979834b2ab2e19f5d5 Payment webhook evt_00000205: replay of an already-recorded event (refused)
+127.0.0.1 - - [25/Dec/2026:18:26:35 +0000] "POST /api/v1/webhooks/bench/ HTTP/1.1" 200 48 "-" "-"
+127.0.0.1 - - [25/Dec/2026:18:26:43 +0000] "GET /health/ HTTP/1.1" 200 150 "-" "Python-urllib/3.15"
+127.0.0.1 - - [25/Dec/2026:18:26:47 +0000] "GET /health/ HTTP/1.1" 200 150 "-" "Python-urllib/3.15"
+127.0.0.1 - - [25/Dec/2026:18:26:52 +0000] "GET /health/ HTTP/1.1" 200 150 "-" "Python-urllib/3.15"
+127.0.0.1 - - [25/Dec/2026:18:27:13 +0000] "GET /health/ HTTP/1.1" 200 150 "-" "Python-urllib/3.15"
+127.0.0.1 - - [25/Dec/2026:18:27:17 +0000] "GET /health/ HTTP/1.1" 200 150 "-" "Python-urllib/3.15"
+127.0.0.1 - - [25/Dec/2026:18:27:22 +0000] "GET /health/ HTTP/1.1" 200 150 "-" "Python-urllib/3.15"

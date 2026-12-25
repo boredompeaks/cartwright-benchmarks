@@ -1,0 +1,27 @@
+[18:10:57] run probe-cartwright-a-knee topology=cgroup ladder=2,4,8,16,32,64,128,256 plateau=60 warmup=30
+cgroup bench-sut cpus=0-1 quota=200000us mem=2147483648
+cgroup bench-gw cpus=2 quota=100000us mem=1073741824
+cgroup bench-gen cpus=3-3 quota=100000us mem=8589934592
+[18:10:57] restore snapshot
+[18:11:01] up
+[18:11:08] gateway + edge
+{"rtt_ms": {"n": 300, "p50": 0.073, "p95": 0.123, "max": 0.975}, "clock_skew_ms": {}}
+[18:11:12] catalog_before failed
+[18:11:12] idle 15s
+[18:11:27] k6 funnel
+[18:27:30] run probe-cartwright-a-knee topology=cgroup ladder=2,4,8,16,32,64,128,256 plateau=60 warmup=30
+cgroup bench-sut cpus=0-1 quota=200000us mem=2147483648
+cgroup bench-gw cpus=2 quota=100000us mem=1073741824
+cgroup bench-gen cpus=3-3 quota=100000us mem=8589934592
+[18:27:31] restore snapshot
+[18:27:35] up
+[18:27:40] gateway + edge
+{"rtt_ms": {"n": 300, "p50": 0.113, "p95": 0.167, "max": 1.052}, "clock_skew_ms": {}}
+[18:27:43] catalog_before failed
+[18:27:43] idle 15s
+[18:27:58] k6 funnel
+[18:36:57] k6 exit 0
+[18:36:57] cooldown 60s
+[18:37:57] catalog_after failed
+{"run": "probe-cartwright-a-knee", "valid": true, "invalid_reasons": [], "knee_offered_rps": 64.0}
+[18:38:00] done /home/claude/cwbh/scripts/../results/_probes/probe-cartwright-a-knee

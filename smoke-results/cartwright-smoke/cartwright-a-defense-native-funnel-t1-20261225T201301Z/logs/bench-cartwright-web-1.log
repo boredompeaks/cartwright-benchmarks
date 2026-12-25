@@ -1,0 +1,300 @@
+127.0.0.1 - - [25/Dec/2026:20:18:30 +0000] "GET /api/v1/store/products/?category=category-050&min_price=1000&max_price=50000&ordering=price HTTP/1.1" 200 2025 "-" "Grafana k6/2.4.0"
+WARNING 2026-12-25 20:18:30,880 common.admission request_id=06fa2d8864884c1c8f84e0976b635948 admission_shed class=catalogue_search path=/api/v1/store/products/ inflight=4 limit=5
+ERROR 2026-12-25 20:18:30,880 django.request request_id=- Service Unavailable: /api/v1/store/products/
+127.0.0.1 - - [25/Dec/2026:20:18:30 +0000] "POST /api/v1/store/cart/ HTTP/1.1" 201 2220 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:20:18:30 +0000] "GET /api/v1/store/products/?search=sneaker HTTP/1.1" 503 111 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:20:18:30 +0000] "POST /api/v1/store/cart/ HTTP/1.1" 201 1179 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:20:18:30 +0000] "GET /api/v1/store/products/?page=1&ordering=name&category=category-041 HTTP/1.1" 200 2029 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:20:18:30 +0000] "GET /api/v1/store/products/?page=1 HTTP/1.1" 200 17425 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:20:18:30 +0000] "POST /api/v1/account/storefront/login/ HTTP/1.1" 429 99 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 20:18:30,913 orders.webhooks request_id=0af55b14782c493c8c78d7aa6144bf1a Payment webhook evt_00000177: replay of an already-recorded event (applied)
+127.0.0.1 - - [25/Dec/2026:20:18:30 +0000] "POST /api/v1/webhooks/bench/ HTTP/1.1" 200 48 "-" "-"
+127.0.0.1 - - [25/Dec/2026:20:18:30 +0000] "GET /api/v1/store/products/?page=2&ordering=name&category=category-041 HTTP/1.1" 200 2029 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:20:18:30 +0000] "GET /api/v1/store/products/?page=1 HTTP/1.1" 200 17425 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:20:18:30 +0000] "GET /api/v1/store/products/?page=1&ordering=name&category=category-028 HTTP/1.1" 200 2976 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:20:18:30 +0000] "PATCH /api/v1/store/cart/2307/ HTTP/1.1" 200 1179 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:20:18:30 +0000] "GET /api/v1/store/cart/ HTTP/1.1" 200 77 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:20:18:30 +0000] "GET /api/v1/store/products/product-00094/ HTTP/1.1" 200 960 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:20:18:30 +0000] "GET /api/v1/store/products/product-00084/ HTTP/1.1" 200 967 "-" "Grafana k6/2.4.0"
+WARNING 2026-12-25 20:18:30,974 common.admission request_id=9923c1a87c6d4fccb1bb8f7ca0fe5ebc admission_shed class=catalogue_list path=/api/v1/store/products/product-00092/ inflight=3 limit=5
+ERROR 2026-12-25 20:18:30,975 django.request request_id=- Service Unavailable: /api/v1/store/products/product-00092/
+127.0.0.1 - - [25/Dec/2026:20:18:30 +0000] "GET /api/v1/store/cart/ HTTP/1.1" 200 1179 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:20:18:30 +0000] "GET /api/v1/store/products/product-00092/ HTTP/1.1" 503 109 "-" "Grafana k6/2.4.0"
+WARNING 2026-12-25 20:18:30,983 common.admission request_id=ee9cc204a88b461b9dd37761782ae066 admission_shed class=catalogue_list path=/api/v1/store/products/ inflight=4 limit=5
+ERROR 2026-12-25 20:18:30,984 django.request request_id=- Service Unavailable: /api/v1/store/products/
+127.0.0.1 - - [25/Dec/2026:20:18:30 +0000] "GET /api/v1/store/products/?page=1 HTTP/1.1" 503 109 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:20:18:30 +0000] "GET /api/v1/store/products/?page=1&ordering=name HTTP/1.1" 200 23199 "-" "Grafana k6/2.4.0"
+WARNING 2026-12-25 20:18:31,016 common.admission request_id=e1b8e6fec4c3442b8cb7af43a2b6d97e admission_shed class=catalogue_list path=/api/v1/store/products/ inflight=4 limit=5
+ERROR 2026-12-25 20:18:31,016 django.request request_id=- Service Unavailable: /api/v1/store/products/
+127.0.0.1 - - [25/Dec/2026:20:18:31 +0000] "GET /api/v1/store/products/?page=1 HTTP/1.1" 503 109 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 20:18:31,020 orders.webhooks request_id=c94d2b9d48ab4a9dbb7ac62eeed71b1e Payment webhook evt_00000177: replay of an already-recorded event (applied)
+127.0.0.1 - - [25/Dec/2026:20:18:31 +0000] "GET /api/v1/store/products/?page=1000000 HTTP/1.1" 200 12510 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:20:18:31 +0000] "POST /api/v1/webhooks/bench/ HTTP/1.1" 200 48 "-" "-"
+127.0.0.1 - - [25/Dec/2026:20:18:31 +0000] "PATCH /api/v1/store/cart/2307/ HTTP/1.1" 200 1179 "-" "Grafana k6/2.4.0"
+WARNING 2026-12-25 20:18:31,049 common.admission request_id=06678e19c3a540a38c1bec64f0ac3755 admission_shed class=catalogue_list path=/api/v1/store/products/ inflight=3 limit=5
+ERROR 2026-12-25 20:18:31,050 django.request request_id=- Service Unavailable: /api/v1/store/products/
+127.0.0.1 - - [25/Dec/2026:20:18:31 +0000] "GET /api/v1/store/cart/ HTTP/1.1" 200 77 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:20:18:31 +0000] "GET /api/v1/store/products/?page=2&ordering=name&category=category-033 HTTP/1.1" 200 2013 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:20:18:31 +0000] "GET /api/v1/store/products/?page=1 HTTP/1.1" 503 109 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:20:18:31 +0000] "POST /api/v1/store/cart/ HTTP/1.1" 201 1164 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:20:18:31 +0000] "POST /api/v1/account/storefront/login/ HTTP/1.1" 429 99 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:20:18:31 +0000] "GET /api/v1/store/products/?page=3&ordering=name HTTP/1.1" 200 23166 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:20:18:31 +0000] "GET /api/v1/store/cart/ HTTP/1.1" 200 1164 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:20:18:31 +0000] "GET /api/v1/store/products/?page=1 HTTP/1.1" 200 17425 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:20:18:31 +0000] "POST /api/v1/store/cart/ HTTP/1.1" 201 2232 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 20:18:31,125 orders.webhooks request_id=46bb6e4adfbc48739e803594a16e63df Payment webhook evt_00000177: replay of an already-recorded event (applied)
+127.0.0.1 - - [25/Dec/2026:20:18:31 +0000] "POST /api/v1/store/cart/ HTTP/1.1" 201 1163 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:20:18:31 +0000] "POST /api/v1/webhooks/bench/ HTTP/1.1" 200 48 "-" "-"
+127.0.0.1 - - [25/Dec/2026:20:18:31 +0000] "GET /api/v1/store/products/?page=1&ordering=name&category=category-023 HTTP/1.1" 200 2984 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:20:18:31 +0000] "GET /api/v1/store/products/?page=2&ordering=name&category=category-032 HTTP/1.1" 200 2021 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:20:18:31 +0000] "GET /api/v1/store/products/?page=1 HTTP/1.1" 200 17425 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:20:18:31 +0000] "GET /api/v1/store/cart/ HTTP/1.1" 200 77 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:20:18:31 +0000] "GET /api/v1/admin/orders/ HTTP/1.1" 403 102 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:20:18:31 +0000] "GET /api/v1/store/products/?page=3&ordering=name HTTP/1.1" 200 23166 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:20:18:31 +0000] "GET /api/v1/store/products/?search=saffron HTTP/1.1" 200 8784 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:20:18:31 +0000] "GET /api/v1/store/products/?page=1&ordering=name HTTP/1.1" 200 23199 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:20:18:31 +0000] "GET /api/v1/store/products/product-00007/ HTTP/1.1" 200 954 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:20:18:31 +0000] "GET /api/v1/store/products/?page=2&ordering=name&category=category-031 HTTP/1.1" 200 2024 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:20:18:31 +0000] "GET /api/v1/store/products/?page=1 HTTP/1.1" 200 17425 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:20:18:31 +0000] "GET /api/v1/store/products/product-00073/ HTTP/1.1" 200 960 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 20:18:31,222 orders.webhooks request_id=1d3f4ba1128141d790afedfdf625f8a9 Payment webhook evt_00000177: replay of an already-recorded event (applied)
+WARNING 2026-12-25 20:18:31,223 common.admission request_id=60463035b41b4472a313bff0a5875c8f admission_shed class=catalogue_list path=/api/v1/store/products/ inflight=5 limit=5
+ERROR 2026-12-25 20:18:31,223 django.request request_id=- Service Unavailable: /api/v1/store/products/
+127.0.0.1 - - [25/Dec/2026:20:18:31 +0000] "GET /api/v1/store/products/?page=1 HTTP/1.1" 503 109 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:20:18:31 +0000] "POST /api/v1/webhooks/bench/ HTTP/1.1" 200 48 "-" "-"
+127.0.0.1 - - [25/Dec/2026:20:18:31 +0000] "GET /api/v1/store/products/product-00052/ HTTP/1.1" 200 961 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:20:18:31 +0000] "GET /api/v1/store/products/?page=3&ordering=name&category=category-015 HTTP/1.1" 200 2977 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:20:18:31 +0000] "POST /api/v1/store/cart/ HTTP/1.1" 201 1186 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 20:18:31,228 orders.webhooks request_id=eea82a7e201f4ae18c9eeeb12241e61c Payment webhook evt_00000176: replay of an already-recorded event (refused)
+127.0.0.1 - - [25/Dec/2026:20:18:31 +0000] "POST /api/v1/webhooks/bench/ HTTP/1.1" 200 48 "-" "-"
+127.0.0.1 - - [25/Dec/2026:20:18:31 +0000] "GET /api/v1/store/cart/ HTTP/1.1" 200 77 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:20:18:31 +0000] "GET /api/v1/store/products/?search=bottle HTTP/1.1" 200 3945 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:20:18:31 +0000] "POST /api/v1/store/cart/ HTTP/1.1" 201 2223 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:20:18:31 +0000] "GET /api/v1/store/products/?page=1 HTTP/1.1" 200 17425 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:20:18:31 +0000] "GET /api/v1/store/products/?page=1&ordering=name HTTP/1.1" 200 23199 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:20:18:31 +0000] "POST /api/v1/store/cart/ HTTP/1.1" 201 1180 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:20:18:31 +0000] "GET /api/v1/store/products/?page=2&ordering=name&category=category-013 HTTP/1.1" 200 2984 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:20:18:31 +0000] "GET /api/v1/store/products/?page=1 HTTP/1.1" 200 17425 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:20:18:31 +0000] "GET /api/v1/store/products/?page=1&ordering=name&category=category-024 HTTP/1.1" 200 2976 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 20:18:31,318 orders.webhooks request_id=62c118e6cab844b8a83d40639d45713c Payment webhook evt_00000177: replay of an already-recorded event (applied)
+127.0.0.1 - - [25/Dec/2026:20:18:31 +0000] "POST /api/v1/webhooks/bench/ HTTP/1.1" 200 48 "-" "-"
+127.0.0.1 - - [25/Dec/2026:20:18:31 +0000] "GET /api/v1/store/products/?search=onyx HTTP/1.1" 503 111 "-" "Grafana k6/2.4.0"
+WARNING 2026-12-25 20:18:31,323 common.admission request_id=ef7e44e6c0244fed945704a7b34a15e8 admission_shed class=catalogue_search path=/api/v1/store/products/ inflight=3 limit=5
+ERROR 2026-12-25 20:18:31,324 django.request request_id=- Service Unavailable: /api/v1/store/products/
+127.0.0.1 - - [25/Dec/2026:20:18:31 +0000] "POST /api/v1/store/cart/ HTTP/1.1" 201 3276 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:20:18:31 +0000] "POST /api/v1/account/storefront/login/ HTTP/1.1" 429 99 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:20:18:31 +0000] "GET /api/v1/store/products/product-00007/ HTTP/1.1" 200 954 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:20:18:31 +0000] "GET /api/v1/store/cart/ HTTP/1.1" 200 77 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:20:18:31 +0000] "POST /api/v1/store/cart/ HTTP/1.1" 400 82 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:20:18:31 +0000] "GET /api/v1/store/products/product-00011/ HTTP/1.1" 200 958 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:20:18:31 +0000] "GET /api/v1/store/products/?page=1 HTTP/1.1" 200 17425 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:20:18:31 +0000] "PATCH /api/v1/store/cart/2311/ HTTP/1.1" 200 3276 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 20:18:31,380 orders.webhooks request_id=b81d32b122c049848d76babfb72a772b Payment webhook evt_00000177: replay of an already-recorded event (applied)
+127.0.0.1 - - [25/Dec/2026:20:18:31 +0000] "POST /api/v1/webhooks/bench/ HTTP/1.1" 200 48 "-" "-"
+127.0.0.1 - - [25/Dec/2026:20:18:31 +0000] "POST /api/v1/store/cart/ HTTP/1.1" 201 1179 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:20:18:31 +0000] "GET /api/v1/store/products/?page=1 HTTP/1.1" 200 17425 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:20:18:31 +0000] "DELETE /api/v1/store/cart/2312/ HTTP/1.1" 200 2239 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:20:18:31 +0000] "GET /api/v1/store/products/?page=1&ordering=name HTTP/1.1" 200 23199 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:20:18:31 +0000] "GET /api/v1/store/cart/ HTTP/1.1" 200 1179 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:20:18:31 +0000] "GET /api/v1/store/products/?page=2&ordering=name HTTP/1.1" 200 23173 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 20:18:31,422 orders.webhooks request_id=777616cef4c549b5b457fcdf1c44dbcd Payment webhook evt_00000177: replay of an already-recorded event (applied)
+127.0.0.1 - - [25/Dec/2026:20:18:31 +0000] "GET /api/v1/store/products/product-00084/ HTTP/1.1" 200 967 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:20:18:31 +0000] "POST /api/v1/webhooks/bench/ HTTP/1.1" 200 48 "-" "-"
+127.0.0.1 - - [25/Dec/2026:20:18:31 +0000] "GET /api/v1/store/products/?page=1 HTTP/1.1" 200 17425 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:20:18:31 +0000] "GET /api/v1/store/cart/ HTTP/1.1" 200 77 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:20:18:31 +0000] "GET /api/v1/store/products/?page=1&ordering=name&category=category-040 HTTP/1.1" 200 2022 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:20:18:31 +0000] "GET /api/v1/store/products/product-00022/ HTTP/1.1" 200 961 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:20:18:31 +0000] "POST /api/v1/store/cart/ HTTP/1.1" 201 1164 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:20:18:31 +0000] "GET /api/v1/store/products/?page=1 HTTP/1.1" 200 17425 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:20:18:31 +0000] "GET /api/v1/admin/orders/ HTTP/1.1" 403 102 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 20:18:31,499 orders.webhooks request_id=0a0e89dc7b314d9e8f68841e4125974d Payment webhook evt_00000177: replay of an already-recorded event (applied)
+127.0.0.1 - - [25/Dec/2026:20:18:31 +0000] "POST /api/v1/store/cart/ HTTP/1.1" 201 2223 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:20:18:31 +0000] "POST /api/v1/webhooks/bench/ HTTP/1.1" 200 48 "-" "-"
+127.0.0.1 - - [25/Dec/2026:20:18:31 +0000] "GET /api/v1/store/products/?page=1 HTTP/1.1" 200 17425 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 20:18:31,539 orders.webhooks request_id=20fa052a3661403781f8ce76eaa84207 Payment webhook evt_00000177: replay of an already-recorded event (applied)
+127.0.0.1 - - [25/Dec/2026:20:18:31 +0000] "POST /api/v1/webhooks/bench/ HTTP/1.1" 200 48 "-" "-"
+127.0.0.1 - - [25/Dec/2026:20:18:31 +0000] "GET /api/v1/store/products/?page=1&ordering=name&category=category-011 HTTP/1.1" 200 6833 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:20:18:31 +0000] "GET /api/v1/store/cart/ HTTP/1.1" 200 77 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:20:18:31 +0000] "GET /api/v1/store/products/?page=2&ordering=name HTTP/1.1" 200 23173 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 20:18:31,580 common.audit request_id=86ed1a2439da44ceaf8d59ef22d66171 audit catalogue.updated id=1392 actor=bench-admin order=None request_id=86ed1a2439da44ceaf8d59ef22d66171 detail={'action': 'updated', 'model': 'products.product', 'object_id': '2', 'object_repr': 'Ivory Pen 00002'}
+127.0.0.1 - - [25/Dec/2026:20:18:31 +0000] "GET /api/v1/store/products/?search=wallet HTTP/1.1" 200 4899 "-" "Grafana k6/2.4.0"
+WARNING 2026-12-25 20:18:31,620 common.admission request_id=4e940a4c4dc7430c95dee469883fea65 admission_shed class=catalogue_list path=/api/v1/store/products/product-00002/ inflight=4 limit=5
+ERROR 2026-12-25 20:18:31,621 django.request request_id=- Service Unavailable: /api/v1/store/products/product-00002/
+127.0.0.1 - - [25/Dec/2026:20:18:31 +0000] "GET /api/v1/store/products/product-00002/ HTTP/1.1" 503 109 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:20:18:31 +0000] "PATCH /api/v1/store/products/product-00002/ HTTP/1.1" 200 946 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:20:18:31 +0000] "GET /api/v1/store/products/?page=1 HTTP/1.1" 200 17425 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:20:18:31 +0000] "POST /api/v1/store/cart/ HTTP/1.1" 201 1179 "-" "Grafana k6/2.4.0"
+WARNING 2026-12-25 20:18:31,656 common.admission request_id=3e39fb93c4484a2f81319b0ef041bad4 admission_shed class=catalogue_list path=/api/v1/store/products/ inflight=4 limit=5
+ERROR 2026-12-25 20:18:31,656 django.request request_id=- Service Unavailable: /api/v1/store/products/
+127.0.0.1 - - [25/Dec/2026:20:18:31 +0000] "GET /api/v1/store/products/?page=1 HTTP/1.1" 503 109 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 20:18:31,675 orders.webhooks request_id=1e292cbe699948e5a0f5376d88c6c585 Payment webhook evt_00000177: replay of an already-recorded event (applied)
+WARNING 2026-12-25 20:18:31,677 common.admission request_id=2f392669bc1d43f9a7e6fefd4ed74cc4 admission_shed class=cart path=/api/v1/store/cart/ inflight=4 limit=5
+ERROR 2026-12-25 20:18:31,677 django.request request_id=- Service Unavailable: /api/v1/store/cart/
+127.0.0.1 - - [25/Dec/2026:20:18:31 +0000] "GET /api/v1/store/cart/ HTTP/1.1" 503 99 "-" "Grafana k6/2.4.0"
+WARNING 2026-12-25 20:18:31,681 common.admission request_id=7ca516b7d3794213baae5b19a1b1e22d admission_shed class=cart path=/api/v1/store/cart/ inflight=4 limit=5
+ERROR 2026-12-25 20:18:31,681 django.request request_id=- Service Unavailable: /api/v1/store/cart/
+127.0.0.1 - - [25/Dec/2026:20:18:31 +0000] "POST /api/v1/store/cart/ HTTP/1.1" 503 99 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:20:18:31 +0000] "POST /api/v1/webhooks/bench/ HTTP/1.1" 200 48 "-" "-"
+127.0.0.1 - - [25/Dec/2026:20:18:31 +0000] "GET /api/v1/store/products/?page=1 HTTP/1.1" 200 17425 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:20:18:31 +0000] "GET /api/v1/store/products/?page=1&ordering=name HTTP/1.1" 200 23199 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:20:18:31 +0000] "GET /api/v1/store/products/?page=1&ordering=name&category=category-029 HTTP/1.1" 200 2983 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:20:18:31 +0000] "GET /api/v1/store/products/?page=1 HTTP/1.1" 200 17425 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:20:18:31 +0000] "GET /api/v1/store/products/product-00002/ HTTP/1.1" 200 946 "-" "Grafana k6/2.4.0"
+WARNING 2026-12-25 20:18:31,721 common.admission request_id=5c6e8f816e09429a8413e43b3f5cc832 admission_shed class=catalogue_search path=/api/v1/store/products/ inflight=4 limit=5
+ERROR 2026-12-25 20:18:31,724 django.request request_id=- Service Unavailable: /api/v1/store/products/
+127.0.0.1 - - [25/Dec/2026:20:18:31 +0000] "GET /api/v1/store/products/?search=sneaker HTTP/1.1" 503 111 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:20:18:31 +0000] "GET /api/v1/store/products/?page=1&ordering=name HTTP/1.1" 200 23199 "-" "Grafana k6/2.4.0"
+WARNING 2026-12-25 20:18:31,738 common.admission request_id=c127527d390b4d158363dceba9468785 admission_shed class=catalogue_search path=/api/v1/store/products/ inflight=4 limit=5
+ERROR 2026-12-25 20:18:31,739 django.request request_id=- Service Unavailable: /api/v1/store/products/
+127.0.0.1 - - [25/Dec/2026:20:18:31 +0000] "GET /api/v1/store/products/?search=amber HTTP/1.1" 503 111 "-" "Grafana k6/2.4.0"
+WARNING 2026-12-25 20:18:31,741 common.admission request_id=79451a435cd84922b9fc5ce13af400a2 admission_shed class=catalogue_list path=/api/v1/store/products/ inflight=4 limit=5
+ERROR 2026-12-25 20:18:31,741 django.request request_id=- Service Unavailable: /api/v1/store/products/
+127.0.0.1 - - [25/Dec/2026:20:18:31 +0000] "GET /api/v1/store/products/?page=1 HTTP/1.1" 503 109 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 20:18:31,743 orders.webhooks request_id=b4b2996d131044d6abb2357848a112c3 Payment webhook evt_00000177: replay of an already-recorded event (applied)
+127.0.0.1 - - [25/Dec/2026:20:18:31 +0000] "GET /api/v1/store/products/product-00063/ HTTP/1.1" 200 965 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:20:18:31 +0000] "POST /api/v1/webhooks/bench/ HTTP/1.1" 200 48 "-" "-"
+INFO 2026-12-25 20:18:31,750 common.audit request_id=6e1fcc5e03bb49ae8083d94cd35c34f1 audit catalogue.updated id=1393 actor=bench-admin order=None request_id=6e1fcc5e03bb49ae8083d94cd35c34f1 detail={'action': 'updated', 'model': 'products.product', 'object_id': '3', 'object_repr': 'Saffron Kurta 00003'}
+127.0.0.1 - - [25/Dec/2026:20:18:31 +0000] "POST /api/v1/account/storefront/login/ HTTP/1.1" 429 99 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:20:18:31 +0000] "GET /api/v1/store/cart/ HTTP/1.1" 200 77 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:20:18:31 +0000] "GET /api/v1/store/products/product-00002/ HTTP/1.1" 200 946 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:20:18:31 +0000] "PATCH /api/v1/store/products/product-00003/ HTTP/1.1" 200 957 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:20:18:31 +0000] "POST /api/v1/store/cart/ HTTP/1.1" 201 1179 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:20:18:31 +0000] "GET /api/v1/store/products/?page=1 HTTP/1.1" 200 17425 "-" "Grafana k6/2.4.0"
+WARNING 2026-12-25 20:18:31,826 common.admission request_id=9168e2570b234df4a9de2923c55718fa admission_shed class=catalogue_list path=/api/v1/store/products/ inflight=4 limit=5
+ERROR 2026-12-25 20:18:31,826 django.request request_id=- Service Unavailable: /api/v1/store/products/
+127.0.0.1 - - [25/Dec/2026:20:18:31 +0000] "GET /api/v1/store/products/?page=1 HTTP/1.1" 503 109 "-" "Grafana k6/2.4.0"
+WARNING 2026-12-25 20:18:31,830 common.admission request_id=96099b73a1884eeebd5d1559b9061320 admission_shed class=catalogue_list path=/api/v1/store/products/ inflight=4 limit=5
+ERROR 2026-12-25 20:18:31,830 django.request request_id=- Service Unavailable: /api/v1/store/products/
+127.0.0.1 - - [25/Dec/2026:20:18:31 +0000] "GET /api/v1/store/products/?page=1&ordering=name HTTP/1.1" 503 109 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:20:18:31 +0000] "PATCH /api/v1/store/cart/2319/ HTTP/1.1" 429 99 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 20:18:31,837 orders.webhooks request_id=87bdce6a7bf7420a9078e34ed4241294 Payment webhook evt_00000177: replay of an already-recorded event (applied)
+127.0.0.1 - - [25/Dec/2026:20:18:31 +0000] "POST /api/v1/webhooks/bench/ HTTP/1.1" 200 48 "-" "-"
+127.0.0.1 - - [25/Dec/2026:20:18:31 +0000] "POST /api/v1/store/cart/ HTTP/1.1" 400 113 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:20:18:31 +0000] "GET /api/v1/store/cart/ HTTP/1.1" 200 1179 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:20:18:31 +0000] "GET /api/v1/store/cart/ HTTP/1.1" 200 77 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 20:18:31,859 common.audit request_id=e986be17d4f446cab04c07b771367138 audit catalogue.updated id=1394 actor=bench-admin order=None request_id=e986be17d4f446cab04c07b771367138 detail={'action': 'updated', 'model': 'products.product', 'object_id': '7', 'object_repr': 'Slate Wallet 00007'}
+127.0.0.1 - - [25/Dec/2026:20:18:31 +0000] "GET /api/v1/store/cart/ HTTP/1.1" 200 1179 "-" "Grafana k6/2.4.0"
+WARNING 2026-12-25 20:18:31,953 common.admission request_id=6476fb377f1e44a2a9f7839a30f1cd6b admission_shed class=catalogue_list path=/api/v1/store/products/ inflight=3 limit=5
+ERROR 2026-12-25 20:18:31,953 django.request request_id=- Service Unavailable: /api/v1/store/products/
+127.0.0.1 - - [25/Dec/2026:20:18:31 +0000] "GET /api/v1/store/products/?page=1 HTTP/1.1" 503 109 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:20:18:31 +0000] "PATCH /api/v1/store/products/product-00007/ HTTP/1.1" 200 954 "-" "Grafana k6/2.4.0"
+WARNING 2026-12-25 20:18:31,987 common.admission request_id=02ed214da0b64a1b98a9a0a5d8534319 admission_shed class=catalogue_list path=/api/v1/store/products/ inflight=4 limit=5
+127.0.0.1 - - [25/Dec/2026:20:18:31 +0000] "GET /api/v1/store/cart/ HTTP/1.1" 200 1179 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 20:18:31,990 common.audit request_id=86135c0db2ad4f6b95495821ec8471de audit auth.login id=1395 actor=customer00096@bench.example order=None request_id=86135c0db2ad4f6b95495821ec8471de detail={'username': 'customer00096@bench.example'}
+ERROR 2026-12-25 20:18:31,992 django.request request_id=- Service Unavailable: /api/v1/store/products/
+127.0.0.1 - - [25/Dec/2026:20:18:31 +0000] "GET /api/v1/store/products/?page=1 HTTP/1.1" 503 109 "-" "Grafana k6/2.4.0"
+WARNING 2026-12-25 20:18:32,002 common.admission request_id=5c09463d2dd348ea92539fb2bd88a785 admission_shed class=default path=/api/v1/store/products/product-00008/ inflight=4 limit=5
+127.0.0.1 - - [25/Dec/2026:20:18:32 +0000] "POST /api/v1/account/storefront/login/ HTTP/1.1" 200 258 "-" "Grafana k6/2.4.0"
+ERROR 2026-12-25 20:18:32,006 django.request request_id=- Service Unavailable: /api/v1/store/products/product-00008/
+127.0.0.1 - - [25/Dec/2026:20:18:32 +0000] "PATCH /api/v1/store/products/product-00008/ HTTP/1.1" 503 102 "-" "Grafana k6/2.4.0"
+WARNING 2026-12-25 20:18:32,011 common.admission request_id=73f031df41734a59b742f5431cfe802d admission_shed class=catalogue_list path=/api/v1/store/products/ inflight=4 limit=5
+ERROR 2026-12-25 20:18:32,013 django.request request_id=- Service Unavailable: /api/v1/store/products/
+127.0.0.1 - - [25/Dec/2026:20:18:32 +0000] "GET /api/v1/store/products/?page=1 HTTP/1.1" 503 109 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:20:18:32 +0000] "POST /api/v1/store/cart/ HTTP/1.1" 201 1180 "-" "Grafana k6/2.4.0"
+WARNING 2026-12-25 20:18:32,035 common.admission request_id=bf5d11a35af343d799e428a9bf69861c admission_shed class=admin path=/api/v1/admin/products/bulk-price/ inflight=4 limit=5
+ERROR 2026-12-25 20:18:32,035 django.request request_id=- Service Unavailable: /api/v1/admin/products/bulk-price/
+127.0.0.1 - - [25/Dec/2026:20:18:32 +0000] "GET /api/v1/store/cart/ HTTP/1.1" 200 77 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:20:18:32 +0000] "DELETE /api/v1/store/cart/2319/ HTTP/1.1" 429 99 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:20:18:32 +0000] "GET /api/v1/admin/products/bulk-price/ HTTP/1.1" 503 100 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 20:18:32,042 orders.webhooks request_id=bb5200b65211425287e3847a2718030d Payment webhook evt_00000177: replay of an already-recorded event (applied)
+127.0.0.1 - - [25/Dec/2026:20:18:32 +0000] "GET /api/v1/store/products/?page=1 HTTP/1.1" 200 17425 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:20:18:32 +0000] "POST /api/v1/webhooks/bench/ HTTP/1.1" 200 48 "-" "-"
+WARNING 2026-12-25 20:18:32,056 common.admission request_id=0bc2c50b74b54020902ea70fc779ec52 admission_shed class=catalogue_list path=/api/v1/store/products/ inflight=4 limit=5
+ERROR 2026-12-25 20:18:32,056 django.request request_id=- Service Unavailable: /api/v1/store/products/
+127.0.0.1 - - [25/Dec/2026:20:18:32 +0000] "GET /api/v1/store/products/?page=1 HTTP/1.1" 503 109 "-" "Grafana k6/2.4.0"
+WARNING 2026-12-25 20:18:32,059 common.admission request_id=db7b50f54c09463487ddf613883769d2 admission_shed class=catalogue_list path=/api/v1/store/products/ inflight=4 limit=5
+ERROR 2026-12-25 20:18:32,060 django.request request_id=- Service Unavailable: /api/v1/store/products/
+127.0.0.1 - - [25/Dec/2026:20:18:32 +0000] "GET /api/v1/store/products/?page=1&ordering=name HTTP/1.1" 503 109 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:20:18:32 +0000] "GET /api/v1/store/cart/ HTTP/1.1" 200 131 "-" "Grafana k6/2.4.0"
+WARNING 2026-12-25 20:18:32,070 common.admission request_id=57b61cda3a93446c9e5a060220ecefab admission_shed class=cart path=/api/v1/store/cart/ inflight=4 limit=5
+ERROR 2026-12-25 20:18:32,071 django.request request_id=- Service Unavailable: /api/v1/store/cart/
+INFO 2026-12-25 20:18:32,073 orders.webhooks request_id=c138954ec37d470ab6af39d82a2bfee0 Payment webhook evt_00000177: replay of an already-recorded event (applied)
+127.0.0.1 - - [25/Dec/2026:20:18:32 +0000] "GET /api/v1/store/cart/ HTTP/1.1" 503 99 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:20:18:32 +0000] "POST /api/v1/webhooks/bench/ HTTP/1.1" 200 48 "-" "-"
+127.0.0.1 - - [25/Dec/2026:20:18:32 +0000] "POST /api/v1/store/cart/ HTTP/1.1" 201 2238 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:20:18:32 +0000] "POST /api/v1/store/cart/ HTTP/1.1" 201 1164 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 20:18:32,129 common.audit request_id=a62f2be35f574b3da328ab6fc7eb00d5 audit catalogue.updated id=1396 actor=bench-admin order=None request_id=a62f2be35f574b3da328ab6fc7eb00d5 detail={'action': 'updated', 'model': 'products.product', 'object_id': '11', 'object_repr': 'Coral Shirt 00011'}
+127.0.0.1 - - [25/Dec/2026:20:18:32 +0000] "POST /api/v1/store/cart/ HTTP/1.1" 201 1183 "-" "Grafana k6/2.4.0"
+WARNING 2026-12-25 20:18:32,137 common.admission request_id=4942ca2f700342e0b78218db61adc087 admission_shed class=catalogue_list path=/api/v1/store/products/ inflight=3 limit=4
+ERROR 2026-12-25 20:18:32,137 django.request request_id=- Service Unavailable: /api/v1/store/products/
+127.0.0.1 - - [25/Dec/2026:20:18:32 +0000] "GET /api/v1/store/products/?page=1 HTTP/1.1" 503 109 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 20:18:32,155 orders.webhooks request_id=745093716a4040db87de368e385395c2 Payment webhook evt_00000177: replay of an already-recorded event (applied)
+127.0.0.1 - - [25/Dec/2026:20:18:32 +0000] "PATCH /api/v1/store/products/product-00011/ HTTP/1.1" 200 958 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:20:18:32 +0000] "POST /api/v1/webhooks/bench/ HTTP/1.1" 200 48 "-" "-"
+WARNING 2026-12-25 20:18:32,172 common.admission request_id=f2a656a755b641b1a2ad723252f94de9 admission_shed class=catalogue_list path=/api/v1/store/products/ inflight=2 limit=4
+ERROR 2026-12-25 20:18:32,172 django.request request_id=- Service Unavailable: /api/v1/store/products/
+127.0.0.1 - - [25/Dec/2026:20:18:32 +0000] "GET /api/v1/store/products/?page=1 HTTP/1.1" 503 109 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:20:18:32 +0000] "GET /api/v1/store/products/?page=1 HTTP/1.1" 200 17425 "-" "Grafana k6/2.4.0"
+WARNING 2026-12-25 20:18:32,176 common.admission request_id=e327acc0197d477da363e8184cd379d1 admission_shed class=catalogue_search path=/api/v1/store/products/ inflight=2 limit=4
+ERROR 2026-12-25 20:18:32,177 django.request request_id=- Service Unavailable: /api/v1/store/products/
+127.0.0.1 - - [25/Dec/2026:20:18:32 +0000] "GET /api/v1/store/products/?search='%20OR%201%3D1--xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx HTTP/1.1" 503 111 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:20:18:32 +0000] "GET /api/v1/store/cart/ HTTP/1.1" 200 77 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:20:18:32 +0000] "GET /api/v1/store/shipping/estimate/?pincode=380001&state=GJ HTTP/1.1" 200 219 "-" "Grafana k6/2.4.0"
+WARNING 2026-12-25 20:18:32,220 common.admission request_id=a2018ba6640e416eb54926becfcf5664 admission_shed class=default path=/api/v1/store/products/product-00015/ inflight=3 limit=4
+ERROR 2026-12-25 20:18:32,220 django.request request_id=- Service Unavailable: /api/v1/store/products/product-00015/
+127.0.0.1 - - [25/Dec/2026:20:18:32 +0000] "PATCH /api/v1/store/products/product-00015/ HTTP/1.1" 503 102 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:20:18:32 +0000] "POST /api/v1/store/cart/ HTTP/1.1" 201 1184 "-" "Grafana k6/2.4.0"
+WARNING 2026-12-25 20:18:32,227 common.admission request_id=1c62c1ded8b24cb49d4599bb95dab272 admission_shed class=catalogue_list path=/api/v1/store/products/ inflight=3 limit=4
+ERROR 2026-12-25 20:18:32,227 django.request request_id=- Service Unavailable: /api/v1/store/products/
+127.0.0.1 - - [25/Dec/2026:20:18:32 +0000] "GET /api/v1/store/products/?page=1&ordering=name&category=category-028 HTTP/1.1" 503 109 "-" "Grafana k6/2.4.0"
+WARNING 2026-12-25 20:18:32,233 common.admission request_id=5d49fef1fc514d798cdac75be7edcf0e admission_shed class=default path=/api/v1/store/products/product-00023/ inflight=4 limit=4
+ERROR 2026-12-25 20:18:32,233 django.request request_id=- Service Unavailable: /api/v1/store/products/product-00023/
+127.0.0.1 - - [25/Dec/2026:20:18:32 +0000] "PATCH /api/v1/store/products/product-00023/ HTTP/1.1" 503 102 "-" "Grafana k6/2.4.0"
+WARNING 2026-12-25 20:18:32,241 common.admission request_id=649557855ec640b8be1502c469818233 admission_shed class=default path=/api/v1/store/products/product-00024/ inflight=4 limit=4
+ERROR 2026-12-25 20:18:32,242 django.request request_id=- Service Unavailable: /api/v1/store/products/product-00024/
+127.0.0.1 - - [25/Dec/2026:20:18:32 +0000] "PATCH /api/v1/store/products/product-00024/ HTTP/1.1" 503 102 "-" "Grafana k6/2.4.0"
+WARNING 2026-12-25 20:18:32,250 common.admission request_id=57e0c6feb82c4101ac006c4abb903b54 admission_shed class=default path=/api/v1/store/products/product-00026/ inflight=4 limit=4
+ERROR 2026-12-25 20:18:32,250 django.request request_id=- Service Unavailable: /api/v1/store/products/product-00026/
+127.0.0.1 - - [25/Dec/2026:20:18:32 +0000] "PATCH /api/v1/store/products/product-00026/ HTTP/1.1" 503 102 "-" "Grafana k6/2.4.0"
+WARNING 2026-12-25 20:18:32,252 common.admission request_id=1fe836ba6e3e4de8b01217a699592d09 admission_shed class=default path=/api/v1/store/products/product-00029/ inflight=4 limit=4
+ERROR 2026-12-25 20:18:32,253 django.request request_id=- Service Unavailable: /api/v1/store/products/product-00029/
+127.0.0.1 - - [25/Dec/2026:20:18:32 +0000] "PATCH /api/v1/store/products/product-00029/ HTTP/1.1" 503 102 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:20:18:32 +0000] "GET /api/v1/store/products/?page=1 HTTP/1.1" 200 17425 "-" "Grafana k6/2.4.0"
+WARNING 2026-12-25 20:18:32,261 common.admission request_id=de4fcd35653346de93990828ca4cb32c admission_shed class=default path=/api/v1/store/products/product-00038/ inflight=4 limit=4
+ERROR 2026-12-25 20:18:32,261 django.request request_id=- Service Unavailable: /api/v1/store/products/product-00038/
+127.0.0.1 - - [25/Dec/2026:20:18:32 +0000] "PATCH /api/v1/store/products/product-00038/ HTTP/1.1" 503 102 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 20:18:32,267 orders.webhooks request_id=8dc6ec455ba248ff9b7d7312c144b6cd Payment webhook evt_00000177: replay of an already-recorded event (applied)
+WARNING 2026-12-25 20:18:32,270 common.admission request_id=c9f6517b78bc4a1bbee7a51a0a8a1335 admission_shed class=catalogue_list path=/api/v1/store/products/ inflight=4 limit=4
+ERROR 2026-12-25 20:18:32,270 django.request request_id=- Service Unavailable: /api/v1/store/products/
+127.0.0.1 - - [25/Dec/2026:20:18:32 +0000] "GET /api/v1/store/products/?page=1&ordering=name HTTP/1.1" 503 109 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:20:18:32 +0000] "POST /api/v1/webhooks/bench/ HTTP/1.1" 200 48 "-" "-"
+INFO 2026-12-25 20:18:32,278 common.audit request_id=9f5136450711460786053d8ab72a5209 audit order.created id=1397 actor=customer00096@bench.example order=2686 request_id=9f5136450711460786053d8ab72a5209 detail={'order_id': 2686, 'total_amount': '1090.94', 'coupon': 'BENCH082', 'item_count': 1, 'shipping_method': 'standard', 'shipping_amount': '49.00'}
+127.0.0.1 - - [25/Dec/2026:20:18:32 +0000] "POST /api/v1/store/cart/ HTTP/1.1" 201 2240 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:20:18:32 +0000] "POST /api/v1/store/orders/checkout/ HTTP/1.1" 201 994 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 20:18:32,324 common.audit request_id=64c2d3f3215c4a978d8d380bda78e058 audit catalogue.updated id=1398 actor=bench-admin order=None request_id=64c2d3f3215c4a978d8d380bda78e058 detail={'action': 'updated', 'model': 'products.product', 'object_id': '43', 'object_repr': 'Ochre Tote 00043'}
+127.0.0.1 - - [25/Dec/2026:20:18:32 +0000] "PATCH /api/v1/store/products/product-00043/ HTTP/1.1" 200 963 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:20:18:32 +0000] "DELETE /api/v1/store/cart/2324/ HTTP/1.1" 200 1182 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 20:18:32,373 common.audit request_id=647aece250fc45eb9bd696192e9201af audit catalogue.updated id=1399 actor=bench-admin order=None request_id=647aece250fc45eb9bd696192e9201af detail={'action': 'updated', 'model': 'products.product', 'object_id': '53', 'object_repr': 'Amber Rug 00053'}
+127.0.0.1 - - [25/Dec/2026:20:18:32 +0000] "PATCH /api/v1/store/products/product-00053/ HTTP/1.1" 200 962 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 20:18:32,401 common.audit request_id=0c511e3fe9b84dba8b28450f5bcbc7e0 audit payment.initiated id=1400 actor=customer00096@bench.example order=2686 request_id=0c511e3fe9b84dba8b28450f5bcbc7e0 detail={'razorpay_order_id': 'pi_00000183', 'amount_paise': 109094}
+127.0.0.1 - - [25/Dec/2026:20:18:32 +0000] "POST /api/v1/store/orders/payment/ HTTP/1.1" 200 128 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 20:18:32,425 common.audit request_id=2fc22734f4434d1fa0d4b277f5274aa7 audit catalogue.updated id=1401 actor=bench-admin order=None request_id=2fc22734f4434d1fa0d4b277f5274aa7 detail={'action': 'updated', 'model': 'products.product', 'object_id': '59', 'object_repr': 'Indigo Bottle 00059'}
+127.0.0.1 - - [25/Dec/2026:20:18:32 +0000] "PATCH /api/v1/store/products/product-00059/ HTTP/1.1" 200 962 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 20:18:32,444 common.audit request_id=37d1bb6d8d41479fa2d50d688c8eedf9 audit auth.login id=1402 actor=customer00010@bench.example order=None request_id=37d1bb6d8d41479fa2d50d688c8eedf9 detail={'username': 'customer00010@bench.example'}
+127.0.0.1 - - [25/Dec/2026:20:18:32 +0000] "POST /api/v1/account/storefront/login/ HTTP/1.1" 200 245 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:20:18:32 +0000] "POST /api/v1/account/token/refresh/ HTTP/1.1" 200 245 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 20:18:32,484 common.audit request_id=15ddb66af8e04ab29f67eaf7ec108cff audit catalogue.updated id=1403 actor=bench-admin order=None request_id=15ddb66af8e04ab29f67eaf7ec108cff detail={'action': 'updated', 'model': 'products.product', 'object_id': '69', 'object_repr': 'Onyx Notebook 00069'}
+127.0.0.1 - - [25/Dec/2026:20:18:32 +0000] "PATCH /api/v1/store/products/product-00069/ HTTP/1.1" 200 962 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 20:18:32,527 common.audit request_id=67151f2186584076971d41b93d7a9621 audit catalogue.updated id=1404 actor=bench-admin order=None request_id=67151f2186584076971d41b93d7a9621 detail={'action': 'updated', 'model': 'products.product', 'object_id': '73', 'object_repr': 'Onyx Dupatta 00073'}
+127.0.0.1 - - [25/Dec/2026:20:18:32 +0000] "PATCH /api/v1/store/products/product-00073/ HTTP/1.1" 200 960 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 20:18:32,572 common.audit request_id=26e91fe3d860469db7505e531e158831 audit catalogue.updated id=1405 actor=bench-admin order=None request_id=26e91fe3d860469db7505e531e158831 detail={'action': 'updated', 'model': 'products.product', 'object_id': '75', 'object_repr': 'Teal Tote 00075'}
+127.0.0.1 - - [25/Dec/2026:20:18:32 +0000] "PATCH /api/v1/store/products/product-00075/ HTTP/1.1" 200 962 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 20:18:32,619 common.audit request_id=617d761b6ed84208b41acf5a597c7bf8 audit catalogue.updated id=1406 actor=bench-admin order=None request_id=617d761b6ed84208b41acf5a597c7bf8 detail={'action': 'updated', 'model': 'products.product', 'object_id': '94', 'object_repr': 'Plum Tote 00094'}
+127.0.0.1 - - [25/Dec/2026:20:18:32 +0000] "PATCH /api/v1/store/products/product-00094/ HTTP/1.1" 200 960 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 20:18:32,662 common.audit request_id=6ebfb559469546c6abfd46f40fe90e00 audit payment.verified id=1407 actor=None order=2686 request_id=6ebfb559469546c6abfd46f40fe90e00 detail={'event_id': 'evt_00000178', 'razorpay_order_id': 'pi_00000183', 'razorpay_payment_id': 'pi_00000183'}
+INFO 2026-12-25 20:18:32,663 common.audit request_id=6ebfb559469546c6abfd46f40fe90e00 audit order.paid id=1408 actor=None order=2686 request_id=6ebfb559469546c6abfd46f40fe90e00 detail={'event_id': 'evt_00000178', 'total_amount': '1090.94'}
+INFO 2026-12-25 20:18:32,683 common.audit request_id=334327e5055046acb4b1f83f380ce300 audit payment.already_processed id=1409 actor=customer00096@bench.example order=2686 request_id=334327e5055046acb4b1f83f380ce300 detail={'razorpay_order_id': 'pi_00000183', 'razorpay_payment_id': 'pi_00000183', 'order_status': 'confirmed'}
+INFO 2026-12-25 20:18:32,683 orders.views.payment request_id=334327e5055046acb4b1f83f380ce300 Payment verify skipped: order 2686 already processed (confirmed)
+127.0.0.1 - - [25/Dec/2026:20:18:32 +0000] "POST /api/v1/store/orders/payment/verify/ HTTP/1.1" 400 88 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 20:18:32,701 common.audit request_id=199e02f5fb004aac828189c67f93f0b9 audit catalogue.updated id=1410 actor=bench-admin order=None request_id=199e02f5fb004aac828189c67f93f0b9 detail={'action': 'updated', 'model': 'products.product', 'object_id': '95', 'object_repr': 'Ivory Bottle 00095'}
+127.0.0.1 - - [25/Dec/2026:20:18:32 +0000] "GET /api/v1/store/orders/2686/ HTTP/1.1" 200 1022 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:20:18:32 +0000] "POST /api/v1/webhooks/bench/ HTTP/1.1" 200 93 "-" "-"
+127.0.0.1 - - [25/Dec/2026:20:18:32 +0000] "PATCH /api/v1/store/products/product-00095/ HTTP/1.1" 200 961 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 20:18:32,754 common.audit request_id=dd0e6cd1453c45d9989d49e329bd469f audit catalogue.updated id=1411 actor=bench-admin order=None request_id=dd0e6cd1453c45d9989d49e329bd469f detail={'action': 'updated', 'model': 'products.product', 'object_id': '97', 'object_repr': 'Ochre Tote 00097'}
+127.0.0.1 - - [25/Dec/2026:20:18:32 +0000] "PATCH /api/v1/store/products/product-00097/ HTTP/1.1" 200 960 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:20:18:47 +0000] "GET /health/ HTTP/1.1" 200 158 "-" "Python-urllib/3.15"
+127.0.0.1 - - [25/Dec/2026:20:18:47 +0000] "GET /health/ HTTP/1.1" 200 158 "-" "Python-urllib/3.15"
+127.0.0.1 - - [25/Dec/2026:20:18:47 +0000] "GET /health/ HTTP/1.1" 200 158 "-" "Python-urllib/3.15"
+127.0.0.1 - - [25/Dec/2026:20:19:17 +0000] "GET /health/ HTTP/1.1" 200 158 "-" "Python-urllib/3.15"
+127.0.0.1 - - [25/Dec/2026:20:19:17 +0000] "GET /health/ HTTP/1.1" 200 158 "-" "Python-urllib/3.15"
+127.0.0.1 - - [25/Dec/2026:20:19:18 +0000] "GET /health/ HTTP/1.1" 200 158 "-" "Python-urllib/3.15"

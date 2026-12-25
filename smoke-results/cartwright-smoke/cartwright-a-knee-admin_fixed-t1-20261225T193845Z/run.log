@@ -1,0 +1,14 @@
+[19:38:45] run cartwright-a-knee-admin_fixed-t1-20261225T193845Z topology=cgroup ladder=1 plateau=120 warmup=120
+cgroup bench-sut cpus=0-1 quota=200000us mem=2147483648
+cgroup bench-gw cpus=2 quota=100000us mem=1073741824
+cgroup bench-gen cpus=3-3 quota=100000us mem=8589934592
+[19:38:46] restore snapshot
+[19:38:50] up
+[19:38:57] gateway + edge
+{"rtt_ms": {"n": 300, "p50": 0.124, "p95": 0.176, "max": 2.108}, "clock_skew_ms": {}}
+[19:39:01] idle 15s
+[19:39:16] k6 admin_fixed
+[19:43:16] k6 exit 0
+[19:43:16] cooldown 60s
+{"run": "cartwright-a-knee-admin_fixed-t1-20261225T193845Z", "valid": true, "invalid_reasons": [], "knee_offered_rps": 1.0}
+[19:44:17] done /home/claude/cwbh/results/cartwright-a-knee-admin_fixed-t1-20261225T193845Z

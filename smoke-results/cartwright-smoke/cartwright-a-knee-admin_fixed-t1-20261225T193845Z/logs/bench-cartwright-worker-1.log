@@ -1,0 +1,164 @@
+INFO 2026-12-25 19:38:52,520 common.connection_budget request_id=- connection budget: web 2x6, celery 4, 16 connections (197 slots free, 89 per release)
+ 
+ -------------- celery@vm v5.7.0 (collider)
+--- ***** ----- 
+-- ******* ---- Linux-6.18.44-fc-v5705-x86_64-with-glibc2.41 2026-12-25 19:38:52
+- *** --- * --- 
+- ** ---------- [config]
+- ** ---------- .> app:         config:0x7f1ce8b716a0
+- ** ---------- .> transport:   redis://:**@127.0.0.1:6379/0
+- ** ---------- .> results:     redis://127.0.0.1:6379/0
+- *** --- * --- .> concurrency: 4 (prefork)
+-- ******* ---- .> task events: OFF (enable -E to monitor tasks in this worker)
+--- ***** ----- 
+ -------------- [queues]
+                .> cartwright_store exchange=cartwright_store(direct) key=cartwright_store
+                
+
+[tasks]
+  . cart.tasks.drain_sale_cleanups
+  . common.tasks.drain_notification_outbox
+  . common.tasks.expire_reservations
+  . common.tasks.purge_notification_outbox
+  . ops.tasks.collect_drift_metrics
+  . ops.tasks.collect_load_metrics
+  . ops.tasks.reconcile_payments
+  . ops.tasks.send_notification_persist_failure_alert
+  . orders.tasks.drain_recorded_captures
+  . orders.tasks.drain_recorded_refunds
+  . orders.tasks.heal_stranded_captures
+  . orders.tasks.issue_held_capture_refund
+  . orders.tasks.purge_payment_events
+  . orders.tasks.reconcile_held_capture_refunds
+  . orders.tasks.sweep_refund_reservations
+  . shipping.tasks.book_shipment_task
+  . shipping.tasks.poll_shipment_tracking
+
+INFO 2026-12-25 19:38:53,220 celery.worker.consumer.connection request_id=- Connected to redis://:**@127.0.0.1:6379/0
+INFO 2026-12-25 19:38:53,223 celery.worker.consumer.mingle request_id=- mingle: searching for neighbors
+INFO 2026-12-25 19:38:54,237 celery.worker.consumer.mingle request_id=- mingle: all alone
+WARNING 2026-12-25 19:38:54,246 common.metrics_store request_id=- metrics_listener_disabled port=9808
+Traceback (most recent call last):
+  File "/app/common/metrics_store.py", line 184, in serve
+    server = make_server("0.0.0.0", port, app, _Server, _Handler)
+  File "/usr/local/lib/python3.15/wsgiref/simple_server.py", line 149, in make_server
+    server = server_class((host, port), handler_class)
+  File "/app/common/metrics_store.py", line 154, in __init__
+    super().__init__(*args)
+    ~~~~~~~~~~~~~~~~^^^^^^^
+  File "/usr/local/lib/python3.15/socketserver.py", line 454, in __init__
+    self.server_bind()
+    ~~~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.15/wsgiref/simple_server.py", line 49, in server_bind
+    HTTPServer.server_bind(self)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/usr/local/lib/python3.15/http/server.py", line 122, in server_bind
+    socketserver.TCPServer.server_bind(self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/usr/local/lib/python3.15/socketserver.py", line 475, in server_bind
+    self.socket.bind(self.server_address)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+OSError: [Errno 98] Address already in use
+INFO 2026-12-25 19:38:54,261 celery.apps.worker request_id=- celery@vm ready.
+INFO 2026-12-25 19:39:53,098 celery.worker.strategy request_id=- Task common.tasks.drain_notification_outbox[12466123-d507-41f2-9ac7-c46c4a95b152] received
+INFO 2026-12-25 19:39:53,104 celery.worker.strategy request_id=- Task orders.tasks.drain_recorded_captures[a5acc5f2-45e0-4206-9612-96adcceb8aff] received
+INFO 2026-12-25 19:39:53,106 celery.worker.strategy request_id=- Task orders.tasks.drain_recorded_refunds[6ac811cd-c8a2-4bb7-a6ad-ef03b1677a28] received
+INFO 2026-12-25 19:39:53,111 celery.worker.strategy request_id=- Task orders.tasks.reconcile_held_capture_refunds[344f8c02-4779-48d1-bac8-b2c29e0d8ee0] received
+INFO 2026-12-25 19:39:53,112 celery.worker.strategy request_id=- Task orders.tasks.heal_stranded_captures[dbaf74fb-1d36-4bde-ab0c-fc9da85e5fac] received
+INFO 2026-12-25 19:39:53,113 celery.worker.strategy request_id=- Task cart.tasks.drain_sale_cleanups[666d10e4-bddb-40ce-bcdc-9c43aeb9d56a] received
+INFO 2026-12-25 19:39:53,115 celery.worker.strategy request_id=- Task ops.tasks.collect_load_metrics[3cc6af67-39fc-4290-a9ab-ff6cddf5d553] received
+WARNING 2026-12-25 19:39:53,136 celery.redirected request_id=- drain_recorded_refunds: examined 0 recorded refund(s); booked 0; unbound 0; failed 0.
+WARNING 2026-12-25 19:39:53,138 celery.redirected request_id=- drain_recorded_captures: examined 0 recorded capture(s); applied 0; failed 0.
+INFO 2026-12-25 19:39:53,143 celery.app.trace request_id=- Task orders.tasks.drain_recorded_captures[a5acc5f2-45e0-4206-9612-96adcceb8aff] succeeded in 0.0350447910004732s: None
+INFO 2026-12-25 19:39:53,143 celery.app.trace request_id=- Task orders.tasks.drain_recorded_refunds[6ac811cd-c8a2-4bb7-a6ad-ef03b1677a28] succeeded in 0.03448944899992057s: None
+WARNING 2026-12-25 19:39:53,145 celery.redirected request_id=- reconciled 0 held-capture auto-refund intent(s)
+INFO 2026-12-25 19:39:53,151 celery.app.trace request_id=- Task orders.tasks.reconcile_held_capture_refunds[344f8c02-4779-48d1-bac8-b2c29e0d8ee0] succeeded in 0.03817106800033798s: None
+INFO 2026-12-25 19:39:53,164 celery.app.trace request_id=- Task cart.tasks.drain_sale_cleanups[666d10e4-bddb-40ce-bcdc-9c43aeb9d56a] succeeded in 0.01657474000057846s: None
+INFO 2026-12-25 19:39:53,180 orders.strand_healer request_id=- strand healer metrics {}
+WARNING 2026-12-25 19:39:53,181 celery.redirected request_id=- heal_stranded_captures 
+INFO 2026-12-25 19:39:53,183 celery.app.trace request_id=- Task orders.tasks.heal_stranded_captures[dbaf74fb-1d36-4bde-ab0c-fc9da85e5fac] succeeded in 0.03731779400004598s: None
+INFO 2026-12-25 19:39:53,186 common.notifications request_id=- email sent template=alert_backup_stale reference=None
+INFO 2026-12-25 19:39:53,188 celery.app.trace request_id=- Task common.tasks.drain_notification_outbox[12466123-d507-41f2-9ac7-c46c4a95b152] succeeded in 0.08848178000062035s: None
+INFO 2026-12-25 19:39:53,188 celery.app.trace request_id=- Task ops.tasks.collect_load_metrics[3cc6af67-39fc-4290-a9ab-ff6cddf5d553] succeeded in 0.0354294110002229s: None
+INFO 2026-12-25 19:40:00,002 celery.worker.strategy request_id=- Task common.tasks.expire_reservations[4d228cb1-283a-445d-95ae-b24e2f9b5a4d] received
+INFO 2026-12-25 19:40:00,019 celery.app.trace request_id=- Task common.tasks.expire_reservations[4d228cb1-283a-445d-95ae-b24e2f9b5a4d] succeeded in 0.016137317000357143s: None
+INFO 2026-12-25 19:40:53,091 celery.worker.strategy request_id=- Task common.tasks.drain_notification_outbox[3dbe5863-922e-440b-b131-8cc7ba47b137] received
+INFO 2026-12-25 19:40:53,103 celery.worker.strategy request_id=- Task orders.tasks.drain_recorded_captures[c0f1105f-b5eb-407e-9120-c9457c206330] received
+INFO 2026-12-25 19:40:53,109 celery.worker.strategy request_id=- Task orders.tasks.drain_recorded_refunds[de33a4c6-8e85-4d13-a782-676291a89726] received
+INFO 2026-12-25 19:40:53,110 celery.worker.strategy request_id=- Task orders.tasks.reconcile_held_capture_refunds[45a2bc1c-7f83-4c8b-89bd-d08708eeb6d0] received
+INFO 2026-12-25 19:40:53,115 celery.worker.strategy request_id=- Task orders.tasks.heal_stranded_captures[8ad3abb2-22cd-4658-bd80-db6c8901c471] received
+INFO 2026-12-25 19:40:53,117 celery.worker.strategy request_id=- Task cart.tasks.drain_sale_cleanups[b164f40c-afb8-4efe-8cb1-0b9d1e4906a8] received
+INFO 2026-12-25 19:40:53,119 celery.worker.strategy request_id=- Task ops.tasks.collect_load_metrics[604aee3c-25f1-456c-976b-f7a3113a04fa] received
+WARNING 2026-12-25 19:40:53,128 celery.redirected request_id=- drain_recorded_captures: examined 0 recorded capture(s); applied 0; failed 0.
+WARNING 2026-12-25 19:40:53,130 celery.redirected request_id=- drain_recorded_refunds: examined 0 recorded refund(s); booked 0; unbound 0; failed 0.
+WARNING 2026-12-25 19:40:53,131 celery.redirected request_id=- reconciled 0 held-capture auto-refund intent(s)
+INFO 2026-12-25 19:40:53,133 celery.app.trace request_id=- Task orders.tasks.drain_recorded_captures[c0f1105f-b5eb-407e-9120-c9457c206330] succeeded in 0.02878368799974851s: None
+INFO 2026-12-25 19:40:53,134 celery.app.trace request_id=- Task orders.tasks.drain_recorded_refunds[de33a4c6-8e85-4d13-a782-676291a89726] succeeded in 0.022991924000052677s: None
+INFO 2026-12-25 19:40:53,135 celery.app.trace request_id=- Task orders.tasks.reconcile_held_capture_refunds[45a2bc1c-7f83-4c8b-89bd-d08708eeb6d0] succeeded in 0.020182459999887215s: None
+INFO 2026-12-25 19:40:53,144 ops.alerts request_id=- alert backup_stale suppressed (cooldown)
+INFO 2026-12-25 19:40:53,146 celery.app.trace request_id=- Task common.tasks.drain_notification_outbox[3dbe5863-922e-440b-b131-8cc7ba47b137] succeeded in 0.05398323099961999s: None
+INFO 2026-12-25 19:40:53,149 celery.app.trace request_id=- Task cart.tasks.drain_sale_cleanups[b164f40c-afb8-4efe-8cb1-0b9d1e4906a8] succeeded in 0.012264934000086214s: None
+INFO 2026-12-25 19:40:53,160 celery.app.trace request_id=- Task ops.tasks.collect_load_metrics[604aee3c-25f1-456c-976b-f7a3113a04fa] succeeded in 0.022190631999364996s: None
+INFO 2026-12-25 19:40:53,165 orders.strand_healer request_id=- strand healer metrics {}
+WARNING 2026-12-25 19:40:53,165 celery.redirected request_id=- heal_stranded_captures 
+INFO 2026-12-25 19:40:53,166 celery.app.trace request_id=- Task orders.tasks.heal_stranded_captures[8ad3abb2-22cd-4658-bd80-db6c8901c471] succeeded in 0.029181269999753567s: None
+INFO 2026-12-25 19:41:53,092 celery.worker.strategy request_id=- Task common.tasks.drain_notification_outbox[9622c3d3-5d5f-465d-8b1d-e106884b2316] received
+INFO 2026-12-25 19:41:53,104 celery.worker.strategy request_id=- Task orders.tasks.drain_recorded_captures[b2d8eda5-1fc9-450c-ad27-f876ea462d36] received
+INFO 2026-12-25 19:41:53,110 celery.worker.strategy request_id=- Task orders.tasks.drain_recorded_refunds[f5aa6e4e-05ba-46cb-a553-6f9b20f29740] received
+INFO 2026-12-25 19:41:53,112 celery.worker.strategy request_id=- Task orders.tasks.reconcile_held_capture_refunds[f48b6ffc-6763-420f-b340-7ed226685a8b] received
+INFO 2026-12-25 19:41:53,123 celery.worker.strategy request_id=- Task orders.tasks.heal_stranded_captures[b7929902-c071-46ae-b342-c1330fb3d18c] received
+INFO 2026-12-25 19:41:53,125 celery.worker.strategy request_id=- Task cart.tasks.drain_sale_cleanups[3e941970-977d-47e2-ada1-c4928a414771] received
+WARNING 2026-12-25 19:41:53,126 celery.redirected request_id=- drain_recorded_captures: examined 0 recorded capture(s); applied 0; failed 0.
+INFO 2026-12-25 19:41:53,126 celery.worker.strategy request_id=- Task ops.tasks.collect_load_metrics[e9913032-e2da-4354-8824-a47d2e0f654c] received
+INFO 2026-12-25 19:41:53,132 ops.alerts request_id=- alert backup_stale suppressed (cooldown)
+INFO 2026-12-25 19:41:53,132 celery.app.trace request_id=- Task orders.tasks.drain_recorded_captures[b2d8eda5-1fc9-450c-ad27-f876ea462d36] succeeded in 0.026266113999554364s: None
+WARNING 2026-12-25 19:41:53,136 celery.redirected request_id=- drain_recorded_refunds: examined 0 recorded refund(s); booked 0; unbound 0; failed 0.
+INFO 2026-12-25 19:41:53,136 celery.app.trace request_id=- Task common.tasks.drain_notification_outbox[9622c3d3-5d5f-465d-8b1d-e106884b2316] succeeded in 0.043667732999892905s: None
+INFO 2026-12-25 19:41:53,137 celery.app.trace request_id=- Task orders.tasks.drain_recorded_refunds[f5aa6e4e-05ba-46cb-a553-6f9b20f29740] succeeded in 0.020876202000181365s: None
+WARNING 2026-12-25 19:41:53,144 celery.redirected request_id=- reconciled 0 held-capture auto-refund intent(s)
+INFO 2026-12-25 19:41:53,149 celery.app.trace request_id=- Task orders.tasks.reconcile_held_capture_refunds[f48b6ffc-6763-420f-b340-7ed226685a8b] succeeded in 0.030736174999219656s: None
+INFO 2026-12-25 19:41:53,151 celery.app.trace request_id=- Task cart.tasks.drain_sale_cleanups[3e941970-977d-47e2-ada1-c4928a414771] succeeded in 0.014204979999703937s: None
+INFO 2026-12-25 19:41:53,153 orders.strand_healer request_id=- strand healer metrics {}
+WARNING 2026-12-25 19:41:53,153 celery.redirected request_id=- heal_stranded_captures 
+INFO 2026-12-25 19:41:53,156 celery.app.trace request_id=- Task orders.tasks.heal_stranded_captures[b7929902-c071-46ae-b342-c1330fb3d18c] succeeded in 0.021812339999996766s: None
+INFO 2026-12-25 19:41:53,170 celery.app.trace request_id=- Task ops.tasks.collect_load_metrics[e9913032-e2da-4354-8824-a47d2e0f654c] succeeded in 0.027348329999767884s: None
+INFO 2026-12-25 19:42:53,092 celery.worker.strategy request_id=- Task common.tasks.drain_notification_outbox[0c318a84-2dde-4d97-82aa-f40ac1593d32] received
+INFO 2026-12-25 19:42:53,103 celery.worker.strategy request_id=- Task orders.tasks.drain_recorded_captures[aad80240-780b-431d-9278-6999b539bff9] received
+INFO 2026-12-25 19:42:53,109 celery.worker.strategy request_id=- Task orders.tasks.drain_recorded_refunds[d20addbe-f789-47fd-ba00-aa8b31cedac7] received
+INFO 2026-12-25 19:42:53,113 celery.worker.strategy request_id=- Task orders.tasks.reconcile_held_capture_refunds[e4379b4d-d338-446f-8ebe-1305aa09ef58] received
+INFO 2026-12-25 19:42:53,121 celery.worker.strategy request_id=- Task orders.tasks.heal_stranded_captures[6b109ceb-e68e-42aa-95d3-69509a3b0357] received
+INFO 2026-12-25 19:42:53,124 celery.worker.strategy request_id=- Task cart.tasks.drain_sale_cleanups[3fa8cafe-a97f-4fbf-9c64-c293ca9d5580] received
+INFO 2026-12-25 19:42:53,126 celery.worker.strategy request_id=- Task ops.tasks.collect_load_metrics[8d29337c-de1c-4a96-ac06-eeb8986d3a10] received
+WARNING 2026-12-25 19:42:53,130 celery.redirected request_id=- drain_recorded_captures: examined 0 recorded capture(s); applied 0; failed 0.
+WARNING 2026-12-25 19:42:53,134 celery.redirected request_id=- reconciled 0 held-capture auto-refund intent(s)
+WARNING 2026-12-25 19:42:53,139 celery.redirected request_id=- drain_recorded_refunds: examined 0 recorded refund(s); booked 0; unbound 0; failed 0.
+INFO 2026-12-25 19:42:53,140 celery.app.trace request_id=- Task orders.tasks.drain_recorded_captures[aad80240-780b-431d-9278-6999b539bff9] succeeded in 0.03585311300048488s: None
+INFO 2026-12-25 19:42:53,141 celery.app.trace request_id=- Task orders.tasks.reconcile_held_capture_refunds[e4379b4d-d338-446f-8ebe-1305aa09ef58] succeeded in 0.02349554300053569s: None
+INFO 2026-12-25 19:42:53,144 ops.alerts request_id=- alert backup_stale suppressed (cooldown)
+INFO 2026-12-25 19:42:53,145 celery.app.trace request_id=- Task orders.tasks.drain_recorded_refunds[d20addbe-f789-47fd-ba00-aa8b31cedac7] succeeded in 0.03291863699996611s: None
+INFO 2026-12-25 19:42:53,146 celery.app.trace request_id=- Task common.tasks.drain_notification_outbox[0c318a84-2dde-4d97-82aa-f40ac1593d32] succeeded in 0.04981334700005391s: None
+INFO 2026-12-25 19:42:53,154 celery.app.trace request_id=- Task cart.tasks.drain_sale_cleanups[3fa8cafe-a97f-4fbf-9c64-c293ca9d5580] succeeded in 0.006748623000021325s: None
+INFO 2026-12-25 19:42:53,170 celery.app.trace request_id=- Task ops.tasks.collect_load_metrics[8d29337c-de1c-4a96-ac06-eeb8986d3a10] succeeded in 0.019578555000407505s: None
+INFO 2026-12-25 19:42:53,170 orders.strand_healer request_id=- strand healer metrics {}
+WARNING 2026-12-25 19:42:53,171 celery.redirected request_id=- heal_stranded_captures 
+INFO 2026-12-25 19:42:53,172 celery.app.trace request_id=- Task orders.tasks.heal_stranded_captures[6b109ceb-e68e-42aa-95d3-69509a3b0357] succeeded in 0.02685007299987774s: None
+INFO 2026-12-25 19:43:53,091 celery.worker.strategy request_id=- Task common.tasks.drain_notification_outbox[0a274e29-34ff-4edf-90a5-9abb4c434b1a] received
+INFO 2026-12-25 19:43:53,108 celery.worker.strategy request_id=- Task orders.tasks.drain_recorded_captures[163a386e-3949-43b9-a360-dc470fccb10f] received
+INFO 2026-12-25 19:43:53,113 celery.worker.strategy request_id=- Task orders.tasks.drain_recorded_refunds[2a41356b-e5f2-469d-aa22-c2f732660248] received
+INFO 2026-12-25 19:43:53,115 celery.worker.strategy request_id=- Task orders.tasks.reconcile_held_capture_refunds[8629f12b-3b43-42e7-b453-60e385c282d5] received
+INFO 2026-12-25 19:43:53,119 celery.worker.strategy request_id=- Task orders.tasks.heal_stranded_captures[97b54b9e-284b-49ae-af18-114cb4264fcd] received
+INFO 2026-12-25 19:43:53,124 celery.worker.strategy request_id=- Task cart.tasks.drain_sale_cleanups[9fc49dd4-fdbe-46f8-b14d-9ad6844d3861] received
+INFO 2026-12-25 19:43:53,125 celery.worker.strategy request_id=- Task ops.tasks.collect_load_metrics[b38233b3-8458-4824-b4dd-407aa5cc0c25] received
+WARNING 2026-12-25 19:43:53,134 celery.redirected request_id=- drain_recorded_captures: examined 0 recorded capture(s); applied 0; failed 0.
+INFO 2026-12-25 19:43:53,136 ops.alerts request_id=- alert backup_stale suppressed (cooldown)
+INFO 2026-12-25 19:43:53,140 celery.app.trace request_id=- Task common.tasks.drain_notification_outbox[0a274e29-34ff-4edf-90a5-9abb4c434b1a] succeeded in 0.04840993900052126s: None
+WARNING 2026-12-25 19:43:53,145 celery.redirected request_id=- reconciled 0 held-capture auto-refund intent(s)
+INFO 2026-12-25 19:43:53,145 celery.app.trace request_id=- Task orders.tasks.drain_recorded_captures[163a386e-3949-43b9-a360-dc470fccb10f] succeeded in 0.035918058999413915s: None
+INFO 2026-12-25 19:43:53,149 celery.app.trace request_id=- Task orders.tasks.reconcile_held_capture_refunds[8629f12b-3b43-42e7-b453-60e385c282d5] succeeded in 0.030863074000080815s: None
+WARNING 2026-12-25 19:43:53,155 celery.redirected request_id=- drain_recorded_refunds: examined 0 recorded refund(s); booked 0; unbound 0; failed 0.
+INFO 2026-12-25 19:43:53,156 celery.app.trace request_id=- Task orders.tasks.drain_recorded_refunds[2a41356b-e5f2-469d-aa22-c2f732660248] succeeded in 0.03994074099955469s: None
+INFO 2026-12-25 19:43:53,168 celery.app.trace request_id=- Task cart.tasks.drain_sale_cleanups[9fc49dd4-fdbe-46f8-b14d-9ad6844d3861] succeeded in 0.019854699999996228s: None
+INFO 2026-12-25 19:43:53,177 celery.app.trace request_id=- Task ops.tasks.collect_load_metrics[b38233b3-8458-4824-b4dd-407aa5cc0c25] succeeded in 0.026826956999684626s: None
+INFO 2026-12-25 19:43:53,188 orders.strand_healer request_id=- strand healer metrics {}
+WARNING 2026-12-25 19:43:53,188 celery.redirected request_id=- heal_stranded_captures 
+INFO 2026-12-25 19:43:53,189 celery.app.trace request_id=- Task orders.tasks.heal_stranded_captures[97b54b9e-284b-49ae-af18-114cb4264fcd] succeeded in 0.045136857999750646s: None

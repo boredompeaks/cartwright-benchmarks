@@ -273,6 +273,19 @@ WooCommerce 11.4.1 on WordPress 7.2 (PHP 8.3, Apache mod_php, MySQL 8.4, Action 
 - Storefront: the Store API with its Cart-Token (no nonce needed when the token is sent); signed-in shoppers log in through
   wp-login.php and use the wp_rest nonce. Admin: WC REST v3 with an Application Password; the price batch is one variations
   batch per product.
+
+Cartwright main at 66d1a46 (Django 5 + DRF, gunicorn, PostgreSQL 17, Redis, Celery worker and beat) — baseline row
+- Run: Cartwright's own backend Dockerfile, built from the pinned commit, with a thin overlay (`bench` app: settings, one URL,
+  the payment adapter and the seed commands). Production settings, DEBUG off; TLS redirect and secure cookies off because the
+  edge speaks plain HTTP. Workers and admission control get the SUT's CPU count.
+- Payment: Cartwright's `ProviderAdapter` seam (`PAYMENT_PROVIDER_ADAPTER`) points at a bench adapter for the mock gateway.
+  The gateway's signed webhook is checked, translated to the provider shape Cartwright expects and handed in-process to
+  Cartwright's own webhook view, re-signed with its webhook secret, so its verify, dedupe and capture code all run.
+- Storefront: `/api/v1/store` with CSRF from the cookie; guests carry the guest order token; signed-in shoppers use JWT access
+  and refresh tokens. Admin: staff JWT after a trusted-device MFA login; prices go through product PATCH, stock through
+  bulk-stock deltas.
+- Limiters: adaptive admission control (503 + Retry-After) and DRF throttles (429 + Retry-After). `limits off` for the knee
+  mode, as shipped for defense-native. Both answers count as shed.
 - Problems seen: plugins must be in the image, not the DB snapshot; historical orders seed at about 5 a second; MySQL, so
   Table C uses MySQL counters (labelled).
 - Native limiter: Store API rate limiting exists, off by default; it stays off.

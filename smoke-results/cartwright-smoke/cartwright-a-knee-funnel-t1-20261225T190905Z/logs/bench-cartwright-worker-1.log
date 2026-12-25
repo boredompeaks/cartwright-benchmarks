@@ -1,0 +1,300 @@
+INFO 2026-12-25 19:11:20,193 common.notifications request_id=- email sent template=order_confirmation reference=2535
+INFO 2026-12-25 19:11:20,195 common.notifications request_id=- notification outbox row sent pk=34
+INFO 2026-12-25 19:11:20,203 common.notifications request_id=- email sent template=order_confirmation reference=2536
+INFO 2026-12-25 19:11:20,204 common.notifications request_id=- notification outbox row sent pk=35
+INFO 2026-12-25 19:11:20,213 common.notifications request_id=- email sent template=order_confirmation reference=2537
+INFO 2026-12-25 19:11:20,215 common.notifications request_id=- notification outbox row sent pk=36
+INFO 2026-12-25 19:11:20,223 common.notifications request_id=- email sent template=order_confirmation reference=2538
+INFO 2026-12-25 19:11:20,224 common.notifications request_id=- notification outbox row sent pk=37
+INFO 2026-12-25 19:11:20,249 ops.alerts request_id=- alert backup_stale suppressed (cooldown)
+INFO 2026-12-25 19:11:20,250 celery.app.trace request_id=- Task common.tasks.drain_notification_outbox[0a725d9c-f5b7-4fcc-922d-7040b0f5d01c] succeeded in 0.3050627070006158s: None
+INFO 2026-12-25 19:12:19,942 celery.worker.strategy request_id=- Task common.tasks.drain_notification_outbox[f4b2648e-aa5f-4566-afe1-b5a18749d7dd] received
+INFO 2026-12-25 19:12:19,953 celery.worker.strategy request_id=- Task orders.tasks.drain_recorded_captures[a30132d9-254f-4767-a80b-249915fc8089] received
+INFO 2026-12-25 19:12:19,957 celery.worker.strategy request_id=- Task orders.tasks.heal_stranded_captures[a493903a-8eab-4138-a352-1b96fa283346] received
+INFO 2026-12-25 19:12:19,962 common.notifications request_id=- email sent template=order_confirmation reference=2539
+INFO 2026-12-25 19:12:19,965 common.notifications request_id=- notification outbox row sent pk=38
+INFO 2026-12-25 19:12:19,965 celery.worker.strategy request_id=- Task orders.tasks.reconcile_held_capture_refunds[330618a2-c3e6-4229-84ba-e78fa3bd5430] received
+WARNING 2026-12-25 19:12:19,974 celery.redirected request_id=- drain_recorded_captures: examined 0 recorded capture(s); applied 0; failed 0.
+INFO 2026-12-25 19:12:19,979 celery.app.trace request_id=- Task orders.tasks.drain_recorded_captures[a30132d9-254f-4767-a80b-249915fc8089] succeeded in 0.025846608999927412s: None
+INFO 2026-12-25 19:12:19,980 celery.worker.strategy request_id=- Task orders.tasks.drain_recorded_refunds[cce6efc7-657d-4344-aeec-c76f9b7c1779] received
+INFO 2026-12-25 19:12:19,984 celery.worker.strategy request_id=- Task cart.tasks.drain_sale_cleanups[12e90669-441c-48d2-9a12-0cd8f75acd09] received
+INFO 2026-12-25 19:12:19,990 celery.worker.strategy request_id=- Task ops.tasks.collect_load_metrics[bf2e88ba-a546-4db6-a228-6a722be267f5] received
+INFO 2026-12-25 19:12:20,000 common.notifications request_id=- email sent template=order_confirmation reference=2540
+INFO 2026-12-25 19:12:20,005 common.notifications request_id=- notification outbox row sent pk=39
+INFO 2026-12-25 19:12:20,014 orders.strand_healer request_id=- strand healer metrics {}
+WARNING 2026-12-25 19:12:20,014 celery.redirected request_id=- heal_stranded_captures 
+WARNING 2026-12-25 19:12:20,018 celery.redirected request_id=- reconciled 0 held-capture auto-refund intent(s)
+INFO 2026-12-25 19:12:20,018 celery.app.trace request_id=- Task orders.tasks.heal_stranded_captures[a493903a-8eab-4138-a352-1b96fa283346] succeeded in 0.05141284999990603s: None
+INFO 2026-12-25 19:12:20,023 celery.app.trace request_id=- Task orders.tasks.reconcile_held_capture_refunds[330618a2-c3e6-4229-84ba-e78fa3bd5430] succeeded in 0.05523732799974823s: None
+WARNING 2026-12-25 19:12:20,024 celery.redirected request_id=- drain_recorded_refunds: examined 0 recorded refund(s); booked 0; unbound 0; failed 0.
+INFO 2026-12-25 19:12:20,039 common.notifications request_id=- email sent template=order_confirmation reference=2541
+INFO 2026-12-25 19:12:20,041 celery.app.trace request_id=- Task orders.tasks.drain_recorded_refunds[cce6efc7-657d-4344-aeec-c76f9b7c1779] succeeded in 0.05025803500029724s: None
+INFO 2026-12-25 19:12:20,042 common.notifications request_id=- notification outbox row sent pk=40
+INFO 2026-12-25 19:12:20,047 celery.app.trace request_id=- Task cart.tasks.drain_sale_cleanups[12e90669-441c-48d2-9a12-0cd8f75acd09] succeeded in 0.024402252000072622s: None
+INFO 2026-12-25 19:12:20,072 common.notifications request_id=- email sent template=order_confirmation reference=2542
+INFO 2026-12-25 19:12:20,076 common.notifications request_id=- notification outbox row sent pk=41
+INFO 2026-12-25 19:12:20,086 celery.app.trace request_id=- Task ops.tasks.collect_load_metrics[bf2e88ba-a546-4db6-a228-6a722be267f5] succeeded in 0.05652103300053568s: None
+INFO 2026-12-25 19:12:20,093 common.notifications request_id=- email sent template=order_confirmation reference=2543
+INFO 2026-12-25 19:12:20,095 common.notifications request_id=- notification outbox row sent pk=42
+INFO 2026-12-25 19:12:20,105 common.notifications request_id=- email sent template=order_confirmation reference=2544
+INFO 2026-12-25 19:12:20,106 common.notifications request_id=- notification outbox row sent pk=43
+INFO 2026-12-25 19:12:20,113 common.notifications request_id=- email sent template=order_confirmation reference=2545
+INFO 2026-12-25 19:12:20,114 common.notifications request_id=- notification outbox row sent pk=44
+INFO 2026-12-25 19:12:20,120 common.notifications request_id=- email sent template=order_confirmation reference=2546
+INFO 2026-12-25 19:12:20,121 common.notifications request_id=- notification outbox row sent pk=45
+INFO 2026-12-25 19:12:20,126 common.notifications request_id=- email sent template=order_confirmation reference=2547
+INFO 2026-12-25 19:12:20,127 common.notifications request_id=- notification outbox row sent pk=46
+INFO 2026-12-25 19:12:20,133 common.notifications request_id=- email sent template=order_confirmation reference=2548
+INFO 2026-12-25 19:12:20,134 common.notifications request_id=- notification outbox row sent pk=47
+INFO 2026-12-25 19:12:20,149 common.notifications request_id=- email sent template=order_confirmation reference=2549
+INFO 2026-12-25 19:12:20,150 common.notifications request_id=- notification outbox row sent pk=48
+INFO 2026-12-25 19:12:20,156 common.notifications request_id=- email sent template=order_confirmation reference=2550
+INFO 2026-12-25 19:12:20,157 common.notifications request_id=- notification outbox row sent pk=49
+INFO 2026-12-25 19:12:20,165 common.notifications request_id=- email sent template=order_confirmation reference=2551
+INFO 2026-12-25 19:12:20,166 common.notifications request_id=- notification outbox row sent pk=50
+INFO 2026-12-25 19:12:20,172 common.notifications request_id=- email sent template=order_confirmation reference=2552
+INFO 2026-12-25 19:12:20,172 common.notifications request_id=- notification outbox row sent pk=51
+INFO 2026-12-25 19:12:20,178 common.notifications request_id=- email sent template=order_confirmation reference=2554
+INFO 2026-12-25 19:12:20,179 common.notifications request_id=- notification outbox row sent pk=52
+INFO 2026-12-25 19:12:20,186 common.notifications request_id=- email sent template=order_confirmation reference=2555
+INFO 2026-12-25 19:12:20,187 common.notifications request_id=- notification outbox row sent pk=53
+INFO 2026-12-25 19:12:20,196 common.notifications request_id=- email sent template=order_confirmation reference=2556
+INFO 2026-12-25 19:12:20,197 common.notifications request_id=- notification outbox row sent pk=54
+INFO 2026-12-25 19:12:20,204 common.notifications request_id=- email sent template=order_confirmation reference=2557
+INFO 2026-12-25 19:12:20,205 common.notifications request_id=- notification outbox row sent pk=55
+INFO 2026-12-25 19:12:20,212 common.notifications request_id=- email sent template=order_confirmation reference=2558
+INFO 2026-12-25 19:12:20,213 common.notifications request_id=- notification outbox row sent pk=56
+INFO 2026-12-25 19:12:20,219 common.notifications request_id=- email sent template=order_confirmation reference=2559
+INFO 2026-12-25 19:12:20,220 common.notifications request_id=- notification outbox row sent pk=57
+INFO 2026-12-25 19:12:20,227 common.notifications request_id=- email sent template=order_confirmation reference=2560
+INFO 2026-12-25 19:12:20,228 common.notifications request_id=- notification outbox row sent pk=58
+INFO 2026-12-25 19:12:20,236 common.notifications request_id=- email sent template=order_confirmation reference=2561
+INFO 2026-12-25 19:12:20,237 common.notifications request_id=- notification outbox row sent pk=59
+INFO 2026-12-25 19:12:20,244 common.notifications request_id=- email sent template=order_confirmation reference=2562
+INFO 2026-12-25 19:12:20,245 common.notifications request_id=- notification outbox row sent pk=60
+INFO 2026-12-25 19:12:20,267 ops.alerts request_id=- alert backup_stale suppressed (cooldown)
+INFO 2026-12-25 19:12:20,268 celery.app.trace request_id=- Task common.tasks.drain_notification_outbox[f4b2648e-aa5f-4566-afe1-b5a18749d7dd] succeeded in 0.32486260600035166s: None
+INFO 2026-12-25 19:13:19,948 celery.worker.strategy request_id=- Task common.tasks.drain_notification_outbox[f3cf409a-e57e-4e2e-989c-37279ba8ad1c] received
+INFO 2026-12-25 19:13:19,951 celery.worker.strategy request_id=- Task orders.tasks.drain_recorded_captures[d97fd552-6313-48f9-8c2b-149aeeb6a7fa] received
+INFO 2026-12-25 19:13:19,958 celery.worker.strategy request_id=- Task orders.tasks.heal_stranded_captures[64a4d16b-4160-4a39-9c48-69f9a0e37b7c] received
+INFO 2026-12-25 19:13:19,961 celery.worker.strategy request_id=- Task orders.tasks.reconcile_held_capture_refunds[bfa2dbee-1544-4832-a537-5ede29bff8c3] received
+INFO 2026-12-25 19:13:19,973 celery.worker.strategy request_id=- Task orders.tasks.drain_recorded_refunds[7a60ca56-0969-4633-9705-9e61268a2149] received
+INFO 2026-12-25 19:13:19,980 celery.worker.strategy request_id=- Task cart.tasks.drain_sale_cleanups[0cbbdb68-7752-4e79-bff4-6b6ca1f8f31f] received
+WARNING 2026-12-25 19:13:19,981 celery.redirected request_id=- reconciled 0 held-capture auto-refund intent(s)
+WARNING 2026-12-25 19:13:19,983 celery.redirected request_id=- drain_recorded_captures: examined 0 recorded capture(s); applied 0; failed 0.
+INFO 2026-12-25 19:13:19,984 celery.app.trace request_id=- Task orders.tasks.reconcile_held_capture_refunds[bfa2dbee-1544-4832-a537-5ede29bff8c3] succeeded in 0.01850972499960335s: None
+INFO 2026-12-25 19:13:19,986 celery.worker.strategy request_id=- Task ops.tasks.collect_load_metrics[976b207b-94d2-489b-8612-b0906aa5795e] received
+INFO 2026-12-25 19:13:19,997 common.notifications request_id=- email sent template=order_confirmation reference=2563
+INFO 2026-12-25 19:13:19,999 common.notifications request_id=- notification outbox row sent pk=61
+INFO 2026-12-25 19:13:20,007 celery.app.trace request_id=- Task orders.tasks.drain_recorded_captures[d97fd552-6313-48f9-8c2b-149aeeb6a7fa] succeeded in 0.05301265000070998s: None
+WARNING 2026-12-25 19:13:20,008 celery.redirected request_id=- drain_recorded_refunds: examined 0 recorded refund(s); booked 0; unbound 0; failed 0.
+INFO 2026-12-25 19:13:20,009 orders.strand_healer request_id=- strand healer metrics {}
+WARNING 2026-12-25 19:13:20,009 celery.redirected request_id=- heal_stranded_captures 
+INFO 2026-12-25 19:13:20,010 celery.app.trace request_id=- Task orders.tasks.drain_recorded_refunds[7a60ca56-0969-4633-9705-9e61268a2149] succeeded in 0.023877671000263945s: None
+INFO 2026-12-25 19:13:20,020 common.notifications request_id=- email sent template=order_confirmation reference=2564
+INFO 2026-12-25 19:13:20,021 common.notifications request_id=- notification outbox row sent pk=62
+INFO 2026-12-25 19:13:20,021 celery.app.trace request_id=- Task orders.tasks.heal_stranded_captures[64a4d16b-4160-4a39-9c48-69f9a0e37b7c] succeeded in 0.0574891940004818s: None
+INFO 2026-12-25 19:13:20,024 celery.app.trace request_id=- Task cart.tasks.drain_sale_cleanups[0cbbdb68-7752-4e79-bff4-6b6ca1f8f31f] succeeded in 0.012625737000234949s: None
+INFO 2026-12-25 19:13:20,039 common.notifications request_id=- email sent template=order_confirmation reference=2565
+INFO 2026-12-25 19:13:20,042 common.notifications request_id=- notification outbox row sent pk=63
+INFO 2026-12-25 19:13:20,050 celery.app.trace request_id=- Task ops.tasks.collect_load_metrics[976b207b-94d2-489b-8612-b0906aa5795e] succeeded in 0.03714954299994133s: None
+INFO 2026-12-25 19:13:20,054 common.notifications request_id=- email sent template=order_confirmation reference=2566
+INFO 2026-12-25 19:13:20,055 common.notifications request_id=- notification outbox row sent pk=64
+INFO 2026-12-25 19:13:20,061 common.notifications request_id=- email sent template=order_confirmation reference=2567
+INFO 2026-12-25 19:13:20,062 common.notifications request_id=- notification outbox row sent pk=65
+INFO 2026-12-25 19:13:20,071 common.notifications request_id=- email sent template=order_confirmation reference=2568
+INFO 2026-12-25 19:13:20,072 common.notifications request_id=- notification outbox row sent pk=66
+INFO 2026-12-25 19:13:20,086 common.notifications request_id=- email sent template=order_confirmation reference=2569
+INFO 2026-12-25 19:13:20,087 common.notifications request_id=- notification outbox row sent pk=67
+INFO 2026-12-25 19:13:20,094 common.notifications request_id=- email sent template=order_confirmation reference=2570
+INFO 2026-12-25 19:13:20,096 common.notifications request_id=- notification outbox row sent pk=68
+INFO 2026-12-25 19:13:20,108 common.notifications request_id=- email sent template=order_confirmation reference=2571
+INFO 2026-12-25 19:13:20,110 common.notifications request_id=- notification outbox row sent pk=69
+INFO 2026-12-25 19:13:20,125 common.notifications request_id=- email sent template=order_confirmation reference=2572
+INFO 2026-12-25 19:13:20,127 common.notifications request_id=- notification outbox row sent pk=70
+INFO 2026-12-25 19:13:20,134 common.notifications request_id=- email sent template=order_confirmation reference=2573
+INFO 2026-12-25 19:13:20,135 common.notifications request_id=- notification outbox row sent pk=71
+INFO 2026-12-25 19:13:20,142 common.notifications request_id=- email sent template=order_confirmation reference=2574
+INFO 2026-12-25 19:13:20,143 common.notifications request_id=- notification outbox row sent pk=72
+INFO 2026-12-25 19:13:20,156 common.notifications request_id=- email sent template=order_confirmation reference=2575
+INFO 2026-12-25 19:13:20,157 common.notifications request_id=- notification outbox row sent pk=73
+INFO 2026-12-25 19:13:20,163 common.notifications request_id=- email sent template=order_confirmation reference=2576
+INFO 2026-12-25 19:13:20,164 common.notifications request_id=- notification outbox row sent pk=74
+INFO 2026-12-25 19:13:20,175 common.notifications request_id=- email sent template=order_confirmation reference=2577
+INFO 2026-12-25 19:13:20,176 common.notifications request_id=- notification outbox row sent pk=75
+INFO 2026-12-25 19:13:20,193 common.notifications request_id=- email sent template=order_confirmation reference=2578
+INFO 2026-12-25 19:13:20,194 common.notifications request_id=- notification outbox row sent pk=76
+INFO 2026-12-25 19:13:20,203 common.notifications request_id=- email sent template=order_confirmation reference=2579
+INFO 2026-12-25 19:13:20,204 common.notifications request_id=- notification outbox row sent pk=77
+INFO 2026-12-25 19:13:20,213 common.notifications request_id=- email sent template=order_confirmation reference=2580
+INFO 2026-12-25 19:13:20,214 common.notifications request_id=- notification outbox row sent pk=78
+INFO 2026-12-25 19:13:20,220 common.notifications request_id=- email sent template=order_confirmation reference=2581
+INFO 2026-12-25 19:13:20,221 common.notifications request_id=- notification outbox row sent pk=79
+INFO 2026-12-25 19:13:20,234 common.notifications request_id=- email sent template=order_confirmation reference=2582
+INFO 2026-12-25 19:13:20,235 common.notifications request_id=- notification outbox row sent pk=80
+INFO 2026-12-25 19:13:20,241 common.notifications request_id=- email sent template=order_confirmation reference=2583
+INFO 2026-12-25 19:13:20,242 common.notifications request_id=- notification outbox row sent pk=81
+INFO 2026-12-25 19:13:20,249 common.notifications request_id=- email sent template=order_confirmation reference=2584
+INFO 2026-12-25 19:13:20,250 common.notifications request_id=- notification outbox row sent pk=82
+INFO 2026-12-25 19:13:20,263 common.notifications request_id=- email sent template=order_confirmation reference=2585
+INFO 2026-12-25 19:13:20,264 common.notifications request_id=- notification outbox row sent pk=83
+INFO 2026-12-25 19:13:20,273 common.notifications request_id=- email sent template=order_confirmation reference=2587
+INFO 2026-12-25 19:13:20,274 common.notifications request_id=- notification outbox row sent pk=84
+INFO 2026-12-25 19:13:20,281 common.notifications request_id=- email sent template=order_confirmation reference=2588
+INFO 2026-12-25 19:13:20,282 common.notifications request_id=- notification outbox row sent pk=85
+INFO 2026-12-25 19:13:20,293 common.notifications request_id=- email sent template=order_confirmation reference=2589
+INFO 2026-12-25 19:13:20,295 common.notifications request_id=- notification outbox row sent pk=86
+INFO 2026-12-25 19:13:20,301 common.notifications request_id=- email sent template=order_confirmation reference=2590
+INFO 2026-12-25 19:13:20,302 common.notifications request_id=- notification outbox row sent pk=87
+INFO 2026-12-25 19:13:20,333 ops.alerts request_id=- alert backup_stale suppressed (cooldown)
+INFO 2026-12-25 19:13:20,334 celery.app.trace request_id=- Task common.tasks.drain_notification_outbox[f3cf409a-e57e-4e2e-989c-37279ba8ad1c] succeeded in 0.38516015599998354s: None
+INFO 2026-12-25 19:14:19,948 celery.worker.strategy request_id=- Task common.tasks.drain_notification_outbox[a23e56ab-e966-4b12-a92f-d49862d16074] received
+INFO 2026-12-25 19:14:19,956 celery.worker.strategy request_id=- Task orders.tasks.drain_recorded_captures[cb1e08ca-fe47-4372-8477-7e5403043922] received
+INFO 2026-12-25 19:14:19,957 celery.worker.strategy request_id=- Task orders.tasks.heal_stranded_captures[d7bf278a-112d-4d55-83ab-39c36ff337a5] received
+INFO 2026-12-25 19:14:19,963 celery.worker.strategy request_id=- Task orders.tasks.reconcile_held_capture_refunds[038b5e42-c91d-44ba-a550-a02bf90772ef] received
+INFO 2026-12-25 19:14:19,970 celery.worker.strategy request_id=- Task orders.tasks.drain_recorded_refunds[1b591830-3bb8-4fcb-a901-f8df8c26ffe9] received
+INFO 2026-12-25 19:14:19,976 celery.worker.strategy request_id=- Task cart.tasks.drain_sale_cleanups[e7cd9385-c189-4738-b197-29422f277589] received
+INFO 2026-12-25 19:14:19,982 celery.worker.strategy request_id=- Task ops.tasks.collect_load_metrics[8bd547ea-5922-44cc-9fea-3137a748ad9f] received
+INFO 2026-12-25 19:14:19,983 orders.strand_healer request_id=- strand healer metrics {}
+WARNING 2026-12-25 19:14:19,983 celery.redirected request_id=- heal_stranded_captures 
+WARNING 2026-12-25 19:14:19,986 celery.redirected request_id=- drain_recorded_captures: examined 0 recorded capture(s); applied 0; failed 0.
+INFO 2026-12-25 19:14:19,992 celery.app.trace request_id=- Task orders.tasks.drain_recorded_captures[cb1e08ca-fe47-4372-8477-7e5403043922] succeeded in 0.03426906000004237s: None
+INFO 2026-12-25 19:14:19,993 celery.app.trace request_id=- Task orders.tasks.heal_stranded_captures[d7bf278a-112d-4d55-83ab-39c36ff337a5] succeeded in 0.0339394379998339s: None
+WARNING 2026-12-25 19:14:20,000 celery.redirected request_id=- reconciled 0 held-capture auto-refund intent(s)
+INFO 2026-12-25 19:14:20,004 celery.app.trace request_id=- Task orders.tasks.reconcile_held_capture_refunds[038b5e42-c91d-44ba-a550-a02bf90772ef] succeeded in 0.03196520399978908s: None
+INFO 2026-12-25 19:14:20,008 common.notifications request_id=- email sent template=order_confirmation reference=2591
+INFO 2026-12-25 19:14:20,010 common.notifications request_id=- notification outbox row sent pk=88
+INFO 2026-12-25 19:14:20,014 celery.app.trace request_id=- Task cart.tasks.drain_sale_cleanups[e7cd9385-c189-4738-b197-29422f277589] succeeded in 0.013166989000637841s: None
+INFO 2026-12-25 19:14:20,021 common.notifications request_id=- email sent template=order_confirmation reference=2592
+INFO 2026-12-25 19:14:20,024 common.notifications request_id=- notification outbox row sent pk=89
+WARNING 2026-12-25 19:14:20,025 celery.redirected request_id=- drain_recorded_refunds: examined 0 recorded refund(s); booked 0; unbound 0; failed 0.
+INFO 2026-12-25 19:14:20,035 common.notifications request_id=- email sent template=order_confirmation reference=2593
+INFO 2026-12-25 19:14:20,036 celery.app.trace request_id=- Task orders.tasks.drain_recorded_refunds[1b591830-3bb8-4fcb-a901-f8df8c26ffe9] succeeded in 0.03964075100066111s: None
+INFO 2026-12-25 19:14:20,038 common.notifications request_id=- notification outbox row sent pk=90
+INFO 2026-12-25 19:14:20,048 celery.app.trace request_id=- Task ops.tasks.collect_load_metrics[8bd547ea-5922-44cc-9fea-3137a748ad9f] succeeded in 0.03888896999978897s: None
+INFO 2026-12-25 19:14:20,053 common.notifications request_id=- email sent template=order_confirmation reference=2594
+INFO 2026-12-25 19:14:20,055 common.notifications request_id=- notification outbox row sent pk=91
+INFO 2026-12-25 19:14:20,061 common.notifications request_id=- email sent template=order_confirmation reference=2595
+INFO 2026-12-25 19:14:20,062 common.notifications request_id=- notification outbox row sent pk=92
+INFO 2026-12-25 19:14:20,070 common.notifications request_id=- email sent template=order_confirmation reference=2596
+INFO 2026-12-25 19:14:20,071 common.notifications request_id=- notification outbox row sent pk=93
+INFO 2026-12-25 19:14:20,079 common.notifications request_id=- email sent template=order_confirmation reference=2597
+INFO 2026-12-25 19:14:20,080 common.notifications request_id=- notification outbox row sent pk=94
+INFO 2026-12-25 19:14:20,090 common.notifications request_id=- email sent template=order_confirmation reference=2598
+INFO 2026-12-25 19:14:20,092 common.notifications request_id=- notification outbox row sent pk=95
+INFO 2026-12-25 19:14:20,103 common.notifications request_id=- email sent template=order_confirmation reference=2599
+INFO 2026-12-25 19:14:20,104 common.notifications request_id=- notification outbox row sent pk=96
+INFO 2026-12-25 19:14:20,118 common.notifications request_id=- email sent template=order_confirmation reference=2601
+INFO 2026-12-25 19:14:20,119 common.notifications request_id=- notification outbox row sent pk=97
+INFO 2026-12-25 19:14:20,130 common.notifications request_id=- email sent template=order_confirmation reference=2602
+INFO 2026-12-25 19:14:20,131 common.notifications request_id=- notification outbox row sent pk=98
+INFO 2026-12-25 19:14:20,143 common.notifications request_id=- email sent template=order_confirmation reference=2603
+INFO 2026-12-25 19:14:20,143 common.notifications request_id=- notification outbox row sent pk=99
+INFO 2026-12-25 19:14:20,150 common.notifications request_id=- email sent template=order_confirmation reference=2604
+INFO 2026-12-25 19:14:20,151 common.notifications request_id=- notification outbox row sent pk=100
+INFO 2026-12-25 19:14:20,158 common.notifications request_id=- email sent template=order_confirmation reference=2605
+INFO 2026-12-25 19:14:20,159 common.notifications request_id=- notification outbox row sent pk=101
+INFO 2026-12-25 19:14:20,166 common.notifications request_id=- email sent template=order_confirmation reference=2606
+INFO 2026-12-25 19:14:20,167 common.notifications request_id=- notification outbox row sent pk=102
+INFO 2026-12-25 19:14:20,173 common.notifications request_id=- email sent template=order_confirmation reference=2607
+INFO 2026-12-25 19:14:20,174 common.notifications request_id=- notification outbox row sent pk=103
+INFO 2026-12-25 19:14:20,184 common.notifications request_id=- email sent template=order_confirmation reference=2608
+INFO 2026-12-25 19:14:20,185 common.notifications request_id=- notification outbox row sent pk=104
+INFO 2026-12-25 19:14:20,197 common.notifications request_id=- email sent template=order_confirmation reference=2609
+INFO 2026-12-25 19:14:20,198 common.notifications request_id=- notification outbox row sent pk=105
+INFO 2026-12-25 19:14:20,208 common.notifications request_id=- email sent template=order_confirmation reference=2610
+INFO 2026-12-25 19:14:20,209 common.notifications request_id=- notification outbox row sent pk=106
+INFO 2026-12-25 19:14:20,219 common.notifications request_id=- email sent template=order_confirmation reference=2611
+INFO 2026-12-25 19:14:20,221 common.notifications request_id=- notification outbox row sent pk=107
+INFO 2026-12-25 19:14:20,233 common.notifications request_id=- email sent template=order_confirmation reference=2612
+INFO 2026-12-25 19:14:20,234 common.notifications request_id=- notification outbox row sent pk=108
+INFO 2026-12-25 19:14:20,245 common.notifications request_id=- email sent template=order_confirmation reference=2613
+INFO 2026-12-25 19:14:20,247 common.notifications request_id=- notification outbox row sent pk=109
+INFO 2026-12-25 19:14:20,258 common.notifications request_id=- email sent template=order_confirmation reference=2614
+INFO 2026-12-25 19:14:20,259 common.notifications request_id=- notification outbox row sent pk=110
+INFO 2026-12-25 19:14:20,267 common.notifications request_id=- email sent template=order_confirmation reference=2615
+INFO 2026-12-25 19:14:20,268 common.notifications request_id=- notification outbox row sent pk=111
+INFO 2026-12-25 19:14:20,275 common.notifications request_id=- email sent template=order_confirmation reference=2617
+INFO 2026-12-25 19:14:20,276 common.notifications request_id=- notification outbox row sent pk=112
+INFO 2026-12-25 19:14:20,285 common.notifications request_id=- email sent template=order_confirmation reference=2618
+INFO 2026-12-25 19:14:20,286 common.notifications request_id=- notification outbox row sent pk=113
+INFO 2026-12-25 19:14:20,293 common.notifications request_id=- email sent template=order_confirmation reference=2619
+INFO 2026-12-25 19:14:20,294 common.notifications request_id=- notification outbox row sent pk=114
+INFO 2026-12-25 19:14:20,300 common.notifications request_id=- email sent template=order_confirmation reference=2620
+INFO 2026-12-25 19:14:20,301 common.notifications request_id=- notification outbox row sent pk=115
+INFO 2026-12-25 19:14:20,308 common.notifications request_id=- email sent template=order_confirmation reference=2622
+INFO 2026-12-25 19:14:20,311 common.notifications request_id=- notification outbox row sent pk=116
+INFO 2026-12-25 19:14:20,317 common.notifications request_id=- email sent template=order_confirmation reference=2623
+INFO 2026-12-25 19:14:20,318 common.notifications request_id=- notification outbox row sent pk=117
+INFO 2026-12-25 19:14:20,325 common.notifications request_id=- email sent template=order_confirmation reference=2624
+INFO 2026-12-25 19:14:20,327 common.notifications request_id=- notification outbox row sent pk=118
+INFO 2026-12-25 19:14:20,335 common.notifications request_id=- email sent template=order_confirmation reference=2625
+INFO 2026-12-25 19:14:20,336 common.notifications request_id=- notification outbox row sent pk=119
+INFO 2026-12-25 19:14:20,342 common.notifications request_id=- email sent template=order_confirmation reference=2626
+INFO 2026-12-25 19:14:20,343 common.notifications request_id=- notification outbox row sent pk=120
+INFO 2026-12-25 19:14:20,351 common.notifications request_id=- email sent template=order_confirmation reference=2627
+INFO 2026-12-25 19:14:20,352 common.notifications request_id=- notification outbox row sent pk=121
+INFO 2026-12-25 19:14:20,358 common.notifications request_id=- email sent template=order_confirmation reference=2628
+INFO 2026-12-25 19:14:20,359 common.notifications request_id=- notification outbox row sent pk=122
+INFO 2026-12-25 19:14:20,366 common.notifications request_id=- email sent template=order_confirmation reference=2629
+INFO 2026-12-25 19:14:20,366 common.notifications request_id=- notification outbox row sent pk=123
+INFO 2026-12-25 19:14:20,390 ops.alerts request_id=- alert backup_stale suppressed (cooldown)
+INFO 2026-12-25 19:14:20,391 celery.app.trace request_id=- Task common.tasks.drain_notification_outbox[a23e56ab-e966-4b12-a92f-d49862d16074] succeeded in 0.44249854600002436s: None
+INFO 2026-12-25 19:15:00,007 celery.worker.strategy request_id=- Task common.tasks.expire_reservations[c60ca25f-ac88-4031-998e-772c65b67f17] received
+INFO 2026-12-25 19:15:00,023 celery.app.trace request_id=- Task common.tasks.expire_reservations[c60ca25f-ac88-4031-998e-772c65b67f17] succeeded in 0.014379501999428612s: None
+INFO 2026-12-25 19:15:19,943 celery.worker.strategy request_id=- Task common.tasks.drain_notification_outbox[c5626e3b-4fc0-4889-88f1-1c6c513e2e97] received
+INFO 2026-12-25 19:15:19,952 celery.worker.strategy request_id=- Task orders.tasks.drain_recorded_captures[64a4030d-b64d-46c8-8a76-21e29577f2e9] received
+INFO 2026-12-25 19:15:19,957 celery.worker.strategy request_id=- Task orders.tasks.heal_stranded_captures[d05a7cd6-0358-4208-a13a-9c0a5874f6db] received
+INFO 2026-12-25 19:15:19,963 celery.worker.strategy request_id=- Task orders.tasks.reconcile_held_capture_refunds[5abf9efb-8fa4-4bb5-b61c-33cf9d51f632] received
+INFO 2026-12-25 19:15:19,967 celery.worker.strategy request_id=- Task orders.tasks.drain_recorded_refunds[622960e3-beed-40ab-b008-0a0d5c299a8e] received
+INFO 2026-12-25 19:15:19,970 common.notifications request_id=- email sent template=order_confirmation reference=2630
+INFO 2026-12-25 19:15:19,972 celery.worker.strategy request_id=- Task cart.tasks.drain_sale_cleanups[6211c86d-8199-48e8-8f1c-7d5dc4a81f44] received
+INFO 2026-12-25 19:15:19,973 celery.worker.strategy request_id=- Task ops.tasks.collect_load_metrics[ddcb899a-ef3d-4805-9623-950eb9783162] received
+INFO 2026-12-25 19:15:19,974 common.notifications request_id=- notification outbox row sent pk=124
+WARNING 2026-12-25 19:15:19,976 celery.redirected request_id=- drain_recorded_captures: examined 0 recorded capture(s); applied 0; failed 0.
+INFO 2026-12-25 19:15:19,981 celery.app.trace request_id=- Task orders.tasks.drain_recorded_captures[64a4030d-b64d-46c8-8a76-21e29577f2e9] succeeded in 0.02828479799973138s: None
+WARNING 2026-12-25 19:15:19,994 celery.redirected request_id=- reconciled 0 held-capture auto-refund intent(s)
+INFO 2026-12-25 19:15:19,995 celery.app.trace request_id=- Task orders.tasks.reconcile_held_capture_refunds[5abf9efb-8fa4-4bb5-b61c-33cf9d51f632] succeeded in 0.02407047899941972s: None
+INFO 2026-12-25 19:15:19,999 common.notifications request_id=- email sent template=order_confirmation reference=2631
+INFO 2026-12-25 19:15:20,004 common.notifications request_id=- notification outbox row sent pk=125
+WARNING 2026-12-25 19:15:20,009 celery.redirected request_id=- drain_recorded_refunds: examined 0 recorded refund(s); booked 0; unbound 0; failed 0.
+INFO 2026-12-25 19:15:20,010 celery.app.trace request_id=- Task orders.tasks.drain_recorded_refunds[622960e3-beed-40ab-b008-0a0d5c299a8e] succeeded in 0.02370883700041304s: None
+INFO 2026-12-25 19:15:20,018 celery.app.trace request_id=- Task cart.tasks.drain_sale_cleanups[6211c86d-8199-48e8-8f1c-7d5dc4a81f44] succeeded in 0.01947714800007816s: None
+INFO 2026-12-25 19:15:20,030 common.notifications request_id=- email sent template=order_confirmation reference=2632
+INFO 2026-12-25 19:15:20,033 common.notifications request_id=- notification outbox row sent pk=126
+INFO 2026-12-25 19:15:20,034 orders.strand_healer request_id=- strand healer metrics {'scanned': 1, 'probed': 1}
+WARNING 2026-12-25 19:15:20,035 celery.redirected request_id=- heal_stranded_captures scanned=1 probed=1
+INFO 2026-12-25 19:15:20,037 celery.app.trace request_id=- Task orders.tasks.heal_stranded_captures[d05a7cd6-0358-4208-a13a-9c0a5874f6db] succeeded in 0.0791584819999116s: None
+INFO 2026-12-25 19:15:20,038 celery.app.trace request_id=- Task ops.tasks.collect_load_metrics[ddcb899a-ef3d-4805-9623-950eb9783162] succeeded in 0.02478113199958898s: None
+INFO 2026-12-25 19:15:20,050 common.notifications request_id=- email sent template=order_confirmation reference=2633
+INFO 2026-12-25 19:15:20,051 common.notifications request_id=- notification outbox row sent pk=127
+INFO 2026-12-25 19:15:20,060 common.notifications request_id=- email sent template=order_confirmation reference=2634
+INFO 2026-12-25 19:15:20,061 common.notifications request_id=- notification outbox row sent pk=128
+INFO 2026-12-25 19:15:20,070 common.notifications request_id=- email sent template=order_confirmation reference=2635
+INFO 2026-12-25 19:15:20,072 common.notifications request_id=- notification outbox row sent pk=129
+INFO 2026-12-25 19:15:20,079 common.notifications request_id=- email sent template=order_confirmation reference=2636
+INFO 2026-12-25 19:15:20,081 common.notifications request_id=- notification outbox row sent pk=130
+INFO 2026-12-25 19:15:20,089 common.notifications request_id=- email sent template=order_confirmation reference=2637
+INFO 2026-12-25 19:15:20,090 common.notifications request_id=- notification outbox row sent pk=131
+INFO 2026-12-25 19:15:20,098 common.notifications request_id=- email sent template=order_confirmation reference=2638
+INFO 2026-12-25 19:15:20,100 common.notifications request_id=- notification outbox row sent pk=132
+INFO 2026-12-25 19:15:20,107 common.notifications request_id=- email sent template=order_confirmation reference=2639
+INFO 2026-12-25 19:15:20,108 common.notifications request_id=- notification outbox row sent pk=133
+INFO 2026-12-25 19:15:20,115 common.notifications request_id=- email sent template=order_confirmation reference=2640
+INFO 2026-12-25 19:15:20,117 common.notifications request_id=- notification outbox row sent pk=134
+INFO 2026-12-25 19:15:20,123 common.notifications request_id=- email sent template=order_confirmation reference=2641
+INFO 2026-12-25 19:15:20,124 common.notifications request_id=- notification outbox row sent pk=135
+INFO 2026-12-25 19:15:20,132 common.notifications request_id=- email sent template=order_confirmation reference=2642
+INFO 2026-12-25 19:15:20,134 common.notifications request_id=- notification outbox row sent pk=136
+INFO 2026-12-25 19:15:20,147 common.notifications request_id=- email sent template=order_confirmation reference=2643
+INFO 2026-12-25 19:15:20,149 common.notifications request_id=- notification outbox row sent pk=137
+INFO 2026-12-25 19:15:20,160 common.notifications request_id=- email sent template=order_confirmation reference=2645
+INFO 2026-12-25 19:15:20,161 common.notifications request_id=- notification outbox row sent pk=138
+INFO 2026-12-25 19:15:20,170 common.notifications request_id=- email sent template=order_confirmation reference=2646
+INFO 2026-12-25 19:15:20,172 common.notifications request_id=- notification outbox row sent pk=139
+INFO 2026-12-25 19:15:20,180 common.notifications request_id=- email sent template=order_confirmation reference=2648
+INFO 2026-12-25 19:15:20,181 common.notifications request_id=- notification outbox row sent pk=140
+INFO 2026-12-25 19:15:20,188 common.notifications request_id=- email sent template=order_confirmation reference=2649
+INFO 2026-12-25 19:15:20,189 common.notifications request_id=- notification outbox row sent pk=141
+INFO 2026-12-25 19:15:20,212 ops.alerts request_id=- alert backup_stale suppressed (cooldown)
+INFO 2026-12-25 19:15:20,213 celery.app.trace request_id=- Task common.tasks.drain_notification_outbox[c5626e3b-4fc0-4889-88f1-1c6c513e2e97] succeeded in 0.26924912000049517s: None

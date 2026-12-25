@@ -1,0 +1,32 @@
+== 1. one buyer at a time, RACE-04 (stock 5)
+0 order ORD-2026-64E46194 captured stock after: 4
+1 order ORD-2026-9E0C574A captured stock after: 3
+2 order ORD-2026-782F6F4F captured stock after: 2
+3 order ORD-2026-1BE5A1CD captured stock after: 1
+4 order ORD-2026-A7FA65C6 captured stock after: 0
+5 add refused 400 Not enough stock
+6 add refused 400 Not enough stock
+== 2. 20 checkouts at the same moment, RACE-05 (stock 5), then each paid one at a time
+carts made: 20 orders made: 5 refused: ["(409, 'An item is no longer available in the requested quantity')", "(503, 'The server is busy. Retry shortly.')"] stock now: 5 held: 5
+paid: ['captured', 'captured', 'captured', 'captured', 'captured'] stock after paying: 0
+== 2b. 20 checkouts 40 ms apart, RACE-06 (stock 5), then each paid one at a time
+carts made: 20 orders made: 5 refused: ["(409, 'An item is no longer available in the requested quantity')"] stock now: 5 held: 5
+paid: ['captured', 'captured', 'captured', 'captured', 'captured'] stock after paying: 0
+== 2c. one cart submitted twice: same Idempotency-Key at the same moment, then a new key 30 ms later (a client that mints a key per click)
+  cart 1 same key gap 0 ['order ORD-2026-21D58807', 'order ORD-2026-21D58807'] distinct orders: 1 paid: ['captured']
+  cart 2 same key gap 0.03 ['order ORD-2026-8029C0EB', 'order ORD-2026-8029C0EB'] distinct orders: 1 paid: ['payment 404 Order not found']
+  cart 3 new key gap 0 ['order ORD-2026-431DB6D1', 'order ORD-2026-7C6FDF8E'] distinct orders: 2 paid: ['captured', 'captured']
+  cart 4 new key gap 0.03 ['order ORD-2026-BCB81EE0', 'order ORD-2026-45B66BFE'] distinct orders: 2 paid: ['captured', 'captured']
+  cart 5 new key gap 0.03 ['order ORD-2026-BD6E1FA4', 'order ORD-2026-9576374E'] distinct orders: 2 paid: ['captured', 'captured']
+== 3. a single-use coupon on 3 open carts, checked out one at a time
+applied: ['coupon 200', 'coupon 200', 'coupon 200']
+  cart 1 order ORD-2026-D8C7FEE0 coupon=ONCE003 captured
+  cart 2 (400, 'This coupon has reached its usage limit')
+  cart 3 (400, 'This coupon has reached its usage limit')
+  used_count: 1
+== 3c. a single-use coupon on 10 carts, checked out 40 ms apart, then each paid
+  orders made: 1 with the coupon: 1 refused: ["(400, 'This coupon has reached its usage limit')"] paid: ['captured']
+  paid orders with the coupon: 1 used_count: 1
+== 3b. a single-use coupon on an order that is never paid
+  unpaid order ORD-2026-B0C06543 used_count: 0 held stock of SKU-00014-S: 1
+  another shopper applies it: coupon 400 Invalid coupon code checkout: order ORD-2026-4A8D9012 coupon=None

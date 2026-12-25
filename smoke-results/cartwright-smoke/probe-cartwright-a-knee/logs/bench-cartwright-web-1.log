@@ -1,0 +1,300 @@
+INFO 2026-12-25 18:36:52,882 common.audit request_id=9c423f8426da492497495245199e278c audit catalogue.updated id=1430 actor=bench-admin order=None request_id=9c423f8426da492497495245199e278c detail={'action': 'updated', 'model': 'products.product', 'object_id': '46', 'object_repr': 'Saffron Lamp 00046'}
+127.0.0.1 - - [25/Dec/2026:18:36:52 +0000] "GET /api/v1/store/cart/ HTTP/1.1" 200 3278 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 18:36:52,887 common.audit request_id=9ee2cc8bc2114a48941ba5dd456e58d8 audit payment.verified id=1431 actor=None order=2667 request_id=9ee2cc8bc2114a48941ba5dd456e58d8 detail={'event_id': 'evt_00000158', 'razorpay_order_id': 'pi_00000161', 'razorpay_payment_id': 'pi_00000161'}
+INFO 2026-12-25 18:36:52,889 common.audit request_id=9ee2cc8bc2114a48941ba5dd456e58d8 audit order.paid id=1432 actor=None order=2667 request_id=9ee2cc8bc2114a48941ba5dd456e58d8 detail={'event_id': 'evt_00000158', 'total_amount': '4835.08'}
+127.0.0.1 - - [25/Dec/2026:18:36:52 +0000] "GET /api/v1/store/products/product-00062/ HTTP/1.1" 200 959 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:36:52 +0000] "PATCH /api/v1/store/products/product-00046/ HTTP/1.1" 200 965 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:36:52 +0000] "GET /api/v1/store/products/product-00058/ HTTP/1.1" 200 964 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:36:52 +0000] "GET /api/v1/store/products/product-00002/ HTTP/1.1" 200 946 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 18:36:52,954 common.audit request_id=d2bcbea3d73945cc86c3ca293c83996d audit payment.already_processed id=1433 actor=None order=2667 request_id=d2bcbea3d73945cc86c3ca293c83996d detail={'razorpay_order_id': 'pi_00000161', 'razorpay_payment_id': 'pi_00000161', 'order_status': 'confirmed'}
+INFO 2026-12-25 18:36:52,954 orders.views.payment request_id=d2bcbea3d73945cc86c3ca293c83996d Payment verify skipped: order 2667 already processed (confirmed)
+127.0.0.1 - - [25/Dec/2026:18:36:52 +0000] "GET /api/v1/store/products/product-00064/ HTTP/1.1" 200 965 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:36:52 +0000] "POST /api/v1/store/cart/ HTTP/1.1" 201 4343 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:36:52 +0000] "POST /api/v1/store/orders/payment/verify/ HTTP/1.1" 400 88 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:36:52 +0000] "POST /api/v1/webhooks/bench/ HTTP/1.1" 200 93 "-" "-"
+INFO 2026-12-25 18:36:53,001 common.audit request_id=11c198a131a344b89079146f5eea44ea audit payment.already_processed id=1434 actor=customer00130@bench.example order=2669 request_id=11c198a131a344b89079146f5eea44ea detail={'razorpay_order_id': 'pi_00000163', 'razorpay_payment_id': 'pi_00000163', 'order_status': 'confirmed'}
+INFO 2026-12-25 18:36:53,002 orders.views.payment request_id=11c198a131a344b89079146f5eea44ea Payment verify skipped: order 2669 already processed (confirmed)
+127.0.0.1 - - [25/Dec/2026:18:36:53 +0000] "POST /api/v1/store/orders/payment/verify/ HTTP/1.1" 400 88 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 18:36:53,017 common.audit request_id=6e3aac36228940ff926845e2fd77d935 audit catalogue.updated id=1435 actor=bench-admin order=None request_id=6e3aac36228940ff926845e2fd77d935 detail={'action': 'updated', 'model': 'products.product', 'object_id': '24', 'object_repr': 'Onyx Cushion 00024'}
+127.0.0.1 - - [25/Dec/2026:18:36:53 +0000] "GET /api/v1/store/products/product-00057/ HTTP/1.1" 200 966 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 18:36:53,029 common.audit request_id=abb8588ea64747829ffae1f597c5c4f5 audit payment.verified id=1436 actor=None order=2668 request_id=abb8588ea64747829ffae1f597c5c4f5 detail={'event_id': 'evt_00000160', 'razorpay_order_id': 'pi_00000162', 'razorpay_payment_id': 'pi_00000162'}
+INFO 2026-12-25 18:36:53,036 common.audit request_id=abb8588ea64747829ffae1f597c5c4f5 audit order.paid id=1437 actor=None order=2668 request_id=abb8588ea64747829ffae1f597c5c4f5 detail={'event_id': 'evt_00000160', 'total_amount': '9621.16'}
+127.0.0.1 - - [25/Dec/2026:18:36:53 +0000] "GET /api/v1/store/products/product-00061/ HTTP/1.1" 200 966 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:36:53 +0000] "POST /api/v1/account/token/refresh/ HTTP/1.1" 200 246 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:36:53 +0000] "PATCH /api/v1/store/products/product-00024/ HTTP/1.1" 200 964 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:36:53 +0000] "GET /api/v1/store/products/product-00073/ HTTP/1.1" 200 961 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:36:53 +0000] "GET /api/v1/store/products/product-00024/ HTTP/1.1" 200 964 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:36:53 +0000] "GET /api/v1/store/products/product-00002/ HTTP/1.1" 200 946 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 18:36:53,095 common.audit request_id=8bb74518dded4a9c8c2d7612b0aa1cfb audit payment.already_processed id=1438 actor=None order=2668 request_id=8bb74518dded4a9c8c2d7612b0aa1cfb detail={'razorpay_order_id': 'pi_00000162', 'razorpay_payment_id': 'pi_00000162', 'order_status': 'confirmed'}
+INFO 2026-12-25 18:36:53,095 orders.views.payment request_id=8bb74518dded4a9c8c2d7612b0aa1cfb Payment verify skipped: order 2668 already processed (confirmed)
+127.0.0.1 - - [25/Dec/2026:18:36:53 +0000] "POST /api/v1/account/logout/ HTTP/1.1" 200 25 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:36:53 +0000] "POST /api/v1/store/orders/payment/verify/ HTTP/1.1" 400 88 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:36:53 +0000] "GET /api/v1/store/products/product-00008/ HTTP/1.1" 200 959 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:36:53 +0000] "GET /api/v1/store/orders/guest/ORD-2026-6303E8A7/ HTTP/1.1" 200 1048 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:36:53 +0000] "POST /api/v1/webhooks/bench/ HTTP/1.1" 200 93 "-" "-"
+INFO 2026-12-25 18:36:53,146 common.audit request_id=5670e9ab262043649a369dd4f16a23b9 audit catalogue.updated id=1439 actor=bench-admin order=None request_id=5670e9ab262043649a369dd4f16a23b9 detail={'action': 'updated', 'model': 'products.product', 'object_id': '80', 'object_repr': 'Lilac Sandal 00080'}
+127.0.0.1 - - [25/Dec/2026:18:36:53 +0000] "POST /api/v1/store/cart/ HTTP/1.1" 201 5358 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:36:53 +0000] "DELETE /api/v1/store/cart/2275/ HTTP/1.1" 200 127 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:36:53 +0000] "PATCH /api/v1/store/products/product-00049/ HTTP/1.1" 401 210 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:36:53 +0000] "PATCH /api/v1/store/products/product-00080/ HTTP/1.1" 200 964 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 18:36:53,200 common.audit request_id=63143f6958694517a563e26bcf013f54 audit payment.initiated id=1440 actor=customer00114@bench.example order=2673 request_id=63143f6958694517a563e26bcf013f54 detail={'razorpay_order_id': 'pi_00000167', 'amount_paise': 477608}
+127.0.0.1 - - [25/Dec/2026:18:36:53 +0000] "GET /api/v1/store/products/product-00002/ HTTP/1.1" 200 946 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:36:53 +0000] "POST /api/v1/store/orders/payment/ HTTP/1.1" 200 128 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:36:53 +0000] "POST /api/v1/store/cart/ HTTP/1.1" 201 8539 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:36:53 +0000] "POST /api/v1/store/cart/ HTTP/1.1" 201 6439 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:36:53 +0000] "GET /api/v1/store/cart/ HTTP/1.1" 200 2230 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 18:36:53,283 common.audit request_id=fed6a0c3617c429c9e9da216c2f6084d audit payment.verified id=1441 actor=None order=2670 request_id=fed6a0c3617c429c9e9da216c2f6084d detail={'event_id': 'evt_00000161', 'razorpay_order_id': 'pi_00000164', 'razorpay_payment_id': 'pi_00000164'}
+INFO 2026-12-25 18:36:53,287 common.audit request_id=fed6a0c3617c429c9e9da216c2f6084d audit order.paid id=1442 actor=None order=2670 request_id=fed6a0c3617c429c9e9da216c2f6084d detail={'event_id': 'evt_00000161', 'total_amount': '8107.46'}
+127.0.0.1 - - [25/Dec/2026:18:36:53 +0000] "GET /api/v1/store/products/product-00002/ HTTP/1.1" 200 946 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:36:53 +0000] "PATCH /api/v1/store/cart/2354/ HTTP/1.1" 200 3278 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:36:53 +0000] "GET /api/v1/store/products/product-00050/ HTTP/1.1" 200 960 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:36:53 +0000] "GET /api/v1/account/addresses/ HTTP/1.1" 200 165 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:36:53 +0000] "GET /api/v1/store/products/product-00007/ HTTP/1.1" 200 956 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:36:53 +0000] "GET /api/v1/store/products/product-00027/ HTTP/1.1" 200 962 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 18:36:53,327 common.audit request_id=e3d9eb11f76249f59204889d081ef1dc audit catalogue.updated id=1443 actor=bench-admin order=None request_id=e3d9eb11f76249f59204889d081ef1dc detail={'action': 'updated', 'model': 'products.product', 'object_id': '40', 'object_repr': 'Jade Soap 00040'}
+INFO 2026-12-25 18:36:53,335 common.audit request_id=d43dc4d093624fc6bc3bd9207c69c33f audit payment.already_processed id=1444 actor=customer00127@bench.example order=2670 request_id=d43dc4d093624fc6bc3bd9207c69c33f detail={'razorpay_order_id': 'pi_00000164', 'razorpay_payment_id': 'pi_00000164', 'order_status': 'confirmed'}
+INFO 2026-12-25 18:36:53,335 orders.views.payment request_id=d43dc4d093624fc6bc3bd9207c69c33f Payment verify skipped: order 2670 already processed (confirmed)
+127.0.0.1 - - [25/Dec/2026:18:36:53 +0000] "POST /api/v1/store/orders/payment/verify/ HTTP/1.1" 400 88 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 18:36:53,363 common.audit request_id=d03fa3650e9440dcb7aefc2b12b0e276 audit payment.already_processed id=1445 actor=None order=2671 request_id=d03fa3650e9440dcb7aefc2b12b0e276 detail={'razorpay_order_id': 'pi_00000165', 'razorpay_payment_id': 'pi_00000165', 'order_status': 'confirmed'}
+INFO 2026-12-25 18:36:53,363 orders.views.payment request_id=d03fa3650e9440dcb7aefc2b12b0e276 Payment verify skipped: order 2671 already processed (confirmed)
+127.0.0.1 - - [25/Dec/2026:18:36:53 +0000] "DELETE /api/v1/store/cart/2334/ HTTP/1.1" 200 2219 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:36:53 +0000] "POST /api/v1/store/orders/payment/verify/ HTTP/1.1" 400 88 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:36:53 +0000] "GET /api/v1/store/products/product-00022/ HTTP/1.1" 200 960 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:36:53 +0000] "POST /api/v1/webhooks/bench/ HTTP/1.1" 200 93 "-" "-"
+127.0.0.1 - - [25/Dec/2026:18:36:53 +0000] "GET /api/v1/store/cart/ HTTP/1.1" 200 3270 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:36:53 +0000] "PATCH /api/v1/store/products/product-00040/ HTTP/1.1" 200 961 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:36:53 +0000] "GET /api/v1/store/products/product-00018/ HTTP/1.1" 200 959 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:36:53 +0000] "DELETE /api/v1/store/cart/2250/ HTTP/1.1" 200 1181 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:36:53 +0000] "GET /api/v1/store/products/product-00059/ HTTP/1.1" 200 963 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:36:53 +0000] "GET /api/v1/store/orders/guest/ORD-2026-BC8141B7/ HTTP/1.1" 200 1054 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:36:53 +0000] "GET /api/v1/store/products/product-00007/ HTTP/1.1" 200 956 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:36:53 +0000] "GET /api/v1/store/products/product-00073/ HTTP/1.1" 200 961 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:36:53 +0000] "POST /api/v1/account/token/refresh/ HTTP/1.1" 200 246 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:36:53 +0000] "GET /api/v1/store/products/product-00050/ HTTP/1.1" 200 960 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:36:53 +0000] "GET /api/v1/store/cart/ HTTP/1.1" 200 6408 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 18:36:53,497 common.audit request_id=c1173dd3613442d792747dd1a8b0e339 audit catalogue.updated id=1446 actor=bench-admin order=None request_id=c1173dd3613442d792747dd1a8b0e339 detail={'action': 'updated', 'model': 'products.product', 'object_id': '61', 'object_repr': 'Amber Planter 00061'}
+127.0.0.1 - - [25/Dec/2026:18:36:53 +0000] "POST /api/v1/store/cart/ HTTP/1.1" 201 3292 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:36:53 +0000] "POST /api/v1/account/token/refresh/ HTTP/1.1" 200 246 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:36:53 +0000] "GET /api/v1/store/products/product-00052/ HTTP/1.1" 200 961 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:36:53 +0000] "PATCH /api/v1/store/products/product-00061/ HTTP/1.1" 200 966 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:36:53 +0000] "POST /api/v1/store/cart/ HTTP/1.1" 201 4333 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:36:53 +0000] "GET /api/v1/store/products/product-00010/ HTTP/1.1" 200 956 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:36:53 +0000] "GET /api/v1/store/cart/ HTTP/1.1" 200 4343 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:36:53 +0000] "GET /api/v1/store/orders/guest/ORD-2026-15E753DE/ HTTP/1.1" 200 1049 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:36:53 +0000] "GET /api/v1/store/orders/2669/ HTTP/1.1" 200 1069 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:36:53 +0000] "GET /api/v1/store/products/product-00056/ HTTP/1.1" 200 961 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:36:53 +0000] "GET /api/v1/account/addresses/ HTTP/1.1" 200 167 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:36:53 +0000] "PATCH /api/v1/store/products/product-00052/ HTTP/1.1" 401 210 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 18:36:53,633 common.audit request_id=f1972387a0f64a51b495a6185be8552b audit catalogue.updated id=1447 actor=bench-admin order=None request_id=f1972387a0f64a51b495a6185be8552b detail={'action': 'updated', 'model': 'products.product', 'object_id': '56', 'object_repr': 'Amber Kurta 00056'}
+127.0.0.1 - - [25/Dec/2026:18:36:53 +0000] "GET /api/v1/store/orders/guest/ORD-2026-DE8F0165/ HTTP/1.1" 200 1050 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:36:53 +0000] "PATCH /api/v1/store/products/product-00056/ HTTP/1.1" 200 961 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:36:53 +0000] "GET /api/v1/store/products/product-00052/ HTTP/1.1" 200 961 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:36:53 +0000] "POST /api/v1/store/cart/ HTTP/1.1" 201 9575 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:36:53 +0000] "GET /api/v1/account/addresses/ HTTP/1.1" 200 165 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:36:53 +0000] "GET /api/v1/store/products/product-00002/ HTTP/1.1" 200 946 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:36:53 +0000] "POST /api/v1/store/cart/ HTTP/1.1" 201 4332 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 18:36:53,737 common.audit request_id=62ad5ad6774c41fdb45f5f7cb0a186ba audit catalogue.updated id=1448 actor=bench-admin order=None request_id=62ad5ad6774c41fdb45f5f7cb0a186ba detail={'action': 'updated', 'model': 'products.product', 'object_id': '20', 'object_repr': 'Slate Bottle 00020'}
+127.0.0.1 - - [25/Dec/2026:18:36:53 +0000] "GET /api/v1/store/orders/2670/ HTTP/1.1" 200 1021 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:36:53 +0000] "PATCH /api/v1/store/products/product-00020/ HTTP/1.1" 200 961 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:36:53 +0000] "GET /api/v1/store/orders/guest/ORD-2026-EA5AF322/ HTTP/1.1" 200 1065 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:36:53 +0000] "POST /api/v1/store/cart/ HTTP/1.1" 201 3256 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 18:36:53,826 common.audit request_id=1a999ea502754811835bf9a69a603abd audit payment.verified id=1449 actor=None order=2673 request_id=1a999ea502754811835bf9a69a603abd detail={'event_id': 'evt_00000163', 'razorpay_order_id': 'pi_00000167', 'razorpay_payment_id': 'pi_00000167'}
+INFO 2026-12-25 18:36:53,827 common.audit request_id=1a999ea502754811835bf9a69a603abd audit order.paid id=1450 actor=None order=2673 request_id=1a999ea502754811835bf9a69a603abd detail={'event_id': 'evt_00000163', 'total_amount': '4776.08'}
+INFO 2026-12-25 18:36:53,840 common.audit request_id=9f2c44bebe7140419d5ed9aa107b51c5 audit catalogue.updated id=1451 actor=bench-admin order=None request_id=9f2c44bebe7140419d5ed9aa107b51c5 detail={'action': 'updated', 'model': 'products.product', 'object_id': '51', 'object_repr': 'Saffron Dupatta 00051'}
+INFO 2026-12-25 18:36:53,842 common.audit request_id=d251275081e144a2be0516e481f60da5 audit payment.already_processed id=1452 actor=customer00114@bench.example order=2673 request_id=d251275081e144a2be0516e481f60da5 detail={'razorpay_order_id': 'pi_00000167', 'razorpay_payment_id': 'pi_00000167', 'order_status': 'confirmed'}
+INFO 2026-12-25 18:36:53,842 orders.views.payment request_id=d251275081e144a2be0516e481f60da5 Payment verify skipped: order 2673 already processed (confirmed)
+127.0.0.1 - - [25/Dec/2026:18:36:53 +0000] "POST /api/v1/store/orders/payment/verify/ HTTP/1.1" 400 88 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:36:53 +0000] "GET /api/v1/store/cart/ HTTP/1.1" 200 3270 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:36:53 +0000] "PATCH /api/v1/store/products/product-00051/ HTTP/1.1" 200 967 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:36:53 +0000] "POST /api/v1/webhooks/bench/ HTTP/1.1" 200 93 "-" "-"
+127.0.0.1 - - [25/Dec/2026:18:36:53 +0000] "GET /api/v1/store/products/product-00043/ HTTP/1.1" 200 961 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:36:53 +0000] "GET /api/v1/account/addresses/ HTTP/1.1" 200 167 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:36:53 +0000] "GET /api/v1/store/cart/ HTTP/1.1" 200 6408 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:36:53 +0000] "POST /api/v1/store/cart/ HTTP/1.1" 201 2237 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:36:53 +0000] "GET /api/v1/store/cart/ HTTP/1.1" 200 4333 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:36:53 +0000] "PATCH /api/v1/store/cart/2341/ HTTP/1.1" 200 3292 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:36:53 +0000] "PATCH /api/v1/store/products/product-00054/ HTTP/1.1" 401 210 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:36:53 +0000] "DELETE /api/v1/store/cart/2389/ HTTP/1.1" 200 3290 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 18:36:53,984 common.audit request_id=b1bf358ee6aa43db8ad50036a53da6f3 audit catalogue.updated id=1453 actor=bench-admin order=None request_id=b1bf358ee6aa43db8ad50036a53da6f3 detail={'action': 'updated', 'model': 'products.product', 'object_id': '52', 'object_repr': 'Slate Dupatta 00052'}
+127.0.0.1 - - [25/Dec/2026:18:36:54 +0000] "PATCH /api/v1/store/products/product-00052/ HTTP/1.1" 200 961 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:36:54 +0000] "POST /api/v1/account/token/refresh/ HTTP/1.1" 200 246 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:36:54 +0000] "GET /api/v1/store/cart/ HTTP/1.1" 200 4332 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:36:54 +0000] "POST /api/v1/store/cart/ HTTP/1.1" 201 4312 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:36:54 +0000] "GET /api/v1/store/orders/2673/ HTTP/1.1" 200 1053 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 18:36:54,076 common.audit request_id=15bc53abacdf42f9a8c01e2f8f552b82 audit catalogue.updated id=1454 actor=bench-admin order=None request_id=15bc53abacdf42f9a8c01e2f8f552b82 detail={'action': 'updated', 'model': 'products.product', 'object_id': '81', 'object_repr': 'Maroon Notebook 00081'}
+127.0.0.1 - - [25/Dec/2026:18:36:54 +0000] "PATCH /api/v1/store/products/product-00081/ HTTP/1.1" 200 968 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:36:54 +0000] "PATCH /api/v1/store/cart/2295/ HTTP/1.1" 200 3270 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:36:54 +0000] "POST /api/v1/store/cart/ HTTP/1.1" 201 3274 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:36:54 +0000] "GET /api/v1/store/cart/ HTTP/1.1" 200 6408 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 18:36:54,161 common.audit request_id=48b7a35d58e74e8c99033eaea2f87cb1 audit catalogue.updated id=1455 actor=bench-admin order=None request_id=48b7a35d58e74e8c99033eaea2f87cb1 detail={'action': 'updated', 'model': 'products.product', 'object_id': '41', 'object_repr': 'Amber Sandal 00041'}
+127.0.0.1 - - [25/Dec/2026:18:36:54 +0000] "PATCH /api/v1/store/cart/2393/ HTTP/1.1" 200 3292 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:36:54 +0000] "PATCH /api/v1/store/products/product-00058/ HTTP/1.1" 401 210 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:36:54 +0000] "DELETE /api/v1/store/cart/2308/ HTTP/1.1" 200 2235 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:36:54 +0000] "PATCH /api/v1/store/products/product-00041/ HTTP/1.1" 200 964 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:36:54 +0000] "GET /api/v1/account/addresses/ HTTP/1.1" 200 165 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:36:54 +0000] "GET /api/v1/store/cart/ HTTP/1.1" 200 4332 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 18:36:54,241 common.audit request_id=24ae01c6396046de9eae551a3ad454cf audit catalogue.updated id=1456 actor=bench-admin order=None request_id=24ae01c6396046de9eae551a3ad454cf detail={'action': 'updated', 'model': 'products.product', 'object_id': '62', 'object_repr': 'Mint Saree 00062'}
+127.0.0.1 - - [25/Dec/2026:18:36:54 +0000] "POST /api/v1/store/cart/ HTTP/1.1" 201 5349 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:36:54 +0000] "PATCH /api/v1/store/products/product-00062/ HTTP/1.1" 200 959 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:36:54 +0000] "POST /api/v1/store/cart/ HTTP/1.1" 201 4325 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:36:54 +0000] "GET /api/v1/store/cart/ HTTP/1.1" 200 3292 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:36:54 +0000] "PATCH /api/v1/store/products/product-00062/ HTTP/1.1" 401 210 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 18:36:54,324 common.audit request_id=b66019c4fdf94c088b135fa2fed0915f audit catalogue.updated id=1457 actor=bench-admin order=None request_id=b66019c4fdf94c088b135fa2fed0915f detail={'action': 'updated', 'model': 'products.product', 'object_id': '58', 'object_repr': 'Mint Bottle 00058'}
+127.0.0.1 - - [25/Dec/2026:18:36:54 +0000] "PATCH /api/v1/store/products/product-00058/ HTTP/1.1" 200 964 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:36:54 +0000] "GET /api/v1/account/addresses/ HTTP/1.1" 200 165 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 18:36:54,382 common.audit request_id=1bfbbc64a0c74e2f99d73f0e259be8e0 audit catalogue.updated id=1458 actor=bench-admin order=None request_id=1bfbbc64a0c74e2f99d73f0e259be8e0 detail={'action': 'updated', 'model': 'products.product', 'object_id': '21', 'object_repr': 'Onyx Lamp 00021'}
+127.0.0.1 - - [25/Dec/2026:18:36:54 +0000] "PATCH /api/v1/store/products/product-00021/ HTTP/1.1" 200 962 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:36:54 +0000] "GET /api/v1/store/cart/ HTTP/1.1" 200 5349 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:36:54 +0000] "PATCH /api/v1/store/cart/2402/ HTTP/1.1" 200 4325 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 18:36:54,452 common.audit request_id=ff203a4f06754936976228dac74de6f7 audit catalogue.updated id=1459 actor=bench-admin order=None request_id=ff203a4f06754936976228dac74de6f7 detail={'action': 'updated', 'model': 'products.product', 'object_id': '52', 'object_repr': 'Slate Dupatta 00052'}
+127.0.0.1 - - [25/Dec/2026:18:36:54 +0000] "POST /api/v1/store/cart/ HTTP/1.1" 201 4346 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:36:54 +0000] "PATCH /api/v1/store/products/product-00063/ HTTP/1.1" 401 210 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:36:54 +0000] "PATCH /api/v1/store/products/product-00052/ HTTP/1.1" 200 961 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:36:54 +0000] "GET /api/v1/account/addresses/ HTTP/1.1" 200 165 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 18:36:54,512 common.audit request_id=0f6430c50523428fa03776f428428ff8 audit catalogue.updated id=1460 actor=bench-admin order=None request_id=0f6430c50523428fa03776f428428ff8 detail={'action': 'updated', 'model': 'products.product', 'object_id': '55', 'object_repr': 'Teal Rug 00055'}
+127.0.0.1 - - [25/Dec/2026:18:36:54 +0000] "PATCH /api/v1/store/products/product-00055/ HTTP/1.1" 200 960 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:36:54 +0000] "POST /api/v1/store/cart/ HTTP/1.1" 201 6402 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 18:36:54,574 common.audit request_id=81cc4f23b55147af849b4813b9756ad9 audit catalogue.updated id=1461 actor=bench-admin order=None request_id=81cc4f23b55147af849b4813b9756ad9 detail={'action': 'updated', 'model': 'products.product', 'object_id': '82', 'object_repr': 'Saffron Shirt 00082'}
+127.0.0.1 - - [25/Dec/2026:18:36:54 +0000] "POST /api/v1/store/cart/ HTTP/1.1" 201 5381 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:36:54 +0000] "PATCH /api/v1/store/products/product-00082/ HTTP/1.1" 200 966 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:36:54 +0000] "PATCH /api/v1/store/products/product-00067/ HTTP/1.1" 401 210 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:36:54 +0000] "GET /api/v1/account/addresses/ HTTP/1.1" 200 165 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 18:36:54,650 common.audit request_id=a51d9098798d4e57a1a59f2c31c61c0a audit catalogue.updated id=1462 actor=bench-admin order=None request_id=a51d9098798d4e57a1a59f2c31c61c0a detail={'action': 'updated', 'model': 'products.product', 'object_id': '42', 'object_repr': 'Olive Rug 00042'}
+127.0.0.1 - - [25/Dec/2026:18:36:54 +0000] "PATCH /api/v1/store/products/product-00042/ HTTP/1.1" 200 962 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:36:54 +0000] "PATCH /api/v1/store/products/product-00069/ HTTP/1.1" 401 210 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 18:36:54,699 common.audit request_id=01f6d90ac9304fcabf3b5ed36e3b0899 audit catalogue.updated id=1463 actor=bench-admin order=None request_id=01f6d90ac9304fcabf3b5ed36e3b0899 detail={'action': 'updated', 'model': 'products.product', 'object_id': '69', 'object_repr': 'Onyx Notebook 00069'}
+127.0.0.1 - - [25/Dec/2026:18:36:54 +0000] "PATCH /api/v1/store/products/product-00069/ HTTP/1.1" 200 963 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:36:54 +0000] "GET /api/v1/account/addresses/ HTTP/1.1" 200 165 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 18:36:54,751 common.audit request_id=49a078addd8b4ed8a82f535cd72ed27c audit catalogue.updated id=1464 actor=bench-admin order=None request_id=49a078addd8b4ed8a82f535cd72ed27c detail={'action': 'updated', 'model': 'products.product', 'object_id': '59', 'object_repr': 'Indigo Bottle 00059'}
+127.0.0.1 - - [25/Dec/2026:18:36:54 +0000] "PATCH /api/v1/store/products/product-00059/ HTTP/1.1" 200 963 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:36:54 +0000] "PATCH /api/v1/store/products/product-00070/ HTTP/1.1" 401 210 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 18:36:54,798 common.audit request_id=ba1ff0bd37584c21b40500d8b596b33e audit catalogue.updated id=1465 actor=bench-admin order=None request_id=ba1ff0bd37584c21b40500d8b596b33e detail={'action': 'updated', 'model': 'products.product', 'object_id': '24', 'object_repr': 'Onyx Cushion 00024'}
+127.0.0.1 - - [25/Dec/2026:18:36:54 +0000] "PATCH /api/v1/store/products/product-00024/ HTTP/1.1" 200 964 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:36:54 +0000] "GET /api/v1/account/addresses/ HTTP/1.1" 200 165 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 18:36:54,842 common.audit request_id=525edb874d084a1fbcc20a3fae533129 audit catalogue.updated id=1466 actor=bench-admin order=None request_id=525edb874d084a1fbcc20a3fae533129 detail={'action': 'updated', 'model': 'products.product', 'object_id': '56', 'object_repr': 'Amber Kurta 00056'}
+127.0.0.1 - - [25/Dec/2026:18:36:54 +0000] "PATCH /api/v1/store/products/product-00056/ HTTP/1.1" 200 961 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:36:54 +0000] "PATCH /api/v1/store/products/product-00073/ HTTP/1.1" 401 210 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 18:36:54,889 common.audit request_id=f4837cd8dc5c4f7d893dfe89071dfdef audit catalogue.updated id=1467 actor=bench-admin order=None request_id=f4837cd8dc5c4f7d893dfe89071dfdef detail={'action': 'updated', 'model': 'products.product', 'object_id': '59', 'object_repr': 'Indigo Bottle 00059'}
+127.0.0.1 - - [25/Dec/2026:18:36:54 +0000] "PATCH /api/v1/store/products/product-00059/ HTTP/1.1" 200 963 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 18:36:54,938 common.audit request_id=76c4bd1a1b8c486fa0bc3cd7dd35b168 audit catalogue.updated id=1468 actor=bench-admin order=None request_id=76c4bd1a1b8c486fa0bc3cd7dd35b168 detail={'action': 'updated', 'model': 'products.product', 'object_id': '86', 'object_repr': 'Charcoal Pen 00086'}
+127.0.0.1 - - [25/Dec/2026:18:36:54 +0000] "PATCH /api/v1/store/products/product-00086/ HTTP/1.1" 200 957 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:36:54 +0000] "PATCH /api/v1/store/products/product-00084/ HTTP/1.1" 401 210 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 18:36:54,984 common.audit request_id=824a0a8cf5134634a6d4e8356f897c6d audit catalogue.updated id=1469 actor=bench-admin order=None request_id=824a0a8cf5134634a6d4e8356f897c6d detail={'action': 'updated', 'model': 'products.product', 'object_id': '52', 'object_repr': 'Slate Dupatta 00052'}
+127.0.0.1 - - [25/Dec/2026:18:36:54 +0000] "PATCH /api/v1/store/products/product-00052/ HTTP/1.1" 200 961 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 18:36:55,032 common.audit request_id=2a11d7666ac54645a344c9ae908185d5 audit catalogue.updated id=1470 actor=bench-admin order=None request_id=2a11d7666ac54645a344c9ae908185d5 detail={'action': 'updated', 'model': 'products.product', 'object_id': '72', 'object_repr': 'Teal Kurta 00072'}
+127.0.0.1 - - [25/Dec/2026:18:36:55 +0000] "PATCH /api/v1/store/products/product-00072/ HTTP/1.1" 200 962 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:36:55 +0000] "PATCH /api/v1/store/products/product-00085/ HTTP/1.1" 401 210 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 18:36:55,084 common.audit request_id=d4252337d70b457ca22e9f36319b647b audit catalogue.updated id=1471 actor=bench-admin order=None request_id=d4252337d70b457ca22e9f36319b647b detail={'action': 'updated', 'model': 'products.product', 'object_id': '62', 'object_repr': 'Mint Saree 00062'}
+127.0.0.1 - - [25/Dec/2026:18:36:55 +0000] "PATCH /api/v1/store/products/product-00062/ HTTP/1.1" 200 959 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 18:36:55,130 common.audit request_id=8a1c0082e6e34294803d311a36bfafe3 audit catalogue.updated id=1472 actor=bench-admin order=None request_id=8a1c0082e6e34294803d311a36bfafe3 detail={'action': 'updated', 'model': 'products.product', 'object_id': '31', 'object_repr': 'Plum Sneaker 00031'}
+127.0.0.1 - - [25/Dec/2026:18:36:55 +0000] "PATCH /api/v1/store/products/product-00031/ HTTP/1.1" 200 964 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:36:55 +0000] "PATCH /api/v1/store/products/product-00090/ HTTP/1.1" 401 210 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 18:36:55,181 common.audit request_id=646a18f826614eb4ab3961905d6101fd audit catalogue.updated id=1473 actor=bench-admin order=None request_id=646a18f826614eb4ab3961905d6101fd detail={'action': 'updated', 'model': 'products.product', 'object_id': '65', 'object_repr': 'Jade Shirt 00065'}
+127.0.0.1 - - [25/Dec/2026:18:36:55 +0000] "PATCH /api/v1/store/products/product-00065/ HTTP/1.1" 200 962 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 18:36:55,228 common.audit request_id=214676addfd84512848625317085ddcb audit catalogue.updated id=1474 actor=bench-admin order=None request_id=214676addfd84512848625317085ddcb detail={'action': 'updated', 'model': 'products.product', 'object_id': '65', 'object_repr': 'Jade Shirt 00065'}
+127.0.0.1 - - [25/Dec/2026:18:36:55 +0000] "PATCH /api/v1/store/products/product-00065/ HTTP/1.1" 200 962 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:36:55 +0000] "PATCH /api/v1/store/products/product-00097/ HTTP/1.1" 401 210 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 18:36:55,279 common.audit request_id=08997bc825804cf6a4288456ca186cc0 audit catalogue.updated id=1475 actor=bench-admin order=None request_id=08997bc825804cf6a4288456ca186cc0 detail={'action': 'updated', 'model': 'products.product', 'object_id': '95', 'object_repr': 'Ivory Bottle 00095'}
+127.0.0.1 - - [25/Dec/2026:18:36:55 +0000] "PATCH /api/v1/store/products/product-00095/ HTTP/1.1" 200 962 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 18:36:55,324 common.audit request_id=1b6c674913514ce7afb4d70b8a5e7f42 audit catalogue.updated id=1476 actor=bench-admin order=None request_id=1b6c674913514ce7afb4d70b8a5e7f42 detail={'action': 'updated', 'model': 'products.product', 'object_id': '60', 'object_repr': 'Pearl Watch 00060'}
+127.0.0.1 - - [25/Dec/2026:18:36:55 +0000] "PATCH /api/v1/store/products/product-00060/ HTTP/1.1" 200 964 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 18:36:55,368 common.audit request_id=fa66deb6871847b78673ff9ff210d4bb audit catalogue.updated id=1477 actor=bench-admin order=None request_id=fa66deb6871847b78673ff9ff210d4bb detail={'action': 'updated', 'model': 'products.product', 'object_id': '73', 'object_repr': 'Onyx Dupatta 00073'}
+127.0.0.1 - - [25/Dec/2026:18:36:55 +0000] "PATCH /api/v1/store/products/product-00073/ HTTP/1.1" 200 961 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 18:36:55,413 common.audit request_id=2dab594562d8477186c26d97af197550 audit catalogue.updated id=1478 actor=bench-admin order=None request_id=2dab594562d8477186c26d97af197550 detail={'action': 'updated', 'model': 'products.product', 'object_id': '71', 'object_repr': 'Charcoal Watch 00071'}
+127.0.0.1 - - [25/Dec/2026:18:36:55 +0000] "PATCH /api/v1/store/products/product-00071/ HTTP/1.1" 200 967 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 18:36:55,455 common.audit request_id=e5cb953401f54f1fb439f0ffe5862979 audit catalogue.updated id=1479 actor=bench-admin order=None request_id=e5cb953401f54f1fb439f0ffe5862979 detail={'action': 'updated', 'model': 'products.product', 'object_id': '41', 'object_repr': 'Amber Sandal 00041'}
+127.0.0.1 - - [25/Dec/2026:18:36:55 +0000] "PATCH /api/v1/store/products/product-00041/ HTTP/1.1" 200 964 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 18:36:55,502 common.audit request_id=6efb49257ad64b2b9ef960771c0f506f audit catalogue.updated id=1480 actor=bench-admin order=None request_id=6efb49257ad64b2b9ef960771c0f506f detail={'action': 'updated', 'model': 'products.product', 'object_id': '69', 'object_repr': 'Onyx Notebook 00069'}
+127.0.0.1 - - [25/Dec/2026:18:36:55 +0000] "PATCH /api/v1/store/products/product-00069/ HTTP/1.1" 200 963 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 18:36:55,546 common.audit request_id=111624679aa94021a3093d78588472dc audit catalogue.updated id=1481 actor=bench-admin order=None request_id=111624679aa94021a3093d78588472dc detail={'action': 'updated', 'model': 'products.product', 'object_id': '69', 'object_repr': 'Onyx Notebook 00069'}
+127.0.0.1 - - [25/Dec/2026:18:36:55 +0000] "PATCH /api/v1/store/products/product-00069/ HTTP/1.1" 200 963 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 18:36:55,592 common.audit request_id=204c35baf4be4c8191ed5f3487e93c73 audit catalogue.updated id=1482 actor=bench-admin order=None request_id=204c35baf4be4c8191ed5f3487e93c73 detail={'action': 'updated', 'model': 'products.product', 'object_id': '69', 'object_repr': 'Onyx Notebook 00069'}
+127.0.0.1 - - [25/Dec/2026:18:36:55 +0000] "PATCH /api/v1/store/products/product-00069/ HTTP/1.1" 200 963 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 18:36:55,636 common.audit request_id=4ac0e36aeb3d463a94cece5ece4a5a17 audit catalogue.updated id=1483 actor=bench-admin order=None request_id=4ac0e36aeb3d463a94cece5ece4a5a17 detail={'action': 'updated', 'model': 'products.product', 'object_id': '78', 'object_repr': 'Ivory Jacket 00078'}
+127.0.0.1 - - [25/Dec/2026:18:36:55 +0000] "PATCH /api/v1/store/products/product-00078/ HTTP/1.1" 200 965 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 18:36:55,681 common.audit request_id=63f757a229fe45e5af7b7b7c6e6d20a4 audit catalogue.updated id=1484 actor=bench-admin order=None request_id=63f757a229fe45e5af7b7b7c6e6d20a4 detail={'action': 'updated', 'model': 'products.product', 'object_id': '73', 'object_repr': 'Onyx Dupatta 00073'}
+127.0.0.1 - - [25/Dec/2026:18:36:55 +0000] "PATCH /api/v1/store/products/product-00073/ HTTP/1.1" 200 961 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 18:36:55,729 common.audit request_id=666c703a1e9a42b4813233b121fa3cce audit catalogue.updated id=1485 actor=bench-admin order=None request_id=666c703a1e9a42b4813233b121fa3cce detail={'action': 'updated', 'model': 'products.product', 'object_id': '52', 'object_repr': 'Slate Dupatta 00052'}
+127.0.0.1 - - [25/Dec/2026:18:36:55 +0000] "PATCH /api/v1/store/products/product-00052/ HTTP/1.1" 200 961 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 18:36:55,772 common.audit request_id=2d60d69b92b44ad4923dbea5860fe0c1 audit catalogue.updated id=1486 actor=bench-admin order=None request_id=2d60d69b92b44ad4923dbea5860fe0c1 detail={'action': 'updated', 'model': 'products.product', 'object_id': '73', 'object_repr': 'Onyx Dupatta 00073'}
+127.0.0.1 - - [25/Dec/2026:18:36:55 +0000] "PATCH /api/v1/store/products/product-00073/ HTTP/1.1" 200 961 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 18:36:55,823 common.audit request_id=cd6016d06b6649d48c8f3cc6c8be0667 audit catalogue.updated id=1487 actor=bench-admin order=None request_id=cd6016d06b6649d48c8f3cc6c8be0667 detail={'action': 'updated', 'model': 'products.product', 'object_id': '73', 'object_repr': 'Onyx Dupatta 00073'}
+127.0.0.1 - - [25/Dec/2026:18:36:55 +0000] "PATCH /api/v1/store/products/product-00073/ HTTP/1.1" 200 961 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 18:36:55,869 common.audit request_id=f46c96b13234465aa0a9bdcb1aa9bdff audit catalogue.updated id=1488 actor=bench-admin order=None request_id=f46c96b13234465aa0a9bdcb1aa9bdff detail={'action': 'updated', 'model': 'products.product', 'object_id': '73', 'object_repr': 'Onyx Dupatta 00073'}
+127.0.0.1 - - [25/Dec/2026:18:36:55 +0000] "PATCH /api/v1/store/products/product-00073/ HTTP/1.1" 200 961 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 18:36:55,916 common.audit request_id=3bc8adef965b497dbb9cbb3d651f8711 audit catalogue.updated id=1489 actor=bench-admin order=None request_id=3bc8adef965b497dbb9cbb3d651f8711 detail={'action': 'updated', 'model': 'products.product', 'object_id': '94', 'object_repr': 'Plum Tote 00094'}
+127.0.0.1 - - [25/Dec/2026:18:36:55 +0000] "PATCH /api/v1/store/products/product-00094/ HTTP/1.1" 200 960 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 18:36:55,960 common.audit request_id=44a4da94b2eb4ce294f35eab0b0bb8b2 audit catalogue.updated id=1490 actor=bench-admin order=None request_id=44a4da94b2eb4ce294f35eab0b0bb8b2 detail={'action': 'updated', 'model': 'products.product', 'object_id': '74', 'object_repr': 'Jade Wallet 00074'}
+127.0.0.1 - - [25/Dec/2026:18:36:55 +0000] "PATCH /api/v1/store/products/product-00074/ HTTP/1.1" 200 963 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 18:36:56,007 common.audit request_id=2f4027abd60a45559c40cb14ee724e68 audit catalogue.updated id=1491 actor=bench-admin order=None request_id=2f4027abd60a45559c40cb14ee724e68 detail={'action': 'updated', 'model': 'products.product', 'object_id': '58', 'object_repr': 'Mint Bottle 00058'}
+127.0.0.1 - - [25/Dec/2026:18:36:56 +0000] "PATCH /api/v1/store/products/product-00058/ HTTP/1.1" 200 964 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 18:36:56,053 common.audit request_id=ce659fa0370a4a2993c8a56c8b823a2d audit catalogue.updated id=1492 actor=bench-admin order=None request_id=ce659fa0370a4a2993c8a56c8b823a2d detail={'action': 'updated', 'model': 'products.product', 'object_id': '80', 'object_repr': 'Lilac Sandal 00080'}
+127.0.0.1 - - [25/Dec/2026:18:36:56 +0000] "PATCH /api/v1/store/products/product-00080/ HTTP/1.1" 200 964 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 18:36:56,102 common.audit request_id=af6139c6b5c84f88b2c5a11e8f34596d audit catalogue.updated id=1493 actor=bench-admin order=None request_id=af6139c6b5c84f88b2c5a11e8f34596d detail={'action': 'updated', 'model': 'products.product', 'object_id': '74', 'object_repr': 'Jade Wallet 00074'}
+127.0.0.1 - - [25/Dec/2026:18:36:56 +0000] "PATCH /api/v1/store/products/product-00074/ HTTP/1.1" 200 963 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 18:36:56,156 common.audit request_id=506d82b5169449b0869829b418ac501e audit catalogue.updated id=1494 actor=bench-admin order=None request_id=506d82b5169449b0869829b418ac501e detail={'action': 'updated', 'model': 'products.product', 'object_id': '85', 'object_repr': 'Plum Pen 00085'}
+127.0.0.1 - - [25/Dec/2026:18:36:56 +0000] "PATCH /api/v1/store/products/product-00085/ HTTP/1.1" 200 959 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 18:36:56,209 common.audit request_id=5068f9100eb64581af12fb9f3f5589f8 audit catalogue.updated id=1495 actor=bench-admin order=None request_id=5068f9100eb64581af12fb9f3f5589f8 detail={'action': 'updated', 'model': 'products.product', 'object_id': '96', 'object_repr': 'Ochre Sandal 00096'}
+127.0.0.1 - - [25/Dec/2026:18:36:56 +0000] "PATCH /api/v1/store/products/product-00096/ HTTP/1.1" 200 962 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 18:36:56,259 common.audit request_id=66f9d7fd5796466ab4792dd03c539a22 audit catalogue.updated id=1496 actor=bench-admin order=None request_id=66f9d7fd5796466ab4792dd03c539a22 detail={'action': 'updated', 'model': 'products.product', 'object_id': '76', 'object_repr': 'Pearl Pen 00076'}
+127.0.0.1 - - [25/Dec/2026:18:36:56 +0000] "PATCH /api/v1/store/products/product-00076/ HTTP/1.1" 200 962 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 18:36:56,313 common.audit request_id=af8ee5e79fc8404094b31cee181e4122 audit catalogue.updated id=1497 actor=bench-admin order=None request_id=af8ee5e79fc8404094b31cee181e4122 detail={'action': 'updated', 'model': 'products.product', 'object_id': '59', 'object_repr': 'Indigo Bottle 00059'}
+127.0.0.1 - - [25/Dec/2026:18:36:56 +0000] "PATCH /api/v1/store/products/product-00059/ HTTP/1.1" 200 963 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 18:36:56,381 common.audit request_id=3b12abe0831b4bd79ebbe24c8bd04eab audit catalogue.updated id=1498 actor=bench-admin order=None request_id=3b12abe0831b4bd79ebbe24c8bd04eab detail={'action': 'updated', 'model': 'products.product', 'object_id': '81', 'object_repr': 'Maroon Notebook 00081'}
+127.0.0.1 - - [25/Dec/2026:18:36:56 +0000] "PATCH /api/v1/store/products/product-00081/ HTTP/1.1" 200 968 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 18:36:56,429 common.audit request_id=9854a2b4fe32459d9ad9655657474ec2 audit catalogue.updated id=1499 actor=bench-admin order=None request_id=9854a2b4fe32459d9ad9655657474ec2 detail={'action': 'updated', 'model': 'products.product', 'object_id': '80', 'object_repr': 'Lilac Sandal 00080'}
+127.0.0.1 - - [25/Dec/2026:18:36:56 +0000] "PATCH /api/v1/store/products/product-00080/ HTTP/1.1" 200 964 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 18:36:56,478 common.audit request_id=ad10d21019c64423853d230ddfc2f406 audit catalogue.updated id=1500 actor=bench-admin order=None request_id=ad10d21019c64423853d230ddfc2f406 detail={'action': 'updated', 'model': 'products.product', 'object_id': '90', 'object_repr': 'Ivory Mug 00090'}
+127.0.0.1 - - [25/Dec/2026:18:36:56 +0000] "PATCH /api/v1/store/products/product-00090/ HTTP/1.1" 200 962 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 18:36:56,522 common.audit request_id=98088478e7f449009777afc2adf96db1 audit catalogue.updated id=1501 actor=bench-admin order=None request_id=98088478e7f449009777afc2adf96db1 detail={'action': 'updated', 'model': 'products.product', 'object_id': '97', 'object_repr': 'Ochre Tote 00097'}
+127.0.0.1 - - [25/Dec/2026:18:36:56 +0000] "PATCH /api/v1/store/products/product-00097/ HTTP/1.1" 200 962 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 18:36:56,565 common.audit request_id=9f556058d9cb40a2a3eaa9f9f7d550e3 audit catalogue.updated id=1502 actor=bench-admin order=None request_id=9f556058d9cb40a2a3eaa9f9f7d550e3 detail={'action': 'updated', 'model': 'products.product', 'object_id': '79', 'object_repr': 'Ivory Pen 00079'}
+127.0.0.1 - - [25/Dec/2026:18:36:56 +0000] "PATCH /api/v1/store/products/product-00079/ HTTP/1.1" 200 961 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 18:36:56,616 common.audit request_id=5f0f259ea84a46438f6621f32775bc77 audit catalogue.updated id=1503 actor=bench-admin order=None request_id=5f0f259ea84a46438f6621f32775bc77 detail={'action': 'updated', 'model': 'products.product', 'object_id': '69', 'object_repr': 'Onyx Notebook 00069'}
+127.0.0.1 - - [25/Dec/2026:18:36:56 +0000] "PATCH /api/v1/store/products/product-00069/ HTTP/1.1" 200 963 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 18:36:56,659 common.audit request_id=9ae85697d31c4db9afdcd3665acfeb50 audit catalogue.updated id=1504 actor=bench-admin order=None request_id=9ae85697d31c4db9afdcd3665acfeb50 detail={'action': 'updated', 'model': 'products.product', 'object_id': '84', 'object_repr': 'Maroon Sneaker 00084'}
+127.0.0.1 - - [25/Dec/2026:18:36:56 +0000] "PATCH /api/v1/store/products/product-00084/ HTTP/1.1" 200 965 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 18:36:56,703 common.audit request_id=88c277ad543447a78f204d5b43d34fa5 audit catalogue.updated id=1505 actor=bench-admin order=None request_id=88c277ad543447a78f204d5b43d34fa5 detail={'action': 'updated', 'model': 'products.product', 'object_id': '82', 'object_repr': 'Saffron Shirt 00082'}
+127.0.0.1 - - [25/Dec/2026:18:36:56 +0000] "PATCH /api/v1/store/products/product-00082/ HTTP/1.1" 200 966 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 18:36:56,750 common.audit request_id=4c4c98c9d8794b1e82fc8308a3e235c6 audit catalogue.updated id=1506 actor=bench-admin order=None request_id=4c4c98c9d8794b1e82fc8308a3e235c6 detail={'action': 'updated', 'model': 'products.product', 'object_id': '95', 'object_repr': 'Ivory Bottle 00095'}
+127.0.0.1 - - [25/Dec/2026:18:36:56 +0000] "PATCH /api/v1/store/products/product-00095/ HTTP/1.1" 200 962 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 18:36:56,797 common.audit request_id=c0e5ea4f041a4a30a036b36184074553 audit catalogue.updated id=1507 actor=bench-admin order=None request_id=c0e5ea4f041a4a30a036b36184074553 detail={'action': 'updated', 'model': 'products.product', 'object_id': '85', 'object_repr': 'Plum Pen 00085'}
+127.0.0.1 - - [25/Dec/2026:18:36:56 +0000] "PATCH /api/v1/store/products/product-00085/ HTTP/1.1" 200 959 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 18:36:56,843 common.audit request_id=201cbc8818f041fdaab11ac4851c607c audit catalogue.updated id=1508 actor=bench-admin order=None request_id=201cbc8818f041fdaab11ac4851c607c detail={'action': 'updated', 'model': 'products.product', 'object_id': '73', 'object_repr': 'Onyx Dupatta 00073'}
+127.0.0.1 - - [25/Dec/2026:18:36:56 +0000] "PATCH /api/v1/store/products/product-00073/ HTTP/1.1" 200 961 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 18:36:56,891 common.audit request_id=83d860c6a2384cfda17a2278902cbd22 audit catalogue.updated id=1509 actor=bench-admin order=None request_id=83d860c6a2384cfda17a2278902cbd22 detail={'action': 'updated', 'model': 'products.product', 'object_id': '94', 'object_repr': 'Plum Tote 00094'}
+127.0.0.1 - - [25/Dec/2026:18:36:56 +0000] "PATCH /api/v1/store/products/product-00094/ HTTP/1.1" 200 960 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 18:36:56,939 common.audit request_id=25a7a7fe74b44386a752c38390a86369 audit catalogue.updated id=1510 actor=bench-admin order=None request_id=25a7a7fe74b44386a752c38390a86369 detail={'action': 'updated', 'model': 'products.product', 'object_id': '88', 'object_repr': 'Saffron Watch 00088'}
+127.0.0.1 - - [25/Dec/2026:18:36:56 +0000] "PATCH /api/v1/store/products/product-00088/ HTTP/1.1" 200 966 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 18:36:56,984 common.audit request_id=7ab097271bc345a190c3ec19cf61c2df audit catalogue.updated id=1511 actor=bench-admin order=None request_id=7ab097271bc345a190c3ec19cf61c2df detail={'action': 'updated', 'model': 'products.product', 'object_id': '96', 'object_repr': 'Ochre Sandal 00096'}
+127.0.0.1 - - [25/Dec/2026:18:36:56 +0000] "PATCH /api/v1/store/products/product-00096/ HTTP/1.1" 200 962 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 18:36:57,029 common.audit request_id=12527dac7cea4f2884eb5bea401e51f6 audit catalogue.updated id=1512 actor=bench-admin order=None request_id=12527dac7cea4f2884eb5bea401e51f6 detail={'action': 'updated', 'model': 'products.product', 'object_id': '95', 'object_repr': 'Ivory Bottle 00095'}
+127.0.0.1 - - [25/Dec/2026:18:36:57 +0000] "PATCH /api/v1/store/products/product-00095/ HTTP/1.1" 200 962 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 18:36:57,070 common.audit request_id=0ec7b5f88d9640d5a17376c1c5419503 audit catalogue.updated id=1513 actor=bench-admin order=None request_id=0ec7b5f88d9640d5a17376c1c5419503 detail={'action': 'updated', 'model': 'products.product', 'object_id': '77', 'object_repr': 'Jade Kurta 00077'}
+127.0.0.1 - - [25/Dec/2026:18:36:57 +0000] "PATCH /api/v1/store/products/product-00077/ HTTP/1.1" 200 963 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 18:36:57,117 common.audit request_id=8ead36c2d67f4c48a07263abab38832e audit catalogue.updated id=1514 actor=bench-admin order=None request_id=8ead36c2d67f4c48a07263abab38832e detail={'action': 'updated', 'model': 'products.product', 'object_id': '95', 'object_repr': 'Ivory Bottle 00095'}
+127.0.0.1 - - [25/Dec/2026:18:36:57 +0000] "PATCH /api/v1/store/products/product-00095/ HTTP/1.1" 200 962 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 18:36:57,162 common.audit request_id=176eb8ae6c27460294da756b0fcf0f2a audit catalogue.updated id=1515 actor=bench-admin order=None request_id=176eb8ae6c27460294da756b0fcf0f2a detail={'action': 'updated', 'model': 'products.product', 'object_id': '95', 'object_repr': 'Ivory Bottle 00095'}
+127.0.0.1 - - [25/Dec/2026:18:36:57 +0000] "PATCH /api/v1/store/products/product-00095/ HTTP/1.1" 200 962 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 18:36:57,208 common.audit request_id=9035e3d9cc8445c789400d2fbc122686 audit catalogue.updated id=1516 actor=bench-admin order=None request_id=9035e3d9cc8445c789400d2fbc122686 detail={'action': 'updated', 'model': 'products.product', 'object_id': '97', 'object_repr': 'Ochre Tote 00097'}
+127.0.0.1 - - [25/Dec/2026:18:36:57 +0000] "PATCH /api/v1/store/products/product-00097/ HTTP/1.1" 200 962 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 18:36:57,254 common.audit request_id=b91531a8133b4025ab7b1e520a939000 audit catalogue.updated id=1517 actor=bench-admin order=None request_id=b91531a8133b4025ab7b1e520a939000 detail={'action': 'updated', 'model': 'products.product', 'object_id': '94', 'object_repr': 'Plum Tote 00094'}
+127.0.0.1 - - [25/Dec/2026:18:36:57 +0000] "PATCH /api/v1/store/products/product-00094/ HTTP/1.1" 200 960 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 18:36:57,300 common.audit request_id=7828e5cade0c4e01b736aafb4e982987 audit catalogue.updated id=1518 actor=bench-admin order=None request_id=7828e5cade0c4e01b736aafb4e982987 detail={'action': 'updated', 'model': 'products.product', 'object_id': '96', 'object_repr': 'Ochre Sandal 00096'}
+127.0.0.1 - - [25/Dec/2026:18:36:57 +0000] "PATCH /api/v1/store/products/product-00096/ HTTP/1.1" 200 962 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 18:36:57,346 common.audit request_id=1a2e7b3907fb463cb67e9c9b9813a981 audit catalogue.updated id=1519 actor=bench-admin order=None request_id=1a2e7b3907fb463cb67e9c9b9813a981 detail={'action': 'updated', 'model': 'products.product', 'object_id': '96', 'object_repr': 'Ochre Sandal 00096'}
+127.0.0.1 - - [25/Dec/2026:18:36:57 +0000] "PATCH /api/v1/store/products/product-00096/ HTTP/1.1" 200 962 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 18:36:57,393 common.audit request_id=ebdb88078a604521bd6bc7d9e6aa782d audit catalogue.updated id=1520 actor=bench-admin order=None request_id=ebdb88078a604521bd6bc7d9e6aa782d detail={'action': 'updated', 'model': 'products.product', 'object_id': '100', 'object_repr': 'Amber Lamp 00100'}
+127.0.0.1 - - [25/Dec/2026:18:36:57 +0000] "PATCH /api/v1/store/products/product-00100/ HTTP/1.1" 200 964 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 18:36:57,448 common.audit request_id=d73dfb19685146d08e4e8b8f6dc9ecfd audit catalogue.updated id=1521 actor=bench-admin order=None request_id=d73dfb19685146d08e4e8b8f6dc9ecfd detail={'action': 'updated', 'model': 'products.product', 'object_id': '95', 'object_repr': 'Ivory Bottle 00095'}
+127.0.0.1 - - [25/Dec/2026:18:36:57 +0000] "PATCH /api/v1/store/products/product-00095/ HTTP/1.1" 200 962 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 18:36:57,495 common.audit request_id=055eed1be7b64964b62bb1f01c0f1b87 audit catalogue.updated id=1522 actor=bench-admin order=None request_id=055eed1be7b64964b62bb1f01c0f1b87 detail={'action': 'updated', 'model': 'products.product', 'object_id': '100', 'object_repr': 'Amber Lamp 00100'}
+127.0.0.1 - - [25/Dec/2026:18:36:57 +0000] "PATCH /api/v1/store/products/product-00100/ HTTP/1.1" 200 964 "-" "Grafana k6/2.4.0"
+INFO 2026-12-25 18:36:57,558 common.audit request_id=2746487b5fc5470ba7e2ab3354791b1c audit catalogue.updated id=1523 actor=bench-admin order=None request_id=2746487b5fc5470ba7e2ab3354791b1c detail={'action': 'updated', 'model': 'products.product', 'object_id': '96', 'object_repr': 'Ochre Sandal 00096'}
+127.0.0.1 - - [25/Dec/2026:18:36:57 +0000] "PATCH /api/v1/store/products/product-00096/ HTTP/1.1" 200 962 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:18:37:00 +0000] "GET /health/ HTTP/1.1" 200 150 "-" "Python-urllib/3.15"
+127.0.0.1 - - [25/Dec/2026:18:37:00 +0000] "GET /health/ HTTP/1.1" 200 150 "-" "Python-urllib/3.15"
+127.0.0.1 - - [25/Dec/2026:18:37:02 +0000] "GET /health/ HTTP/1.1" 200 150 "-" "Python-urllib/3.15"
+127.0.0.1 - - [25/Dec/2026:18:37:30 +0000] "GET /health/ HTTP/1.1" 200 150 "-" "Python-urllib/3.15"
+127.0.0.1 - - [25/Dec/2026:18:37:30 +0000] "GET /health/ HTTP/1.1" 200 150 "-" "Python-urllib/3.15"
+127.0.0.1 - - [25/Dec/2026:18:37:33 +0000] "GET /health/ HTTP/1.1" 200 150 "-" "Python-urllib/3.15"

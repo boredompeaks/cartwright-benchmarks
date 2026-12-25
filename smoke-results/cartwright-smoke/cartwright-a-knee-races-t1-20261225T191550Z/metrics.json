@@ -1,0 +1,36 @@
+{
+ "run": "cartwright-a-knee-races-t1-20261225T191550Z",
+ "ladder": [],
+ "buckets": "all",
+ "engine": "cartwright",
+ "tier": "a",
+ "mode": "knee",
+ "trial": 1,
+ "suite": "races",
+ "valid": true,
+ "invalid_reasons": [],
+ "k6_exit": 0,
+ "races": {
+  "double_capture:done": 50,
+  "double_submit:lost": 100,
+  "last_units:lost": 195,
+  "last_units:won": 5,
+  "restock_vs_buy:lost": 55,
+  "restock_vs_buy:won": 5,
+  "single_use_coupon:lost": 99,
+  "single_use_coupon:won": 1
+ },
+ "invariants": {
+  "negative_stock_rows": 0,
+  "oversold_units": 0,
+  "duplicate_captures": 0,
+  "coupon_overburns": 0,
+  "orphan_reservations": 0,
+  "ledger_mismatch_rows": 0,
+  "duplicate_orders_per_cart": 0,
+  "info_orders_total": 61,
+  "info_paid_orders": 61,
+  "info_held_for_refund": 0,
+  "info_orders_waiting_for_payment": 0
+ }
+}

@@ -1,0 +1,84 @@
+INFO 2026-12-25 19:37:17,392 common.connection_budget request_id=- connection budget: web 4x6, celery 4, 28 connections (197 slots free, 89 per release)
+ 
+ -------------- celery@vm v5.7.0 (collider)
+--- ***** ----- 
+-- ******* ---- Linux-6.18.44-fc-v5705-x86_64-with-glibc2.41 2026-12-25 19:37:17
+- *** --- * --- 
+- ** ---------- [config]
+- ** ---------- .> app:         config:0x7eff48a156a0
+- ** ---------- .> transport:   redis://:**@127.0.0.1:6379/0
+- ** ---------- .> results:     redis://127.0.0.1:6379/0
+- *** --- * --- .> concurrency: 4 (prefork)
+-- ******* ---- .> task events: OFF (enable -E to monitor tasks in this worker)
+--- ***** ----- 
+ -------------- [queues]
+                .> cartwright_store exchange=cartwright_store(direct) key=cartwright_store
+                
+
+[tasks]
+  . cart.tasks.drain_sale_cleanups
+  . common.tasks.drain_notification_outbox
+  . common.tasks.expire_reservations
+  . common.tasks.purge_notification_outbox
+  . ops.tasks.collect_drift_metrics
+  . ops.tasks.collect_load_metrics
+  . ops.tasks.reconcile_payments
+  . ops.tasks.send_notification_persist_failure_alert
+  . orders.tasks.drain_recorded_captures
+  . orders.tasks.drain_recorded_refunds
+  . orders.tasks.heal_stranded_captures
+  . orders.tasks.issue_held_capture_refund
+  . orders.tasks.purge_payment_events
+  . orders.tasks.reconcile_held_capture_refunds
+  . orders.tasks.sweep_refund_reservations
+  . shipping.tasks.book_shipment_task
+  . shipping.tasks.poll_shipment_tracking
+
+INFO 2026-12-25 19:37:17,891 celery.worker.consumer.connection request_id=- Connected to redis://:**@127.0.0.1:6379/0
+INFO 2026-12-25 19:37:17,895 celery.worker.consumer.mingle request_id=- mingle: searching for neighbors
+INFO 2026-12-25 19:37:18,906 celery.worker.consumer.mingle request_id=- mingle: all alone
+WARNING 2026-12-25 19:37:18,914 common.metrics_store request_id=- metrics_listener_disabled port=9808
+Traceback (most recent call last):
+  File "/app/common/metrics_store.py", line 184, in serve
+    server = make_server("0.0.0.0", port, app, _Server, _Handler)
+  File "/usr/local/lib/python3.15/wsgiref/simple_server.py", line 149, in make_server
+    server = server_class((host, port), handler_class)
+  File "/app/common/metrics_store.py", line 154, in __init__
+    super().__init__(*args)
+    ~~~~~~~~~~~~~~~~^^^^^^^
+  File "/usr/local/lib/python3.15/socketserver.py", line 454, in __init__
+    self.server_bind()
+    ~~~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.15/wsgiref/simple_server.py", line 49, in server_bind
+    HTTPServer.server_bind(self)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/usr/local/lib/python3.15/http/server.py", line 122, in server_bind
+    socketserver.TCPServer.server_bind(self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/usr/local/lib/python3.15/socketserver.py", line 475, in server_bind
+    self.socket.bind(self.server_address)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+OSError: [Errno 98] Address already in use
+INFO 2026-12-25 19:37:18,929 celery.apps.worker request_id=- celery@vm ready.
+INFO 2026-12-25 19:38:17,434 celery.worker.strategy request_id=- Task common.tasks.drain_notification_outbox[22011466-18ec-40de-881e-cf3a365da5f7] received
+INFO 2026-12-25 19:38:17,435 celery.worker.strategy request_id=- Task orders.tasks.drain_recorded_captures[d21d7493-3817-4ce4-8e9c-8c8f881a5306] received
+INFO 2026-12-25 19:38:17,436 celery.worker.strategy request_id=- Task orders.tasks.drain_recorded_refunds[5713f6ad-bc8d-4e41-bb87-fd23e1ea7bf0] received
+INFO 2026-12-25 19:38:17,438 celery.worker.strategy request_id=- Task orders.tasks.reconcile_held_capture_refunds[e3ac569e-9fbf-4045-93b7-5b5a0921e35c] received
+INFO 2026-12-25 19:38:17,439 celery.worker.strategy request_id=- Task orders.tasks.heal_stranded_captures[05bdf023-0436-473f-8ec8-e057652c4b19] received
+INFO 2026-12-25 19:38:17,440 celery.worker.strategy request_id=- Task cart.tasks.drain_sale_cleanups[c664b25e-c4de-4d8e-8854-c8863d12926c] received
+INFO 2026-12-25 19:38:17,440 celery.worker.strategy request_id=- Task ops.tasks.collect_load_metrics[e9099556-80b8-4212-a987-e2ae3ec1c1d4] received
+WARNING 2026-12-25 19:38:17,455 celery.redirected request_id=- drain_recorded_refunds: examined 0 recorded refund(s); booked 0; unbound 0; failed 0.
+WARNING 2026-12-25 19:38:17,455 celery.redirected request_id=- reconciled 0 held-capture auto-refund intent(s)
+WARNING 2026-12-25 19:38:17,455 celery.redirected request_id=- drain_recorded_captures: examined 0 recorded capture(s); applied 0; failed 0.
+INFO 2026-12-25 19:38:17,457 celery.app.trace request_id=- Task orders.tasks.reconcile_held_capture_refunds[e3ac569e-9fbf-4045-93b7-5b5a0921e35c] succeeded in 0.01715699800024595s: None
+INFO 2026-12-25 19:38:17,457 celery.app.trace request_id=- Task orders.tasks.drain_recorded_refunds[5713f6ad-bc8d-4e41-bb87-fd23e1ea7bf0] succeeded in 0.019312559000354668s: None
+INFO 2026-12-25 19:38:17,458 celery.app.trace request_id=- Task orders.tasks.drain_recorded_captures[d21d7493-3817-4ce4-8e9c-8c8f881a5306] succeeded in 0.02197648399942409s: None
+INFO 2026-12-25 19:38:17,464 celery.app.trace request_id=- Task cart.tasks.drain_sale_cleanups[c664b25e-c4de-4d8e-8854-c8863d12926c] succeeded in 0.005079060999378271s: None
+INFO 2026-12-25 19:38:17,469 common.notifications request_id=- email sent template=order_confirmation reference=2501
+INFO 2026-12-25 19:38:17,471 common.notifications request_id=- notification outbox row sent pk=1
+INFO 2026-12-25 19:38:17,478 celery.app.trace request_id=- Task ops.tasks.collect_load_metrics[e9099556-80b8-4212-a987-e2ae3ec1c1d4] succeeded in 0.016081700000540877s: None
+INFO 2026-12-25 19:38:17,480 orders.strand_healer request_id=- strand healer metrics {}
+WARNING 2026-12-25 19:38:17,481 celery.redirected request_id=- heal_stranded_captures 
+INFO 2026-12-25 19:38:17,482 celery.app.trace request_id=- Task orders.tasks.heal_stranded_captures[05bdf023-0436-473f-8ec8-e057652c4b19] succeeded in 0.022693773999890254s: None
+INFO 2026-12-25 19:38:17,497 common.notifications request_id=- email sent template=alert_backup_stale reference=None
+INFO 2026-12-25 19:38:17,498 celery.app.trace request_id=- Task common.tasks.drain_notification_outbox[22011466-18ec-40de-881e-cf3a365da5f7] succeeded in 0.06260216899954685s: None

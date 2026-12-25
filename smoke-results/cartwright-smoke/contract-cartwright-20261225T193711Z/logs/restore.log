@@ -1,0 +1,6 @@
+ Container bench-cartwright-redis-1 Running 
+ Container bench-cartwright-db-1 Running 
+ Container bench-cartwright-redis-1 Waiting 
+ Container bench-cartwright-db-1 Waiting 
+ Container bench-cartwright-redis-1 Healthy 
+ Container bench-cartwright-db-1 Healthy 

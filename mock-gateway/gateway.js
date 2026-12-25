@@ -78,12 +78,16 @@ function createGateway(opts = {}) {
     const t = Math.floor(Date.now() / 1000);
     const sig = badSig ? 't=' + t + ',v1=' + '0'.repeat(64) : sign(S.cfg.secret, body, t);
     const started = Date.now();
-    let status = 0, error = null;
+    let status = 0, error = null, retryAfter = null;
     const sender = SENDERS[(S.sent = (S.sent || 0) + 1) % SENDERS.length];
-    try { status = await post(url, body, { 'content-type': 'application/json', 'x-mock-signature': sig, 'x-mock-event-id': ev.id, 'x-forwarded-for': sender }); }
-    catch (e) { error = String(e.code || e.message || e); }
+    try {
+      const r = await post(url, body, { 'content-type': 'application/json', 'x-mock-signature': sig, 'x-mock-event-id': ev.id, 'x-forwarded-for': sender });
+      if (typeof r === 'number') status = r; else { status = r.status; retryAfter = r.retry_after ?? null; }
+    } catch (e) { error = String(e.code || e.message || e); }
+    // retry_after is recorded so a refusal under load (429, or 503 with Retry-After) is counted as shed, not failure.
+    // Retries keep the fixed provider schedule (RETRY_S): providers do not honour Retry-After on webhooks.
     S.deliveries.push({ event_id: ev.id, type: ev.type, intent_id: ev.data.intent_id, attempt, status, error,
-      bad_signature: badSig, replay, ms: Date.now() - started, at: started });
+      retry_after: retryAfter, bad_signature: badSig, replay, ms: Date.now() - started, at: started });
     const ok = status >= 200 && status < 300;
     if (!ok && !badSig && attempt < RETRY_S.length) later(RETRY_S[attempt] * 1000, () => deliver(ev, url, attempt + 1, false, replay));
   }
@@ -237,7 +241,7 @@ function httpPost(url, body, headers) {
   return new Promise((resolve, reject) => {
     const u = new URL(url);
     const r = http.request({ hostname: u.hostname, port: u.port || 80, path: u.pathname + u.search, method: 'POST',
-      headers: { ...headers, 'content-length': Buffer.byteLength(body) }, timeout: 10000 }, (res) => { res.resume(); res.on('end', () => resolve(res.statusCode)); });
+      headers: { ...headers, 'content-length': Buffer.byteLength(body) }, timeout: 10000 }, (res) => { res.resume(); res.on('end', () => resolve({ status: res.statusCode, retry_after: res.headers['retry-after'] ?? null })); });
     r.on('timeout', () => r.destroy(Object.assign(new Error('timeout'), { code: 'ETIMEDOUT' })));
     r.on('error', reject); r.end(body);
   });

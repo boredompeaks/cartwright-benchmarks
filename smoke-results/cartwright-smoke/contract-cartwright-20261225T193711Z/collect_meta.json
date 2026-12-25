@@ -1,0 +1,61 @@
+{
+ "containers": {
+  "bench-cartwright-web-1": {
+   "role": "app",
+   "cgroup": {
+    "v": 1,
+    "cpu": "/sys/fs/cgroup/cpuacct/docker/f93f87e9ccc26a00c2ebae9762b5d0e2dd554d2ec1e159e27ed575ac2db2b801",
+    "mem": "/sys/fs/cgroup/memory/docker/f93f87e9ccc26a00c2ebae9762b5d0e2dd554d2ec1e159e27ed575ac2db2b801"
+   }
+  },
+  "bench-cartwright-worker-1": {
+   "role": "worker",
+   "cgroup": {
+    "v": 1,
+    "cpu": "/sys/fs/cgroup/cpuacct/docker/710b9e294ea66171bc54cf29f571ced0d7fc1aaa77cb489011f8e58343d95a23",
+    "mem": "/sys/fs/cgroup/memory/docker/710b9e294ea66171bc54cf29f571ced0d7fc1aaa77cb489011f8e58343d95a23"
+   }
+  },
+  "bench-cartwright-beat-1": {
+   "role": "worker",
+   "cgroup": {
+    "v": 1,
+    "cpu": "/sys/fs/cgroup/cpuacct/docker/5cafbee2e4c1816ff41586dbabbc073b743bba5fed8f9d68d1bcc84ebe8f150b",
+    "mem": "/sys/fs/cgroup/memory/docker/5cafbee2e4c1816ff41586dbabbc073b743bba5fed8f9d68d1bcc84ebe8f150b"
+   }
+  },
+  "bench-cartwright-db-1": {
+   "role": "db",
+   "cgroup": {
+    "v": 1,
+    "cpu": "/sys/fs/cgroup/cpuacct/docker/fd2cd078f4c40a7b341eab1b89915a10bcf43cdf443003f9be36b4237edf5d3c",
+    "mem": "/sys/fs/cgroup/memory/docker/fd2cd078f4c40a7b341eab1b89915a10bcf43cdf443003f9be36b4237edf5d3c"
+   }
+  },
+  "bench-cartwright-redis-1": {
+   "role": "cache",
+   "cgroup": {
+    "v": 1,
+    "cpu": "/sys/fs/cgroup/cpuacct/docker/96ee49519ec273056d6fb555bd7bc299a5f94c031c68a600373e9744c0b61831",
+    "mem": "/sys/fs/cgroup/memory/docker/96ee49519ec273056d6fb555bd7bc299a5f94c031c68a600373e9744c0b61831"
+   }
+  },
+  "bench-edge": {
+   "role": "edge",
+   "cgroup": {
+    "v": 1,
+    "cpu": "/sys/fs/cgroup/cpuacct/docker/a0dee7e8c487e2dff5041d6faeca697c7512e467744a7d8f1ad9fa77119fb89c",
+    "mem": "/sys/fs/cgroup/memory/docker/a0dee7e8c487e2dff5041d6faeca697c7512e467744a7d8f1ad9fa77119fb89c"
+   }
+  },
+  "bench-gw": {
+   "role": "gateway",
+   "cgroup": {
+    "v": 1,
+    "cpu": "/sys/fs/cgroup/cpuacct/docker/41d7cbf698fee29de083ffe7adf2a68015f8c0e05c487d75bfd6bfaa4664ad1d",
+    "mem": "/sys/fs/cgroup/memory/docker/41d7cbf698fee29de083ffe7adf2a68015f8c0e05c487d75bfd6bfaa4664ad1d"
+   }
+  }
+ },
+ "ncpu": 4
+}

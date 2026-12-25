@@ -10,6 +10,18 @@ FAIL = ("fail", "fail_leak", "fail_500")
 KNEE_EXCLUDES = {"fuzz"}   # fixed reporting rule (owner, Dec 24), not a per-run setting: fuzz 5xx are findings, not capacity
 
 
+
+def wh_shed(w):
+    st = w.get("status") or 0
+    return not w.get("bad_signature") and (st == 429 or (st == 503 and w.get("retry_after") is not None))
+
+
+def undelivered(wh, deliveries):
+    """Events first sent in this window that no later attempt delivered (bad-signature sends excluded)."""
+    ok = {d.get("event_id") for d in deliveries if 200 <= (d.get("status") or 0) < 300}
+    sent = {w.get("event_id") for w in wh if not w.get("attempt") and not w.get("bad_signature")}
+    return None if None in sent else len(sent - ok)      # records without event ids cannot be followed
+
 def load_yaml(p):
     import yaml
     return yaml.safe_load(open(p))
@@ -204,7 +216,12 @@ def run(d):
         by_cls["webhook"] = {"n": len(wh), "first_attempts": len(first), "retries": len(wh) - len(first),
                              "retry_pct": 100 * (len(wh) - len(first)) / len(wh) if wh else None, "rps": round(len(wh) / dur, 3), "p50": pct([w["ms"] for w in wh], .5), "p95": pct([w["ms"] for w in wh], .95),
                              "p99": pct([w["ms"] for w in wh], .99), "p999": pct([w["ms"] for w in wh], .999),
-                             "true_fail_pct": 100 * sum(1 for w in wh if not (200 <= (w["status"] or 0) < 300) and not w.get("bad_signature")) / len(wh) if wh else None,
+                             # a refusal under load (429, or 503 with Retry-After) is shed, as for any request; the gateway retries it.
+                             # Deliveries recorded before Dec 25 carry no retry_after, so their 503s stay failures (the strict reading).
+                             "shed_pct": 100 * sum(1 for w in wh if wh_shed(w)) / len(wh) if wh else None,
+                             "true_fail_pct": 100 * sum(1 for w in wh if not (200 <= (w["status"] or 0) < 300) and not w.get("bad_signature") and not wh_shed(w)) / len(wh) if wh else None,
+                             # events whose payment never reached the engine by the end of the run, after every retry
+                             "undelivered": undelivered(wh, deliveries),
                              "rejected_pct": 100 * sum(1 for w in wh if w.get("bad_signature") and 400 <= (w["status"] or 0) < 500) / len(wh) if wh else None}
         # Mix = requests the workload asked for: engine requests, the shopper's gateway confirm, and FIRST webhook deliveries.
         # Organic payment webhooks belong to checkout, replays to the webhook bucket; retries are excluded so an engine that
@@ -295,7 +312,10 @@ def run(d):
     # Under overload buckets drop unevenly, and that is a result, not a harness fault.
     # Only steps the engine held (headline SLO met) count: past the knee, slow journeys finish fewer requests per bucket, so
     # the realized mix drifts because of the engine, which is a result (smoke: Medusa at 2x its knee), not a harness fault.
-    sus = [s for s in out["stages"] if s["aggregate"]["n"] > 100 and s["aggregate"]["dropped_pct"] < 1 and s["passes_slo"]] \
+    # The same holds for an engine that sheds (its own limiter or admission control, in a defense mode): a journey stops
+    # at the refused request, so steps with 1 % or more shed are the engine's result too, not a harness fault.
+    sus = [s for s in out["stages"] if s["aggregate"]["n"] > 100 and s["aggregate"]["dropped_pct"] < 1 and s["passes_slo"]
+           and (s["aggregate"]["shed_pct"] or 0) < 1] \
           or [s for s in out["stages"][:1] if s["aggregate"]["n"] > 100]
     tot = defaultdict(float)
     for s in sus:

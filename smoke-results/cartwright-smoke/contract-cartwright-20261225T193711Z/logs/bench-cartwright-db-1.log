@@ -1,0 +1,17 @@
+
+PostgreSQL Database directory appears to contain a database; Skipping initialization
+
+2026-12-25 19:36:07.460 GMT [1] LOG:  starting PostgreSQL 17.12 (Debian 17.12-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+2026-12-25 19:36:07.461 GMT [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2026-12-25 19:36:07.461 GMT [1] LOG:  could not create IPv6 socket for address "::": Address family not supported by protocol
+2026-12-25 19:36:07.462 GMT [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-12-25 19:36:07.464 GMT [30] LOG:  database system was shut down at 2026-12-25 19:34:52 GMT
+2026-12-25 19:36:07.470 GMT [1] LOG:  database system is ready to accept connections
+2026-12-25 19:36:09.991 GMT [28] LOG:  checkpoint starting: immediate force wait
+2026-12-25 19:36:09.995 GMT [28] LOG:  checkpoint complete: wrote 4 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.003 s, sync=0.001 s, total=0.004 s; sync files=5, longest=0.001 s, average=0.001 s; distance=9 kB, estimate=9 kB; lsn=0/117BA0A0, redo lsn=0/117BA048
+2026-12-25 19:36:10.049 GMT [48] LOG:  duration: 62.136 ms  statement: drop database if exists cartwright with (force);
+2026-12-25 19:36:10.755 GMT [69] LOG:  duration: 111.461 ms  statement: vacuum analyze;
+2026-12-25 19:37:14.714 GMT [28] LOG:  checkpoint starting: immediate force wait
+2026-12-25 19:37:14.718 GMT [28] LOG:  checkpoint complete: wrote 5 buffers (0.0%); 0 WAL file(s) added, 0 removed, 1 recycled; write=0.002 s, sync=0.001 s, total=0.004 s; sync files=5, longest=0.001 s, average=0.001 s; distance=9660 kB, estimate=9660 kB; lsn=0/121291E8, redo lsn=0/12129190
+2026-12-25 19:37:14.766 GMT [362] LOG:  duration: 53.172 ms  statement: drop database if exists cartwright with (force);
+2026-12-25 19:37:15.424 GMT [383] LOG:  duration: 103.104 ms  statement: vacuum analyze;

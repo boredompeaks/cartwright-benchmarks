@@ -1,0 +1,2 @@
+cartwright: built in and on by default, left on: adaptive admission control (common/admission.py; 503 + Retry-After) and DRF rate limits per client (cart 60/min, checkout 60/min, coupon 10/min, auth 10/min, payment 10/min, webhook 120/min; 429 + Retry-After; counted per gunicorn worker); requested off
+cartwright: admission control off, every rate limit raised out of reach (limits off)

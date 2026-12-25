@@ -1,0 +1,1 @@
+time="2026-12-25T19:26:36Z" level=error msg="TypeError: Cannot read property 'slug' of undefined\n\tat adminBulkStock (file:///bench/engines/cartwright/k6.js:115:66(28))\n\tat restock_vs_buy (file:///bench/k6/races.js:93:33(45))\n\tat restock_vs_buy (file:///out/run/entry.js:17:82(7))\n" executor=per-vu-iterations hint="script exception" scenario=restock_vs_buy source=stacktrace

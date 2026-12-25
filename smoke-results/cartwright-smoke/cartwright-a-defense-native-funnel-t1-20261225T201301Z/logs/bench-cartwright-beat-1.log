@@ -1,0 +1,55 @@
+celery beat v5.7.0 (collider) is starting.
+__    -    ... __   -        _
+LocalTime -> 2026-12-25 20:13:08
+Configuration ->
+    . broker -> redis://:**@127.0.0.1:6379/0
+    . loader -> celery.loaders.app.AppLoader
+    . scheduler -> celery.beat.PersistentScheduler
+    . db -> /tmp/celerybeat-schedule
+    . logfile -> [stderr]@%INFO
+    . maxinterval -> 5.00 minutes (300s)
+
+INFO 2026-12-25 20:13:08,699 celery.beat request_id=- beat: Starting...
+INFO 2026-12-25 20:14:08,714 celery.beat request_id=- Scheduler: Sending due task drain_notification_outbox (common.tasks.drain_notification_outbox)
+INFO 2026-12-25 20:14:08,723 celery.beat request_id=- Scheduler: Sending due task drain_recorded_captures (orders.tasks.drain_recorded_captures)
+INFO 2026-12-25 20:14:08,724 celery.beat request_id=- Scheduler: Sending due task drain_recorded_refunds (orders.tasks.drain_recorded_refunds)
+INFO 2026-12-25 20:14:08,725 celery.beat request_id=- Scheduler: Sending due task reconcile_held_capture_refunds (orders.tasks.reconcile_held_capture_refunds)
+INFO 2026-12-25 20:14:08,728 celery.beat request_id=- Scheduler: Sending due task heal_stranded_captures (orders.tasks.heal_stranded_captures)
+INFO 2026-12-25 20:14:08,730 celery.beat request_id=- Scheduler: Sending due task drain_sale_cleanups (cart.tasks.drain_sale_cleanups)
+INFO 2026-12-25 20:14:08,732 celery.beat request_id=- Scheduler: Sending due task collect_load_metrics (ops.tasks.collect_load_metrics)
+INFO 2026-12-25 20:15:00,000 celery.beat request_id=- Scheduler: Sending due task expire_reservations (common.tasks.expire_reservations)
+INFO 2026-12-25 20:15:08,712 celery.beat request_id=- Scheduler: Sending due task drain_notification_outbox (common.tasks.drain_notification_outbox)
+INFO 2026-12-25 20:15:08,723 celery.beat request_id=- Scheduler: Sending due task drain_recorded_captures (orders.tasks.drain_recorded_captures)
+INFO 2026-12-25 20:15:08,725 celery.beat request_id=- Scheduler: Sending due task drain_recorded_refunds (orders.tasks.drain_recorded_refunds)
+INFO 2026-12-25 20:15:08,727 celery.beat request_id=- Scheduler: Sending due task reconcile_held_capture_refunds (orders.tasks.reconcile_held_capture_refunds)
+INFO 2026-12-25 20:15:08,729 celery.beat request_id=- Scheduler: Sending due task heal_stranded_captures (orders.tasks.heal_stranded_captures)
+INFO 2026-12-25 20:15:08,731 celery.beat request_id=- Scheduler: Sending due task drain_sale_cleanups (cart.tasks.drain_sale_cleanups)
+INFO 2026-12-25 20:15:08,733 celery.beat request_id=- Scheduler: Sending due task collect_load_metrics (ops.tasks.collect_load_metrics)
+INFO 2026-12-25 20:16:08,712 celery.beat request_id=- Scheduler: Sending due task drain_notification_outbox (common.tasks.drain_notification_outbox)
+INFO 2026-12-25 20:16:08,723 celery.beat request_id=- Scheduler: Sending due task drain_recorded_captures (orders.tasks.drain_recorded_captures)
+INFO 2026-12-25 20:16:08,725 celery.beat request_id=- Scheduler: Sending due task drain_recorded_refunds (orders.tasks.drain_recorded_refunds)
+INFO 2026-12-25 20:16:08,727 celery.beat request_id=- Scheduler: Sending due task reconcile_held_capture_refunds (orders.tasks.reconcile_held_capture_refunds)
+INFO 2026-12-25 20:16:08,729 celery.beat request_id=- Scheduler: Sending due task heal_stranded_captures (orders.tasks.heal_stranded_captures)
+INFO 2026-12-25 20:16:08,734 celery.beat request_id=- Scheduler: Sending due task drain_sale_cleanups (cart.tasks.drain_sale_cleanups)
+INFO 2026-12-25 20:16:08,735 celery.beat request_id=- Scheduler: Sending due task collect_load_metrics (ops.tasks.collect_load_metrics)
+INFO 2026-12-25 20:17:08,714 celery.beat request_id=- Scheduler: Sending due task drain_notification_outbox (common.tasks.drain_notification_outbox)
+INFO 2026-12-25 20:17:08,723 celery.beat request_id=- Scheduler: Sending due task drain_recorded_captures (orders.tasks.drain_recorded_captures)
+INFO 2026-12-25 20:17:08,726 celery.beat request_id=- Scheduler: Sending due task drain_recorded_refunds (orders.tasks.drain_recorded_refunds)
+INFO 2026-12-25 20:17:08,729 celery.beat request_id=- Scheduler: Sending due task reconcile_held_capture_refunds (orders.tasks.reconcile_held_capture_refunds)
+INFO 2026-12-25 20:17:08,733 celery.beat request_id=- Scheduler: Sending due task heal_stranded_captures (orders.tasks.heal_stranded_captures)
+INFO 2026-12-25 20:17:08,735 celery.beat request_id=- Scheduler: Sending due task drain_sale_cleanups (cart.tasks.drain_sale_cleanups)
+INFO 2026-12-25 20:17:08,737 celery.beat request_id=- Scheduler: Sending due task collect_load_metrics (ops.tasks.collect_load_metrics)
+INFO 2026-12-25 20:18:08,716 celery.beat request_id=- Scheduler: Sending due task drain_notification_outbox (common.tasks.drain_notification_outbox)
+INFO 2026-12-25 20:18:08,723 celery.beat request_id=- Scheduler: Sending due task drain_recorded_captures (orders.tasks.drain_recorded_captures)
+INFO 2026-12-25 20:18:08,729 celery.beat request_id=- Scheduler: Sending due task drain_recorded_refunds (orders.tasks.drain_recorded_refunds)
+INFO 2026-12-25 20:18:08,732 celery.beat request_id=- Scheduler: Sending due task reconcile_held_capture_refunds (orders.tasks.reconcile_held_capture_refunds)
+INFO 2026-12-25 20:18:08,733 celery.beat request_id=- Scheduler: Sending due task heal_stranded_captures (orders.tasks.heal_stranded_captures)
+INFO 2026-12-25 20:18:08,736 celery.beat request_id=- Scheduler: Sending due task drain_sale_cleanups (cart.tasks.drain_sale_cleanups)
+INFO 2026-12-25 20:18:08,737 celery.beat request_id=- Scheduler: Sending due task collect_load_metrics (ops.tasks.collect_load_metrics)
+INFO 2026-12-25 20:19:08,716 celery.beat request_id=- Scheduler: Sending due task drain_notification_outbox (common.tasks.drain_notification_outbox)
+INFO 2026-12-25 20:19:08,723 celery.beat request_id=- Scheduler: Sending due task drain_recorded_captures (orders.tasks.drain_recorded_captures)
+INFO 2026-12-25 20:19:08,730 celery.beat request_id=- Scheduler: Sending due task drain_recorded_refunds (orders.tasks.drain_recorded_refunds)
+INFO 2026-12-25 20:19:08,732 celery.beat request_id=- Scheduler: Sending due task reconcile_held_capture_refunds (orders.tasks.reconcile_held_capture_refunds)
+INFO 2026-12-25 20:19:08,734 celery.beat request_id=- Scheduler: Sending due task heal_stranded_captures (orders.tasks.heal_stranded_captures)
+INFO 2026-12-25 20:19:08,736 celery.beat request_id=- Scheduler: Sending due task drain_sale_cleanups (cart.tasks.drain_sale_cleanups)
+INFO 2026-12-25 20:19:08,738 celery.beat request_id=- Scheduler: Sending due task collect_load_metrics (ops.tasks.collect_load_metrics)

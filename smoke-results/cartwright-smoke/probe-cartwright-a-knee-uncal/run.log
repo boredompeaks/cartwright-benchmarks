@@ -1,0 +1,32 @@
+[18:00:47] run probe-cartwright-a-knee-uncal topology=cgroup ladder=2,4,8,16,32,64,128,256 plateau=60 warmup=30
+cgroup bench-sut cpus=0-1 quota=200000us mem=2147483648
+cgroup bench-gw cpus=2 quota=100000us mem=1073741824
+cgroup bench-gen cpus=3-3 quota=100000us mem=8589934592
+[18:00:48] restore snapshot
+[18:00:52] up
+[18:01:00] gateway + edge
+{"rtt_ms": {"n": 300, "p50": 0.128, "p95": 0.189, "max": 1.423}, "clock_skew_ms": {}}
+[18:01:03] catalog_before failed
+[18:01:03] idle 15s
+[18:01:18] k6 funnel
+[18:09:51] k6 exit 0
+[18:09:51] cooldown 60s
+[18:10:51] catalog_after failed
+{"run": "probe-cartwright-a-knee-uncal", "valid": false, "invalid_reasons": ["realized mix off by more than 2 pp and 3 sd of sampling noise: browse 49.35% vs 58.0% (sd 0.8), checkout 13.17% vs 8.0% (sd 0.33), webhook 2.98% vs 5.0% (sd 0.12), admin 8.04% vs 2.0% (sd 0.29)"], "knee_offered_rps": 256.0, "mix_warning": "realized mix off by more than 2 pp and 3 sd of sampling noise: browse 49.35% vs 58.0% (sd 0.8), checkout 13.17% vs 8.0% (sd 0.33), webhook 2.98% vs 5.0% (sd 0.12), admin 8.04% vs 2.0% (sd 0.29)"}
+[18:10:54] done /home/claude/cwbh/scripts/../results/_probes/probe-cartwright-a-knee-uncal
+[18:17:04] run probe-cartwright-a-knee-uncal topology=cgroup ladder=2,4,8,16,32,64,128,256 plateau=60 warmup=30
+cgroup bench-sut cpus=0-1 quota=200000us mem=2147483648
+cgroup bench-gw cpus=2 quota=100000us mem=1073741824
+cgroup bench-gen cpus=3-3 quota=100000us mem=8589934592
+[18:17:04] restore snapshot
+[18:17:08] up
+[18:17:15] gateway + edge
+{"rtt_ms": {"n": 300, "p50": 0.081, "p95": 0.117, "max": 2.809}, "clock_skew_ms": {}}
+[18:17:19] catalog_before failed
+[18:17:19] idle 15s
+[18:17:34] k6 funnel
+[18:26:24] k6 exit 0
+[18:26:24] cooldown 60s
+[18:27:25] catalog_after failed
+{"run": "probe-cartwright-a-knee-uncal", "valid": false, "invalid_reasons": ["calibration drift (re-calibrate): browse 4.6 vs 1.42 requests per journey, cart 3.59 vs 1.64 requests per journey, checkout 9.07 vs 2.74 requests per journey, auth 3.86 vs 2.0 requests per journey", "realized mix off by more than 2 pp and 3 sd of sampling noise: browse 68.14% vs 58.0% (sd 1.06), cart 15.03% vs 19.0% (sd 0.69), webhook 1.73% vs 5.0% (sd 1.0)"], "knee_offered_rps": 32.0, "mix_warning": "realized mix off by more than 2 pp and 3 sd of sampling noise: browse 68.14% vs 58.0% (sd 1.06), cart 15.03% vs 19.0% (sd 0.69), webhook 1.73% vs 5.0% (sd 1.0)"}
+[18:27:27] done /home/claude/cwbh/scripts/../results/_probes/probe-cartwright-a-knee-uncal
