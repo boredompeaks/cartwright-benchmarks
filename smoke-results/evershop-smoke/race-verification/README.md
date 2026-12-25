@@ -29,3 +29,6 @@ Run 2, the double-submit lines as printed:
 
 The k6 race run on the same data (`evershop-a-knee-races-t1-...`) showed the same three things: 16 paid orders for a
 5-unit item (stock -11), a single-use coupon on 2 paid orders, and one cart that became two orders.
+
+Dec 25 rerun of the k6 race waves (webhooks from 12 sender addresses): 16 paid orders for a 5-unit item (stock -11), a
+single-use coupon on 2 paid orders, and two carts that each became two orders.

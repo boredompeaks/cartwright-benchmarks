@@ -1,0 +1,1 @@
+{"engine": "evershop", "version": "2.4.0", "build": "engines/evershop/app (official image pinned by digest, plus the payment extension)", "images": {"local/evershop-bench:2.4.0": "sha256:effa6d16a7ccb649515a99e1c8f88850914260e633191004bb100d35fa81e135", "postgres:17": "sha256:00bac32e99d4924150fa2a55aa5ae7ef0cea493b04f9484af55219ca20152a57"}}

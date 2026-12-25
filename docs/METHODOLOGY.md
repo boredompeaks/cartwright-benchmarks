@@ -118,3 +118,7 @@ the fuzz leak count, or the test fails.
   `journey_requests` keep the old equal-size estimate. The calibration drift test is unchanged.
 - **EverShop's built-in limiter stays on in every mode** (it is hardcoded). Its 429 answers are counted as shed. In the
   fixed-work admin check it refuses most of a 100-request batch sent at 30 operations a minute from one client.
+- **Webhooks come from 12 sender addresses.** The mock gateway names a sender in X-Forwarded-For on each delivery, in turn
+  from 12 addresses in TEST-NET-3 (203.0.113.10-21), as payment providers send from a small published set. From one
+  address, EverShop's per-address limit refused 80% of deliveries. Engines that ignore the client address are unaffected.
+  Virtual users keep one private address each (10.64-10.79.x.x), forwarded by the edge.

@@ -1,0 +1,14 @@
+[02:08:05] run evershop-a-knee-races-t1-20261225T020805Z topology=cgroup ladder= plateau=60 warmup=120
+cgroup bench-sut cpus=0-1 quota=200000us mem=2147483648
+cgroup bench-gw cpus=2 quota=100000us mem=1073741824
+cgroup bench-gen cpus=3-3 quota=100000us mem=8589934592
+[02:08:06] restore snapshot
+[02:08:11] up
+[02:08:17] gateway + edge
+{"rtt_ms": {"n": 300, "p50": 0.164, "p95": 0.22, "max": 1.825}, "clock_skew_ms": {}}
+[02:08:21] idle 15s
+[02:08:36] k6 races
+[02:18:48] k6 exit 0
+[02:18:48] cooldown 60s
+{"run": "evershop-a-knee-races-t1-20261225T020805Z", "valid": true, "invalid_reasons": []}
+[02:19:50] done /home/claude/cwbh/results/evershop-a-knee-races-t1-20261225T020805Z

@@ -1,0 +1,206 @@
+
+PostgreSQL Database directory appears to contain a database; Skipping initialization
+
+2026-12-25 01:40:21.309 GMT [1] LOG:  starting PostgreSQL 17.12 (Debian 17.12-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+2026-12-25 01:40:21.309 GMT [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2026-12-25 01:40:21.309 GMT [1] LOG:  could not create IPv6 socket for address "::": Address family not supported by protocol
+2026-12-25 01:40:21.312 GMT [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-12-25 01:40:21.315 GMT [28] LOG:  database system was shut down at 2026-12-25 01:40:20 GMT
+2026-12-25 01:40:21.322 GMT [1] LOG:  database system is ready to accept connections
+2026-12-25 01:40:24.064 GMT [26] LOG:  checkpoint starting: immediate force wait
+2026-12-25 01:40:24.072 GMT [26] LOG:  checkpoint complete: wrote 4 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.004 s, sync=0.002 s, total=0.008 s; sync files=5, longest=0.001 s, average=0.001 s; distance=9 kB, estimate=9 kB; lsn=0/1B4C0098, redo lsn=0/1B4C0040
+2026-12-25 01:40:24.226 GMT [54] LOG:  duration: 168.988 ms  statement: DROP DATABASE evershop;
+2026-12-25 01:40:25.504 GMT [69] LOG:  duration: 272.137 ms  statement: vacuum analyze;
+2026-12-25 01:45:55.162 GMT [275] LOG:  duration: 83.783 ms  execute <unnamed>: SELECT * FROM "order" WHERE uuid = $1 FOR UPDATE
+2026-12-25 01:45:55.162 GMT [275] DETAIL:  Parameters: $1 = '086707cc-3516-4865-9120-726297348d0b'
+2026-12-25 01:45:59.267 GMT [275] LOG:  duration: 79.569 ms  execute <unnamed>: SELECT * FROM "order" WHERE uuid = $1 FOR UPDATE
+2026-12-25 01:45:59.267 GMT [275] DETAIL:  Parameters: $1 = '11e4556c-5c26-4ab8-b702-8eeee7ac135f'
+2026-12-25 01:46:24.444 GMT [275] LOG:  duration: 61.510 ms  execute <unnamed>: SELECT * FROM "order" WHERE uuid = $1 FOR UPDATE
+2026-12-25 01:46:24.444 GMT [275] DETAIL:  Parameters: $1 = '7f9b9545-4c03-4400-b233-3fe452713e61'
+2026-12-25 01:46:35.073 GMT [595] LOG:  duration: 180.267 ms  execute <unnamed>: SELECT * FROM "order" WHERE uuid = $1 FOR UPDATE
+2026-12-25 01:46:35.073 GMT [595] DETAIL:  Parameters: $1 = '23c9feca-49f6-4847-ac6d-4202d8dfcce1'
+2026-12-25 01:46:41.160 GMT [824] LOG:  duration: 98.594 ms  execute <unnamed>: SELECT * FROM "order" WHERE uuid = $1 FOR UPDATE
+2026-12-25 01:46:41.160 GMT [824] DETAIL:  Parameters: $1 = 'ee8508f0-482d-417c-9890-074843a92338'
+2026-12-25 01:46:47.773 GMT [1282] LOG:  duration: 52.532 ms  execute <unnamed>: SELECT * FROM "order" WHERE uuid = $1 FOR UPDATE
+2026-12-25 01:46:47.773 GMT [1282] DETAIL:  Parameters: $1 = '9a931287-238c-4b67-a5d2-26015241573e'
+2026-12-25 01:46:50.233 GMT [670] LOG:  duration: 160.751 ms  execute <unnamed>: SELECT * FROM "order" WHERE uuid = $1 FOR UPDATE
+2026-12-25 01:46:50.233 GMT [670] DETAIL:  Parameters: $1 = '8e3c509c-d64c-47be-bd68-d574601f3cfc'
+2026-12-25 01:46:51.615 GMT [1282] LOG:  duration: 164.041 ms  execute <unnamed>: SELECT * FROM "order" WHERE uuid = $1 FOR UPDATE
+2026-12-25 01:46:51.615 GMT [1282] DETAIL:  Parameters: $1 = 'c42cc987-32db-4dbc-80d3-46e100f03113'
+2026-12-25 01:46:54.685 GMT [1060] LOG:  duration: 135.285 ms  execute <unnamed>: SELECT * FROM "order" WHERE uuid = $1 FOR UPDATE
+2026-12-25 01:46:54.685 GMT [1060] DETAIL:  Parameters: $1 = '9c460c39-91b8-442d-b0c9-2db2535edc64'
+2026-12-25 01:46:56.508 GMT [888] LOG:  duration: 119.512 ms  execute <unnamed>: SELECT * FROM "order" WHERE uuid = $1 FOR UPDATE
+2026-12-25 01:46:56.508 GMT [888] DETAIL:  Parameters: $1 = '7deff31a-20b3-499a-8479-be5f4a3c9364'
+2026-12-25 01:47:01.230 GMT [888] LOG:  duration: 139.660 ms  execute <unnamed>: SELECT * FROM "order" WHERE uuid = $1 FOR UPDATE
+2026-12-25 01:47:01.230 GMT [888] DETAIL:  Parameters: $1 = 'eed7194e-e17f-48a6-bfff-ca5a99429ab1'
+2026-12-25 01:47:03.273 GMT [1059] LOG:  duration: 134.195 ms  execute <unnamed>: SELECT * FROM "order" WHERE uuid = $1 FOR UPDATE
+2026-12-25 01:47:03.273 GMT [1059] DETAIL:  Parameters: $1 = '101a6058-323c-48f3-9ba0-7f404088353e'
+2026-12-25 01:47:03.287 GMT [1279] LOG:  duration: 121.759 ms  execute <unnamed>: SELECT * FROM "order" WHERE uuid = $1 FOR UPDATE
+2026-12-25 01:47:03.287 GMT [1279] DETAIL:  Parameters: $1 = '101a6058-323c-48f3-9ba0-7f404088353e'
+2026-12-25 01:47:23.955 GMT [1282] LOG:  duration: 69.954 ms  execute <unnamed>: SELECT * FROM "order" WHERE uuid = $1 FOR UPDATE
+2026-12-25 01:47:23.955 GMT [1282] DETAIL:  Parameters: $1 = 'fe9a4665-abc5-44ad-a21c-fae38ffb7d6d'
+2026-12-25 01:47:28.316 GMT [1060] LOG:  duration: 229.354 ms  execute <unnamed>: SELECT * FROM "order" WHERE uuid = $1 FOR UPDATE
+2026-12-25 01:47:28.316 GMT [1060] DETAIL:  Parameters: $1 = '7a4d01df-8374-4e3e-9743-436de5d6283b'
+2026-12-25 01:47:28.368 GMT [275] LOG:  duration: 171.126 ms  execute <unnamed>: SELECT * FROM "order" WHERE uuid = $1 FOR UPDATE
+2026-12-25 01:47:28.368 GMT [275] DETAIL:  Parameters: $1 = '7a4d01df-8374-4e3e-9743-436de5d6283b'
+2026-12-25 01:48:41.233 GMT [2754] LOG:  duration: 54.548 ms  bind <unnamed>: SELECT 
+	        table_name, 
+	        column_name, 
+	        data_type, 
+	        is_nullable, 
+	        column_default, 
+	        is_identity, 
+	        identity_generation 
+	      FROM information_schema.columns 
+	      WHERE table_name = $1
+2026-12-25 01:48:41.233 GMT [2754] DETAIL:  Parameters: $1 = 'url_rewrite'
+2026-12-25 01:48:41.239 GMT [2753] LOG:  duration: 54.863 ms  bind <unnamed>: SELECT 
+	        table_name, 
+	        column_name, 
+	        data_type, 
+	        is_nullable, 
+	        column_default, 
+	        is_identity, 
+	        identity_generation 
+	      FROM information_schema.columns 
+	      WHERE table_name = $1
+2026-12-25 01:48:41.239 GMT [2753] DETAIL:  Parameters: $1 = 'url_rewrite'
+2026-12-25 01:48:41.298 GMT [3106] LOG:  duration: 83.884 ms  bind <unnamed>: SELECT 
+	        table_name, 
+	        column_name, 
+	        data_type, 
+	        is_nullable, 
+	        column_default, 
+	        is_identity, 
+	        identity_generation 
+	      FROM information_schema.columns 
+	      WHERE table_name = $1
+2026-12-25 01:48:41.298 GMT [3106] DETAIL:  Parameters: $1 = 'url_rewrite'
+2026-12-25 01:48:41.318 GMT [3105] LOG:  duration: 84.425 ms  bind <unnamed>: SELECT 
+	        table_name, 
+	        column_name, 
+	        data_type, 
+	        is_nullable, 
+	        column_default, 
+	        is_identity, 
+	        identity_generation 
+	      FROM information_schema.columns 
+	      WHERE table_name = $1
+2026-12-25 01:48:41.318 GMT [3105] DETAIL:  Parameters: $1 = 'url_rewrite'
+2026-12-25 01:48:41.329 GMT [3104] LOG:  duration: 56.623 ms  bind <unnamed>: SELECT 
+	        table_name, 
+	        column_name, 
+	        data_type, 
+	        is_nullable, 
+	        column_default, 
+	        is_identity, 
+	        identity_generation 
+	      FROM information_schema.columns 
+	      WHERE table_name = $1
+2026-12-25 01:48:41.329 GMT [3104] DETAIL:  Parameters: $1 = 'url_rewrite'
+2026-12-25 01:48:41.337 GMT [3107] LOG:  duration: 73.295 ms  bind <unnamed>: SELECT 
+	        table_name, 
+	        column_name, 
+	        data_type, 
+	        is_nullable, 
+	        column_default, 
+	        is_identity, 
+	        identity_generation 
+	      FROM information_schema.columns 
+	      WHERE table_name = $1
+2026-12-25 01:48:41.337 GMT [3107] DETAIL:  Parameters: $1 = 'url_rewrite'
+2026-12-25 01:48:41.347 GMT [888] LOG:  duration: 50.359 ms  statement: SELECT 
+	        table_name, 
+	        column_name, 
+	        data_type, 
+	        is_nullable, 
+	        column_default, 
+	        is_identity, 
+	        identity_generation 
+	      FROM information_schema.columns 
+	      WHERE table_name = 'cart_item'
+2026-12-25 01:48:41.404 GMT [1280] LOG:  duration: 62.923 ms  statement: SELECT 
+	        table_name, 
+	        column_name, 
+	        data_type, 
+	        is_nullable, 
+	        column_default, 
+	        is_identity, 
+	        identity_generation 
+	      FROM information_schema.columns 
+	      WHERE table_name = 'cart_item'
+2026-12-25 01:48:41.762 GMT [1281] LOG:  duration: 59.785 ms  execute <unnamed>: SELECT * FROM "order" WHERE uuid = $1 FOR UPDATE
+2026-12-25 01:48:41.762 GMT [1281] DETAIL:  Parameters: $1 = '7a4d01df-8374-4e3e-9743-436de5d6283b'
+2026-12-25 01:48:41.794 GMT [1284] LOG:  duration: 91.121 ms  execute <unnamed>: SELECT * FROM "order" WHERE uuid = $1 FOR UPDATE
+2026-12-25 01:48:41.794 GMT [1284] DETAIL:  Parameters: $1 = '7a4d01df-8374-4e3e-9743-436de5d6283b'
+2026-12-25 01:48:42.326 GMT [1059] LOG:  duration: 51.478 ms  execute <unnamed>: SELECT * FROM "order" WHERE uuid = $1 FOR UPDATE
+2026-12-25 01:48:42.326 GMT [1059] DETAIL:  Parameters: $1 = '7a4d01df-8374-4e3e-9743-436de5d6283b'
+2026-12-25 01:48:42.345 GMT [1285] LOG:  duration: 52.375 ms  execute <unnamed>: SELECT * FROM "order" WHERE uuid = $1 FOR UPDATE
+2026-12-25 01:48:42.345 GMT [1285] DETAIL:  Parameters: $1 = '7a4d01df-8374-4e3e-9743-436de5d6283b'
+2026-12-25 01:48:42.391 GMT [275] LOG:  duration: 57.876 ms  execute <unnamed>: SELECT * FROM "order" WHERE uuid = $1 FOR UPDATE
+2026-12-25 01:48:42.391 GMT [275] DETAIL:  Parameters: $1 = '7a4d01df-8374-4e3e-9743-436de5d6283b'
+2026-12-25 01:48:42.518 GMT [670] LOG:  duration: 167.160 ms  execute <unnamed>: SELECT * FROM "order" WHERE uuid = $1 FOR UPDATE
+2026-12-25 01:48:42.518 GMT [670] DETAIL:  Parameters: $1 = '7a4d01df-8374-4e3e-9743-436de5d6283b'
+2026-12-25 01:48:42.541 GMT [888] LOG:  duration: 59.992 ms  execute <unnamed>: SELECT * FROM "order" WHERE uuid = $1 FOR UPDATE
+2026-12-25 01:48:42.541 GMT [888] DETAIL:  Parameters: $1 = '7a4d01df-8374-4e3e-9743-436de5d6283b'
+2026-12-25 01:48:42.624 GMT [886] LOG:  duration: 64.677 ms  execute <unnamed>: SELECT * FROM "order" WHERE uuid = $1 FOR UPDATE
+2026-12-25 01:48:42.624 GMT [886] DETAIL:  Parameters: $1 = '7a4d01df-8374-4e3e-9743-436de5d6283b'
+2026-12-25 01:48:42.650 GMT [1281] LOG:  duration: 79.172 ms  execute <unnamed>: SELECT * FROM "order" WHERE uuid = $1 FOR UPDATE
+2026-12-25 01:48:42.650 GMT [1281] DETAIL:  Parameters: $1 = '7a4d01df-8374-4e3e-9743-436de5d6283b'
+2026-12-25 01:48:42.676 GMT [1017] LOG:  duration: 56.844 ms  execute <unnamed>: SELECT * FROM "order" WHERE uuid = $1 FOR UPDATE
+2026-12-25 01:48:42.676 GMT [1017] DETAIL:  Parameters: $1 = '7a4d01df-8374-4e3e-9743-436de5d6283b'
+2026-12-25 01:48:42.719 GMT [887] LOG:  duration: 66.144 ms  execute <unnamed>: SELECT * FROM "order" WHERE uuid = $1 FOR UPDATE
+2026-12-25 01:48:42.719 GMT [887] DETAIL:  Parameters: $1 = '7a4d01df-8374-4e3e-9743-436de5d6283b'
+2026-12-25 01:48:43.975 GMT [670] ERROR:  insert or update on table "cart_item" violates foreign key constraint "FK_CART_ITEM"
+2026-12-25 01:48:43.975 GMT [670] DETAIL:  Key (cart_id)=(3159) is not present in table "cart".
+2026-12-25 01:48:43.975 GMT [670] STATEMENT:  INSERT INTO "cart_item" ( "package_weight", "uuid", "cart_id", "product_id", "no_shipping_required", "package_length", "package_width", "package_height", "product_weight", "product_price", "product_price_incl_tax", "qty", "final_price", "final_price_incl_tax", "tax_percent", "tax_amount", "tax_amount_before_discount", "discount_amount", "line_total", "line_total_with_discount", "line_total_incl_tax", "line_total_with_discount_incl_tax", "variant_group_id", "product_sku", "product_name", "thumbnail", "variant_options" ) VALUES ( $1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, $20, $21, $22, $23, $24, $25, $26, $27 ) RETURNING *
+2026-12-25 01:48:44.864 GMT [1282] LOG:  duration: 91.061 ms  execute <unnamed>: SELECT * FROM "order" WHERE uuid = $1 FOR UPDATE
+2026-12-25 01:48:44.864 GMT [1282] DETAIL:  Parameters: $1 = '7a4d01df-8374-4e3e-9743-436de5d6283b'
+2026-12-25 01:48:45.418 GMT [595] LOG:  duration: 72.703 ms  execute <unnamed>: SELECT * FROM "order" WHERE uuid = $1 FOR UPDATE
+2026-12-25 01:48:45.418 GMT [595] DETAIL:  Parameters: $1 = '7a4d01df-8374-4e3e-9743-436de5d6283b'
+2026-12-25 01:48:57.254 GMT [1285] LOG:  duration: 77.955 ms  execute <unnamed>: SELECT * FROM "order" WHERE uuid = $1 FOR UPDATE
+2026-12-25 01:48:57.254 GMT [1285] DETAIL:  Parameters: $1 = '7a4d01df-8374-4e3e-9743-436de5d6283b'
+2026-12-25 01:48:57.270 GMT [595] LOG:  duration: 82.380 ms  execute <unnamed>: SELECT * FROM "order" WHERE uuid = $1 FOR UPDATE
+2026-12-25 01:48:57.270 GMT [595] DETAIL:  Parameters: $1 = '7a4d01df-8374-4e3e-9743-436de5d6283b'
+2026-12-25 01:49:01.192 GMT [1282] LOG:  duration: 92.429 ms  execute <unnamed>: SELECT * FROM "order" WHERE uuid = $1 FOR UPDATE
+2026-12-25 01:49:01.192 GMT [1282] DETAIL:  Parameters: $1 = '7a4d01df-8374-4e3e-9743-436de5d6283b'
+2026-12-25 01:49:04.186 GMT [3106] LOG:  duration: 52.907 ms  bind <unnamed>: SELECT 
+	        table_name, 
+	        column_name, 
+	        data_type, 
+	        is_nullable, 
+	        column_default, 
+	        is_identity, 
+	        identity_generation 
+	      FROM information_schema.columns 
+	      WHERE table_name = $1
+2026-12-25 01:49:04.186 GMT [3106] DETAIL:  Parameters: $1 = 'url_rewrite'
+2026-12-25 01:49:11.042 GMT [887] LOG:  duration: 63.294 ms  execute <unnamed>: SELECT * FROM "order" WHERE uuid = $1 FOR UPDATE
+2026-12-25 01:49:11.042 GMT [887] DETAIL:  Parameters: $1 = '7a4d01df-8374-4e3e-9743-436de5d6283b'
+2026-12-25 01:49:11.390 GMT [3104] LOG:  duration: 52.384 ms  bind <unnamed>: SELECT 
+	        table_name, 
+	        column_name, 
+	        data_type, 
+	        is_nullable, 
+	        column_default, 
+	        is_identity, 
+	        identity_generation 
+	      FROM information_schema.columns 
+	      WHERE table_name = $1
+2026-12-25 01:49:11.390 GMT [3104] DETAIL:  Parameters: $1 = 'url_rewrite'
+2026-12-25 01:49:11.630 GMT [887] LOG:  duration: 50.479 ms  execute <unnamed>: SELECT bool_or(product.visibility) AS "sumv", max(product.product_id) AS "product_id" FROM "product" LEFT JOIN "product_description" AS "product_description" ON ( "product_description"."product_description_product_id" = product.product_id) INNER JOIN "product_inventory" AS "product_inventory" ON ( "product_inventory"."product_inventory_product_id" = product.product_id) LEFT JOIN "product_image" AS "product_image" ON ( "product_image"."product_image_product_id" = product.product_id AND "product_image"."is_main" = true) WHERE ("product"."status" = $1 AND ("product_inventory"."manage_stock" = $2 OR ( "product_inventory"."qty" > $3 AND "product_inventory"."stock_availability" = $4)) AND ("product"."variant_group_id" IN ($5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, $20, $21, $22, $23, $24, $25, $26, $27, $28, $29, $30, $31, $32, $33, $34, $35, $36, $37, $38, $39, $40, $41, $42, $43, $44, $45, $46, $47, $48, $49, $50, $51, $52, $53, $54, $55, $56, $57, $58, $59, $60, $61, $62, $63, $64, $65, $66, $67, $68, $69, $70, $71, $72, $73, $74, $75, $76, $77, $78, $79, $80, $81, $82, $83, $84, $85, $86, $87, $88, $89, $90, $91, $92, $93, $94, $95, $96, $97, $98, $99, $100, $101, $102, $103))) GROUP BY "product"."variant_group_id" HAVING ( bool_or(product.visibility) = $104) ORDER BY "product"."variant_group_id" ASC LIMIT 24 OFFSET 0
+2026-12-25 01:49:11.630 GMT [887] DETAIL:  Parameters: $1 = 't', $2 = 'f', $3 = '0', $4 = 't', $5 = '9', $6 = '26', $7 = '11', $8 = '47', $9 = '8', $10 = '29', $11 = '10', $12 = '51', $13 = '12', $14 = '27', $15 = '36', $16 = '28', $17 = '41', $18 = '30', $19 = '77', $20 = '21', $21 = '22', $22 = '19', $23 = '42', $24 = '20', $25 = '48', $26 = '1', $27 = '3', $28 = '6', $29 = '24', $30 = '4', $31 = '5', $32 = '55', $33 = '13', $34 = '14', $35 = '52', $36 = '65', $37 = '78', $38 = '56', $39 = '17', $40 = '16', $41 = '57', $42 = '18', $43 = '66', $44 = '53', $45 = '37', $46 = '31', $47 = '54', $48 = '7', $49 = '76', $50 = '44', $51 = '58', $52 = '43', $53 = '61', $54 = '38', $55 = '25', $56 = '67', $57 = '39', $58 = '69', $59 = '73', $60 = '32', $61 = '59', $62 = '70', $63 = '60', $64 = '34', $65 = '46', $66 = '40', $67 = '49', $68 = '75', $69 = '45', $70 = '84', $71 = '62', $72 = '96', $73 = '83', $74 = '50', $75 = '68', $76 = '64', $77 = '79', $78 = '74', $79 = '63', $80 = '82', $81 = '72', $82 = '86', $83 = '81', $84 = '71', $85 = '94', $86 = '85', $87 = '88', $88 = '90', $89 = '80', $90 = '89', $91 = '87', $92 = '95', $93 = '93', $94 = '99', $95 = '100', $96 = '91', $97 = '98', $98 = '92', $99 = '97', $100 = '2', $101 = '35', $102 = '15', $103 = '23', $104 = 'f'
+2026-12-25 01:49:11.632 GMT [1280] LOG:  duration: 74.418 ms  statement: SELECT 
+	        table_name, 
+	        column_name, 
+	        data_type, 
+	        is_nullable, 
+	        column_default, 
+	        is_identity, 
+	        identity_generation 
+	      FROM information_schema.columns 
+	      WHERE table_name = 'cart'
+2026-12-25 01:49:16.199 GMT [1283] LOG:  duration: 56.407 ms  execute <unnamed>: SELECT * FROM "order" WHERE uuid = $1 FOR UPDATE
+2026-12-25 01:49:16.199 GMT [1283] DETAIL:  Parameters: $1 = '7a4d01df-8374-4e3e-9743-436de5d6283b'
+2026-12-25 01:49:20.204 GMT [825] LOG:  duration: 83.971 ms  execute <unnamed>: SELECT * FROM "order" WHERE uuid = $1 FOR UPDATE
+2026-12-25 01:49:20.204 GMT [825] DETAIL:  Parameters: $1 = '7a4d01df-8374-4e3e-9743-436de5d6283b'

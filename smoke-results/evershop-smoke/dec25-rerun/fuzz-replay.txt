@@ -1,0 +1,8 @@
+1 POST /api/carts 500 no-leak-pattern | {"error":{"status":500,"message":"Unexpected end of JSON input"}}
+2 POST /api/graphql 500 no-leak-pattern | {"error":{"status":500,"message":"Expected ',' or '}' after property value in JSON at position 8"}}
+3 POST /api/graphql 200 no-leak-pattern | {"data":{"products":{"total":0}}}
+4 POST /api/admin/graphql 401 no-leak-pattern | {"error":{"status":401,"message":"Unauthorized"}}
+5 POST /api/carts 500 no-leak-pattern | {"error":{"status":500,"message":"Invalid quantity"}}
+6 POST /api/customer/tokens 400 no-leak-pattern | {"error":{"message":"Invalid email or password","status":400}}
+7 POST /api/graphql 200 no-leak-pattern | {"data":{}}
+8 POST /api/graphql 200 no-leak-pattern | {"data":{"__typename":"Query"}}

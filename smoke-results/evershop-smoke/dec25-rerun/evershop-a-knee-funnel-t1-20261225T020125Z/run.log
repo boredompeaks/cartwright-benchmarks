@@ -1,0 +1,14 @@
+[02:01:26] run evershop-a-knee-funnel-t1-20261225T020125Z topology=cgroup ladder=48.0,64.0,96.0 plateau=60 warmup=120
+cgroup bench-sut cpus=0-1 quota=200000us mem=2147483648
+cgroup bench-gw cpus=2 quota=100000us mem=1073741824
+cgroup bench-gen cpus=3-3 quota=100000us mem=8589934592
+[02:01:26] restore snapshot
+[02:01:31] up
+[02:01:37] gateway + edge
+{"rtt_ms": {"n": 300, "p50": 0.164, "p95": 0.216, "max": 4.399}, "clock_skew_ms": {}}
+[02:01:42] idle 15s
+[02:01:57] k6 funnel
+[02:07:01] k6 exit 0
+[02:07:01] cooldown 60s
+{"run": "evershop-a-knee-funnel-t1-20261225T020125Z", "valid": true, "invalid_reasons": [], "knee_offered_rps": 64.0}
+[02:08:04] done /home/claude/cwbh/results/evershop-a-knee-funnel-t1-20261225T020125Z

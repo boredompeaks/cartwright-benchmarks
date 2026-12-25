@@ -1,0 +1,322 @@
+{
+    "setup_data": {
+        "dc": [],
+        "ds": [
+            {
+                "qty": {
+                    "0c8eb828-52d3-4e9b-8f8e-3fa1a3c531d2": 1
+                },
+                "email": "guest+0-1798164517491@bench.example",
+                "id": "18ed5828-dae8-49f1-ba2c-202c659111cb",
+                "lines": 1
+            },
+            {
+                "email": "guest+0-1798164517714@bench.example",
+                "id": "65350d77-53ef-4dc5-a14f-9b01d3b0f0a0",
+                "lines": 1,
+                "qty": {
+                    "e8739524-2433-4796-979e-eca17d2d6eb1": 1
+                }
+            },
+            {
+                "email": "guest+0-1798164517916@bench.example",
+                "id": "bb520ff5-4d30-4f4a-b096-b58526977ce3",
+                "lines": 1,
+                "qty": {
+                    "bab1b25d-f020-4419-9ded-09ca42da9e7a": 1
+                }
+            },
+            {
+                "email": "guest+0-1798164518144@bench.example",
+                "id": "7249027c-76e8-4b46-9f8d-1f7169dc6df7",
+                "lines": 1,
+                "qty": {
+                    "6e6bf95d-470d-4c6d-a701-fbd0d72bb920": 1
+                }
+            },
+            {
+                "email": "guest+0-1798164518310@bench.example",
+                "id": "d6c466a2-1978-4ca4-a68f-dfa8575bfccc",
+                "lines": 1,
+                "qty": {
+                    "b7715248-ca68-40d4-ab24-22f1ce20cec2": 1
+                }
+            },
+            {
+                "email": "guest+0-1798164518485@bench.example",
+                "id": "f4557c96-934b-49a1-8e74-d267d2d783f7",
+                "lines": 1,
+                "qty": {
+                    "040f0118-c9da-4f67-b92b-d52d71b14b1b": 1
+                }
+            },
+            {
+                "email": "guest+0-1798164518659@bench.example",
+                "id": "ee0caba0-c189-4b39-8041-55ec66b81c76",
+                "lines": 1,
+                "qty": {
+                    "28cf8fae-e5af-4a83-9bd9-1d51f6a51f6e": 1
+                }
+            },
+            {
+                "email": "guest+0-1798164518841@bench.example",
+                "id": "7b6bb5a5-bcb1-4948-91d9-5087cc1fcbe4",
+                "lines": 1,
+                "qty": {
+                    "3c5a6a90-dc6f-400a-a230-0a8a7b7596cf": 1
+                }
+            },
+            {
+                "email": "guest+0-1798164519022@bench.example",
+                "id": "02072823-3f71-4e37-a4bd-56c2e13c6557",
+                "lines": 1,
+                "qty": {
+                    "958ed17b-c64d-4cba-a6aa-d29a55835fe7": 1
+                }
+            },
+            {
+                "email": "guest+0-1798164519185@bench.example",
+                "id": "3c97f5d7-ccb4-4c6f-9fc8-62e1ef09de90",
+                "lines": 1,
+                "qty": {
+                    "45e682cc-0d76-49ba-aa2f-397756672388": 1
+                }
+            },
+            {
+                "email": "guest+0-1798164519362@bench.example",
+                "id": "d86849e6-c23e-4294-b9bb-e388755e6c13",
+                "lines": 1,
+                "qty": {
+                    "62b3f52f-39c6-4b31-bada-b501aea5434b": 1
+                }
+            },
+            {
+                "email": "guest+0-1798164519526@bench.example",
+                "id": "85c13e2d-ff05-4bb5-a525-c21f10b9dd08",
+                "lines": 1,
+                "qty": {
+                    "ec90eda2-4981-45e5-96cc-9a2dcffd8809": 1
+                }
+            },
+            {
+                "email": "guest+0-1798164519677@bench.example",
+                "id": "5ad90e97-d84e-4dc2-96f8-c7f93de7ccd0",
+                "lines": 1,
+                "qty": {
+                    "461efd26-9df5-4649-bae5-0ee21170e3b6": 1
+                }
+            },
+            {
+                "email": "guest+0-1798164519832@bench.example",
+                "id": "2de4ce05-521d-4ab0-b3b7-85d4d81be777",
+                "lines": 1,
+                "qty": {
+                    "bf254953-88a0-42d5-9153-413d2af217a3": 1
+                }
+            },
+            {
+                "email": "guest+0-1798164519985@bench.example",
+                "id": "3dfa4301-4107-46e1-a5e3-275dab6c6c0d",
+                "lines": 1,
+                "qty": {
+                    "bcd5c79b-da58-44e8-a720-e78f3aa5eaf6": 1
+                }
+            },
+            {
+                "email": "guest+0-1798164520143@bench.example",
+                "id": "14d84fa6-d4b0-463c-82f4-3b67f0356364",
+                "lines": 1,
+                "qty": {
+                    "e7bcb6fb-9afc-4536-b8cc-d3bfa49ac00f": 1
+                }
+            },
+            {
+                "email": "guest+0-1798164520362@bench.example",
+                "id": "94f4b78d-f289-4ae1-9093-46b1f63c17cb",
+                "lines": 1,
+                "qty": {
+                    "0a5618ca-4933-486c-b65a-f76c1abe6cfa": 1
+                }
+            },
+            {
+                "qty": {
+                    "c1125846-d4a3-42a3-93b2-2d4c27f3fa88": 1
+                },
+                "email": "guest+0-1798164520521@bench.example",
+                "id": "681ed842-2c10-485e-8786-7f09d3a2eef4",
+                "lines": 1
+            },
+            {
+                "qty": {
+                    "052f591c-acf9-4bd2-b462-8e1f80af9ce2": 1
+                },
+                "email": "guest+0-1798164520687@bench.example",
+                "id": "31de3a8f-2830-4ecb-96b8-07404df9aac3",
+                "lines": 1
+            },
+            {
+                "lines": 1,
+                "qty": {
+                    "0cf79759-5074-42af-90d7-59f17f8812f9": 1
+                },
+                "email": "guest+0-1798164520847@bench.example",
+                "id": "b2d857b4-48da-4b1c-aa90-10d2f16cc0b3"
+            },
+            {
+                "qty": {
+                    "0d6464ff-a149-4ea1-ae04-2063b8972a78": 1
+                },
+                "email": "guest+0-1798164520999@bench.example",
+                "id": "27b13b57-8dea-4ed0-9d3d-8e3ced4cc1cc",
+                "lines": 1
+            },
+            {
+                "email": "guest+0-1798164521155@bench.example",
+                "id": "da4427c3-ad88-44c9-8a79-d0fbad0213b9",
+                "lines": 1,
+                "qty": {
+                    "27bb68d5-8b53-47ac-8d31-3415c0f7cb54": 1
+                }
+            },
+            {
+                "email": "guest+0-1798164521310@bench.example",
+                "id": "70356601-fab3-46c0-99aa-4edc61361283",
+                "lines": 1,
+                "qty": {
+                    "02653f27-706f-4760-a7fa-d26e08c9225a": 1
+                }
+            },
+            {
+                "email": "guest+0-1798164521465@bench.example",
+                "id": "0ffced63-e297-4507-a3b1-2cb8f2559c1d",
+                "lines": 1,
+                "qty": {
+                    "287b75e6-fd3f-4017-b016-2f500f8c11e5": 1
+                }
+            }
+        ],
+        "race_variant": {
+            "sku": "RACE-01",
+            "uuid": "fa2c053f-9b2e-4e5f-85d7-fc9f0573e9ec",
+            "id": "487",
+            "price_minor": 49900,
+            "product_id": "487"
+        },
+        "restock_variant": {
+            "uuid": "ef500039-23ad-4cfd-b498-026db1aceeb5",
+            "id": "491",
+            "price_minor": 49900,
+            "product_id": "491",
+            "sku": "RACE-02"
+        },
+        "single": "ONCE001"
+    },
+    "root_group": {
+        "groups": {},
+        "checks": {},
+        "name": "",
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "metrics": {
+        "http_req_receiving": {
+            "p(50)": 0.087028,
+            "p(95)": 0.16512929999999992,
+            "p(99)": 0.36123327999999977,
+            "max": 35.339954
+        },
+        "http_req_failed": {
+            "passes": 495,
+            "fails": 2692,
+            "value": 0.15531848133040477
+        },
+        "iterations": {
+            "count": 511,
+            "rate": 0.8357891905069222
+        },
+        "http_req_waiting": {
+            "p(50)": 1602.195677,
+            "p(95)": 3812.4744477,
+            "p(99)": 4673.308776319999,
+            "max": 11847.050204
+        },
+        "http_req_blocked": {
+            "p(95)": 130.47719319999982,
+            "p(99)": 297.3915538399997,
+            "max": 359.197999,
+            "p(50)": 0.006778
+        },
+        "vus_max": {
+            "value": 300,
+            "min": 300,
+            "max": 300
+        },
+        "race_outcomes": {
+            "count": 461,
+            "rate": 0.7540094262694543
+        },
+        "http_req_duration": {
+            "max": 11847.164828,
+            "p(50)": 1602.280677,
+            "p(95)": 3849.626574999998,
+            "p(99)": 4673.366919639999
+        },
+        "vus": {
+            "value": 23,
+            "min": 0,
+            "max": 200
+        },
+        "http_req_connecting": {
+            "p(50)": 0,
+            "p(95)": 115.4129366999998,
+            "p(99)": 293.6596869999998,
+            "max": 329.722409
+        },
+        "lat": {
+            "p(50)": 1602.280677,
+            "p(95)": 3849.626574999998,
+            "p(99)": 4673.366919639999,
+            "max": 11847.164828
+        },
+        "http_req_duration{expected_response:true}": {
+            "p(50)": 1449.1774085,
+            "p(95)": 3227.326065549999,
+            "p(99)": 4367.8717715,
+            "max": 11847.164828
+        },
+        "http_req_tls_handshaking": {
+            "p(50)": 0,
+            "p(95)": 0,
+            "p(99)": 0,
+            "max": 0
+        },
+        "data_received": {
+            "count": 1864878,
+            "rate": 3050.1856634328146
+        },
+        "outcomes": {
+            "count": 3187,
+            "rate": 5.212642172496206
+        },
+        "http_reqs": {
+            "rate": 5.212642172496206,
+            "count": 3187
+        },
+        "iteration_duration": {
+            "max": 17670.146928,
+            "p(50)": 13116.955748,
+            "p(95)": 16903.4189845,
+            "p(99)": 17455.2308869
+        },
+        "http_req_sending": {
+            "p(95)": 3.8278521,
+            "p(99)": 35.44430003999998,
+            "max": 263.275298,
+            "p(50)": 0.027835
+        },
+        "data_sent": {
+            "count": 972418,
+            "rate": 1590.4822956054018
+        }
+    }
+}

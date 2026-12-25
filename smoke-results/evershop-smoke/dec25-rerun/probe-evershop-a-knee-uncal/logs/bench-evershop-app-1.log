@@ -1,0 +1,300 @@
+[31mError: No email service registered to send emails.[39m
+[31m    at sendEmail (file:///app/node_modules/@evershop/evershop/dist/lib/mail/emailHelper.js:161:31)[39m
+[31m    at sendOrderConfirmationEmail (file:///app/node_modules/@evershop/evershop/dist/modules/oms/subscribers/order_placed/sendOrderConfirmationEmail.js:120:19)[39m
+[31m    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)[39m
+[31m    at async file:///app/node_modules/@evershop/evershop/dist/lib/event/callSubscibers.js:11:17[39m
+[31m    at async Promise.all (index 0)[39m
+[31m    at async callSubscribers (file:///app/node_modules/@evershop/evershop/dist/lib/event/callSubscibers.js:3:5)[39m
+[31m    at async executeSubscribers (file:///app/node_modules/@evershop/evershop/dist/lib/event/EventProcessor.js:17:13)[39m
+[33m⚠️ [0m [33mwarn[0m: 
+[33mMultiple routes matched for /api/cart/mine/items. Please check your routes: addMineCartItem, addCartItem. Route addMineCartItem will be used.[39m
+[31m❌[0m [31merror[0m: 
+[31mNo email service registered to send emails.[39m
+[31mError: No email service registered to send emails.[39m
+[31m    at sendEmail (file:///app/node_modules/@evershop/evershop/dist/lib/mail/emailHelper.js:161:31)[39m
+[31m    at sendOrderConfirmationEmail (file:///app/node_modules/@evershop/evershop/dist/modules/oms/subscribers/order_placed/sendOrderConfirmationEmail.js:120:19)[39m
+[31m    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)[39m
+[31m    at async file:///app/node_modules/@evershop/evershop/dist/lib/event/callSubscibers.js:11:17[39m
+[31m    at async Promise.all (index 0)[39m
+[31m    at async callSubscribers (file:///app/node_modules/@evershop/evershop/dist/lib/event/callSubscibers.js:3:5)[39m
+[31m    at async executeSubscribers (file:///app/node_modules/@evershop/evershop/dist/lib/event/EventProcessor.js:17:13)[39m
+[33m⚠️ [0m [33mwarn[0m: 
+[33mMultiple routes matched for /api/cart/mine/items. Please check your routes: addMineCartItem, addCartItem. Route addMineCartItem will be used.[39m
+[31m❌[0m [31merror[0m: 
+[31mNo email service registered to send emails.[39m
+[31mError: No email service registered to send emails.[39m
+[31m    at sendEmail (file:///app/node_modules/@evershop/evershop/dist/lib/mail/emailHelper.js:161:31)[39m
+[31m    at sendOrderConfirmationEmail (file:///app/node_modules/@evershop/evershop/dist/modules/oms/subscribers/order_placed/sendOrderConfirmationEmail.js:120:19)[39m
+[31m    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)[39m
+[31m    at async file:///app/node_modules/@evershop/evershop/dist/lib/event/callSubscibers.js:11:17[39m
+[31m    at async Promise.all (index 0)[39m
+[31m    at async callSubscribers (file:///app/node_modules/@evershop/evershop/dist/lib/event/callSubscibers.js:3:5)[39m
+[31m    at async executeSubscribers (file:///app/node_modules/@evershop/evershop/dist/lib/event/EventProcessor.js:17:13)[39m
+[31m❌[0m [31merror[0m: 
+[31mNo email service registered to send emails.[39m
+[31mError: No email service registered to send emails.[39m
+[31m    at sendEmail (file:///app/node_modules/@evershop/evershop/dist/lib/mail/emailHelper.js:161:31)[39m
+[31m    at sendOrderConfirmationEmail (file:///app/node_modules/@evershop/evershop/dist/modules/oms/subscribers/order_placed/sendOrderConfirmationEmail.js:120:19)[39m
+[31m    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)[39m
+[31m    at async file:///app/node_modules/@evershop/evershop/dist/lib/event/callSubscibers.js:11:17[39m
+[31m    at async Promise.all (index 0)[39m
+[31m    at async callSubscribers (file:///app/node_modules/@evershop/evershop/dist/lib/event/callSubscibers.js:3:5)[39m
+[31m    at async executeSubscribers (file:///app/node_modules/@evershop/evershop/dist/lib/event/EventProcessor.js:17:13)[39m
+[31m❌[0m [31merror[0m: 
+[31mNo email service registered to send emails.[39m
+[31mError: No email service registered to send emails.[39m
+[31m    at sendEmail (file:///app/node_modules/@evershop/evershop/dist/lib/mail/emailHelper.js:161:31)[39m
+[31m    at sendOrderConfirmationEmail (file:///app/node_modules/@evershop/evershop/dist/modules/oms/subscribers/order_placed/sendOrderConfirmationEmail.js:120:19)[39m
+[31m    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)[39m
+[31m    at async file:///app/node_modules/@evershop/evershop/dist/lib/event/callSubscibers.js:11:17[39m
+[31m    at async Promise.all (index 0)[39m
+[31m    at async callSubscribers (file:///app/node_modules/@evershop/evershop/dist/lib/event/callSubscibers.js:3:5)[39m
+[31m    at async executeSubscribers (file:///app/node_modules/@evershop/evershop/dist/lib/event/EventProcessor.js:17:13)[39m
+[33m⚠️ [0m [33mwarn[0m: 
+[33mMultiple routes matched for /api/cart/mine/items. Please check your routes: addMineCartItem, addCartItem. Route addMineCartItem will be used.[39m
+[31m❌[0m [31merror[0m: 
+[31mNo email service registered to send emails.[39m
+[31mError: No email service registered to send emails.[39m
+[31m    at sendEmail (file:///app/node_modules/@evershop/evershop/dist/lib/mail/emailHelper.js:161:31)[39m
+[31m    at sendOrderConfirmationEmail (file:///app/node_modules/@evershop/evershop/dist/modules/oms/subscribers/order_placed/sendOrderConfirmationEmail.js:120:19)[39m
+[31m    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)[39m
+[31m    at async file:///app/node_modules/@evershop/evershop/dist/lib/event/callSubscibers.js:11:17[39m
+[31m    at async Promise.all (index 0)[39m
+[31m    at async callSubscribers (file:///app/node_modules/@evershop/evershop/dist/lib/event/callSubscibers.js:3:5)[39m
+[31m    at async executeSubscribers (file:///app/node_modules/@evershop/evershop/dist/lib/event/EventProcessor.js:17:13)[39m
+[33m⚠️ [0m [33mwarn[0m: 
+[33mMultiple routes matched for /api/cart/mine/items. Please check your routes: addMineCartItem, addCartItem. Route addMineCartItem will be used.[39m
+[31m❌[0m [31merror[0m: 
+[31mNo email service registered to send emails.[39m
+[31mError: No email service registered to send emails.[39m
+[31m    at sendEmail (file:///app/node_modules/@evershop/evershop/dist/lib/mail/emailHelper.js:161:31)[39m
+[31m    at sendOrderConfirmationEmail (file:///app/node_modules/@evershop/evershop/dist/modules/oms/subscribers/order_placed/sendOrderConfirmationEmail.js:120:19)[39m
+[31m    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)[39m
+[31m    at async file:///app/node_modules/@evershop/evershop/dist/lib/event/callSubscibers.js:11:17[39m
+[31m    at async Promise.all (index 0)[39m
+[31m    at async callSubscribers (file:///app/node_modules/@evershop/evershop/dist/lib/event/callSubscibers.js:3:5)[39m
+[31m    at async executeSubscribers (file:///app/node_modules/@evershop/evershop/dist/lib/event/EventProcessor.js:17:13)[39m
+[33m⚠️ [0m [33mwarn[0m: 
+[33mMultiple routes matched for /api/cart/mine/items. Please check your routes: addMineCartItem, addCartItem. Route addMineCartItem will be used.[39m
+[31m❌[0m [31merror[0m: 
+[31mNo email service registered to send emails.[39m
+[31mError: No email service registered to send emails.[39m
+[31m    at sendEmail (file:///app/node_modules/@evershop/evershop/dist/lib/mail/emailHelper.js:161:31)[39m
+[31m    at sendOrderConfirmationEmail (file:///app/node_modules/@evershop/evershop/dist/modules/oms/subscribers/order_placed/sendOrderConfirmationEmail.js:120:19)[39m
+[31m    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)[39m
+[31m    at async file:///app/node_modules/@evershop/evershop/dist/lib/event/callSubscibers.js:11:17[39m
+[31m    at async Promise.all (index 0)[39m
+[31m    at async callSubscribers (file:///app/node_modules/@evershop/evershop/dist/lib/event/callSubscibers.js:3:5)[39m
+[31m    at async executeSubscribers (file:///app/node_modules/@evershop/evershop/dist/lib/event/EventProcessor.js:17:13)[39m
+[33m⚠️ [0m [33mwarn[0m: 
+[33mMultiple routes matched for /api/cart/mine/items. Please check your routes: addMineCartItem, addCartItem. Route addMineCartItem will be used.[39m
+[31m❌[0m [31merror[0m: 
+[31mNo email service registered to send emails.[39m
+[31mError: No email service registered to send emails.[39m
+[31m    at sendEmail (file:///app/node_modules/@evershop/evershop/dist/lib/mail/emailHelper.js:161:31)[39m
+[31m    at sendOrderConfirmationEmail (file:///app/node_modules/@evershop/evershop/dist/modules/oms/subscribers/order_placed/sendOrderConfirmationEmail.js:120:19)[39m
+[31m    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)[39m
+[31m    at async file:///app/node_modules/@evershop/evershop/dist/lib/event/callSubscibers.js:11:17[39m
+[31m    at async Promise.all (index 0)[39m
+[31m    at async callSubscribers (file:///app/node_modules/@evershop/evershop/dist/lib/event/callSubscibers.js:3:5)[39m
+[31m    at async executeSubscribers (file:///app/node_modules/@evershop/evershop/dist/lib/event/EventProcessor.js:17:13)[39m
+[31m❌[0m [31merror[0m: 
+[31mNo email service registered to send emails.[39m
+[31mError: No email service registered to send emails.[39m
+[31m    at sendEmail (file:///app/node_modules/@evershop/evershop/dist/lib/mail/emailHelper.js:161:31)[39m
+[31m    at sendOrderConfirmationEmail (file:///app/node_modules/@evershop/evershop/dist/modules/oms/subscribers/order_placed/sendOrderConfirmationEmail.js:120:19)[39m
+[31m    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)[39m
+[31m    at async file:///app/node_modules/@evershop/evershop/dist/lib/event/callSubscibers.js:11:17[39m
+[31m    at async Promise.all (index 0)[39m
+[31m    at async callSubscribers (file:///app/node_modules/@evershop/evershop/dist/lib/event/callSubscibers.js:3:5)[39m
+[31m    at async executeSubscribers (file:///app/node_modules/@evershop/evershop/dist/lib/event/EventProcessor.js:17:13)[39m
+[31m❌[0m [31merror[0m: 
+[31mNo email service registered to send emails.[39m
+[31mError: No email service registered to send emails.[39m
+[31m    at sendEmail (file:///app/node_modules/@evershop/evershop/dist/lib/mail/emailHelper.js:161:31)[39m
+[31m    at sendOrderConfirmationEmail (file:///app/node_modules/@evershop/evershop/dist/modules/oms/subscribers/order_placed/sendOrderConfirmationEmail.js:120:19)[39m
+[31m    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)[39m
+[31m    at async file:///app/node_modules/@evershop/evershop/dist/lib/event/callSubscibers.js:11:17[39m
+[31m    at async Promise.all (index 0)[39m
+[31m    at async callSubscribers (file:///app/node_modules/@evershop/evershop/dist/lib/event/callSubscibers.js:3:5)[39m
+[31m    at async executeSubscribers (file:///app/node_modules/@evershop/evershop/dist/lib/event/EventProcessor.js:17:13)[39m
+[33m⚠️ [0m [33mwarn[0m: 
+[33mMultiple routes matched for /api/cart/mine/items. Please check your routes: addMineCartItem, addCartItem. Route addMineCartItem will be used.[39m
+[31m❌[0m [31merror[0m: 
+[31mNo email service registered to send emails.[39m
+[31mError: No email service registered to send emails.[39m
+[31m    at sendEmail (file:///app/node_modules/@evershop/evershop/dist/lib/mail/emailHelper.js:161:31)[39m
+[31m    at sendOrderConfirmationEmail (file:///app/node_modules/@evershop/evershop/dist/modules/oms/subscribers/order_placed/sendOrderConfirmationEmail.js:120:19)[39m
+[31m    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)[39m
+[31m    at async file:///app/node_modules/@evershop/evershop/dist/lib/event/callSubscibers.js:11:17[39m
+[31m    at async Promise.all (index 0)[39m
+[31m    at async callSubscribers (file:///app/node_modules/@evershop/evershop/dist/lib/event/callSubscibers.js:3:5)[39m
+[31m    at async executeSubscribers (file:///app/node_modules/@evershop/evershop/dist/lib/event/EventProcessor.js:17:13)[39m
+[31m❌[0m [31merror[0m: 
+[31mNo email service registered to send emails.[39m
+[31mError: No email service registered to send emails.[39m
+[31m    at sendEmail (file:///app/node_modules/@evershop/evershop/dist/lib/mail/emailHelper.js:161:31)[39m
+[31m    at sendOrderConfirmationEmail (file:///app/node_modules/@evershop/evershop/dist/modules/oms/subscribers/order_placed/sendOrderConfirmationEmail.js:120:19)[39m
+[31m    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)[39m
+[31m    at async file:///app/node_modules/@evershop/evershop/dist/lib/event/callSubscibers.js:11:17[39m
+[31m    at async Promise.all (index 0)[39m
+[31m    at async callSubscribers (file:///app/node_modules/@evershop/evershop/dist/lib/event/callSubscibers.js:3:5)[39m
+[31m    at async executeSubscribers (file:///app/node_modules/@evershop/evershop/dist/lib/event/EventProcessor.js:17:13)[39m
+[33m⚠️ [0m [33mwarn[0m: 
+[33mMultiple routes matched for /api/cart/mine/items. Please check your routes: addMineCartItem, addCartItem. Route addMineCartItem will be used.[39m
+[31m❌[0m [31merror[0m: 
+[31mNo email service registered to send emails.[39m
+[31mError: No email service registered to send emails.[39m
+[31m    at sendEmail (file:///app/node_modules/@evershop/evershop/dist/lib/mail/emailHelper.js:161:31)[39m
+[31m    at sendOrderConfirmationEmail (file:///app/node_modules/@evershop/evershop/dist/modules/oms/subscribers/order_placed/sendOrderConfirmationEmail.js:120:19)[39m
+[31m    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)[39m
+[31m    at async file:///app/node_modules/@evershop/evershop/dist/lib/event/callSubscibers.js:11:17[39m
+[31m    at async Promise.all (index 0)[39m
+[31m    at async callSubscribers (file:///app/node_modules/@evershop/evershop/dist/lib/event/callSubscibers.js:3:5)[39m
+[31m    at async executeSubscribers (file:///app/node_modules/@evershop/evershop/dist/lib/event/EventProcessor.js:17:13)[39m
+[31m❌[0m [31merror[0m: 
+[31mNo email service registered to send emails.[39m
+[31mError: No email service registered to send emails.[39m
+[31m    at sendEmail (file:///app/node_modules/@evershop/evershop/dist/lib/mail/emailHelper.js:161:31)[39m
+[31m    at sendOrderConfirmationEmail (file:///app/node_modules/@evershop/evershop/dist/modules/oms/subscribers/order_placed/sendOrderConfirmationEmail.js:120:19)[39m
+[31m    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)[39m
+[31m    at async file:///app/node_modules/@evershop/evershop/dist/lib/event/callSubscibers.js:11:17[39m
+[31m    at async Promise.all (index 0)[39m
+[31m    at async callSubscribers (file:///app/node_modules/@evershop/evershop/dist/lib/event/callSubscibers.js:3:5)[39m
+[31m    at async executeSubscribers (file:///app/node_modules/@evershop/evershop/dist/lib/event/EventProcessor.js:17:13)[39m
+[33m⚠️ [0m [33mwarn[0m: 
+[33mMultiple routes matched for /api/cart/mine/items. Please check your routes: addMineCartItem, addCartItem. Route addMineCartItem will be used.[39m
+[31m❌[0m [31merror[0m: 
+[31mNo email service registered to send emails.[39m
+[31mError: No email service registered to send emails.[39m
+[31m    at sendEmail (file:///app/node_modules/@evershop/evershop/dist/lib/mail/emailHelper.js:161:31)[39m
+[31m    at sendOrderConfirmationEmail (file:///app/node_modules/@evershop/evershop/dist/modules/oms/subscribers/order_placed/sendOrderConfirmationEmail.js:120:19)[39m
+[31m    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)[39m
+[31m    at async file:///app/node_modules/@evershop/evershop/dist/lib/event/callSubscibers.js:11:17[39m
+[31m    at async Promise.all (index 0)[39m
+[31m    at async callSubscribers (file:///app/node_modules/@evershop/evershop/dist/lib/event/callSubscibers.js:3:5)[39m
+[31m    at async executeSubscribers (file:///app/node_modules/@evershop/evershop/dist/lib/event/EventProcessor.js:17:13)[39m
+[31m❌[0m [31merror[0m: 
+[31mNo email service registered to send emails.[39m
+[31mError: No email service registered to send emails.[39m
+[31m    at sendEmail (file:///app/node_modules/@evershop/evershop/dist/lib/mail/emailHelper.js:161:31)[39m
+[31m    at sendOrderConfirmationEmail (file:///app/node_modules/@evershop/evershop/dist/modules/oms/subscribers/order_placed/sendOrderConfirmationEmail.js:120:19)[39m
+[31m    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)[39m
+[31m    at async file:///app/node_modules/@evershop/evershop/dist/lib/event/callSubscibers.js:11:17[39m
+[31m    at async Promise.all (index 0)[39m
+[31m    at async callSubscribers (file:///app/node_modules/@evershop/evershop/dist/lib/event/callSubscibers.js:3:5)[39m
+[31m    at async executeSubscribers (file:///app/node_modules/@evershop/evershop/dist/lib/event/EventProcessor.js:17:13)[39m
+[33m⚠️ [0m [33mwarn[0m: 
+[33mMultiple routes matched for /api/cart/mine/items. Please check your routes: addMineCartItem, addCartItem. Route addMineCartItem will be used.[39m
+[31m❌[0m [31merror[0m: 
+[31mNo email service registered to send emails.[39m
+[31mError: No email service registered to send emails.[39m
+[31m    at sendEmail (file:///app/node_modules/@evershop/evershop/dist/lib/mail/emailHelper.js:161:31)[39m
+[31m    at sendOrderConfirmationEmail (file:///app/node_modules/@evershop/evershop/dist/modules/oms/subscribers/order_placed/sendOrderConfirmationEmail.js:120:19)[39m
+[31m    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)[39m
+[31m    at async file:///app/node_modules/@evershop/evershop/dist/lib/event/callSubscibers.js:11:17[39m
+[31m    at async Promise.all (index 0)[39m
+[31m    at async callSubscribers (file:///app/node_modules/@evershop/evershop/dist/lib/event/callSubscibers.js:3:5)[39m
+[31m    at async executeSubscribers (file:///app/node_modules/@evershop/evershop/dist/lib/event/EventProcessor.js:17:13)[39m
+[33m⚠️ [0m [33mwarn[0m: 
+[33mMultiple routes matched for /api/cart/mine/items. Please check your routes: addMineCartItem, addCartItem. Route addMineCartItem will be used.[39m
+[33m⚠️ [0m [33mwarn[0m: 
+[33mMultiple routes matched for /api/cart/mine/items. Please check your routes: addMineCartItem, addCartItem. Route addMineCartItem will be used.[39m
+[31m❌[0m [31merror[0m: 
+[31mNo email service registered to send emails.[39m
+[31mError: No email service registered to send emails.[39m
+[31m    at sendEmail (file:///app/node_modules/@evershop/evershop/dist/lib/mail/emailHelper.js:161:31)[39m
+[31m    at sendOrderConfirmationEmail (file:///app/node_modules/@evershop/evershop/dist/modules/oms/subscribers/order_placed/sendOrderConfirmationEmail.js:120:19)[39m
+[31m    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)[39m
+[31m    at async file:///app/node_modules/@evershop/evershop/dist/lib/event/callSubscibers.js:11:17[39m
+[31m    at async Promise.all (index 0)[39m
+[31m    at async callSubscribers (file:///app/node_modules/@evershop/evershop/dist/lib/event/callSubscibers.js:3:5)[39m
+[31m    at async executeSubscribers (file:///app/node_modules/@evershop/evershop/dist/lib/event/EventProcessor.js:17:13)[39m
+[33m⚠️ [0m [33mwarn[0m: 
+[33mMultiple routes matched for /api/cart/mine/items. Please check your routes: addMineCartItem, addCartItem. Route addMineCartItem will be used.[39m
+[33m⚠️ [0m [33mwarn[0m: 
+[33mMultiple routes matched for /api/cart/mine/items. Please check your routes: addMineCartItem, addCartItem. Route addMineCartItem will be used.[39m
+[33m⚠️ [0m [33mwarn[0m: 
+[33mMultiple routes matched for /api/cart/mine/items. Please check your routes: addMineCartItem, addCartItem. Route addMineCartItem will be used.[39m
+[33m⚠️ [0m [33mwarn[0m: 
+[33mMultiple routes matched for /api/cart/mine/items. Please check your routes: addMineCartItem, addCartItem. Route addMineCartItem will be used.[39m
+[33m⚠️ [0m [33mwarn[0m: 
+[33mMultiple routes matched for /api/cart/mine/items. Please check your routes: addMineCartItem, addCartItem. Route addMineCartItem will be used.[39m
+[33m⚠️ [0m [33mwarn[0m: 
+[33mMultiple routes matched for /api/cart/mine/items. Please check your routes: addMineCartItem, addCartItem. Route addMineCartItem will be used.[39m
+[33m⚠️ [0m [33mwarn[0m: 
+[33mMultiple routes matched for /api/cart/mine/items. Please check your routes: addMineCartItem, addCartItem. Route addMineCartItem will be used.[39m
+[33m⚠️ [0m [33mwarn[0m: 
+[33mMultiple routes matched for /api/cart/mine/items. Please check your routes: addMineCartItem, addCartItem. Route addMineCartItem will be used.[39m
+[33m⚠️ [0m [33mwarn[0m: 
+[33mMultiple routes matched for /api/cart/mine/items. Please check your routes: addMineCartItem, addCartItem. Route addMineCartItem will be used.[39m
+[33m⚠️ [0m [33mwarn[0m: 
+[33mMultiple routes matched for /api/cart/mine/items. Please check your routes: addMineCartItem, addCartItem. Route addMineCartItem will be used.[39m
+[33m⚠️ [0m [33mwarn[0m: 
+[33mMultiple routes matched for /api/cart/mine/items. Please check your routes: addMineCartItem, addCartItem. Route addMineCartItem will be used.[39m
+[33m⚠️ [0m [33mwarn[0m: 
+[33mMultiple routes matched for /api/cart/mine/items. Please check your routes: addMineCartItem, addCartItem. Route addMineCartItem will be used.[39m
+[33m⚠️ [0m [33mwarn[0m: 
+[33mMultiple routes matched for /api/cart/mine/items. Please check your routes: addMineCartItem, addCartItem. Route addMineCartItem will be used.[39m
+[33m⚠️ [0m [33mwarn[0m: 
+[33mMultiple routes matched for /api/cart/mine/items. Please check your routes: addMineCartItem, addCartItem. Route addMineCartItem will be used.[39m
+[33m⚠️ [0m [33mwarn[0m: 
+[33mMultiple routes matched for /api/cart/mine/items. Please check your routes: addMineCartItem, addCartItem. Route addMineCartItem will be used.[39m
+[33m⚠️ [0m [33mwarn[0m: 
+[33mMultiple routes matched for /api/cart/mine/items. Please check your routes: addMineCartItem, addCartItem. Route addMineCartItem will be used.[39m
+[33m⚠️ [0m [33mwarn[0m: 
+[33mMultiple routes matched for /api/cart/mine/items. Please check your routes: addMineCartItem, addCartItem. Route addMineCartItem will be used.[39m
+[33m⚠️ [0m [33mwarn[0m: 
+[33mMultiple routes matched for /api/cart/mine/items. Please check your routes: addMineCartItem, addCartItem. Route addMineCartItem will be used.[39m
+[33m⚠️ [0m [33mwarn[0m: 
+[33mMultiple routes matched for /api/cart/mine/items. Please check your routes: addMineCartItem, addCartItem. Route addMineCartItem will be used.[39m
+[33m⚠️ [0m [33mwarn[0m: 
+[33mMultiple routes matched for /api/cart/mine/items. Please check your routes: addMineCartItem, addCartItem. Route addMineCartItem will be used.[39m
+[33m⚠️ [0m [33mwarn[0m: 
+[33mMultiple routes matched for /api/cart/mine/items. Please check your routes: addMineCartItem, addCartItem. Route addMineCartItem will be used.[39m
+[33m⚠️ [0m [33mwarn[0m: 
+[33mMultiple routes matched for /api/cart/mine/items. Please check your routes: addMineCartItem, addCartItem. Route addMineCartItem will be used.[39m
+[33m⚠️ [0m [33mwarn[0m: 
+[33mMultiple routes matched for /api/cart/mine/items. Please check your routes: addMineCartItem, addCartItem. Route addMineCartItem will be used.[39m
+[33m⚠️ [0m [33mwarn[0m: 
+[33mMultiple routes matched for /api/cart/mine/items. Please check your routes: addMineCartItem, addCartItem. Route addMineCartItem will be used.[39m
+[33m⚠️ [0m [33mwarn[0m: 
+[33mMultiple routes matched for /api/cart/mine/items. Please check your routes: addMineCartItem, addCartItem. Route addMineCartItem will be used.[39m
+[33m⚠️ [0m [33mwarn[0m: 
+[33mMultiple routes matched for /api/cart/mine/items. Please check your routes: addMineCartItem, addCartItem. Route addMineCartItem will be used.[39m
+[33m⚠️ [0m [33mwarn[0m: 
+[33mMultiple routes matched for /api/cart/mine/items. Please check your routes: addMineCartItem, addCartItem. Route addMineCartItem will be used.[39m
+[33m⚠️ [0m [33mwarn[0m: 
+[33mMultiple routes matched for /api/cart/mine/items. Please check your routes: addMineCartItem, addCartItem. Route addMineCartItem will be used.[39m
+[33m⚠️ [0m [33mwarn[0m: 
+[33mMultiple routes matched for /api/cart/mine/items. Please check your routes: addMineCartItem, addCartItem. Route addMineCartItem will be used.[39m
+[33m⚠️ [0m [33mwarn[0m: 
+[33mMultiple routes matched for /api/cart/mine/items. Please check your routes: addMineCartItem, addCartItem. Route addMineCartItem will be used.[39m
+[33m⚠️ [0m [33mwarn[0m: 
+[33mMultiple routes matched for /api/cart/mine/items. Please check your routes: addMineCartItem, addCartItem. Route addMineCartItem will be used.[39m
+[33m⚠️ [0m [33mwarn[0m: 
+[33mMultiple routes matched for /api/cart/mine/items. Please check your routes: addMineCartItem, addCartItem. Route addMineCartItem will be used.[39m
+[33m⚠️ [0m [33mwarn[0m: 
+[33mMultiple routes matched for /api/cart/mine/items. Please check your routes: addMineCartItem, addCartItem. Route addMineCartItem will be used.[39m
+[33m⚠️ [0m [33mwarn[0m: 
+[33mMultiple routes matched for /api/cart/mine/items. Please check your routes: addMineCartItem, addCartItem. Route addMineCartItem will be used.[39m
+[33m⚠️ [0m [33mwarn[0m: 
+[33mMultiple routes matched for /api/cart/mine/items. Please check your routes: addMineCartItem, addCartItem. Route addMineCartItem will be used.[39m
+[33m⚠️ [0m [33mwarn[0m: 
+[33mMultiple routes matched for /api/cart/mine/items. Please check your routes: addMineCartItem, addCartItem. Route addMineCartItem will be used.[39m
+[33m⚠️ [0m [33mwarn[0m: 
+[33mMultiple routes matched for /api/cart/mine/items. Please check your routes: addMineCartItem, addCartItem. Route addMineCartItem will be used.[39m
+[33m⚠️ [0m [33mwarn[0m: 
+[33mMultiple routes matched for /api/cart/mine/items. Please check your routes: addMineCartItem, addCartItem. Route addMineCartItem will be used.[39m
+[33m⚠️ [0m [33mwarn[0m: 
+[33mMultiple routes matched for /api/cart/mine/items. Please check your routes: addMineCartItem, addCartItem. Route addMineCartItem will be used.[39m
+[33m⚠️ [0m [33mwarn[0m: 
+[33mMultiple routes matched for /api/cart/mine/items. Please check your routes: addMineCartItem, addCartItem. Route addMineCartItem will be used.[39m
+[33m⚠️ [0m [33mwarn[0m: 
+[33mMultiple routes matched for /api/cart/mine/items. Please check your routes: addMineCartItem, addCartItem. Route addMineCartItem will be used.[39m
+[33m⚠️ [0m [33mwarn[0m: 
+[33mMultiple routes matched for /api/cart/mine/items. Please check your routes: addMineCartItem, addCartItem. Route addMineCartItem will be used.[39m
+[33m⚠️ [0m [33mwarn[0m: 
+[33mMultiple routes matched for /api/cart/mine/items. Please check your routes: addMineCartItem, addCartItem. Route addMineCartItem will be used.[39m
+[33m⚠️ [0m [33mwarn[0m: 
+[33mMultiple routes matched for /api/cart/mine/items. Please check your routes: addMineCartItem, addCartItem. Route addMineCartItem will be used.[39m

@@ -5,6 +5,10 @@ const crypto = require('crypto');
 
 const FAULTS = ['timeout', 'http_500', 'duplicate', 'delayed', 'out_of_order', 'bad_signature'];
 const RETRY_S = [1, 2, 4, 8, 16, 29]; // cumulative 60 s window
+// Payment providers send webhooks from a small published set of addresses, not one. Each delivery names its sender in
+// X-Forwarded-For, taken in turn from 12 addresses (TEST-NET-3), so an engine that limits requests per client address
+// sees what it would see from a real provider; engines that ignore the client address are unaffected.
+const SENDERS = Array.from({ length: 12 }, (_, i) => `203.0.113.${10 + i}`);
 
 // mulberry32 over a 32-bit seed mixed with the sequence number: same seed => same fault sequence for every engine.
 function prng(seed, n, salt = 0) {
@@ -75,7 +79,8 @@ function createGateway(opts = {}) {
     const sig = badSig ? 't=' + t + ',v1=' + '0'.repeat(64) : sign(S.cfg.secret, body, t);
     const started = Date.now();
     let status = 0, error = null;
-    try { status = await post(url, body, { 'content-type': 'application/json', 'x-mock-signature': sig, 'x-mock-event-id': ev.id }); }
+    const sender = SENDERS[(S.sent = (S.sent || 0) + 1) % SENDERS.length];
+    try { status = await post(url, body, { 'content-type': 'application/json', 'x-mock-signature': sig, 'x-mock-event-id': ev.id, 'x-forwarded-for': sender }); }
     catch (e) { error = String(e.code || e.message || e); }
     S.deliveries.push({ event_id: ev.id, type: ev.type, intent_id: ev.data.intent_id, attempt, status, error,
       bad_signature: badSig, replay, ms: Date.now() - started, at: started });

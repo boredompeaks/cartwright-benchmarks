@@ -29,11 +29,12 @@ parity_gaps:
   - "no stock ledger: invariants use a stock baseline the seed records (bench_stock_baseline)"
   - "shipping is not taxed (no shipping tax class), as in the canonical dataset; Vendure taxes shipping at 18%"
 findings_from_smoke:
-  - "smoke (cgroup tier A, calibrated, 48/64/96 req/s, 60 s steps): valid; p95 103/153/4626 ms, p99 175/266/7562 ms; knee 64 req/s offered. At 96 the one web process is at 89% of a core and requests time out"
+  - "smoke (cgroup tier A, calibrated, 48/64/96 req/s, 60 s steps; Dec 25 rerun with webhooks from 12 sender addresses): valid; p95 119/183/3874 ms, p99 211/303/6459 ms; knee 64 req/s offered. At 96 the one web process runs out of CPU and requests time out"
+  - "webhooks from one sender address (Dec 24 run): EverShop's per-address limiter refused 3132 of 3908 deliveries (429), so most orders were paid by the shopper's return instead. Any shop whose payment provider sends more than 2 webhooks a second from one address would see the same. With 12 sender addresses (Dec 25 rerun): 995 of 996 deliveries answered 200 (the other is a planted bad signature), no retries"
   - "the uncalibrated probe sent admin at 28% of requests (each admin operation is up to 100 requests) and saturated at 16 req/s; calibration brings admin to its 2% share"
-  - "fuzz: malformed JSON on /api/carts and /api/graphql, and a cart line of quantity -5, answer 500"
+  - "fuzz: 76 of 199 fuzz requests (Dec 25 run) answered 500, from 3 of the 8 targets: truncated JSON on /api/carts, malformed JSON on /api/graphql, and a cart line of quantity -5. The report counts every 5xx on bad input with the leaks; replayed by hand, none of the three bodies holds a stack trace or SQL, only the parser's or validator's message. A query nested 300 deep answers 200 (no depth limit)"
   - "ORDER_NUMBER_UNIQUE violations in the app log under load: two checkouts at the same moment get the same order number, and one fails with 500"
-  - "fixed-work admin check (30 operations a minute from one client): EverShop's limiter refused 2553 of 5937 requests (429); 374 failed, 23 of them Postgres deadlocks in updateProduct when two batches update the same products; per-operation p95 87 s"
+  - "fixed-work admin check (30 operations a minute from one client), measured window: 2432 admin requests, 60.2% ok, 33.3% refused by the limiter (429), 6.5% failed (5xx, timeouts, dropped), 23 of the failures Postgres deadlocks in updateProduct when two batches update the same products; per-operation p95 87 s. Over the whole run, 2553 of 5937 requests were 429 (43%). 53 operations finished in the window against 55 on the other engines, because each takes longer"
 findings_from_races:
   - "race run (k6, smoke data): 16 paid orders for a 5-unit item (stock -11), a single-use coupon on 2 paid orders, and one cart that became two orders"
   - "VERIFIED by hand outside k6 (Dec 25, plain HTTP, one request per step, no retries; race_verification.py, output in evershop-smoke/race-verification):"
