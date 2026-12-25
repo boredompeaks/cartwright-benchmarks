@@ -1,0 +1,41 @@
+{
+ "run": "woocommerce-a-knee-races-t1-20261225T164053Z",
+ "ladder": [],
+ "buckets": "all",
+ "engine": "woocommerce",
+ "tier": "a",
+ "mode": "knee",
+ "trial": 1,
+ "suite": "races",
+ "valid": true,
+ "invalid_reasons": [],
+ "k6_exit": 0,
+ "races": {
+  "double_capture:done": 19,
+  "double_capture:error": 31,
+  "double_submit:lost": 63,
+  "double_submit:won": 37,
+  "last_units:lost": 79,
+  "last_units:prep_failed": 116,
+  "last_units:won": 5,
+  "restock_vs_buy:lost": 50,
+  "restock_vs_buy:restocked": 1,
+  "restock_vs_buy:won": 10,
+  "single_use_coupon:lost": 90,
+  "single_use_coupon:prep_failed": 9,
+  "single_use_coupon:won": 1
+ },
+ "invariants": {
+  "oversold_units": 0,
+  "coupon_overburns": 0,
+  "info_paid_orders": 99,
+  "info_orders_total": 146,
+  "duplicate_captures": 0,
+  "negative_stock_rows": 0,
+  "orphan_reservations": 0,
+  "info_checkout_drafts": 204,
+  "ledger_mismatch_rows": 0,
+  "duplicate_orders_per_cart": 11,
+  "info_orders_waiting_for_payment": 47
+ }
+}

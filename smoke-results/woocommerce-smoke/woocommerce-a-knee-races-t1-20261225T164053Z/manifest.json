@@ -1,0 +1,177 @@
+{
+ "run": "woocommerce-a-knee-races-t1-20261225T164053Z",
+ "buckets": "all",
+ "engine": "woocommerce",
+ "tier": "a",
+ "mode": "knee",
+ "trial": 1,
+ "suite": "races",
+ "ladder": [],
+ "plateau_s": 60,
+ "warmup_s": 120,
+ "ramp_s": 10,
+ "topology": "cgroup",
+ "t_start": 1798216869,
+ "bench": {
+  "schema": 1,
+  "dataset": {
+   "seed": 42,
+   "scale": 1.0
+  },
+  "tiers": {
+   "a": {
+    "sut_cpus": 2,
+    "sut_mem_mb": 2048,
+    "label": "Tier A: 2 vCPU / 2 GB"
+   },
+   "b": {
+    "sut_cpus": 4,
+    "sut_mem_mb": 8192,
+    "label": "Tier B: 4 vCPU / 8 GB"
+   }
+  },
+  "loadgen": {
+   "cpus": 4,
+   "mem_mb": 8192,
+   "max_vus": 2000,
+   "client_timeout_s": 10
+  },
+  "gateway": {
+   "cpus": 1,
+   "mem_mb": 1024,
+   "profile": "spec",
+   "fault_rate": 0.03,
+   "seed": 42
+  },
+  "protocol": {
+   "warmup_s": 120,
+   "window_s": 900,
+   "plateau_s": 300,
+   "ramp_s": 10,
+   "cooldown_s": 60,
+   "trials": 3,
+   "probe_ladder": [
+    2,
+    4,
+    8,
+    16,
+    32,
+    64,
+    128,
+    256
+   ],
+   "probe_plateau_s": 60
+  },
+  "slo": {
+   "p95_ms": 500,
+   "p99_ms": 1500,
+   "true_fail_pct": 0.5,
+   "dropped_pct": 1.0
+  },
+  "mix": {
+   "browse": 0.58,
+   "cart": 0.19,
+   "checkout": 0.08,
+   "auth": 0.05,
+   "webhook": 0.05,
+   "fuzz": 0.03,
+   "admin": 0.02
+  },
+  "mix_tolerance_pp": 2,
+  "journey": {
+   "browse": {
+    "home": 1.0,
+    "list": 0.9,
+    "filter": 0.3,
+    "search": 0.35,
+    "pdp": 0.75,
+    "bounce": 0.1,
+    "list_pages": 3
+   },
+   "cart": {
+    "add": 0.28,
+    "update": 0.12,
+    "remove": 0.06,
+    "get": 0.2
+   },
+   "checkout": {
+    "guest": 0.5,
+    "coupon": 0.25,
+    "pay": 0.95
+   },
+   "auth": {
+    "reuse": 0.8,
+    "fresh": 0.2,
+    "refresh": 0.3,
+    "logout": 0.05
+   }
+  },
+  "zipf_s": 1.1,
+  "modes": [
+   "knee",
+   "defense-native",
+   "defense-edge"
+  ],
+  "baseline": "cartwright",
+  "races": {
+   "last_units": {
+    "vus": 200,
+    "stock": 5
+   },
+   "single_use_coupon": {
+    "vus": 100
+   },
+   "double_submit": {
+    "vus": 50
+   },
+   "double_capture": {
+    "vus": 50
+   },
+   "restock_vs_buy": {
+    "vus": 60,
+    "stock": 5,
+    "restock_to": 10
+   }
+  }
+ },
+ "dataset": {
+  "path": "/home/claude/cwbh/dataset/.generated/canonical-s0.05.json",
+  "sha256": "c4bca2eb794d6f2226e8b277ec4557b7e9be1d6bd70e52bb3ec62007e4a62d8c",
+  "scale": 0.05,
+  "counts": {
+   "brands": 200,
+   "categories": 50,
+   "coupons": 100,
+   "customers": 250,
+   "orders": 2500,
+   "products": 100,
+   "race_products": 10,
+   "single_use_coupons": 10,
+   "variants": 500
+  }
+ },
+ "db_kind": "mysql",
+ "admin_ops_per_min": null,
+ "calibration": {
+  "fuzz": 1.0,
+  "checkout": 10.5,
+  "cart": 4.151,
+  "browse": 5.597,
+  "auth": 6.077,
+  "admin": 7.415,
+  "_from_run": "probe-woocommerce-a-knee-uncal"
+ },
+ "provenance": {
+  "engine": "woocommerce",
+  "version": "11.4.1 on WordPress 7.2",
+  "build": "engines/woocommerce/app (official image pinned by digest; plugins pinned by sha256)",
+  "images": {
+   "local/woocommerce-bench:11.4.1": "sha256:faf27ddc7ad89760660f02701947ae3e2edef35aca8d1266bb302b2db7a12a19",
+   "mysql:8.4.13@sha256:2eefa37102820b382a2655dd5f0d3c237dc9e7101881cf8606f0552b134676ac": "sha256:2eefa37102820b382a2655dd5f0d3c237dc9e7101881cf8606f0552b134676ac",
+   "redis:8-alpine": "sha256:7c001f908c1ff6b7cb87fabf75dce17abea4de0f4a4a1e26d94a43a7c2a4ddb2"
+  },
+  "kernel": "6.18.44-fc-v5705",
+  "host": "vm",
+  "harness_git": "5582963f6a51277478a5674ad3d4af3c36b5c241"
+ }
+}

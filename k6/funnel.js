@@ -1,6 +1,6 @@
 // Open-model combined-load funnel. One arrival-rate scenario per bucket; one adapter step per iteration.
 import { Counter } from 'k6/metrics';
-import { CFG, CALIB, H, GW, call, bindAdapter, setBucket, rnd, pick, chance, zipfSampler, uid, ordersCreated, journey } from './lib/core.js';
+import { CFG, CALIB, H, GW, call, bindAdapter, setBucket, rnd, pick, chance, zipfSampler, uid, ordersCreated, journey, journeyOp } from './lib/core.js';
 const replayEmpty = new Counter('webhook_replay_empty');   // the gateway had no paid intent to replay yet
 import { funnelScenarios } from './lib/scenarios.js';
 
@@ -14,7 +14,7 @@ export function suite(A) {
     systemTags: ['status', 'method', 'scenario', 'error_code'],
   };
   let zipf = null, ckZipf = null;
-  const S = { browse: [], cart: null, ck: [], auth: null, admin: null, fuzz: null };
+  const S = { cart: null, ck: [], auth: null, admin: null, fuzz: null };
   const ctx = () => A.ctx ? A.ctx() : {};
   function hot() { const h = H(); if (!zipf) zipf = zipfSampler(h.products.length, CFG.zipf_s); return h.products[zipf()]; }
   function buyable() {                                    // never admin-pool or inactive products
@@ -22,25 +22,30 @@ export function suite(A) {
     if (!ckZipf) ckZipf = zipfSampler(n, CFG.zipf_s); return h.products[ckZipf()];
   }
 
+  // A browse session (home, list pages, filter, search, product pages) runs inside one iteration, like every other journey.
+  // (It used to take one step per iteration, from per-VU state: a fresh VU then always starts at home, so requests per
+  // iteration depended on how many VUs k6 rotates through, which differs between a probe and a trial, and the calibration
+  // drifted on engines whose home costs more than one request.)
   function browse() {
     setBucket('browse');
-    if (!S.browse.length) {
-      const q = ['home'];
-      if (!chance(J.browse.bounce)) {
-        const pages = 1 + Math.floor(rnd() * J.browse.list_pages);
-        for (let p = 1; p <= pages; p++) q.push(['list', p]);
-        if (chance(J.browse.filter)) q.push('filter');
-        if (chance(J.browse.search)) q.push('search');
-        if (chance(J.browse.pdp)) { const k = 1 + Math.floor(rnd() * 3); for (let i = 0; i < k; i++) q.push('pdp'); }
-      }
-      S.browse = q;
+    const q = ['home'];
+    if (!chance(J.browse.bounce)) {
+      const pages = 1 + Math.floor(rnd() * J.browse.list_pages);
+      for (let p = 1; p <= pages; p++) q.push(['list', p]);
+      if (chance(J.browse.filter)) q.push('filter');
+      if (chance(J.browse.search)) q.push('search');
+      if (chance(J.browse.pdp)) { const k = 1 + Math.floor(rnd() * 3); for (let i = 0; i < k; i++) q.push('pdp'); }
     }
-    const s = S.browse.shift(); const h = H();
-    if (s === 'home') return A.home(ctx());
-    if (s === 'filter') return A.filter(ctx(), pick(h.categories));
-    if (s === 'search') return A.search(ctx(), pick(h.search_terms));
-    if (s === 'pdp') return A.pdp(ctx(), hot());
-    return A.list(ctx(), s[1], chance(0.5) ? pick(h.categories) : null);
+    const h = H();
+    for (const s of q) {
+      let r;
+      if (s === 'home') r = A.home(ctx());
+      else if (s === 'filter') r = A.filter(ctx(), pick(h.categories));
+      else if (s === 'search') r = A.search(ctx(), pick(h.search_terms));
+      else if (s === 'pdp') r = A.pdp(ctx(), hot());
+      else r = A.list(ctx(), s[1], chance(0.5) ? pick(h.categories) : null);
+      if (!r || r.ok === false) return;   // the shopper leaves when a page fails
+    }
   }
 
   // Every journey runs inside one iteration, so the work per arrival does not depend on which VU k6 hands the next iteration
@@ -137,10 +142,10 @@ export function suite(A) {
     if (!S.admin) S.admin = A.adminLogin(c);
     const u = rnd();
     // 100 SKUs = every variant of 20 hot products (rows storefront traffic is reading), price written back unchanged
-    if (u < 0.3) { const items = []; const seen = {}; for (let k = 0; k < 200 && Object.keys(seen).length < 20; k++) { const p = hot(); if (!seen[p.id]) { seen[p.id] = 1; for (const v of p.variants) items.push(v); } } A.adminBulkPrice(c, S.admin, items); }
-    else if (u < 0.6) { const pool = h.admin_pool_variants; const items = []; const k = Math.floor(rnd() * pool.length); for (let i = 0; i < 100; i++) items.push(pool[(k + i) % pool.length]); A.adminBulkStock(c, S.admin, items, 1000 + Math.floor(rnd() * 1000)); }
-    else if (u < 0.9) A.adminOrderList(c, S.admin, 1 + Math.floor(rnd() * 20));
-    else A.adminExport(c, S.admin);
+    if (u < 0.3) { journeyOp('bulk_price'); const items = []; const seen = {}; for (let k = 0; k < 200 && Object.keys(seen).length < 20; k++) { const p = hot(); if (!seen[p.id]) { seen[p.id] = 1; for (const v of p.variants) items.push(v); } } A.adminBulkPrice(c, S.admin, items); }
+    else if (u < 0.6) { journeyOp('bulk_stock'); const pool = h.admin_pool_variants; const items = []; const k = Math.floor(rnd() * pool.length); for (let i = 0; i < 100; i++) items.push(pool[(k + i) % pool.length]); A.adminBulkStock(c, S.admin, items, 1000 + Math.floor(rnd() * 1000)); }
+    else if (u < 0.9) { journeyOp('order_list'); A.adminOrderList(c, S.admin, 1 + Math.floor(rnd() * 20)); }
+    else { journeyOp('export'); A.adminExport(c, S.admin); }
   }
 
   const J1 = { browse, cart, checkout, auth, webhook, fuzz, admin };

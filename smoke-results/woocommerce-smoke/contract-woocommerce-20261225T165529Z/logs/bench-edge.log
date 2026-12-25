@@ -1,0 +1,61 @@
+/docker-entrypoint.sh: /docker-entrypoint.d/ is not empty, will attempt to perform configuration
+/docker-entrypoint.sh: Looking for shell scripts in /docker-entrypoint.d/
+/docker-entrypoint.sh: Launching /docker-entrypoint.d/10-listen-on-ipv6-by-default.sh
+10-listen-on-ipv6-by-default.sh: info: ipv6 not available
+/docker-entrypoint.sh: Sourcing /docker-entrypoint.d/15-local-resolvers.envsh
+/docker-entrypoint.sh: Launching /docker-entrypoint.d/20-envsubst-on-templates.sh
+/docker-entrypoint.sh: Launching /docker-entrypoint.d/30-tune-worker-processes.sh
+/docker-entrypoint.sh: Configuration complete; ready for start up
+2026/12/25 16:55:51 [notice] 1#1: using the "epoll" event method
+2026/12/25 16:55:51 [notice] 1#1: nginx/1.27.5
+2026/12/25 16:55:51 [notice] 1#1: built by gcc 14.2.0 (Alpine 14.2.0) 
+2026/12/25 16:55:51 [notice] 1#1: OS: Linux 6.18.44-fc-v5705
+2026/12/25 16:55:51 [notice] 1#1: getrlimit(RLIMIT_NOFILE): 20000:20000
+2026/12/25 16:55:51 [notice] 1#1: start worker processes
+2026/12/25 16:55:51 [notice] 1#1: start worker process 20
+2026/12/25 16:55:51 [notice] 1#1: start worker process 21
+2026/12/25 16:55:51 [notice] 1#1: start worker process 22
+2026/12/25 16:55:51 [notice] 1#1: start worker process 23
+127.0.0.1 - - [25/Dec/2026:16:55:52 +0000] "GET /__edge_health HTTP/1.1" 204 0 "-" "curl/8.5.0" "-"
+127.0.0.1 - - [25/Dec/2026:16:55:52 +0000] "GET /__edge_health HTTP/1.1" 204 0 "-" "curl/8.5.0" "-"
+10.64.30.239 - - [25/Dec/2026:16:56:09 +0000] "GET /wp-json/wc/store/v1/products/categories?per_page=10&parent=0 HTTP/1.1" 200 1960 "-" "Grafana k6/2.4.0" "10.64.30.239"
+10.64.30.239 - - [25/Dec/2026:16:56:09 +0000] "GET /wp-json/wc/store/v1/products?per_page=24&_fields=id,name,prices,is_in_stock,permalink&featured=false&per_page=8 HTTP/1.1" 200 3177 "-" "Grafana k6/2.4.0" "10.64.30.239"
+10.64.30.239 - - [25/Dec/2026:16:56:09 +0000] "GET /wp-json/wc/store/v1/products?per_page=24&_fields=id,name,prices,is_in_stock,permalink&page=1&orderby=title&order=asc HTTP/1.1" 200 10672 "-" "Grafana k6/2.4.0" "10.64.30.239"
+10.64.30.239 - - [25/Dec/2026:16:56:10 +0000] "GET /wp-json/wc/store/v1/products?per_page=24&_fields=id,name,prices,is_in_stock,permalink&page=1&orderby=title&order=asc&category=231 HTTP/1.1" 200 5307 "-" "Grafana k6/2.4.0" "10.64.30.239"
+10.64.30.239 - - [25/Dec/2026:16:56:10 +0000] "GET /wp-json/wc/store/v1/products?per_page=24&_fields=id,name,prices,is_in_stock,permalink&category=232&min_price=100000&max_price=5000000&orderby=price&order=asc HTTP/1.1" 200 1330 "-" "Grafana k6/2.4.0" "10.64.30.239"
+10.64.30.239 - - [25/Dec/2026:16:56:10 +0000] "GET /wp-json/wc/store/v1/products?per_page=24&_fields=id,name,prices,is_in_stock,permalink&search=amber HTTP/1.1" 200 3550 "-" "Grafana k6/2.4.0" "10.64.30.239"
+10.64.30.239 - - [25/Dec/2026:16:56:10 +0000] "GET /wp-json/wc/store/v1/products/16 HTTP/1.1" 200 2885 "-" "Grafana k6/2.4.0" "10.64.30.239"
+10.64.30.239 - - [25/Dec/2026:16:56:10 +0000] "POST /wp-login.php HTTP/1.1" 302 0 "-" "Grafana k6/2.4.0" "10.64.30.239"
+127.0.0.1 - - [25/Dec/2026:16:56:11 +0000] "POST /wp-admin/admin-ajax.php?action=as_async_request_queue_runner&nonce=f1b2cab638 HTTP/1.1" 499 0 "-" "WordPress/7.2; http://127.0.0.1:8080" "-"
+10.64.30.239 - - [25/Dec/2026:16:56:11 +0000] "GET /wp-admin/admin-ajax.php?action=rest-nonce HTTP/1.1" 200 10 "-" "Grafana k6/2.4.0" "10.64.30.239"
+10.64.30.239 - - [25/Dec/2026:16:56:11 +0000] "GET /wp-json/wp/v2/users/me?context=edit&_fields=id,email,name HTTP/1.1" 200 69 "-" "Grafana k6/2.4.0" "10.64.30.239"
+10.64.30.239 - - [25/Dec/2026:16:56:11 +0000] "GET /wp-admin/admin-ajax.php?action=rest-nonce HTTP/1.1" 200 10 "-" "Grafana k6/2.4.0" "10.64.30.239"
+10.64.30.239 - - [25/Dec/2026:16:56:11 +0000] "POST /wp-login.php HTTP/1.1" 200 10330 "-" "Grafana k6/2.4.0" "10.64.30.239"
+10.64.30.239 - - [25/Dec/2026:16:56:11 +0000] "GET /wp-json/wc/store/v1/cart HTTP/1.1" 200 1028 "-" "Grafana k6/2.4.0" "10.64.30.239"
+10.64.30.239 - - [25/Dec/2026:16:56:11 +0000] "POST /wp-json/wc/store/v1/cart/add-item HTTP/1.1" 201 3076 "-" "Grafana k6/2.4.0" "10.64.30.239"
+10.64.30.239 - - [25/Dec/2026:16:56:12 +0000] "POST /wp-json/wc/store/v1/cart/add-item HTTP/1.1" 201 4514 "-" "Grafana k6/2.4.0" "10.64.30.239"
+10.64.30.239 - - [25/Dec/2026:16:56:12 +0000] "POST /wp-json/wc/store/v1/cart/update-item HTTP/1.1" 200 4529 "-" "Grafana k6/2.4.0" "10.64.30.239"
+10.64.30.239 - - [25/Dec/2026:16:56:12 +0000] "POST /wp-json/wc/store/v1/cart/remove-item HTTP/1.1" 200 3082 "-" "Grafana k6/2.4.0" "10.64.30.239"
+10.64.30.239 - - [25/Dec/2026:16:56:12 +0000] "GET /wp-json/wc/store/v1/cart HTTP/1.1" 200 3082 "-" "Grafana k6/2.4.0" "10.64.30.239"
+10.64.30.239 - - [25/Dec/2026:16:56:12 +0000] "POST /wp-json/wc/store/v1/cart/update-customer HTTP/1.1" 200 3236 "-" "Grafana k6/2.4.0" "10.64.30.239"
+10.64.30.239 - - [25/Dec/2026:16:56:12 +0000] "GET /wp-json/wc/store/v1/cart HTTP/1.1" 200 3236 "-" "Grafana k6/2.4.0" "10.64.30.239"
+10.64.30.239 - - [25/Dec/2026:16:56:12 +0000] "POST /wp-json/wc/store/v1/cart/select-shipping-rate HTTP/1.1" 200 3236 "-" "Grafana k6/2.4.0" "10.64.30.239"
+10.64.30.239 - - [25/Dec/2026:16:56:12 +0000] "POST /wp-json/wc/store/v1/cart/apply-coupon HTTP/1.1" 200 3539 "-" "Grafana k6/2.4.0" "10.64.30.239"
+10.64.30.239 - - [25/Dec/2026:16:56:12 +0000] "POST /wp-json/wc/store/v1/cart/apply-coupon HTTP/1.1" 400 159 "-" "Grafana k6/2.4.0" "10.64.30.239"
+10.64.30.239 - - [25/Dec/2026:16:56:12 +0000] "POST /wp-json/wc/store/v1/checkout HTTP/1.1" 200 1044 "-" "Grafana k6/2.4.0" "10.64.30.239"
+10.64.30.239 - - [25/Dec/2026:16:56:13 +0000] "POST /wp-json/bench/v1/payment-confirm HTTP/1.1" 200 54 "-" "Grafana k6/2.4.0" "10.64.30.239"
+10.64.30.239 - admin [25/Dec/2026:16:56:13 +0000] "POST /wp-json/wc/v3/products/16/variations/batch HTTP/1.1" 200 1547 "-" "Grafana k6/2.4.0" "10.64.30.239"
+10.64.30.239 - admin [25/Dec/2026:16:56:13 +0000] "POST /wp-json/wc/v3/products/316/variations/batch HTTP/1.1" 200 1553 "-" "Grafana k6/2.4.0" "10.64.30.239"
+10.64.30.239 - admin [25/Dec/2026:16:56:13 +0000] "POST /wp-json/wc/v3/products/442/variations/batch HTTP/1.1" 200 1553 "-" "Grafana k6/2.4.0" "10.64.30.239"
+10.64.30.239 - admin [25/Dec/2026:16:56:13 +0000] "POST /wp-json/wc/v3/products/142/variations/batch HTTP/1.1" 200 3090 "-" "Grafana k6/2.4.0" "10.64.30.239"
+10.64.30.239 - admin [25/Dec/2026:16:56:13 +0000] "GET /wp-json/wc/v3/orders?per_page=50&orderby=date&order=desc&_fields=id,number,status,total HTTP/1.1" 200 3372 "-" "Grafana k6/2.4.0" "10.64.30.239"
+10.64.30.239 - admin [25/Dec/2026:16:56:13 +0000] "GET /wp-json/wc/v3/products?per_page=100&_fields=sku,name,price HTTP/1.1" 200 5536 "-" "Grafana k6/2.4.0" "10.64.30.239"
+10.64.30.239 - - [25/Dec/2026:16:56:13 +0000] "POST /wp-json/wc/store/v1/cart/add-item HTTP/1.1" 400 144 "-" "Grafana k6/2.4.0" "10.64.30.239"
+10.64.30.239 - - [25/Dec/2026:16:56:14 +0000] "POST /wp-json/wc/store/v1/cart/add-item HTTP/1.1" 400 144 "-" "Grafana k6/2.4.0" "10.64.30.239"
+10.64.30.239 - - [25/Dec/2026:16:56:14 +0000] "GET /wp-json/wc/store/v1/products?search='%20OR%201%3D1--xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx HTTP/1.1" 200 2 "-" "Grafana k6/2.4.0" "10.64.30.239"
+10.64.30.239 - - [25/Dec/2026:16:56:14 +0000] "GET /wp-json/wc/v3/customers HTTP/1.1" 401 107 "-" "Grafana k6/2.4.0" "10.64.30.239"
+10.64.30.239 - - [25/Dec/2026:16:56:14 +0000] "POST /wp-json/wc/store/v1/cart/add-item HTTP/1.1" 401 139 "-" "Grafana k6/2.4.0" "10.64.30.239"
+10.64.30.239 - - [25/Dec/2026:16:56:14 +0000] "POST /wp-login.php HTTP/1.1" 200 9873 "-" "Grafana k6/2.4.0" "10.64.30.239"
+10.64.30.239 - - [25/Dec/2026:16:56:14 +0000] "GET /wp-json/wc/v3/orders HTTP/1.1" 401 107 "-" "Grafana k6/2.4.0" "10.64.30.239"
+10.64.30.239 - - [25/Dec/2026:16:56:14 +0000] "GET /wp-json/wc/store/v1/products?per_page=1000000 HTTP/1.1" 400 313 "-" "Grafana k6/2.4.0" "10.64.30.239"
+127.0.0.1 - - [25/Dec/2026:16:56:16 +0000] "POST /wp-admin/admin-ajax.php?action=as_async_request_queue_runner&nonce=f1b2cab638 HTTP/1.1" 499 0 "-" "WordPress/7.2; http://127.0.0.1:8080" "-"

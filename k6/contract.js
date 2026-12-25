@@ -57,7 +57,7 @@ export function suite(A) {
       // the contract checks the adapter: each target must reach the engine and get an answer. How the engine answers
       // (a clean 4xx, or a 5xx / leak) is a result for Table A, so it is logged, not failed here.
       check(fr, { [`fuzz target ${t.method} ${t.url.slice(0, 40)} gets an answer`]: (x) => x.res.status > 0 });
-      if (fr.outcome === 'fail_leak' || fr.outcome === 'fail') console.warn(`FINDING fuzz ${t.method} ${t.url} -> ${fr.res.status} (${fr.outcome}); body ${JSON.stringify(t.body).slice(0, 80)}`);
+      if (fr.outcome === 'fail_leak' || fr.outcome === 'fail_500' || fr.outcome === 'fail') console.warn(`FINDING fuzz ${t.method} ${t.url} -> ${fr.res.status} (${fr.outcome}); body ${JSON.stringify(t.body).slice(0, 80)}`);
     }
   }
   // an exception in an adapter method must fail the contract: k6 would otherwise abort the iteration with every check

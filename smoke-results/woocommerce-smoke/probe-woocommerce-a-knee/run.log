@@ -1,0 +1,80 @@
+[04:06:50] run probe-woocommerce-a-knee topology=cgroup ladder=2,4,8,16,32,64,128,256 plateau=60 warmup=30
+cgroup bench-sut cpus=0-1 quota=200000us mem=2147483648
+cgroup bench-gw cpus=2 quota=100000us mem=1073741824
+cgroup bench-gen cpus=3-3 quota=100000us mem=8589934592
+[04:06:51] restore snapshot
+[04:07:01] up
+[04:07:06] gateway + edge
+{"rtt_ms": {"n": 300, "p50": 0.179, "p95": 0.232, "max": 4.851}, "clock_skew_ms": {}}
+[04:07:10] idle 15s
+[04:07:25] k6 funnel
+[04:16:27] k6 exit 0
+[04:16:27] cooldown 60s
+{"run": "probe-woocommerce-a-knee", "valid": false, "invalid_reasons": ["calibration drift (re-calibrate): browse 1.08 vs 2.006 requests per journey"], "knee_offered_rps": 16.0}
+[04:17:30] done /home/claude/cwbh/scripts/../results/_probes/probe-woocommerce-a-knee
+[06:57:48] run probe-woocommerce-a-knee topology=cgroup ladder=2,4,8,16,32,64,128,256 plateau=60 warmup=30
+cgroup bench-sut cpus=0-1 quota=200000us mem=2147483648
+cgroup bench-gw cpus=2 quota=100000us mem=1073741824
+cgroup bench-gen cpus=3-3 quota=100000us mem=8589934592
+[06:57:49] restore snapshot
+[06:57:56] up
+[06:58:00] gateway + edge
+{"rtt_ms": {"n": 300, "p50": 0.136, "p95": 0.188, "max": 2.953}, "clock_skew_ms": {}}
+[06:58:05] idle 15s
+[06:58:20] k6 funnel
+[07:07:21] k6 exit 0
+[07:07:21] cooldown 60s
+{"run": "probe-woocommerce-a-knee", "valid": false, "invalid_reasons": ["realized mix off by more than 2 pp and 3 sd of sampling noise: admin 6.38% vs 2.0% (sd 0.83)"], "knee_offered_rps": 16.0, "mix_warning": "realized mix off by more than 2 pp and 3 sd of sampling noise: admin 6.38% vs 2.0% (sd 0.83)"}
+[07:08:36] done /home/claude/cwbh/scripts/../results/_probes/probe-woocommerce-a-knee
+[14:34:03] run probe-woocommerce-a-knee topology=cgroup ladder=2,4,8,16,32,64,128,256 plateau=60 warmup=30
+cgroup bench-sut cpus=0-1 quota=200000us mem=2147483648
+cgroup bench-gw cpus=2 quota=100000us mem=1073741824
+cgroup bench-gen cpus=3-3 quota=100000us mem=8589934592
+[14:34:04] restore snapshot
+[14:34:11] up
+[14:34:15] gateway + edge
+{"rtt_ms": {"n": 300, "p50": 0.094, "p95": 0.153, "max": 2.597}, "clock_skew_ms": {}}
+[14:34:19] idle 15s
+[14:34:34] k6 funnel
+[14:43:35] k6 exit 0
+[14:43:35] cooldown 60s
+{"run": "probe-woocommerce-a-knee", "valid": true, "invalid_reasons": [], "knee_offered_rps": 16.0}
+[14:44:40] done /home/claude/cwbh/scripts/../results/_probes/probe-woocommerce-a-knee
+[15:30:52] run probe-woocommerce-a-knee topology=cgroup ladder=2,4,8,16,32,64,128,256 plateau=60 warmup=30
+cgroup bench-sut cpus=0-1 quota=200000us mem=2147483648
+cgroup bench-gw cpus=2 quota=100000us mem=1073741824
+cgroup bench-gen cpus=3-3 quota=100000us mem=8589934592
+[15:30:53] restore snapshot
+[15:31:01] up
+[15:31:05] gateway + edge
+{"rtt_ms": {"n": 300, "p50": 0.14, "p95": 0.196, "max": 2.345}, "clock_skew_ms": {}}
+[15:31:09] idle 15s
+[15:31:24] k6 funnel
+[15:40:25] k6 exit 0
+[15:40:25] cooldown 60s
+{"run": "probe-woocommerce-a-knee", "valid": false, "invalid_reasons": ["realized mix off by more than 2 pp and 3 sd of sampling noise: admin 5.85% vs 2.0% (sd 0.96)"], "knee_offered_rps": 16.0, "mix_warning": "realized mix off by more than 2 pp and 3 sd of sampling noise: admin 5.85% vs 2.0% (sd 0.96)"}
+[15:41:43] done /home/claude/cwbh/scripts/../results/_probes/probe-woocommerce-a-knee
+[16:02:22] run probe-woocommerce-a-knee topology=cgroup ladder=2,4,8,16,32,64,128,256 plateau=60 warmup=30
+cgroup bench-sut cpus=0-1 quota=200000us mem=2147483648
+cgroup bench-gw cpus=2 quota=100000us mem=1073741824
+cgroup bench-gen cpus=3-3 quota=100000us mem=8589934592
+[16:02:22] restore snapshot
+[16:02:29] up
+[16:02:34] gateway + edge
+{"rtt_ms": {"n": 300, "p50": 0.123, "p95": 0.216, "max": 2.993}, "clock_skew_ms": {}}
+[16:02:38] idle 15s
+[16:02:53] k6 funnel
+[16:23:13] run probe-woocommerce-a-knee topology=cgroup ladder=2,4,8,16,32,64,128,256 plateau=60 warmup=30
+cgroup bench-sut cpus=0-1 quota=200000us mem=2147483648
+cgroup bench-gw cpus=2 quota=100000us mem=1073741824
+cgroup bench-gen cpus=3-3 quota=100000us mem=8589934592
+[16:23:13] restore snapshot
+[16:23:22] up
+[16:23:26] gateway + edge
+{"rtt_ms": {"n": 300, "p50": 0.123, "p95": 0.184, "max": 2.552}, "clock_skew_ms": {}}
+[16:23:30] idle 15s
+[16:23:45] k6 funnel
+[16:32:46] k6 exit 0
+[16:32:46] cooldown 60s
+{"run": "probe-woocommerce-a-knee", "valid": true, "invalid_reasons": [], "knee_offered_rps": 16.0}
+[16:33:49] done /home/claude/cwbh/scripts/../results/_probes/probe-woocommerce-a-knee

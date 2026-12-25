@@ -1,0 +1,9 @@
+{
+ "probe_run": "probe-woocommerce-a-knee",
+ "probe_knee": 16.0,
+ "ladder": [
+  12.0,
+  16.0,
+  24.0
+ ]
+}

@@ -264,12 +264,18 @@ EverShop 2.4 (Node/Express/GraphQL+REST, event processor)
 - Native limiter: yes, per client IP and hardcoded (/api 120 requests a minute), so it cannot be switched off in knee
   mode. Every engine sees one client address per virtual user; requests over the limit are counted as shed.
 
-WooCommerce 11.4 on WordPress 7.2 (PHP 8.3-FPM, MySQL 8.4, Action Scheduler) — "Agency alternative" row
-- Run: PHP-FPM + OPcache, Redis object cache, HPOS on, real cron runner container for Action Scheduler.
-- Payment: `WC_Payment_Gateway` + WC API callback.
-- Problems seen: Store API needs Cart-Token/Nonce from a cart GET; plugins must be in the image, not the DB snapshot;
-  thousands of pending scheduled actions after seeding; MySQL, so Table C uses MySQL counters (labelled).
-- Native limiter: Store API rate limiting exists, off by default.
+WooCommerce 11.4.1 on WordPress 7.2 (PHP 8.3, Apache mod_php, MySQL 8.4, Action Scheduler) — "Agency alternative" row
+- Run: the official WordPress image (Apache with mod_php) + OPcache, Redis object cache, HPOS on, a cron container that runs
+  wp-cron.php every 10 s for Action Scheduler. WooCommerce and Redis Object Cache come from wordpress.org zips, sha256 pinned.
+- Payment: a `WC_Payment_Gateway` plugin; `process_payment` makes the intent; the webhook (`woocommerce_api_<id>`, HMAC) and
+  the shopper's return (a REST route with the order key) pay the order once under a MySQL named lock, reading the paid state
+  from the database (the persistent object cache can serve a stale order).
+- Storefront: the Store API with its Cart-Token (no nonce needed when the token is sent); signed-in shoppers log in through
+  wp-login.php and use the wp_rest nonce. Admin: WC REST v3 with an Application Password; the price batch is one variations
+  batch per product.
+- Problems seen: plugins must be in the image, not the DB snapshot; historical orders seed at about 5 a second; MySQL, so
+  Table C uses MySQL counters (labelled).
+- Native limiter: Store API rate limiting exists, off by default; it stays off.
 
 ## 13. What the old repo got wrong that this design fixes
 

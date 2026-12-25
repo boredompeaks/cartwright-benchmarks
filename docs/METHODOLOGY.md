@@ -69,7 +69,7 @@ the fuzz leak count, or the test fails.
 
 ## Not done yet
 
-- Saleor's, Medusa's, Vendure's and EverShop's adapters are built and smoke-tested. The WooCommerce adapter is still to build.
+- Saleor's, Medusa's, Vendure's, EverShop's and WooCommerce's adapters are built and smoke-tested.
 - VM topology has not run yet. Its gates (RTT p95 ≤ 1 ms, clock skew ≤ 50 ms) are wired, and reports carry a
   "harness validity check, not for publication" banner until a reviewed `vm-validation.json` is committed after a reviewed
   VM campaign passes every gate. The first VM campaign is that check, not a publishable result.
@@ -122,3 +122,16 @@ the fuzz leak count, or the test fails.
   from 12 addresses in TEST-NET-3 (203.0.113.10-21), as payment providers send from a small published set. From one
   address, EverShop's per-address limit refused 80% of deliveries. Engines that ignore the client address are unaffected.
   Virtual users keep one private address each (10.64-10.79.x.x), forwarded by the edge.
+- **A browse visit runs inside one iteration**, like every other journey. It used to take one page per iteration from
+  per-VU state, so a fresh VU always started at the home page, and requests per iteration depended on how many VUs k6
+  rotated through, which differs between a probe and a trial. On WooCommerce, whose home is 2 requests, the trial then
+  drifted from its calibration. Browse calibrations change from about 1 to about 5 requests per journey.
+- **Calibration repeats.** If the calibrated probe fails only the mix gate or the drift test, the bench calibrates again
+  from all its probes pooled and probes again, at most twice. A probe that fails for any other reason still stops the run.
+- **Admin is sized by kind of operation.** A probe finishes only a handful of admin operations on its held steps, and an
+  operation is 1 request (order list, export) or up to 100 (a batch), so their mean size was mostly luck. Each admin
+  journey now names its kind: the kind's share is counted when it is chosen (over the whole probe), and its size is the
+  mean of finished journeys of that kind on the held steps (on every step if fewer than 3).
+- **Fuzz 5xx are counted apart from leaks.** A 5xx on hostile input with nothing internal in its body is `fail_500`
+  (Table D "Fuzz 5xx/timeouts"); a stack trace, SQL or error internals in the body, whatever the status, is a leak
+  (Table D "Fuzz leaks"). Runs before Dec 25 recorded every fuzz 5xx as a leak.

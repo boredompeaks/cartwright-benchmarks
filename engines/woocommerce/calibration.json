@@ -1,0 +1,9 @@
+{
+ "fuzz": 1.0,
+ "checkout": 10.5,
+ "cart": 4.151,
+ "browse": 5.597,
+ "auth": 6.077,
+ "admin": 7.415,
+ "_from_run": "probe-woocommerce-a-knee-uncal"
+}

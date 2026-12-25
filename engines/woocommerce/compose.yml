@@ -1,0 +1,60 @@
+# WooCommerce 11.4 on WordPress 7.2: Apache + mod_php 8.3 with OPcache (the official image), MySQL 8.4, Redis object cache,
+# and a cron runner that calls wp-cron.php every 10 s (WP-Cron off in requests, as WooCommerce recommends for production;
+# Action Scheduler runs from it). Host networking, one SUT host.
+name: bench-woocommerce
+x-env: &env
+  WORDPRESS_DB_HOST: 127.0.0.1:3306
+  WORDPRESS_DB_USER: wordpress
+  WORDPRESS_DB_PASSWORD: ${WC_DB_PASSWORD:?}
+  WORDPRESS_DB_NAME: wordpress
+  WORDPRESS_AUTH_KEY: ${WP_AUTH_KEY:?}
+  WORDPRESS_SECURE_AUTH_KEY: ${WP_SECURE_AUTH_KEY:?}
+  WORDPRESS_LOGGED_IN_KEY: ${WP_LOGGED_IN_KEY:?}
+  WORDPRESS_NONCE_KEY: ${WP_NONCE_KEY:?}
+  WORDPRESS_AUTH_SALT: ${WP_AUTH_SALT:?}
+  WORDPRESS_SECURE_AUTH_SALT: ${WP_SECURE_AUTH_SALT:?}
+  WORDPRESS_LOGGED_IN_SALT: ${WP_LOGGED_IN_SALT:?}
+  WORDPRESS_NONCE_SALT: ${WP_NONCE_SALT:?}
+  WORDPRESS_CONFIG_EXTRA: |
+    define('DISABLE_WP_CRON', true);
+    define('WP_HOME', 'http://127.0.0.1:8080');
+    define('WP_SITEURL', 'http://127.0.0.1:8080');
+    define('WP_REDIS_HOST', '127.0.0.1');
+    define('WP_REDIS_CLIENT', 'predis');
+    define('WP_ENVIRONMENT_TYPE', 'production');
+  GATEWAY_URL: ${GATEWAY_URL:-http://127.0.0.1:9099}
+  MOCK_WEBHOOK_SECRET: ${MOCK_WEBHOOK_SECRET:-bench-webhook-secret}
+  BENCH_PUBLIC_URL: ${BENCH_PUBLIC_URL:-http://127.0.0.1:3000}
+services:
+  db:
+    image: mysql:8.4.13@sha256:2eefa37102820b382a2655dd5f0d3c237dc9e7101881cf8606f0552b134676ac
+    network_mode: host
+    cgroup_parent: ${SUT_CGROUP:-}
+    environment: { MYSQL_ROOT_PASSWORD: "${WC_DB_ROOT_PASSWORD:?}", MYSQL_DATABASE: wordpress, MYSQL_USER: wordpress, MYSQL_PASSWORD: "${WC_DB_PASSWORD:?}" }
+    command: ["mysqld", "--bind-address=127.0.0.1", "--skip-name-resolve"]
+    volumes: ["../../common/my.cnf:/etc/mysql/conf.d/bench.cnf:ro", "mysqldata:/var/lib/mysql"]
+    healthcheck: { test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p$$MYSQL_ROOT_PASSWORD --silent"], interval: 2s, retries: 90 }
+  redis:
+    image: redis:8-alpine
+    network_mode: host
+    cgroup_parent: ${SUT_CGROUP:-}
+    command: ["redis-server", "--bind", "127.0.0.1", "--save", "", "--appendonly", "no", "--maxmemory", "256mb", "--maxmemory-policy", "allkeys-lru"]
+  web:
+    image: local/woocommerce-bench:11.4.1
+    pull_policy: never
+    network_mode: host
+    cgroup_parent: ${SUT_CGROUP:-}
+    environment: *env
+    depends_on: { db: { condition: service_healthy }, redis: { condition: service_started } }
+    volumes: ["wpfiles:/var/www/html", "${DATASET_DIR:-../../dataset/.generated}:/bench-data:ro"]
+  cron:
+    image: local/woocommerce-bench:11.4.1
+    pull_policy: never
+    network_mode: host
+    cgroup_parent: ${SUT_CGROUP:-}
+    environment: *env
+    depends_on: [web]
+    volumes: ["wpfiles:/var/www/html"]
+    working_dir: /var/www/html
+    entrypoint: ["sh", "-c", "until [ -f wp-config.php ]; do sleep 1; done; while true; do php wp-cron.php >/dev/null 2>&1; sleep 10; done"]
+volumes: { mysqldata: {}, wpfiles: {} }

@@ -12,5 +12,8 @@ if [ "$kind" = pg ]; then
 else
   q="select unix_timestamp(now(3)), sum(command<>'Sleep'), 0, (select count(*) from performance_schema.data_lock_waits), count(*) from information_schema.processlist where db='$db';"
   { for _ in $(seq "$n"); do echo "$q"; echo "do sleep(1);"; done; } \
-    | docker exec -i -e MYSQL_PWD="$pw" "$ctr" mysql -N -B -u "$user" "$db" 2>/dev/null | tr '\t' ',' | grep --line-buffered -E '^[0-9]' >> "$out"
+    | if [ -n "$pw" ]; then docker exec -i -e MYSQL_PWD="$pw" "$ctr" mysql -N -B -u "$user" "$db"
+      # no password given: use the container's own MYSQL_ROOT_PASSWORD, so no secret is written to a run's files
+      else docker exec -i "$ctr" sh -c 'MYSQL_PWD="$MYSQL_ROOT_PASSWORD" exec mysql -N -B -u "$0" "$1"' "$user" "$db"; fi 2>/dev/null \
+    | tr '\t' ',' | grep --line-buffered -E '^[0-9]' >> "$out"
 fi

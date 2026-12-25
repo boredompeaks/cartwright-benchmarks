@@ -1,16 +1,45 @@
 name: woocommerce
 category: monolith / plugin baseline ("agency alternative" row)
-status: adapter not built yet
-version: "11.4 on WordPress 7.2"
-stack: [php-8.3-fpm, opcache, mysql-8.4, redis-object-cache]
-api: Store API + WC REST
-run: { app: "PHP-FPM + nginx, OPcache, HPOS on", worker: "real cron runner for Action Scheduler" }
-payment: "WC_Payment_Gateway creates the intent in process_payment; woocommerce_api_<id> callback verifies the webhook and calls payment_complete once"
-native_limiter: Store API rate limiting exists, off by default
-backlog: pending Action Scheduler actions
+status: adapter built; contract passes (62/62); one unreviewed smoke pass on smoke-scale data (Dec 25)
+version: "WooCommerce 11.4.1 on WordPress 7.2 (PHP 8.3)"
+stack: [php-8.3 apache mod_php, opcache, mysql-8.4, redis-8 object cache]
+image: "official wordpress:7.2-php8.3-apache pinned by digest; local/woocommerce-bench adds wp-cli (official wordpress:cli image, by digest), WooCommerce 11.4.1 and Redis Object Cache 3.1.1 from wordpress.org zips checked against sha256 (app/vendor/SOURCES), the payment plugin, one must-use plugin and the seed script"
+api: "Store API /wp-json/wc/store/v1 for the storefront (Cart-Token session, no nonce needed when the token is sent); WordPress's own login form and REST nonce for signed-in shoppers; WC REST API v3 with an Application Password for the admin"
+run:
+  app: "Apache with mod_php (the official image's default), OPcache on with timestamps off, HPOS order tables on, Redis object cache (Predis client, bundled with the plugin)"
+  worker: "a cron container runs wp-cron.php every 10 s (DISABLE_WP_CRON true), so Action Scheduler work runs off the request path, as WooCommerce recommends for production"
+payment: "app/plugins/bench-gateway: a WC_Payment_Gateway. process_payment makes the gateway intent from the order's own total (idempotency key = order id + amount), leaves the order pending and returns the intent id (the Store API passes it on in payment_details). The webhook (woocommerce_api_bench_gateway, HMAC verified on the raw body) and the shopper's return (POST /wp-json/bench/v1/payment-confirm with the order key) both read the intent at the gateway, check it succeeded for this order, total and currency, and pay the order once under a MySQL named lock: payment_complete, which takes the stock"
+schema: "WordPress's installer (wp core install) and WooCommerce's own activation; HPOS on"
+seed: "app/bench/seed.php through WooCommerce's CRUD classes (WC_Product_Variable and variations, WC_Customer, WC_Coupon, WC_Order) and its tax and shipping-zone classes; historical orders are saved as completed with their stock marked as already taken (WooCommerce's woocommerce_can_reduce_order_stock filter, then set_stock_reduced), so the import does not take it twice; the seed waits for Action Scheduler to finish its due work before the snapshot"
+native_limiter: "the Store API has a rate limiter, off by default; it stays off (no other engine runs one unless it is built in and cannot be switched off)"
+backlog: "Action Scheduler actions in progress or due now (recurring housekeeping scheduled for later is not backlog)"
 known_problems:
-  - Store API needs the Cart-Token / Nonce from a cart GET first
-  - plugins must be in the image, not only in the DB snapshot
-  - MySQL counters differ from PostgreSQL's; Table C labels them
+  - "the Store API makes its cart session on the first cart request and answers a Cart-Token header; every later call must send it"
+  - "WordPress REST calls run as the signed-in user only with the wp_rest nonce; without it they run as a guest (cookie auth is ignored)"
+  - "plugins must be in the image, not only in the database snapshot (the snapshot restores options that name them)"
+  - "MySQL counters differ from PostgreSQL's; Table C labels them"
+  - "with a persistent object cache (Redis), wc_get_order can return a cached order that does not show another request's payment yet: a payment handler that re-reads the order under a lock must read its paid state from the database (the bench plugin first did not, and the races paid 22 orders two to five times; fixed Dec 25, not a WooCommerce fault)"
+  - "historical orders seed at about 5 a second (each WC_Order save writes several tables and fires WooCommerce's hooks); a full-scale seed takes hours, once, before the snapshot"
 parity_gaps:
   - "MySQL 8.4 instead of PostgreSQL 17 (WooCommerce does not run on PostgreSQL)"
+  - "Apache with mod_php (the official image) rather than PHP-FPM behind nginx"
+  - "logout is client-side only: WordPress logs out through a link with a nonce from its own pages, so the client drops its cookies (as on Saleor and Medusa)"
+  - "login is WordPress's form post plus one request for the REST nonce (2 requests)"
+  - "a signed-in customer has one persistent cart: a new cart empties what an earlier visit left in one call (as on Vendure and EverShop)"
+  - "the 100-SKU price or stock batch uses WooCommerce's variations batch endpoint, one request per parent product (about 20, as on Saleor and Medusa)"
+  - "no product export in the REST API (WooCommerce's CSV export runs in the admin screen): adminExport reads 100 products with SKU, name and price in one request instead"
+  - "no stock ledger: invariants use a stock baseline the seed records (bench_stock_baseline)"
+  - "shipping is not taxed, as in the canonical dataset"
+findings_from_smoke:
+  - "smoke (cgroup tier A, calibrated, 12/16/24 req/s, 60 s steps, Dec 25): valid; p95 146/158/301 ms, p99 241/302/555 ms; knee 24 req/s offered, the highest step measured. The probes saturate between 24 and 32 req/s: WordPress and WooCommerce boot on every request, about 150 ms of CPU for a product list, so 2 vCPU serve about 20 storefront requests a second"
+  - "fuzz: 93 fuzz requests on the held steps, no 5xx, no timeouts, no leaks"
+  - "fixed-work admin check (30 operations a minute from one client): 55 operations, 305 requests, all answered (no limiter, no errors); per-operation p50 1.4 s, p95 2.6 s. The 100-SKU price batch is 20 requests (one variations batch per product), the stock batch 4 (the admin pool's variants sit on 4 products)"
+findings_from_races:
+  - "race run (k6, smoke data): no oversell, no coupon overburn, no double capture; 11 carts became two paid orders"
+  - "VERIFIED by hand outside k6 (Dec 25, plain HTTP through the Store API, one request per step, no retries; race_verification.py, output in woocommerce-smoke/race-verification):"
+  - "  one buyer at a time is correct: the 6th buyer of a 5-unit item is refused when adding to the cart"
+  - "  20 checkouts at the same instant, and 20 checkouts 40 ms apart, for a 5-unit item: 5 orders each time, the other 15 refused (not enough stock); WooCommerce holds the stock for a checkout in wc_reserved_stock and takes it when the order is paid"
+  - "  a cart submitted twice: 6 of 6 carts became two orders, at the same instant and 30 ms apart, and both orders could be paid. WooCommerce makes a new order for each checkout request of the same cart session; the block checkout's own button guards against a double click in the browser, the Store API does not"
+  - "  single-use coupon: once one order is placed with it, the other open carts' checkouts are refused (coupon error); 10 checkouts 40 ms apart: 1 order with the coupon, the others refused (coupon reservation failed)"
+  - "  an order that is never paid holds its stock and its use of a single-use coupon until WooCommerce cancels unpaid orders (hold stock, 60 minutes by default)"
+

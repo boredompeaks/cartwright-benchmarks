@@ -24,8 +24,14 @@ export const ordersPaid = new Counter('orders_paid');
 // requests one journey made (one point per iteration, tag bucket): the report's mix gate needs their spread, not only
 // their mean, because a bucket whose journeys vary in size (admin: 1 or 100 requests) is noisier than its mean suggests
 export const journeyRequests = new Trend('journey_requests');
-let _jn = 0;
-export function journey(bucket, fn) { return (...a) => { _jn = 0; try { return fn(...a); } finally { journeyRequests.add(_jn, { bucket }); } }; }
+let _jn = 0, _jop = null;
+// a journey with kinds of very different size (admin: a 1-request order list or a 20-request batch) names its kind, so
+// calibration can weigh each kind's size by how often it is chosen instead of by the few journeys one probe completes
+// counted when the kind is chosen, so kinds whose journeys outlast a step under overload are not under-counted
+export const journeyOps = new Counter('journey_ops');
+let _jb = null;
+export function journeyOp(op) { _jop = op; journeyOps.add(1, { bucket: _jb, op }); }
+export function journey(bucket, fn) { return (...a) => { _jn = 0; _jop = null; _jb = bucket; try { return fn(...a); } finally { journeyRequests.add(_jn, _jop ? { bucket, op: _jop } : { bucket }); } }; }
 
 const LEAK = /Traceback \(most recent call last\)|\bat [\w.<>]+ \(?\/[^)]+\.(?:js|ts):\d+|SQLSTATE|syntax error at or near|PHP (?:Fatal|Warning|Notice)|Stack trace:|django\.db\.|QueryFailedError|psycopg/;
 
@@ -36,7 +42,8 @@ export function classify({ status, errorCode, headers = {}, body = '' }, { bucke
   const retry = headers['Retry-After'] || headers['retry-after'];
   if (status === 429 || (status === 503 && retry !== undefined)) return 'shed';
   if (bucket === 'fuzz' && LEAK.test(body || '')) return 'fail_leak';
-  if (status >= 500) return bucket === 'fuzz' ? 'fail_leak' : 'fail';
+  // a 5xx on hostile input with no internals in the body is an unhandled error, not a leak: Table D counts them apart
+  if (status >= 500) return bucket === 'fuzz' ? 'fail_500' : 'fail';
   // fuzz: any 4xx is the correct answer. Elsewhere a 4xx the adapter did not declare is a functional error, reported on
   // its own (fail_4xx); the spec's true-failure rate stays 5xx + timeouts + network errors + dropped iterations.
   if (status >= 400) return bucket === 'fuzz' || expect.includes(status) || expect.includes('4xx') ? 'rejected' : 'fail_4xx';

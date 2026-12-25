@@ -73,7 +73,7 @@ class T(unittest.TestCase):
         self.assertIsNone(m["knee_all_traffic_rps"])           # spec's all-traffic rule fails at every step
         self.assertGreater(m["fuzz_findings"]["leaks"], 0)
         T = report.aggregate(self.root, os.path.join(self.root, "_o"))
-        self.assertGreater(T["D"][0]["fuzz_5xx_or_leaks"], 0)
+        self.assertGreater(T["D"][0]["fuzz_leaks"], 0)
     def test_percentiles_need_samples_beyond_them(self):
         slo = {"p95_ms": 500, "p99_ms": 1500, "true_fail_pct": 0.5, "dropped_pct": 1.0}
         base = {"p95": 400, "p99": 2000, "true_fail_pct": 0, "dropped_pct": 0}

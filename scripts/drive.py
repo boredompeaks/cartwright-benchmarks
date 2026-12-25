@@ -28,12 +28,25 @@ def probe(e, tier, mode, rid=None):
     return os.path.join(ROOT, "results", "_probes", rid)
 
 def calibrated_ladder(e, tier, mode):
-    """Probe once to measure requests per iteration, write calibration.json, probe again with it, and take the measured
+    """Probe once to measure requests per iteration, write calibration.json, probe again with it (repeating while it drifts), and take the measured
     ladder from the calibrated probe. Stops if the calibrated probe is invalid (the harness, not the engine, failed)."""
     d1 = probe(e, tier, mode, f"probe-{e}-{tier}-{mode}-uncal")
-    if sh({}, "python3", "scripts/calibrate.py", d1, e): sys.exit(f"calibration failed for {e}")
-    d2 = probe(e, tier, mode)
-    m = json.load(open(os.path.join(d2, "metrics.json")))
+    # A stateful journey's requests per iteration depend on how far each virtual user gets through its session (a first
+    # step can cost more than a later one), and that depends on the offered rates, which the calibration sets. So the
+    # calibration is a fixed point: if the calibrated probe drifts from it, calibrate again from that probe (at most twice).
+    # The same holds for a bucket with few journeys per probe (admin: a handful of operations, 1 to 20 requests each), whose
+    # measured size is noisy: so a calibrated probe that fails the mix gate or drifts is calibrated again from all the
+    # probes so far, pooled. A probe that fails for any other reason stops the run.
+    done = [d1]
+    for attempt in range(3):
+        if sh({}, "python3", "scripts/calibrate.py", *done, e): sys.exit(f"calibration failed for {e}")
+        d2 = probe(e, tier, mode, f"probe-{e}-{tier}-{mode}" + (f"-r{attempt}" if attempt else ""))
+        m = json.load(open(os.path.join(d2, "metrics.json")))
+        why = m.get("invalid_reasons") or []
+        harness = why and all(r.startswith(("calibration drift", "realized mix off")) for r in why)
+        if m.get("valid") or not harness or attempt == 2: break
+        print(f"[drive] {e}: {why}; calibrating again from {len(done) + 1} probes pooled", flush=True)
+        done.append(d2)
     if not m.get("valid"): sys.exit(f"calibrated probe for {e} is invalid: {m.get('invalid_reasons')} ({d2})")
     P = CFG["protocol"]
     # no step held: the knee is below the probe's first step, so the measured ladder is centred on half of it

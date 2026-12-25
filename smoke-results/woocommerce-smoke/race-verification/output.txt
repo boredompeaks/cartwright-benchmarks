@@ -1,0 +1,33 @@
+== 1. one buyer at a time, RACE-04 (stock 5)
+0 order 3230 processing stock after: 4
+1 order 3231 processing stock after: 3
+2 order 3232 processing stock after: 2
+3 order 3233 processing stock after: 1
+4 order 3234 processing stock after: 0
+5 add refused 400 woocommerce_rest_product_out_of_stock
+6 add refused 400 woocommerce_rest_product_out_of_stock
+== 2. 20 checkouts at the same moment, RACE-05 (stock 5), then each paid one at a time
+carts made: 20 orders made: 5 refused: ["(403, 'woocommerce_product_not_enough_stock')", "(409, 'woocommerce_rest_product_partially_out_of_stock')"] stock now: 5 held: 5
+paid: 5 stock after paying: 0
+== 2b. 20 checkouts 40 ms apart, RACE-06 (stock 5), then each paid one at a time
+carts made: 20 orders made: 5 refused: ["(403, 'woocommerce_product_not_enough_stock')", "(409, 'woocommerce_rest_product_partially_out_of_stock')"] stock now: 5 held: 5
+paid: 5 stock after paying: 0
+== 2c. one cart submitted twice at the same moment, then five carts submitted twice 30 ms apart
+  cart 1 gap 0 ['order 3247', 'order 3248'] distinct orders: 2 paid: ['processing', 'processing']
+  cart 2 gap 0.03 ['order 3249', 'order 3250'] distinct orders: 2 paid: ['processing', 'processing']
+  cart 3 gap 0.03 ['order 3251', 'order 3252'] distinct orders: 2 paid: ['processing', 'processing']
+  cart 4 gap 0.03 ['order 3253', 'order 3254'] distinct orders: 2 paid: ['processing', 'processing']
+  cart 5 gap 0.03 ['order 3255', 'order 3256'] distinct orders: 2 paid: ['processing', 'processing']
+  cart 6 gap 0.03 ['order 3257', 'order 3258'] distinct orders: 2 paid: ['processing', 'processing']
+== 3. a single-use coupon on 3 open carts, checked out one at a time
+applied: ['coupon 200', 'coupon 200', 'coupon 200']
+  cart 1 order 3259 processing
+  cart 2 (409, 'woocommerce_rest_cart_coupon_error')
+  cart 3 (409, 'woocommerce_rest_cart_coupon_error')
+  usage_count: 1
+== 3c. a single-use coupon on 10 carts, checked out 40 ms apart, then each paid
+  orders made: 1 refused: ["(400, 'woocommerce_rest_coupon_reserve_failed')", "(409, 'woocommerce_rest_cart_coupon_error')"] paid: 1
+  orders with the coupon that are paid: 1 usage_count: 1
+== 3b. a single-use coupon on an order that is never paid
+  unpaid order 3263 usage_count: 1 held stock of SKU-00014-S: 1
+  another shopper applies it: coupon 400 woocommerce_rest_cart_coupon_error checkout: order 3264

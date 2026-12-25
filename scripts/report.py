@@ -6,7 +6,7 @@ import csv, datetime as dt, gzip, json, math, os, statistics as st, sys
 from collections import defaultdict
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
-FAIL = ("fail", "fail_leak")
+FAIL = ("fail", "fail_leak", "fail_500")
 KNEE_EXCLUDES = {"fuzz"}   # fixed reporting rule (owner, Dec 24), not a per-run setting: fuzz 5xx are findings, not capacity
 
 
@@ -56,9 +56,9 @@ def summarize(reqs, dropped, dur):
             "p50": pct(lats, .5), "p95": pct(lats, .95), "p99": pct(lats, .99), "p999": pct(lats, .999),
             "ok_pct": 100 * oc["ok"] / tot if tot else None, "rejected_pct": 100 * oc["rejected"] / tot if tot else None,
             "shed_pct": 100 * oc["shed"] / tot if tot else None,
-            "true_fail_pct": 100 * (oc["fail"] + oc["fail_leak"] + dropped) / tot if tot else None,
+            "true_fail_pct": 100 * (oc["fail"] + oc["fail_leak"] + oc["fail_500"] + dropped) / tot if tot else None,
             "unexpected_4xx_pct": 100 * oc["fail_4xx"] / tot if tot else None,
-            "leak": oc["fail_leak"], "dropped": dropped, "dropped_pct": 100 * dropped / tot if tot else None}
+            "leak": oc["fail_leak"], "fuzz_500": oc["fail_500"], "dropped": dropped, "dropped_pct": 100 * dropped / tot if tot else None}
 
 # A percentile is judged only when at least 5 samples lie beyond it (p95: n >= 100, p99: n >= 500). Below that it is the
 # largest sample or two, so one slow admin request at 2 req/s would decide the knee. Failure and drop rates are always judged.
@@ -158,7 +158,7 @@ def recovery(gw, orders):
 def run(d):
     man = jload(os.path.join(d, "manifest.json")); cfg = man["bench"]
     k6p = os.path.join(d, "k6.json.gz")
-    pts = defaultdict(list); drops = []; t0 = None; races = defaultdict(int); iters = defaultdict(float); empties = []; iter_pts = []; admin_iter = []; jreq = []
+    pts = defaultdict(list); drops = []; t0 = None; races = defaultdict(int); iters = defaultdict(float); empties = []; iter_pts = []; admin_iter = []; jreq = []; jops = defaultdict(float)
     for m, t, v, tags in read_k6(k6p):
         t0 = t if t0 is None or t < t0 else t0
         if m == "lat": pts[tags.get("svc", "internal")].append((t, v, tags.get("outcome"), tags.get("bucket"), tags.get("cls")))
@@ -167,7 +167,8 @@ def run(d):
         elif m == "iterations": iters[tags.get("scenario")] += v; iter_pts.append((t, v, tags.get("scenario")))
         elif m == "webhook_replay_empty": empties.append(t)
         elif m == "iteration_duration" and tags.get("scenario") == "admin": admin_iter.append((t, v))
-        elif m == "journey_requests": jreq.append((t, v, tags.get("bucket")))
+        elif m == "journey_requests": jreq.append((t, v, tags.get("bucket"), tags.get("op")))
+        elif m == "journey_ops": jops[(tags.get("bucket"), tags.get("op"))] += v
     out = {"run": os.path.basename(d), "ladder": man.get("ladder"), "buckets": man.get("buckets") or "all", "engine": man["engine"], "tier": man["tier"], "mode": man["mode"], "trial": man["trial"],
            "suite": man.get("suite", "funnel"), "valid": True, "invalid_reasons": []}
     gates = jload(os.path.join(d, "gates.json"), {})
@@ -251,6 +252,26 @@ def run(d):
     for t, v, sc in iter_pts:
         if inw(t): its[sc] += v
     out["req_per_iter"] = {b: round(reqs[b] / its[b], 3) for b in its if its[b] and b != "webhook"}
+    out["req_iter_counts"] = {b: [reqs[b], its[b]] for b in its if its[b] and b != "webhook"}   # lets calibrate.py pool probes
+    # A bucket whose journeys name their kind (admin): a probe completes only a handful of its journeys on the held steps, so
+    # the ratio above is mostly luck in which kinds came up. Its size is instead each kind's share of all the bucket's
+    # journeys in the probe (the kind is drawn at random, whatever the load) times that kind's mean size on the held steps
+    # (on every step if the held steps have fewer than 3 of it: a kind's size does not depend on the load unless it aborts).
+    # The shares come from journey_ops, counted when the kind is chosen: a long kind (a 20-request batch) that outlasts an
+    # overloaded step never records its size, so counting finished journeys would under-count it.
+    kinds = defaultdict(list)
+    for t, v, b, op in jreq:
+        if op: kinds[b].append((t, v, op))
+    for b, js in kinds.items():
+        starts = {op: c for (bb, op), c in jops.items() if bb == b}
+        n = sum(starts.values()) or len(js); est = 0.0; w = 0.0
+        for op in {o for _, _, o in js} | set(starts):
+            al = [v for _, v, o in js if o == op]; hd = [v for t, v, o in js if o == op and inw(t)]
+            sz = hd if len(hd) >= 3 else al
+            if not sz: continue   # a kind that never finished cannot be sized: the mean is over the kinds that did
+            f = starts.get(op, len(al)) / n; est += f * (sum(sz) / len(sz)); w += f
+        if w: est /= w
+        out["req_per_iter"][b] = round(est, 3); out["req_iter_counts"][b] = [est * n, n]
     out["knee_offered_rps"] = knee["offered_rps"] if knee else None
     out["counters"] = {k: sum(s["counters"][k] for s in out["stages"]) for k in ("admin_requests", "admin_ops")}
     out["counters"]["p99_sample_count_min_step"] = min((s["counters"]["p99_sample_count"] for s in out["stages"]), default=0)
@@ -264,7 +285,10 @@ def run(d):
     # under load is a capacity result, already in the knee, not a correctness finding about hostile input
     held = [s for s in out["stages"] if s["passes_slo"]] or out["stages"][:1]
     fz = [x for x in pts["internal"] if x[3] == "fuzz" and any(s["start"] - man["ramp_s"] <= x[0] <= s["end"] for s in held)]
-    out["fuzz_findings"] = {"requests": len(fz), "fail_5xx_or_timeout": sum(1 for x in fz if x[2] == "fail"), "leaks": sum(1 for x in fz if x[2] == "fail_leak")}
+    # fail_500: a 5xx with nothing internal in the body (runs before Dec 25 recorded these as fail_leak); leaks: a stack
+    # trace, SQL or error internals in the body, whatever the status; fail_timeout: no answer
+    out["fuzz_findings"] = {"requests": len(fz), "fail_timeout": sum(1 for x in fz if x[2] == "fail"),
+                            "fail_500": sum(1 for x in fz if x[2] == "fail_500"), "leaks": sum(1 for x in fz if x[2] == "fail_leak")}
     out["knee_step"] = knee["step"] if knee else None
     # The mix gate is judged over the whole window's sustained plateaus (dropped < 1 %): a bucket with few, large
     # operations (Saleor's 20-request bulk price) is noisy per plateau but must land on its share over the window.
@@ -297,7 +321,7 @@ def run(d):
     # E[X^2] / (E[X]^2 * lam). E[X^2]/E[X]^2 comes from the journey sizes recorded in the window (journey_requests); a run
     # without them uses 1 (every journey the same size). lam uses the calibration the run was driven with.
     s1, s2, nj = defaultdict(float), defaultdict(float), defaultdict(int)
-    for t, v, b in jreq:
+    for t, v, b, *_ in jreq:
         if any(a <= t <= c for a, c in win): s1[b] += v; s2[b] += v * v; nj[b] += 1
     cal0 = man.get("calibration") or {}
     def rel_var(k):   # variance of the bucket's share, divided by share^2
@@ -424,7 +448,8 @@ def aggregate(results, outdir):
                        for k in ("negative_stock_rows", "oversold_units", "duplicate_captures", "coupon_overburns", "orphan_reservations",
                                  "ledger_mismatch_rows", "duplicate_orders_per_cart")},
                        "webhook_recovery_pct": agg([(m.get("webhook_recovery") or {}).get("rate_pct") for m in ms]),
-                       "fuzz_5xx_or_leaks": max(((m.get("fuzz_findings") or {}).get("fail_5xx_or_timeout", 0) + (m.get("fuzz_findings") or {}).get("leaks", 0)) for m in ms),
+                       "fuzz_500": max(((m.get("fuzz_findings") or {}).get("fail_500", 0) + (m.get("fuzz_findings") or {}).get("fail_timeout", (m.get("fuzz_findings") or {}).get("fail_5xx_or_timeout", 0))) for m in ms),
+                       "fuzz_leaks": max(((m.get("fuzz_findings") or {}).get("leaks", 0)) for m in ms),
                        "race_runs": len(rc), "race_outcomes": rc[0].get("races") if rc else None})
     # E: provenance + parity gaps + "where it lost"
     # fixed-work admin check (not gated): same admin operations per minute on every engine, latency and errors side by side
@@ -507,7 +532,7 @@ def markdown(T, cfg):
     table("Table D: correctness (worst trial; must all be 0)", T["D"], [("Engine", "engine", 0), ("Tier", "tier", 0), ("Mode", "mode", 0),
           ("Negative stock", "negative_stock_rows", 0), ("Oversold units", "oversold_units", 0), ("Duplicate captures", "duplicate_captures", 0),
           ("Coupon over-burns", "coupon_overburns", 0), ("Orphan reservations", "orphan_reservations", 0), ("Ledger mismatch", "ledger_mismatch_rows", 0),
-          ("Dup orders/cart", "duplicate_orders_per_cart", 0), ("Fuzz 5xx/leaks", "fuzz_5xx_or_leaks", 0), ("Webhook recovery %", "webhook_recovery_pct", 1), ("Race runs", "race_runs", 0)])
+          ("Dup orders/cart", "duplicate_orders_per_cart", 0), ("Fuzz 5xx/timeouts", "fuzz_500", 0), ("Fuzz leaks", "fuzz_leaks", 0), ("Webhook recovery %", "webhook_recovery_pct", 1), ("Race runs", "race_runs", 0)])
     if T.get("F"):
         L += ["## Fixed-work admin check (not gated)", "", "Admin alone, the same operations per minute on every engine (the gated tables keep admin at 2 % of requests).", "",
               "| Engine | Tier | Ops/min | Admin ops | Admin requests | Per operation p50 | Per operation p95 | Per request p50 | Per request p95 | Per request p99 | True fail % | Unexpected 4xx % | Harness problems |", "|---|---|---|---|---|---|---|---|---|---|---|---|---|"]

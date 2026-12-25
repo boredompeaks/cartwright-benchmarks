@@ -1,0 +1,14 @@
+[16:40:53] run woocommerce-a-knee-races-t1-20261225T164053Z topology=cgroup ladder= plateau=60 warmup=120
+cgroup bench-sut cpus=0-1 quota=200000us mem=2147483648
+cgroup bench-gw cpus=2 quota=100000us mem=1073741824
+cgroup bench-gen cpus=3-3 quota=100000us mem=8589934592
+[16:40:54] restore snapshot
+[16:41:01] up
+[16:41:05] gateway + edge
+{"rtt_ms": {"n": 300, "p50": 0.117, "p95": 0.205, "max": 2.445}, "clock_skew_ms": {}}
+[16:41:09] idle 15s
+[16:41:25] k6 races
+[16:52:19] k6 exit 0
+[16:52:19] cooldown 60s
+{"run": "woocommerce-a-knee-races-t1-20261225T164053Z", "valid": true, "invalid_reasons": []}
+[16:53:20] done /home/claude/cwbh/results/woocommerce-a-knee-races-t1-20261225T164053Z

@@ -1,0 +1,300 @@
+10.64.49.26 - - [25/Dec/2026:16:52:10 +0000] "GET /wp-json/wc/store/v1/cart HTTP/1.1" 200 1929 "-" "Grafana k6/2.4.0"
+10.64.123.188 - - [25/Dec/2026:16:52:10 +0000] "POST /wp-json/wc/store/v1/cart/select-shipping-rate HTTP/1.1" 200 4156 "-" "Grafana k6/2.4.0"
+10.67.227.71 - - [25/Dec/2026:16:52:10 +0000] "POST /wp-json/wc/store/v1/cart/select-shipping-rate HTTP/1.1" 200 4159 "-" "Grafana k6/2.4.0"
+10.73.46.244 - - [25/Dec/2026:16:52:10 +0000] "POST /wp-json/wc/store/v1/cart/select-shipping-rate HTTP/1.1" 200 4149 "-" "Grafana k6/2.4.0"
+10.74.7.125 - - [25/Dec/2026:16:52:10 +0000] "POST /wp-json/wc/store/v1/cart/update-customer HTTP/1.1" 200 4153 "-" "Grafana k6/2.4.0"
+10.79.150.111 - - [25/Dec/2026:16:52:10 +0000] "GET /wp-json/wc/store/v1/cart HTTP/1.1" 200 1929 "-" "Grafana k6/2.4.0"
+10.74.193.23 - - [25/Dec/2026:16:52:10 +0000] "POST /wp-json/wc/store/v1/cart/update-customer HTTP/1.1" 200 4152 "-" "Grafana k6/2.4.0"
+10.64.30.239 - - [25/Dec/2026:16:52:10 +0000] "GET /wp-json/wc/store/v1/cart HTTP/1.1" 200 1929 "-" "Grafana k6/2.4.0"
+10.76.176.7 - - [25/Dec/2026:16:52:10 +0000] "POST /wp-json/wc/store/v1/cart/update-customer HTTP/1.1" 200 4156 "-" "Grafana k6/2.4.0"
+10.72.24.141 - - [25/Dec/2026:16:52:10 +0000] "POST /wp-json/wc/store/v1/cart/update-customer HTTP/1.1" 200 4164 "-" "Grafana k6/2.4.0"
+10.75.91.194 - - [25/Dec/2026:16:52:10 +0000] "GET /wp-json/wc/store/v1/cart HTTP/1.1" 200 1929 "-" "Grafana k6/2.4.0"
+10.76.237.229 - - [25/Dec/2026:16:52:10 +0000] "GET /wp-json/wc/store/v1/cart HTTP/1.1" 200 1929 "-" "Grafana k6/2.4.0"
+10.65.238.240 - - [25/Dec/2026:16:52:10 +0000] "GET /wp-json/wc/store/v1/cart HTTP/1.1" 200 1929 "-" "Grafana k6/2.4.0"
+10.74.254.245 - - [25/Dec/2026:16:52:10 +0000] "GET /wp-json/wc/store/v1/cart HTTP/1.1" 200 1929 "-" "Grafana k6/2.4.0"
+10.66.93.232 - - [25/Dec/2026:16:52:10 +0000] "POST /wp-json/wc/store/v1/cart/update-customer HTTP/1.1" 200 4155 "-" "Grafana k6/2.4.0"
+10.78.97.25 - - [25/Dec/2026:16:52:10 +0000] "POST /wp-json/wc/store/v1/cart/update-customer HTTP/1.1" 200 4167 "-" "Grafana k6/2.4.0"
+10.78.158.247 - - [25/Dec/2026:16:52:10 +0000] "POST /wp-json/wc/store/v1/cart/update-customer HTTP/1.1" 200 4167 "-" "Grafana k6/2.4.0"
+10.72.55.124 - - [25/Dec/2026:16:52:10 +0000] "POST /wp-json/wc/store/v1/cart/update-customer HTTP/1.1" 200 4164 "-" "Grafana k6/2.4.0"
+10.65.22.103 - - [25/Dec/2026:16:52:10 +0000] "POST /wp-json/wc/store/v1/cart/update-customer HTTP/1.1" 200 4157 "-" "Grafana k6/2.4.0"
+10.65.226.44 - - [25/Dec/2026:16:52:10 +0000] "POST /wp-json/wc/store/v1/cart/update-customer HTTP/1.1" 200 4148 "-" "Grafana k6/2.4.0"
+10.78.189.230 - - [25/Dec/2026:16:52:10 +0000] "POST /wp-json/wc/store/v1/cart/update-customer HTTP/1.1" 200 4153 "-" "Grafana k6/2.4.0"
+10.64.110.248 - - [25/Dec/2026:16:52:10 +0000] "POST /wp-json/wc/store/v1/cart/update-customer HTTP/1.1" 200 4152 "-" "Grafana k6/2.4.0"
+10.73.108.210 - - [25/Dec/2026:16:52:10 +0000] "POST /wp-json/wc/store/v1/cart/update-customer HTTP/1.1" 200 4154 "-" "Grafana k6/2.4.0"
+10.64.216.137 - - [25/Dec/2026:16:52:10 +0000] "POST /wp-json/wc/store/v1/cart/update-customer HTTP/1.1" 200 4142 "-" "Grafana k6/2.4.0"
+10.79.243.60 - - [25/Dec/2026:16:52:10 +0000] "POST /wp-json/wc/store/v1/cart/update-customer HTTP/1.1" 200 4159 "-" "Grafana k6/2.4.0"
+10.64.18.43 - - [25/Dec/2026:16:52:10 +0000] "POST /wp-json/wc/store/v1/cart/update-customer HTTP/1.1" 200 4159 "-" "Grafana k6/2.4.0"
+10.74.7.125 - - [25/Dec/2026:16:52:11 +0000] "GET /wp-json/wc/store/v1/cart HTTP/1.1" 200 4152 "-" "Grafana k6/2.4.0"
+10.74.193.23 - - [25/Dec/2026:16:52:11 +0000] "GET /wp-json/wc/store/v1/cart HTTP/1.1" 200 4151 "-" "Grafana k6/2.4.0"
+10.76.176.7 - - [25/Dec/2026:16:52:11 +0000] "GET /wp-json/wc/store/v1/cart HTTP/1.1" 200 4155 "-" "Grafana k6/2.4.0"
+10.64.49.26 - - [25/Dec/2026:16:52:11 +0000] "POST /wp-json/wc/store/v1/cart/add-item HTTP/1.1" 201 4132 "-" "Grafana k6/2.4.0"
+10.64.30.239 - - [25/Dec/2026:16:52:11 +0000] "POST /wp-json/wc/store/v1/cart/add-item HTTP/1.1" 201 4132 "-" "Grafana k6/2.4.0"
+10.79.150.111 - - [25/Dec/2026:16:52:11 +0000] "POST /wp-json/wc/store/v1/cart/add-item HTTP/1.1" 201 4132 "-" "Grafana k6/2.4.0"
+10.72.24.141 - - [25/Dec/2026:16:52:11 +0000] "GET /wp-json/wc/store/v1/cart HTTP/1.1" 200 4163 "-" "Grafana k6/2.4.0"
+10.74.254.245 - - [25/Dec/2026:16:52:11 +0000] "POST /wp-json/wc/store/v1/cart/add-item HTTP/1.1" 201 4132 "-" "Grafana k6/2.4.0"
+10.66.93.232 - - [25/Dec/2026:16:52:11 +0000] "GET /wp-json/wc/store/v1/cart HTTP/1.1" 200 4154 "-" "Grafana k6/2.4.0"
+10.78.97.25 - - [25/Dec/2026:16:52:11 +0000] "GET /wp-json/wc/store/v1/cart HTTP/1.1" 200 4166 "-" "Grafana k6/2.4.0"
+10.76.237.229 - - [25/Dec/2026:16:52:11 +0000] "POST /wp-json/wc/store/v1/cart/add-item HTTP/1.1" 201 4132 "-" "Grafana k6/2.4.0"
+10.75.91.194 - - [25/Dec/2026:16:52:11 +0000] "POST /wp-json/wc/store/v1/cart/add-item HTTP/1.1" 201 4132 "-" "Grafana k6/2.4.0"
+10.65.238.240 - - [25/Dec/2026:16:52:11 +0000] "POST /wp-json/wc/store/v1/cart/add-item HTTP/1.1" 201 4132 "-" "Grafana k6/2.4.0"
+10.78.158.247 - - [25/Dec/2026:16:52:11 +0000] "GET /wp-json/wc/store/v1/cart HTTP/1.1" 200 4166 "-" "Grafana k6/2.4.0"
+10.72.55.124 - - [25/Dec/2026:16:52:11 +0000] "GET /wp-json/wc/store/v1/cart HTTP/1.1" 200 4163 "-" "Grafana k6/2.4.0"
+10.65.22.103 - - [25/Dec/2026:16:52:11 +0000] "GET /wp-json/wc/store/v1/cart HTTP/1.1" 200 4156 "-" "Grafana k6/2.4.0"
+10.65.226.44 - - [25/Dec/2026:16:52:11 +0000] "GET /wp-json/wc/store/v1/cart HTTP/1.1" 200 4147 "-" "Grafana k6/2.4.0"
+10.78.189.230 - - [25/Dec/2026:16:52:11 +0000] "GET /wp-json/wc/store/v1/cart HTTP/1.1" 200 4152 "-" "Grafana k6/2.4.0"
+10.64.110.248 - - [25/Dec/2026:16:52:11 +0000] "GET /wp-json/wc/store/v1/cart HTTP/1.1" 200 4151 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:16:52:12 +0000] "OPTIONS * HTTP/1.0" 200 126 "-" "Apache/2.4.72 (Debian) (internal dummy connection)"
+10.79.243.60 - - [25/Dec/2026:16:52:11 +0000] "GET /wp-json/wc/store/v1/cart HTTP/1.1" 200 4158 "-" "Grafana k6/2.4.0"
+10.64.216.137 - - [25/Dec/2026:16:52:11 +0000] "GET /wp-json/wc/store/v1/cart HTTP/1.1" 200 4141 "-" "Grafana k6/2.4.0"
+10.73.108.210 - - [25/Dec/2026:16:52:11 +0000] "GET /wp-json/wc/store/v1/cart HTTP/1.1" 200 4153 "-" "Grafana k6/2.4.0"
+10.64.18.43 - - [25/Dec/2026:16:52:11 +0000] "GET /wp-json/wc/store/v1/cart HTTP/1.1" 200 4158 "-" "Grafana k6/2.4.0"
+10.74.193.23 - - [25/Dec/2026:16:52:11 +0000] "POST /wp-json/wc/store/v1/cart/select-shipping-rate HTTP/1.1" 200 4152 "-" "Grafana k6/2.4.0"
+10.74.7.125 - - [25/Dec/2026:16:52:11 +0000] "POST /wp-json/wc/store/v1/cart/select-shipping-rate HTTP/1.1" 200 4153 "-" "Grafana k6/2.4.0"
+10.76.176.7 - - [25/Dec/2026:16:52:11 +0000] "POST /wp-json/wc/store/v1/cart/select-shipping-rate HTTP/1.1" 200 4156 "-" "Grafana k6/2.4.0"
+10.72.24.141 - - [25/Dec/2026:16:52:11 +0000] "POST /wp-json/wc/store/v1/cart/select-shipping-rate HTTP/1.1" 200 4164 "-" "Grafana k6/2.4.0"
+10.64.49.26 - - [25/Dec/2026:16:52:11 +0000] "POST /wp-json/wc/store/v1/cart/update-customer HTTP/1.1" 200 4157 "-" "Grafana k6/2.4.0"
+10.64.30.239 - - [25/Dec/2026:16:52:11 +0000] "POST /wp-json/wc/store/v1/cart/update-customer HTTP/1.1" 200 4144 "-" "Grafana k6/2.4.0"
+10.79.150.111 - - [25/Dec/2026:16:52:11 +0000] "POST /wp-json/wc/store/v1/cart/update-customer HTTP/1.1" 200 4149 "-" "Grafana k6/2.4.0"
+10.66.93.232 - - [25/Dec/2026:16:52:11 +0000] "POST /wp-json/wc/store/v1/cart/select-shipping-rate HTTP/1.1" 200 4155 "-" "Grafana k6/2.4.0"
+10.78.97.25 - - [25/Dec/2026:16:52:11 +0000] "POST /wp-json/wc/store/v1/cart/select-shipping-rate HTTP/1.1" 200 4167 "-" "Grafana k6/2.4.0"
+10.74.254.245 - - [25/Dec/2026:16:52:11 +0000] "POST /wp-json/wc/store/v1/cart/update-customer HTTP/1.1" 200 4172 "-" "Grafana k6/2.4.0"
+10.78.158.247 - - [25/Dec/2026:16:52:12 +0000] "POST /wp-json/wc/store/v1/cart/select-shipping-rate HTTP/1.1" 200 4167 "-" "Grafana k6/2.4.0"
+10.72.55.124 - - [25/Dec/2026:16:52:12 +0000] "POST /wp-json/wc/store/v1/cart/select-shipping-rate HTTP/1.1" 200 4164 "-" "Grafana k6/2.4.0"
+10.76.237.229 - - [25/Dec/2026:16:52:12 +0000] "POST /wp-json/wc/store/v1/cart/update-customer HTTP/1.1" 200 4156 "-" "Grafana k6/2.4.0"
+10.75.91.194 - - [25/Dec/2026:16:52:12 +0000] "POST /wp-json/wc/store/v1/cart/update-customer HTTP/1.1" 200 4158 "-" "Grafana k6/2.4.0"
+10.65.22.103 - - [25/Dec/2026:16:52:12 +0000] "POST /wp-json/wc/store/v1/cart/select-shipping-rate HTTP/1.1" 200 4157 "-" "Grafana k6/2.4.0"
+10.65.226.44 - - [25/Dec/2026:16:52:12 +0000] "POST /wp-json/wc/store/v1/cart/select-shipping-rate HTTP/1.1" 200 4148 "-" "Grafana k6/2.4.0"
+10.65.238.240 - - [25/Dec/2026:16:52:12 +0000] "POST /wp-json/wc/store/v1/cart/update-customer HTTP/1.1" 200 4170 "-" "Grafana k6/2.4.0"
+10.64.216.137 - - [25/Dec/2026:16:52:12 +0000] "POST /wp-json/wc/store/v1/cart/select-shipping-rate HTTP/1.1" 200 4142 "-" "Grafana k6/2.4.0"
+10.79.243.60 - - [25/Dec/2026:16:52:12 +0000] "POST /wp-json/wc/store/v1/cart/select-shipping-rate HTTP/1.1" 200 4159 "-" "Grafana k6/2.4.0"
+10.65.238.240 - - [25/Dec/2026:16:52:12 +0000] "GET /wp-json/wc/store/v1/cart HTTP/1.1" 200 4169 "-" "Grafana k6/2.4.0"
+10.78.189.230 - - [25/Dec/2026:16:52:12 +0000] "POST /wp-json/wc/store/v1/cart/select-shipping-rate HTTP/1.1" 200 4153 "-" "Grafana k6/2.4.0"
+10.64.110.248 - - [25/Dec/2026:16:52:12 +0000] "POST /wp-json/wc/store/v1/cart/select-shipping-rate HTTP/1.1" 200 4152 "-" "Grafana k6/2.4.0"
+10.74.254.245 - - [25/Dec/2026:16:52:12 +0000] "GET /wp-json/wc/store/v1/cart HTTP/1.1" 200 4171 "-" "Grafana k6/2.4.0"
+10.73.108.210 - - [25/Dec/2026:16:52:12 +0000] "POST /wp-json/wc/store/v1/cart/select-shipping-rate HTTP/1.1" 200 4154 "-" "Grafana k6/2.4.0"
+10.64.18.43 - - [25/Dec/2026:16:52:12 +0000] "POST /wp-json/wc/store/v1/cart/select-shipping-rate HTTP/1.1" 200 4159 "-" "Grafana k6/2.4.0"
+10.64.30.239 - - [25/Dec/2026:16:52:12 +0000] "GET /wp-json/wc/store/v1/cart HTTP/1.1" 200 4143 "-" "Grafana k6/2.4.0"
+10.79.150.111 - - [25/Dec/2026:16:52:12 +0000] "GET /wp-json/wc/store/v1/cart HTTP/1.1" 200 4148 "-" "Grafana k6/2.4.0"
+10.64.49.26 - - [25/Dec/2026:16:52:12 +0000] "GET /wp-json/wc/store/v1/cart HTTP/1.1" 200 4156 "-" "Grafana k6/2.4.0"
+10.65.238.240 - - [25/Dec/2026:16:52:12 +0000] "POST /wp-json/wc/store/v1/cart/select-shipping-rate HTTP/1.1" 200 4170 "-" "Grafana k6/2.4.0"
+10.74.254.245 - - [25/Dec/2026:16:52:13 +0000] "POST /wp-json/wc/store/v1/cart/select-shipping-rate HTTP/1.1" 200 4172 "-" "Grafana k6/2.4.0"
+10.75.91.194 - - [25/Dec/2026:16:52:12 +0000] "GET /wp-json/wc/store/v1/cart HTTP/1.1" 200 4157 "-" "Grafana k6/2.4.0"
+10.76.237.229 - - [25/Dec/2026:16:52:12 +0000] "GET /wp-json/wc/store/v1/cart HTTP/1.1" 200 4155 "-" "Grafana k6/2.4.0"
+10.64.49.26 - - [25/Dec/2026:16:52:13 +0000] "POST /wp-json/wc/store/v1/cart/select-shipping-rate HTTP/1.1" 200 4157 "-" "Grafana k6/2.4.0"
+10.75.91.194 - - [25/Dec/2026:16:52:13 +0000] "POST /wp-json/wc/store/v1/cart/select-shipping-rate HTTP/1.1" 200 4158 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:16:52:13 +0000] "OPTIONS * HTTP/1.0" 200 126 "-" "Apache/2.4.72 (Debian) (internal dummy connection)"
+10.64.30.239 - - [25/Dec/2026:16:52:13 +0000] "POST /wp-json/wc/store/v1/cart/select-shipping-rate HTTP/1.1" 200 4144 "-" "Grafana k6/2.4.0"
+10.79.150.111 - - [25/Dec/2026:16:52:13 +0000] "POST /wp-json/wc/store/v1/cart/select-shipping-rate HTTP/1.1" 200 4149 "-" "Grafana k6/2.4.0"
+10.76.237.229 - - [25/Dec/2026:16:52:13 +0000] "POST /wp-json/wc/store/v1/cart/select-shipping-rate HTTP/1.1" 200 4156 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:16:52:14 +0000] "OPTIONS * HTTP/1.0" 200 126 "-" "Apache/2.4.72 (Debian) (internal dummy connection)"
+[Fri Dec 25 16:52:14.562465 2026] [php:warn] [pid 926:tid 926] [client 10.74.254.245:0] PHP Warning:  touch(): Unable to create file /var/www/html/wp-content/uploads/wc-logs/place-order-debug-82334d03-2026-12-25-19ec643d00d861b45a9eff0e7691b643.log because Permission denied in /var/www/html/wp-admin/includes/class-wp-filesystem-direct.php on line 557
+[Fri Dec 25 16:52:14.576789 2026] [php:warn] [pid 615:tid 615] [client 10.75.153.160:0] PHP Warning:  touch(): Unable to create file /var/www/html/wp-content/uploads/wc-logs/place-order-debug-24e7baf7-2026-12-25-48d2dcf7be12228cb77445c0bfde3d14.log because Permission denied in /var/www/html/wp-admin/includes/class-wp-filesystem-direct.php on line 557
+[Fri Dec 25 16:52:14.580574 2026] [php:warn] [pid 931:tid 931] [client 10.76.237.229:0] PHP Warning:  touch(): Unable to create file /var/www/html/wp-content/uploads/wc-logs/place-order-debug-6fdbbaf0-2026-12-25-4e8edf189043494aee9d92fc57e5fabf.log because Permission denied in /var/www/html/wp-admin/includes/class-wp-filesystem-direct.php on line 557
+[Fri Dec 25 16:52:14.592810 2026] [php:warn] [pid 930:tid 930] [client 10.74.56.151:0] PHP Warning:  touch(): Unable to create file /var/www/html/wp-content/uploads/wc-logs/place-order-debug-12885653-2026-12-25-1efced3b4fccc454a5159e7e41befb4f.log because Permission denied in /var/www/html/wp-admin/includes/class-wp-filesystem-direct.php on line 557
+[Fri Dec 25 16:52:14.601608 2026] [php:warn] [pid 923:tid 923] [client 10.64.49.26:0] PHP Warning:  touch(): Unable to create file /var/www/html/wp-content/uploads/wc-logs/place-order-debug-da157477-2026-12-25-aae13f878c2ebe1ed590fba22481e201.log because Permission denied in /var/www/html/wp-admin/includes/class-wp-filesystem-direct.php on line 557
+[Fri Dec 25 16:52:14.602643 2026] [php:warn] [pid 904:tid 904] [client 10.71.187.192:0] PHP Warning:  touch(): Unable to create file /var/www/html/wp-content/uploads/wc-logs/place-order-debug-89be97fe-2026-12-25-56ce819502defae224829a1823632736.log because Permission denied in /var/www/html/wp-admin/includes/class-wp-filesystem-direct.php on line 557
+[Fri Dec 25 16:52:14.613381 2026] [php:warn] [pid 933:tid 933] [client 10.67.10.190:0] PHP Warning:  touch(): Unable to create file /var/www/html/wp-content/uploads/wc-logs/place-order-debug-5a2e8792-2026-12-25-0cc796b31ea4f7b951b5fca753a29ef5.log because Permission denied in /var/www/html/wp-admin/includes/class-wp-filesystem-direct.php on line 557
+[Fri Dec 25 16:52:14.621422 2026] [php:warn] [pid 934:tid 934] [client 10.77.92.221:0] PHP Warning:  touch(): Unable to create file /var/www/html/wp-content/uploads/wc-logs/place-order-debug-d13236e4-2026-12-25-ede193972fe86939ad6ad1f2cb8295f2.log because Permission denied in /var/www/html/wp-admin/includes/class-wp-filesystem-direct.php on line 557
+[Fri Dec 25 16:52:14.628459 2026] [php:warn] [pid 902:tid 902] [client 10.72.117.90:0] PHP Warning:  touch(): Unable to create file /var/www/html/wp-content/uploads/wc-logs/place-order-debug-399a31e1-2026-12-25-2772df90813ca0e860ce18e947d5dce4.log because Permission denied in /var/www/html/wp-admin/includes/class-wp-filesystem-direct.php on line 557
+[Fri Dec 25 16:52:14.633470 2026] [php:warn] [pid 924:tid 924] [client 10.65.238.240:0] PHP Warning:  touch(): Unable to create file /var/www/html/wp-content/uploads/wc-logs/place-order-debug-d02acdf4-2026-12-25-36c2dc2e4bb0cb01f1df16c805c0435a.log because Permission denied in /var/www/html/wp-admin/includes/class-wp-filesystem-direct.php on line 557
+[Fri Dec 25 16:52:14.635692 2026] [php:warn] [pid 919:tid 919] [client 10.73.108.210:0] PHP Warning:  touch(): Unable to create file /var/www/html/wp-content/uploads/wc-logs/place-order-debug-29b775fe-2026-12-25-fafaa1b6135dd18131b205462fd0eae9.log because Permission denied in /var/www/html/wp-admin/includes/class-wp-filesystem-direct.php on line 557
+[Fri Dec 25 16:52:14.643986 2026] [php:warn] [pid 903:tid 903] [client 10.79.88.145:0] PHP Warning:  touch(): Unable to create file /var/www/html/wp-content/uploads/wc-logs/place-order-debug-4822ae4b-2026-12-25-7c27f4efdbe7d063a1888d1d6216bcb0.log because Permission denied in /var/www/html/wp-admin/includes/class-wp-filesystem-direct.php on line 557
+[Fri Dec 25 16:52:14.650663 2026] [php:warn] [pid 929:tid 929] [client 10.79.243.60:0] PHP Warning:  touch(): Unable to create file /var/www/html/wp-content/uploads/wc-logs/place-order-debug-537432b5-2026-12-25-ee2c3a1b79c260801e8f4fc5ae99d55d.log because Permission denied in /var/www/html/wp-admin/includes/class-wp-filesystem-direct.php on line 557
+[Fri Dec 25 16:52:14.658788 2026] [php:warn] [pid 918:tid 918] [client 10.64.18.43:0] PHP Warning:  touch(): Unable to create file /var/www/html/wp-content/uploads/wc-logs/place-order-debug-9f0853c3-2026-12-25-f76feaf7529c37ed2bd608d573f17472.log because Permission denied in /var/www/html/wp-admin/includes/class-wp-filesystem-direct.php on line 557
+[Fri Dec 25 16:52:14.667677 2026] [php:warn] [pid 908:tid 908] [client 10.65.84.69:0] PHP Warning:  touch(): Unable to create file /var/www/html/wp-content/uploads/wc-logs/place-order-debug-f75dd0d4-2026-12-25-f545e12cb8e862f492f1fc2e2d93f5d3.log because Permission denied in /var/www/html/wp-admin/includes/class-wp-filesystem-direct.php on line 557
+[Fri Dec 25 16:52:14.670530 2026] [php:warn] [pid 900:tid 900] [client 10.67.41.173:0] PHP Warning:  touch(): Unable to create file /var/www/html/wp-content/uploads/wc-logs/place-order-debug-480fe0db-2026-12-25-4f1fcee8e8db6ac90032d14193852d26.log because Permission denied in /var/www/html/wp-admin/includes/class-wp-filesystem-direct.php on line 557
+[Fri Dec 25 16:52:14.693371 2026] [php:warn] [pid 925:tid 925] [client 10.64.30.239:0] PHP Warning:  touch(): Unable to create file /var/www/html/wp-content/uploads/wc-logs/place-order-debug-56f47337-2026-12-25-26bbefc82ed39ecf9be8f11e1c4a1aec.log because Permission denied in /var/www/html/wp-admin/includes/class-wp-filesystem-direct.php on line 557
+[Fri Dec 25 16:52:14.709248 2026] [php:warn] [pid 907:tid 907] [client 10.79.181.94:0] PHP Warning:  touch(): Unable to create file /var/www/html/wp-content/uploads/wc-logs/place-order-debug-82bd276f-2026-12-25-3211658a28875f3f75b56ca1b06ca6f9.log because Permission denied in /var/www/html/wp-admin/includes/class-wp-filesystem-direct.php on line 557
+[Fri Dec 25 16:52:14.728218 2026] [php:warn] [pid 914:tid 914] [client 10.78.158.247:0] PHP Warning:  touch(): Unable to create file /var/www/html/wp-content/uploads/wc-logs/place-order-debug-00e29c31-2026-12-25-4a63fb49d7417c593668af1568c12bcd.log because Permission denied in /var/www/html/wp-admin/includes/class-wp-filesystem-direct.php on line 557
+[Fri Dec 25 16:52:14.735930 2026] [php:warn] [pid 916:tid 916] [client 10.78.97.25:0] PHP Warning:  touch(): Unable to create file /var/www/html/wp-content/uploads/wc-logs/place-order-debug-3c34f60e-2026-12-25-de2042ef9f74aa308108aa4df780c493.log because Permission denied in /var/www/html/wp-admin/includes/class-wp-filesystem-direct.php on line 557
+[Fri Dec 25 16:52:14.750975 2026] [php:warn] [pid 603:tid 603] [client 10.77.136.144:0] PHP Warning:  touch(): Unable to create file /var/www/html/wp-content/uploads/wc-logs/place-order-debug-054677cf-2026-12-25-ba84599ffb5bad8cc7220bc4d5c67dad.log because Permission denied in /var/www/html/wp-admin/includes/class-wp-filesystem-direct.php on line 557
+[Fri Dec 25 16:52:14.759440 2026] [php:warn] [pid 910:tid 910] [client 10.76.176.7:0] PHP Warning:  touch(): Unable to create file /var/www/html/wp-content/uploads/wc-logs/place-order-debug-886978b4-2026-12-25-ef39b4f6b8b01227f7412be3364b05e6.log because Permission denied in /var/www/html/wp-admin/includes/class-wp-filesystem-direct.php on line 557
+[Fri Dec 25 16:52:14.765355 2026] [php:warn] [pid 642:tid 642] [client 10.78.4.76:0] PHP Warning:  touch(): Unable to create file /var/www/html/wp-content/uploads/wc-logs/place-order-debug-bc1a0d06-2026-12-25-f4b35edf9dbace72605b4b7d4f477969.log because Permission denied in /var/www/html/wp-admin/includes/class-wp-filesystem-direct.php on line 557
+[Fri Dec 25 16:52:14.776390 2026] [php:warn] [pid 911:tid 911] [client 10.66.93.232:0] PHP Warning:  touch(): Unable to create file /var/www/html/wp-content/uploads/wc-logs/place-order-debug-546a6d2f-2026-12-25-d3239aa81fd45a551786b825e3e6a665.log because Permission denied in /var/www/html/wp-admin/includes/class-wp-filesystem-direct.php on line 557
+[Fri Dec 25 16:52:14.778492 2026] [php:warn] [pid 906:tid 906] [client 10.78.66.42:0] PHP Warning:  touch(): Unable to create file /var/www/html/wp-content/uploads/wc-logs/place-order-debug-544b55bf-2026-12-25-202b4a28efbbee596f2de3a912afb01d.log because Permission denied in /var/www/html/wp-admin/includes/class-wp-filesystem-direct.php on line 557
+[Fri Dec 25 16:52:14.783208 2026] [php:warn] [pid 935:tid 935] [client 10.67.134.122:0] PHP Warning:  touch(): Unable to create file /var/www/html/wp-content/uploads/wc-logs/place-order-debug-52e070c4-2026-12-25-3ef4c048e870873035c6a8d6358b8a4a.log because Permission denied in /var/www/html/wp-admin/includes/class-wp-filesystem-direct.php on line 557
+[Fri Dec 25 16:52:14.785119 2026] [php:warn] [pid 921:tid 921] [client 10.75.91.194:0] PHP Warning:  touch(): Unable to create file /var/www/html/wp-content/uploads/wc-logs/place-order-debug-a3a21124-2026-12-25-da7b606c655a465c30d987a2e3792139.log because Permission denied in /var/www/html/wp-admin/includes/class-wp-filesystem-direct.php on line 557
+[Fri Dec 25 16:52:14.788623 2026] [php:warn] [pid 920:tid 920] [client 10.65.226.44:0] PHP Warning:  touch(): Unable to create file /var/www/html/wp-content/uploads/wc-logs/place-order-debug-37bd22aa-2026-12-25-470b64fdc94c04d73d52145e42c263b1.log because Permission denied in /var/www/html/wp-admin/includes/class-wp-filesystem-direct.php on line 557
+[Fri Dec 25 16:52:14.797927 2026] [php:warn] [pid 927:tid 927] [client 10.79.150.111:0] PHP Warning:  touch(): Unable to create file /var/www/html/wp-content/uploads/wc-logs/place-order-debug-31b27996-2026-12-25-3940c3f907116d76e37281a92f5f7773.log because Permission denied in /var/www/html/wp-admin/includes/class-wp-filesystem-direct.php on line 557
+[Fri Dec 25 16:52:14.804412 2026] [php:warn] [pid 913:tid 913] [client 10.74.7.125:0] PHP Warning:  touch(): Unable to create file /var/www/html/wp-content/uploads/wc-logs/place-order-debug-c1756c41-2026-12-25-97556a16df6bac3cabc10381daa490da.log because Permission denied in /var/www/html/wp-admin/includes/class-wp-filesystem-direct.php on line 557
+[Fri Dec 25 16:52:14.812625 2026] [php:warn] [pid 928:tid 928] [client 10.64.216.137:0] PHP Warning:  touch(): Unable to create file /var/www/html/wp-content/uploads/wc-logs/place-order-debug-39356999-2026-12-25-638ed4bdb95fa9eef92c7f2fc60dad14.log because Permission denied in /var/www/html/wp-admin/includes/class-wp-filesystem-direct.php on line 557
+[Fri Dec 25 16:52:14.815182 2026] [php:warn] [pid 909:tid 909] [client 10.74.193.23:0] PHP Warning:  touch(): Unable to create file /var/www/html/wp-content/uploads/wc-logs/place-order-debug-56316099-2026-12-25-42d92601f3bdc7c47610bd5498eaee71.log because Permission denied in /var/www/html/wp-admin/includes/class-wp-filesystem-direct.php on line 557
+[Fri Dec 25 16:52:14.818280 2026] [php:warn] [pid 932:tid 932] [client 10.64.252.223:0] PHP Warning:  touch(): Unable to create file /var/www/html/wp-content/uploads/wc-logs/place-order-debug-29fce2c9-2026-12-25-34392e45bb252afb94a1e0664682304c.log because Permission denied in /var/www/html/wp-admin/includes/class-wp-filesystem-direct.php on line 557
+[Fri Dec 25 16:52:14.828438 2026] [php:warn] [pid 915:tid 915] [client 10.78.189.230:0] PHP Warning:  touch(): Unable to create file /var/www/html/wp-content/uploads/wc-logs/place-order-debug-0c1da3f0-2026-12-25-dde1016008af6309fc402149a653f8b3.log because Permission denied in /var/www/html/wp-admin/includes/class-wp-filesystem-direct.php on line 557
+[Fri Dec 25 16:52:14.880377 2026] [php:warn] [pid 917:tid 917] [client 10.64.110.248:0] PHP Warning:  touch(): Unable to create file /var/www/html/wp-content/uploads/wc-logs/place-order-debug-3e96bcc8-2026-12-25-a4387e5e636cc4e2ad74b9e8a6e6af0d.log because Permission denied in /var/www/html/wp-admin/includes/class-wp-filesystem-direct.php on line 557
+[Fri Dec 25 16:52:15.054648 2026] [php:warn] [pid 922:tid 922] [client 10.72.55.124:0] PHP Warning:  touch(): Unable to create file /var/www/html/wp-content/uploads/wc-logs/place-order-debug-499408be-2026-12-25-853df1a76063dec07bf904644eafcdbb.log because Permission denied in /var/www/html/wp-admin/includes/class-wp-filesystem-direct.php on line 557
+[Fri Dec 25 16:52:15.142706 2026] [php:warn] [pid 912:tid 912] [client 10.72.24.141:0] PHP Warning:  touch(): Unable to create file /var/www/html/wp-content/uploads/wc-logs/place-order-debug-1868b5b1-2026-12-25-3697047ba9116c3675754a6645282861.log because Permission denied in /var/www/html/wp-admin/includes/class-wp-filesystem-direct.php on line 557
+[Fri Dec 25 16:52:15.161396 2026] [php:warn] [pid 960:tid 960] [client 10.75.122.177:0] PHP Warning:  touch(): Unable to create file /var/www/html/wp-content/uploads/wc-logs/place-order-debug-833215d1-2026-12-25-601bda618502867e38c337aef51cdef1.log because Permission denied in /var/www/html/wp-admin/includes/class-wp-filesystem-direct.php on line 557
+[Fri Dec 25 16:52:15.221471 2026] [php:warn] [pid 942:tid 942] [client 10.77.12.212:0] PHP Warning:  touch(): Unable to create file /var/www/html/wp-content/uploads/wc-logs/place-order-debug-c23df536-2026-12-25-a5ccad18bbf9b12fa5a970de7eaca84d.log because Permission denied in /var/www/html/wp-admin/includes/class-wp-filesystem-direct.php on line 557
+[Fri Dec 25 16:52:15.259237 2026] [php:warn] [pid 955:tid 955] [client 10.64.123.188:0] PHP Warning:  touch(): Unable to create file /var/www/html/wp-content/uploads/wc-logs/place-order-debug-86392327-2026-12-25-5ee2c4cba08a00d5e5450e4103135d80.log because Permission denied in /var/www/html/wp-admin/includes/class-wp-filesystem-direct.php on line 557
+[Fri Dec 25 16:52:15.275876 2026] [php:warn] [pid 947:tid 947] [client 10.67.72.156:0] PHP Warning:  touch(): Unable to create file /var/www/html/wp-content/uploads/wc-logs/place-order-debug-12a5c55f-2026-12-25-d59573d4c4d6b842b568c6ece624336f.log because Permission denied in /var/www/html/wp-admin/includes/class-wp-filesystem-direct.php on line 557
+127.0.0.1 - - [25/Dec/2026:16:52:15 +0000] "OPTIONS * HTTP/1.0" 200 126 "-" "Apache/2.4.72 (Debian) (internal dummy connection)"
+[Fri Dec 25 16:52:15.294119 2026] [php:warn] [pid 944:tid 944] [client 10.77.74.178:0] PHP Warning:  touch(): Unable to create file /var/www/html/wp-content/uploads/wc-logs/place-order-debug-def5e560-2026-12-25-6009d3af1e67118c6813957a0ff382fe.log because Permission denied in /var/www/html/wp-admin/includes/class-wp-filesystem-direct.php on line 557
+[Fri Dec 25 16:52:15.436005 2026] [php:warn] [pid 943:tid 943] [client 10.79.119.128:0] PHP Warning:  touch(): Unable to create file /var/www/html/wp-content/uploads/wc-logs/place-order-debug-1b22280c-2026-12-25-c1d992d4a69f950557ac633a2cde7fb1.log because Permission denied in /var/www/html/wp-admin/includes/class-wp-filesystem-direct.php on line 557
+[Fri Dec 25 16:52:15.460532 2026] [php:warn] [pid 946:tid 946] [client 10.73.77.227:0] PHP Warning:  touch(): Unable to create file /var/www/html/wp-content/uploads/wc-logs/place-order-debug-ef329c6e-2026-12-25-592aaba4a997a8c7e12518c3134cc3b0.log because Permission denied in /var/www/html/wp-admin/includes/class-wp-filesystem-direct.php on line 557
+[Fri Dec 25 16:52:15.493462 2026] [php:warn] [pid 948:tid 948] [client 10.77.229.93:0] PHP Warning:  touch(): Unable to create file /var/www/html/wp-content/uploads/wc-logs/place-order-debug-05b9e75e-2026-12-25-9df1160a84439dcb5aaba340c84d40ac.log because Permission denied in /var/www/html/wp-admin/includes/class-wp-filesystem-direct.php on line 557
+[Fri Dec 25 16:52:15.498997 2026] [php:warn] [pid 945:tid 945] [client 10.77.43.195:0] PHP Warning:  touch(): Unable to create file /var/www/html/wp-content/uploads/wc-logs/place-order-debug-5287d509-2026-12-25-e8c8075605ab5788f3aa7c19be9be38b.log because Permission denied in /var/www/html/wp-admin/includes/class-wp-filesystem-direct.php on line 557
+[Fri Dec 25 16:52:15.516283 2026] [php:warn] [pid 952:tid 952] [client 10.65.22.103:0] PHP Warning:  touch(): Unable to create file /var/www/html/wp-content/uploads/wc-logs/place-order-debug-7c8c00bf-2026-12-25-41bd33697e2d2a3d33e6d57cdc47d788.log because Permission denied in /var/www/html/wp-admin/includes/class-wp-filesystem-direct.php on line 557
+[Fri Dec 25 16:52:15.576497 2026] [php:warn] [pid 949:tid 949] [client 10.73.46.244:0] PHP Warning:  touch(): Unable to create file /var/www/html/wp-content/uploads/wc-logs/place-order-debug-8b888384-2026-12-25-d152c846d04869fd9fa64b65bc1bfa4b.log because Permission denied in /var/www/html/wp-admin/includes/class-wp-filesystem-direct.php on line 557
+[Fri Dec 25 16:52:15.581280 2026] [php:warn] [pid 950:tid 950] [client 10.72.148.73:0] PHP Warning:  touch(): Unable to create file /var/www/html/wp-content/uploads/wc-logs/place-order-debug-46a7b074-2026-12-25-2a6da6e4f4e2d753266e795d55df2b21.log because Permission denied in /var/www/html/wp-admin/includes/class-wp-filesystem-direct.php on line 557
+[Fri Dec 25 16:52:15.600852 2026] [php:warn] [pid 951:tid 951] [client 10.78.128.8:0] PHP Warning:  touch(): Unable to create file /var/www/html/wp-content/uploads/wc-logs/place-order-debug-4f2b1afc-2026-12-25-997fe872c2b470a13bfd7d3138a88157.log because Permission denied in /var/www/html/wp-admin/includes/class-wp-filesystem-direct.php on line 557
+[Fri Dec 25 16:52:15.669097 2026] [php:warn] [pid 953:tid 953] [client 10.67.227.71:0] PHP Warning:  touch(): Unable to create file /var/www/html/wp-content/uploads/wc-logs/place-order-debug-98b16405-2026-12-25-29fbab5f374a796e9cd1ef156043dabc.log because Permission denied in /var/www/html/wp-admin/includes/class-wp-filesystem-direct.php on line 557
+[Fri Dec 25 16:52:15.671501 2026] [php:warn] [pid 957:tid 957] [client 10.72.179.56:0] PHP Warning:  touch(): Unable to create file /var/www/html/wp-content/uploads/wc-logs/place-order-debug-1f92792c-2026-12-25-8185f5407b98a2dc239009de1b918d88.log because Permission denied in /var/www/html/wp-admin/includes/class-wp-filesystem-direct.php on line 557
+[Fri Dec 25 16:52:15.673088 2026] [php:warn] [pid 941:tid 941] [client 10.74.69.91:0] PHP Warning:  touch(): Unable to create file /var/www/html/wp-content/uploads/wc-logs/place-order-debug-c52d5a92-2026-12-25-18786a6cf5b929901e06d790814b4ba8.log because Permission denied in /var/www/html/wp-admin/includes/class-wp-filesystem-direct.php on line 557
+[Fri Dec 25 16:52:15.710728 2026] [php:warn] [pid 959:tid 959] [client 10.67.103.139:0] PHP Warning:  touch(): Unable to create file /var/www/html/wp-content/uploads/wc-logs/place-order-debug-100e10ef-2026-12-25-b2e28a1135430ef3d35c3b42041bc4ad.log because Permission denied in /var/www/html/wp-admin/includes/class-wp-filesystem-direct.php on line 557
+[Fri Dec 25 16:52:15.727994 2026] [php:warn] [pid 956:tid 956] [client 10.67.196.88:0] PHP Warning:  touch(): Unable to create file /var/www/html/wp-content/uploads/wc-logs/place-order-debug-564cb8f4-2026-12-25-899f0a362fdab92db9cc4d3cce8c2149.log because Permission denied in /var/www/html/wp-admin/includes/class-wp-filesystem-direct.php on line 557
+[Fri Dec 25 16:52:15.760945 2026] [php:warn] [pid 940:tid 940] [client 10.72.42.184:0] PHP Warning:  touch(): Unable to create file /var/www/html/wp-content/uploads/wc-logs/place-order-debug-74efdfb0-2026-12-25-0d65de722688e0cdd091828e707eafa6.log because Permission denied in /var/www/html/wp-admin/includes/class-wp-filesystem-direct.php on line 557
+[Fri Dec 25 16:52:16.001860 2026] [php:warn] [pid 961:tid 961] [client 10.76.21.92:0] PHP Warning:  touch(): Unable to create file /var/www/html/wp-content/uploads/wc-logs/place-order-debug-e8815e63-2026-12-25-6a5f863d0b46717512810b280d3694bc.log because Permission denied in /var/www/html/wp-admin/includes/class-wp-filesystem-direct.php on line 557
+[Fri Dec 25 16:52:16.023008 2026] [php:warn] [pid 958:tid 958] [client 10.66.1.27:0] PHP Warning:  touch(): Unable to create file /var/www/html/wp-content/uploads/wc-logs/place-order-debug-a723f986-2026-12-25-f878a5ae77533a3b799a7cd1c2fc22ac.log because Permission denied in /var/www/html/wp-admin/includes/class-wp-filesystem-direct.php on line 557
+[Fri Dec 25 16:52:16.082242 2026] [php:warn] [pid 954:tid 954] [client 10.73.232.142:0] PHP Warning:  touch(): Unable to create file /var/www/html/wp-content/uploads/wc-logs/place-order-debug-b86f60b3-2026-12-25-f7eb884d9963943cdb4a29bc9c3355ca.log because Permission denied in /var/www/html/wp-admin/includes/class-wp-filesystem-direct.php on line 557
+127.0.0.1 - - [25/Dec/2026:16:52:16 +0000] "OPTIONS * HTTP/1.0" 200 126 "-" "Apache/2.4.72 (Debian) (internal dummy connection)"
+10.79.44.222 - admin [25/Dec/2026:16:52:13 +0000] "POST /wp-json/wc/v3/products/612/variations/batch HTTP/1.1" 200 2132 "-" "Grafana k6/2.4.0"
+[Fri Dec 25 16:52:16.678099 2026] [php:warn] [pid 939:tid 939] [client 10.76.52.75:0] PHP Warning:  touch(): Unable to create file /var/www/html/wp-content/uploads/wc-logs/place-order-debug-d270fe1d-2026-12-25-20cf342f516be32b1ba5d559afe84ffb.log because Permission denied in /var/www/html/wp-admin/includes/class-wp-filesystem-direct.php on line 557
+127.0.0.1 - - [25/Dec/2026:16:52:17 +0000] "OPTIONS * HTTP/1.0" 200 126 "-" "Apache/2.4.72 (Debian) (internal dummy connection)"
+10.64.49.26 - - [25/Dec/2026:16:52:13 +0000] "POST /wp-json/wc/store/v1/checkout HTTP/1.1" 403 1151 "-" "Grafana k6/2.4.0"
+10.79.150.111 - - [25/Dec/2026:16:52:13 +0000] "POST /wp-json/wc/store/v1/checkout HTTP/1.1" 403 1151 "-" "Grafana k6/2.4.0"
+10.74.193.23 - - [25/Dec/2026:16:52:13 +0000] "POST /wp-json/wc/store/v1/checkout HTTP/1.1" 403 1151 "-" "Grafana k6/2.4.0"
+10.64.110.248 - - [25/Dec/2026:16:52:13 +0000] "POST /wp-json/wc/store/v1/checkout HTTP/1.1" 403 1151 "-" "Grafana k6/2.4.0"
+10.78.66.42 - - [25/Dec/2026:16:52:13 +0000] "POST /wp-json/wc/store/v1/checkout HTTP/1.1" 403 1151 "-" "Grafana k6/2.4.0"
+10.77.136.144 - - [25/Dec/2026:16:52:13 +0000] "POST /wp-json/wc/store/v1/checkout HTTP/1.1" 403 1151 "-" "Grafana k6/2.4.0"
+10.79.243.60 - - [25/Dec/2026:16:52:13 +0000] "POST /wp-json/wc/store/v1/checkout HTTP/1.1" 200 2030 "-" "Grafana k6/2.4.0"
+10.76.52.75 - - [25/Dec/2026:16:52:13 +0000] "POST /wp-json/wc/store/v1/checkout HTTP/1.1" 409 4565 "-" "Grafana k6/2.4.0"
+10.64.216.137 - - [25/Dec/2026:16:52:13 +0000] "POST /wp-json/wc/store/v1/checkout HTTP/1.1" 403 1151 "-" "Grafana k6/2.4.0"
+10.66.93.232 - - [25/Dec/2026:16:52:13 +0000] "POST /wp-json/wc/store/v1/checkout HTTP/1.1" 403 1151 "-" "Grafana k6/2.4.0"
+10.78.4.76 - - [25/Dec/2026:16:52:13 +0000] "POST /wp-json/wc/store/v1/checkout HTTP/1.1" 403 1151 "-" "Grafana k6/2.4.0"
+10.73.108.210 - - [25/Dec/2026:16:52:13 +0000] "POST /wp-json/wc/store/v1/checkout HTTP/1.1" 200 2023 "-" "Grafana k6/2.4.0"
+10.67.41.173 - - [25/Dec/2026:16:52:13 +0000] "POST /wp-json/wc/store/v1/checkout HTTP/1.1" 403 1151 "-" "Grafana k6/2.4.0"
+10.78.97.25 - - [25/Dec/2026:16:52:13 +0000] "POST /wp-json/wc/store/v1/checkout HTTP/1.1" 403 1151 "-" "Grafana k6/2.4.0"
+10.72.117.90 - - [25/Dec/2026:16:52:13 +0000] "POST /wp-json/wc/store/v1/checkout HTTP/1.1" 200 2031 "-" "Grafana k6/2.4.0"
+10.65.238.240 - - [25/Dec/2026:16:52:13 +0000] "POST /wp-json/wc/store/v1/checkout HTTP/1.1" 200 2037 "-" "Grafana k6/2.4.0"
+10.75.153.160 - - [25/Dec/2026:16:52:13 +0000] "POST /wp-json/wc/store/v1/checkout HTTP/1.1" 403 1151 "-" "Grafana k6/2.4.0"
+10.64.30.239 - - [25/Dec/2026:16:52:13 +0000] "POST /wp-json/wc/store/v1/checkout HTTP/1.1" 403 1151 "-" "Grafana k6/2.4.0"
+10.79.119.128 - - [25/Dec/2026:16:52:13 +0000] "POST /wp-json/wc/store/v1/checkout HTTP/1.1" 403 1151 "-" "Grafana k6/2.4.0"
+10.67.10.190 - - [25/Dec/2026:16:52:13 +0000] "POST /wp-json/wc/store/v1/checkout HTTP/1.1" 403 1151 "-" "Grafana k6/2.4.0"
+10.64.252.223 - - [25/Dec/2026:16:52:13 +0000] "POST /wp-json/wc/store/v1/checkout HTTP/1.1" 403 1151 "-" "Grafana k6/2.4.0"
+10.67.72.156 - - [25/Dec/2026:16:52:13 +0000] "POST /wp-json/wc/store/v1/checkout HTTP/1.1" 403 1151 "-" "Grafana k6/2.4.0"
+10.71.187.192 - - [25/Dec/2026:16:52:13 +0000] "POST /wp-json/wc/store/v1/checkout HTTP/1.1" 403 1151 "-" "Grafana k6/2.4.0"
+10.74.56.151 - - [25/Dec/2026:16:52:13 +0000] "POST /wp-json/wc/store/v1/checkout HTTP/1.1" 403 1151 "-" "Grafana k6/2.4.0"
+10.78.158.247 - - [25/Dec/2026:16:52:13 +0000] "POST /wp-json/wc/store/v1/checkout HTTP/1.1" 403 1151 "-" "Grafana k6/2.4.0"
+10.72.24.141 - - [25/Dec/2026:16:52:13 +0000] "POST /wp-json/wc/store/v1/checkout HTTP/1.1" 403 1151 "-" "Grafana k6/2.4.0"
+10.79.181.94 - - [25/Dec/2026:16:52:13 +0000] "POST /wp-json/wc/store/v1/checkout HTTP/1.1" 403 1151 "-" "Grafana k6/2.4.0"
+10.78.189.230 - - [25/Dec/2026:16:52:13 +0000] "POST /wp-json/wc/store/v1/checkout HTTP/1.1" 403 1151 "-" "Grafana k6/2.4.0"
+10.64.18.43 - - [25/Dec/2026:16:52:13 +0000] "POST /wp-json/wc/store/v1/checkout HTTP/1.1" 200 2026 "-" "Grafana k6/2.4.0"
+10.67.134.122 - - [25/Dec/2026:16:52:13 +0000] "POST /wp-json/wc/store/v1/checkout HTTP/1.1" 403 1151 "-" "Grafana k6/2.4.0"
+10.74.7.125 - - [25/Dec/2026:16:52:13 +0000] "POST /wp-json/wc/store/v1/checkout HTTP/1.1" 403 1151 "-" "Grafana k6/2.4.0"
+10.76.176.7 - - [25/Dec/2026:16:52:13 +0000] "POST /wp-json/wc/store/v1/checkout HTTP/1.1" 403 1151 "-" "Grafana k6/2.4.0"
+10.77.74.178 - - [25/Dec/2026:16:52:13 +0000] "POST /wp-json/wc/store/v1/checkout HTTP/1.1" 403 1151 "-" "Grafana k6/2.4.0"
+10.65.226.44 - - [25/Dec/2026:16:52:13 +0000] "POST /wp-json/wc/store/v1/checkout HTTP/1.1" 403 1151 "-" "Grafana k6/2.4.0"
+10.74.254.245 - - [25/Dec/2026:16:52:13 +0000] "POST /wp-json/wc/store/v1/checkout HTTP/1.1" 200 2039 "-" "Grafana k6/2.4.0"
+10.75.91.194 - - [25/Dec/2026:16:52:13 +0000] "POST /wp-json/wc/store/v1/checkout HTTP/1.1" 403 1151 "-" "Grafana k6/2.4.0"
+10.65.84.69 - - [25/Dec/2026:16:52:13 +0000] "POST /wp-json/wc/store/v1/checkout HTTP/1.1" 200 2029 "-" "Grafana k6/2.4.0"
+10.64.123.188 - - [25/Dec/2026:16:52:13 +0000] "POST /wp-json/wc/store/v1/checkout HTTP/1.1" 403 1151 "-" "Grafana k6/2.4.0"
+10.75.122.177 - - [25/Dec/2026:16:52:13 +0000] "POST /wp-json/wc/store/v1/checkout HTTP/1.1" 403 1151 "-" "Grafana k6/2.4.0"
+10.67.196.88 - - [25/Dec/2026:16:52:13 +0000] "POST /wp-json/wc/store/v1/checkout HTTP/1.1" 403 1151 "-" "Grafana k6/2.4.0"
+10.79.88.145 - - [25/Dec/2026:16:52:13 +0000] "POST /wp-json/wc/store/v1/checkout HTTP/1.1" 200 2020 "-" "Grafana k6/2.4.0"
+10.77.92.221 - - [25/Dec/2026:16:52:13 +0000] "POST /wp-json/wc/store/v1/checkout HTTP/1.1" 200 2028 "-" "Grafana k6/2.4.0"
+10.72.55.124 - - [25/Dec/2026:16:52:13 +0000] "POST /wp-json/wc/store/v1/checkout HTTP/1.1" 403 1151 "-" "Grafana k6/2.4.0"
+10.76.237.229 - - [25/Dec/2026:16:52:13 +0000] "POST /wp-json/wc/store/v1/checkout HTTP/1.1" 200 2026 "-" "Grafana k6/2.4.0"
+10.77.12.212 - - [25/Dec/2026:16:52:13 +0000] "POST /wp-json/wc/store/v1/checkout HTTP/1.1" 403 1151 "-" "Grafana k6/2.4.0"
+10.73.77.227 - - [25/Dec/2026:16:52:13 +0000] "POST /wp-json/wc/store/v1/checkout HTTP/1.1" 403 1151 "-" "Grafana k6/2.4.0"
+10.77.43.195 - - [25/Dec/2026:16:52:13 +0000] "POST /wp-json/wc/store/v1/checkout HTTP/1.1" 403 1151 "-" "Grafana k6/2.4.0"
+10.72.148.73 - - [25/Dec/2026:16:52:13 +0000] "POST /wp-json/wc/store/v1/checkout HTTP/1.1" 403 1151 "-" "Grafana k6/2.4.0"
+10.65.22.103 - - [25/Dec/2026:16:52:13 +0000] "POST /wp-json/wc/store/v1/checkout HTTP/1.1" 403 1151 "-" "Grafana k6/2.4.0"
+10.67.103.139 - - [25/Dec/2026:16:52:13 +0000] "POST /wp-json/wc/store/v1/checkout HTTP/1.1" 403 1151 "-" "Grafana k6/2.4.0"
+10.73.46.244 - - [25/Dec/2026:16:52:13 +0000] "POST /wp-json/wc/store/v1/checkout HTTP/1.1" 403 1151 "-" "Grafana k6/2.4.0"
+10.66.1.27 - - [25/Dec/2026:16:52:13 +0000] "POST /wp-json/wc/store/v1/checkout HTTP/1.1" 403 1151 "-" "Grafana k6/2.4.0"
+10.72.42.184 - - [25/Dec/2026:16:52:13 +0000] "POST /wp-json/wc/store/v1/checkout HTTP/1.1" 403 1151 "-" "Grafana k6/2.4.0"
+10.67.227.71 - - [25/Dec/2026:16:52:13 +0000] "POST /wp-json/wc/store/v1/checkout HTTP/1.1" 403 1151 "-" "Grafana k6/2.4.0"
+10.72.179.56 - - [25/Dec/2026:16:52:13 +0000] "POST /wp-json/wc/store/v1/checkout HTTP/1.1" 403 1151 "-" "Grafana k6/2.4.0"
+10.74.69.91 - - [25/Dec/2026:16:52:13 +0000] "POST /wp-json/wc/store/v1/checkout HTTP/1.1" 403 1151 "-" "Grafana k6/2.4.0"
+10.77.229.93 - - [25/Dec/2026:16:52:13 +0000] "POST /wp-json/wc/store/v1/checkout HTTP/1.1" 403 1151 "-" "Grafana k6/2.4.0"
+10.78.128.8 - - [25/Dec/2026:16:52:13 +0000] "POST /wp-json/wc/store/v1/checkout HTTP/1.1" 403 1151 "-" "Grafana k6/2.4.0"
+10.73.232.142 - - [25/Dec/2026:16:52:13 +0000] "POST /wp-json/wc/store/v1/checkout HTTP/1.1" 403 1151 "-" "Grafana k6/2.4.0"
+10.76.21.92 - - [25/Dec/2026:16:52:13 +0000] "POST /wp-json/wc/store/v1/checkout HTTP/1.1" 403 1151 "-" "Grafana k6/2.4.0"
+[Fri Dec 25 16:52:19.198840 2026] [php:warn] [pid 732:tid 732] [client 203.0.113.13:0] PHP Warning:  touch(): Unable to create file /var/www/html/wp-content/uploads/wc-logs/transactional-emails-2026-12-25-8210ad116056ff4a5e8fa979a3e3611a.log because Permission denied in /var/www/html/wp-admin/includes/class-wp-filesystem-direct.php on line 557
+[Fri Dec 25 16:52:19.239752 2026] [php:warn] [pid 693:tid 693] [client 203.0.113.17:0] PHP Warning:  touch(): Unable to create file /var/www/html/wp-content/uploads/wc-logs/transactional-emails-2026-12-25-8210ad116056ff4a5e8fa979a3e3611a.log because Permission denied in /var/www/html/wp-admin/includes/class-wp-filesystem-direct.php on line 557
+[Fri Dec 25 16:52:19.257850 2026] [php:warn] [pid 691:tid 691] [client 203.0.113.11:0] PHP Warning:  touch(): Unable to create file /var/www/html/wp-content/uploads/wc-logs/transactional-emails-2026-12-25-8210ad116056ff4a5e8fa979a3e3611a.log because Permission denied in /var/www/html/wp-admin/includes/class-wp-filesystem-direct.php on line 557
+10.77.92.221 - - [25/Dec/2026:16:52:18 +0000] "POST /wp-json/bench/v1/payment-confirm HTTP/1.1" 200 515 "-" "Grafana k6/2.4.0"
+203.0.113.13 - - [25/Dec/2026:16:52:18 +0000] "POST /?wc-api=bench_gateway HTTP/1.1" 200 362 "-" "-"
+[Fri Dec 25 16:52:19.409643 2026] [php:warn] [pid 699:tid 699] [client 203.0.113.18:0] PHP Warning:  touch(): Unable to create file /var/www/html/wp-content/uploads/wc-logs/transactional-emails-2026-12-25-8210ad116056ff4a5e8fa979a3e3611a.log because Permission denied in /var/www/html/wp-admin/includes/class-wp-filesystem-direct.php on line 557
+[Fri Dec 25 16:52:19.425143 2026] [php:warn] [pid 707:tid 707] [client 203.0.113.19:0] PHP Warning:  touch(): Unable to create file /var/www/html/wp-content/uploads/wc-logs/transactional-emails-2026-12-25-8210ad116056ff4a5e8fa979a3e3611a.log because Permission denied in /var/www/html/wp-admin/includes/class-wp-filesystem-direct.php on line 557
+10.65.238.240 - - [25/Dec/2026:16:52:17 +0000] "POST /wp-json/bench/v1/payment-confirm HTTP/1.1" 200 515 "-" "Grafana k6/2.4.0"
+[Fri Dec 25 16:52:19.439361 2026] [php:warn] [pid 942:tid 942] [client 10.65.84.69:0] PHP Warning:  touch(): Unable to create file /var/www/html/wp-content/uploads/wc-logs/transactional-emails-2026-12-25-8210ad116056ff4a5e8fa979a3e3611a.log because Permission denied in /var/www/html/wp-admin/includes/class-wp-filesystem-direct.php on line 557
+10.74.254.245 - - [25/Dec/2026:16:52:18 +0000] "POST /wp-json/bench/v1/payment-confirm HTTP/1.1" 200 515 "-" "Grafana k6/2.4.0"
+203.0.113.11 - - [25/Dec/2026:16:52:18 +0000] "POST /?wc-api=bench_gateway HTTP/1.1" 200 362 "-" "-"
+203.0.113.17 - - [25/Dec/2026:16:52:17 +0000] "POST /?wc-api=bench_gateway HTTP/1.1" 200 362 "-" "-"
+[Fri Dec 25 16:52:19.490865 2026] [php:warn] [pid 709:tid 709] [client 203.0.113.16:0] PHP Warning:  touch(): Unable to create file /var/www/html/wp-content/uploads/wc-logs/transactional-emails-2026-12-25-8210ad116056ff4a5e8fa979a3e3611a.log because Permission denied in /var/www/html/wp-admin/includes/class-wp-filesystem-direct.php on line 557
+[Fri Dec 25 16:52:19.508200 2026] [php:warn] [pid 779:tid 779] [client 203.0.113.20:0] PHP Warning:  touch(): Unable to create file /var/www/html/wp-content/uploads/wc-logs/transactional-emails-2026-12-25-8210ad116056ff4a5e8fa979a3e3611a.log because Permission denied in /var/www/html/wp-admin/includes/class-wp-filesystem-direct.php on line 557
+10.72.117.90 - - [25/Dec/2026:16:52:17 +0000] "POST /wp-json/bench/v1/payment-confirm HTTP/1.1" 200 515 "-" "Grafana k6/2.4.0"
+[Fri Dec 25 16:52:19.545703 2026] [php:warn] [pid 903:tid 903] [client 10.79.88.145:0] PHP Warning:  touch(): Unable to create file /var/www/html/wp-content/uploads/wc-logs/transactional-emails-2026-12-25-8210ad116056ff4a5e8fa979a3e3611a.log because Permission denied in /var/www/html/wp-admin/includes/class-wp-filesystem-direct.php on line 557
+203.0.113.21 - - [25/Dec/2026:16:52:18 +0000] "POST /?wc-api=bench_gateway HTTP/1.1" 200 377 "-" "-"
+[Fri Dec 25 16:52:19.551393 2026] [php:warn] [pid 922:tid 922] [client 10.76.237.229:0] PHP Warning:  touch(): Unable to create file /var/www/html/wp-content/uploads/wc-logs/transactional-emails-2026-12-25-8210ad116056ff4a5e8fa979a3e3611a.log because Permission denied in /var/www/html/wp-admin/includes/class-wp-filesystem-direct.php on line 557
+203.0.113.19 - - [25/Dec/2026:16:52:17 +0000] "POST /?wc-api=bench_gateway HTTP/1.1" 200 362 "-" "-"
+10.65.84.69 - - [25/Dec/2026:16:52:18 +0000] "POST /wp-json/bench/v1/payment-confirm HTTP/1.1" 200 500 "-" "Grafana k6/2.4.0"
+10.73.108.210 - - [25/Dec/2026:16:52:17 +0000] "POST /wp-json/bench/v1/payment-confirm HTTP/1.1" 200 515 "-" "Grafana k6/2.4.0"
+10.79.243.60 - - [25/Dec/2026:16:52:17 +0000] "POST /wp-json/bench/v1/payment-confirm HTTP/1.1" 200 515 "-" "Grafana k6/2.4.0"
+203.0.113.12 - - [25/Dec/2026:16:52:18 +0000] "POST /?wc-api=bench_gateway HTTP/1.1" 200 377 "-" "-"
+203.0.113.16 - - [25/Dec/2026:16:52:17 +0000] "POST /?wc-api=bench_gateway HTTP/1.1" 200 362 "-" "-"
+203.0.113.18 - - [25/Dec/2026:16:52:17 +0000] "POST /?wc-api=bench_gateway HTTP/1.1" 200 362 "-" "-"
+10.64.18.43 - - [25/Dec/2026:16:52:18 +0000] "POST /wp-json/bench/v1/payment-confirm HTTP/1.1" 200 515 "-" "Grafana k6/2.4.0"
+10.76.237.229 - - [25/Dec/2026:16:52:18 +0000] "POST /wp-json/bench/v1/payment-confirm HTTP/1.1" 200 500 "-" "Grafana k6/2.4.0"
+203.0.113.20 - - [25/Dec/2026:16:52:18 +0000] "POST /?wc-api=bench_gateway HTTP/1.1" 200 362 "-" "-"
+203.0.113.10 - - [25/Dec/2026:16:52:18 +0000] "POST /?wc-api=bench_gateway HTTP/1.1" 200 377 "-" "-"
+10.79.88.145 - - [25/Dec/2026:16:52:18 +0000] "POST /wp-json/bench/v1/payment-confirm HTTP/1.1" 200 500 "-" "Grafana k6/2.4.0"
+127.0.0.1 - - [25/Dec/2026:16:52:23 +0000] "OPTIONS * HTTP/1.0" 200 126 "-" "Apache/2.4.72 (Debian) (internal dummy connection)"
+127.0.0.1 - - [25/Dec/2026:16:52:24 +0000] "OPTIONS * HTTP/1.0" 200 126 "-" "Apache/2.4.72 (Debian) (internal dummy connection)"
+127.0.0.1 - - [25/Dec/2026:16:52:25 +0000] "OPTIONS * HTTP/1.0" 200 126 "-" "Apache/2.4.72 (Debian) (internal dummy connection)"
+127.0.0.1 - - [25/Dec/2026:16:52:26 +0000] "OPTIONS * HTTP/1.0" 200 126 "-" "Apache/2.4.72 (Debian) (internal dummy connection)"
+127.0.0.1 - - [25/Dec/2026:16:52:27 +0000] "OPTIONS * HTTP/1.0" 200 126 "-" "Apache/2.4.72 (Debian) (internal dummy connection)"
+127.0.0.1 - - [25/Dec/2026:16:52:28 +0000] "OPTIONS * HTTP/1.0" 200 126 "-" "Apache/2.4.72 (Debian) (internal dummy connection)"
+127.0.0.1 - - [25/Dec/2026:16:52:29 +0000] "OPTIONS * HTTP/1.0" 200 126 "-" "Apache/2.4.72 (Debian) (internal dummy connection)"
+127.0.0.1 - - [25/Dec/2026:16:52:30 +0000] "OPTIONS * HTTP/1.0" 200 126 "-" "Apache/2.4.72 (Debian) (internal dummy connection)"
+127.0.0.1 - - [25/Dec/2026:16:52:31 +0000] "OPTIONS * HTTP/1.0" 200 126 "-" "Apache/2.4.72 (Debian) (internal dummy connection)"
+127.0.0.1 - - [25/Dec/2026:16:52:32 +0000] "OPTIONS * HTTP/1.0" 200 126 "-" "Apache/2.4.72 (Debian) (internal dummy connection)"
+127.0.0.1 - - [25/Dec/2026:16:52:33 +0000] "OPTIONS * HTTP/1.0" 200 126 "-" "Apache/2.4.72 (Debian) (internal dummy connection)"
+127.0.0.1 - - [25/Dec/2026:16:52:34 +0000] "OPTIONS * HTTP/1.0" 200 126 "-" "Apache/2.4.72 (Debian) (internal dummy connection)"
+127.0.0.1 - - [25/Dec/2026:16:52:35 +0000] "OPTIONS * HTTP/1.0" 200 126 "-" "Apache/2.4.72 (Debian) (internal dummy connection)"
+127.0.0.1 - - [25/Dec/2026:16:52:36 +0000] "OPTIONS * HTTP/1.0" 200 126 "-" "Apache/2.4.72 (Debian) (internal dummy connection)"
+127.0.0.1 - - [25/Dec/2026:16:52:37 +0000] "OPTIONS * HTTP/1.0" 200 126 "-" "Apache/2.4.72 (Debian) (internal dummy connection)"
+127.0.0.1 - - [25/Dec/2026:16:52:38 +0000] "OPTIONS * HTTP/1.0" 200 126 "-" "Apache/2.4.72 (Debian) (internal dummy connection)"
+127.0.0.1 - - [25/Dec/2026:16:52:39 +0000] "OPTIONS * HTTP/1.0" 200 126 "-" "Apache/2.4.72 (Debian) (internal dummy connection)"
+127.0.0.1 - - [25/Dec/2026:16:52:40 +0000] "OPTIONS * HTTP/1.0" 200 126 "-" "Apache/2.4.72 (Debian) (internal dummy connection)"
+127.0.0.1 - - [25/Dec/2026:16:52:41 +0000] "OPTIONS * HTTP/1.0" 200 126 "-" "Apache/2.4.72 (Debian) (internal dummy connection)"
+127.0.0.1 - - [25/Dec/2026:16:52:42 +0000] "OPTIONS * HTTP/1.0" 200 126 "-" "Apache/2.4.72 (Debian) (internal dummy connection)"
+127.0.0.1 - - [25/Dec/2026:16:52:43 +0000] "OPTIONS * HTTP/1.0" 200 126 "-" "Apache/2.4.72 (Debian) (internal dummy connection)"
+127.0.0.1 - - [25/Dec/2026:16:52:44 +0000] "OPTIONS * HTTP/1.0" 200 126 "-" "Apache/2.4.72 (Debian) (internal dummy connection)"
+127.0.0.1 - - [25/Dec/2026:16:52:45 +0000] "OPTIONS * HTTP/1.0" 200 126 "-" "Apache/2.4.72 (Debian) (internal dummy connection)"
+127.0.0.1 - - [25/Dec/2026:16:52:46 +0000] "OPTIONS * HTTP/1.0" 200 126 "-" "Apache/2.4.72 (Debian) (internal dummy connection)"
+127.0.0.1 - - [25/Dec/2026:16:52:47 +0000] "OPTIONS * HTTP/1.0" 200 126 "-" "Apache/2.4.72 (Debian) (internal dummy connection)"
+127.0.0.1 - - [25/Dec/2026:16:52:48 +0000] "OPTIONS * HTTP/1.0" 200 126 "-" "Apache/2.4.72 (Debian) (internal dummy connection)"
+127.0.0.1 - - [25/Dec/2026:16:52:49 +0000] "OPTIONS * HTTP/1.0" 200 126 "-" "Apache/2.4.72 (Debian) (internal dummy connection)"
+127.0.0.1 - - [25/Dec/2026:16:52:50 +0000] "OPTIONS * HTTP/1.0" 200 126 "-" "Apache/2.4.72 (Debian) (internal dummy connection)"
+127.0.0.1 - - [25/Dec/2026:16:52:51 +0000] "OPTIONS * HTTP/1.0" 200 126 "-" "Apache/2.4.72 (Debian) (internal dummy connection)"
+127.0.0.1 - - [25/Dec/2026:16:52:52 +0000] "OPTIONS * HTTP/1.0" 200 126 "-" "Apache/2.4.72 (Debian) (internal dummy connection)"
+127.0.0.1 - - [25/Dec/2026:16:52:53 +0000] "OPTIONS * HTTP/1.0" 200 126 "-" "Apache/2.4.72 (Debian) (internal dummy connection)"
+127.0.0.1 - - [25/Dec/2026:16:52:54 +0000] "OPTIONS * HTTP/1.0" 200 126 "-" "Apache/2.4.72 (Debian) (internal dummy connection)"
+127.0.0.1 - - [25/Dec/2026:16:52:55 +0000] "OPTIONS * HTTP/1.0" 200 126 "-" "Apache/2.4.72 (Debian) (internal dummy connection)"
+127.0.0.1 - - [25/Dec/2026:16:52:56 +0000] "OPTIONS * HTTP/1.0" 200 126 "-" "Apache/2.4.72 (Debian) (internal dummy connection)"
+127.0.0.1 - - [25/Dec/2026:16:52:57 +0000] "OPTIONS * HTTP/1.0" 200 126 "-" "Apache/2.4.72 (Debian) (internal dummy connection)"
+127.0.0.1 - - [25/Dec/2026:16:52:58 +0000] "OPTIONS * HTTP/1.0" 200 126 "-" "Apache/2.4.72 (Debian) (internal dummy connection)"
+127.0.0.1 - - [25/Dec/2026:16:52:59 +0000] "OPTIONS * HTTP/1.0" 200 126 "-" "Apache/2.4.72 (Debian) (internal dummy connection)"
+127.0.0.1 - - [25/Dec/2026:16:53:00 +0000] "OPTIONS * HTTP/1.0" 200 126 "-" "Apache/2.4.72 (Debian) (internal dummy connection)"
+127.0.0.1 - - [25/Dec/2026:16:53:01 +0000] "OPTIONS * HTTP/1.0" 200 126 "-" "Apache/2.4.72 (Debian) (internal dummy connection)"
+127.0.0.1 - - [25/Dec/2026:16:53:02 +0000] "OPTIONS * HTTP/1.0" 200 126 "-" "Apache/2.4.72 (Debian) (internal dummy connection)"
+127.0.0.1 - - [25/Dec/2026:16:53:03 +0000] "OPTIONS * HTTP/1.0" 200 126 "-" "Apache/2.4.72 (Debian) (internal dummy connection)"
+127.0.0.1 - - [25/Dec/2026:16:53:04 +0000] "OPTIONS * HTTP/1.0" 200 126 "-" "Apache/2.4.72 (Debian) (internal dummy connection)"
+127.0.0.1 - - [25/Dec/2026:16:53:05 +0000] "OPTIONS * HTTP/1.0" 200 126 "-" "Apache/2.4.72 (Debian) (internal dummy connection)"
+127.0.0.1 - - [25/Dec/2026:16:53:06 +0000] "OPTIONS * HTTP/1.0" 200 126 "-" "Apache/2.4.72 (Debian) (internal dummy connection)"
+127.0.0.1 - - [25/Dec/2026:16:53:07 +0000] "OPTIONS * HTTP/1.0" 200 126 "-" "Apache/2.4.72 (Debian) (internal dummy connection)"
+127.0.0.1 - - [25/Dec/2026:16:53:08 +0000] "OPTIONS * HTTP/1.0" 200 126 "-" "Apache/2.4.72 (Debian) (internal dummy connection)"
+127.0.0.1 - - [25/Dec/2026:16:53:09 +0000] "OPTIONS * HTTP/1.0" 200 126 "-" "Apache/2.4.72 (Debian) (internal dummy connection)"
+127.0.0.1 - - [25/Dec/2026:16:53:10 +0000] "OPTIONS * HTTP/1.0" 200 126 "-" "Apache/2.4.72 (Debian) (internal dummy connection)"
+127.0.0.1 - - [25/Dec/2026:16:53:11 +0000] "OPTIONS * HTTP/1.0" 200 126 "-" "Apache/2.4.72 (Debian) (internal dummy connection)"
+127.0.0.1 - - [25/Dec/2026:16:53:12 +0000] "OPTIONS * HTTP/1.0" 200 126 "-" "Apache/2.4.72 (Debian) (internal dummy connection)"
+127.0.0.1 - - [25/Dec/2026:16:53:13 +0000] "OPTIONS * HTTP/1.0" 200 126 "-" "Apache/2.4.72 (Debian) (internal dummy connection)"
+127.0.0.1 - - [25/Dec/2026:16:53:14 +0000] "OPTIONS * HTTP/1.0" 200 126 "-" "Apache/2.4.72 (Debian) (internal dummy connection)"
+127.0.0.1 - - [25/Dec/2026:16:53:15 +0000] "OPTIONS * HTTP/1.0" 200 126 "-" "Apache/2.4.72 (Debian) (internal dummy connection)"
+127.0.0.1 - - [25/Dec/2026:16:53:16 +0000] "OPTIONS * HTTP/1.0" 200 126 "-" "Apache/2.4.72 (Debian) (internal dummy connection)"
+127.0.0.1 - - [25/Dec/2026:16:53:17 +0000] "OPTIONS * HTTP/1.0" 200 126 "-" "Apache/2.4.72 (Debian) (internal dummy connection)"
+127.0.0.1 - - [25/Dec/2026:16:53:18 +0000] "OPTIONS * HTTP/1.0" 200 126 "-" "Apache/2.4.72 (Debian) (internal dummy connection)"
+127.0.0.1 - - [25/Dec/2026:16:53:19 +0000] "OPTIONS * HTTP/1.0" 200 126 "-" "Apache/2.4.72 (Debian) (internal dummy connection)"
