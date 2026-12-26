@@ -1,0 +1,41 @@
+# Seeds each engine once and keeps the snapshot and the exact images, so paid hosts restore instead of seeding.
+# Seeding is not measured. Docker volumes live on tmpfs here only to make it faster.
+name: seed
+on:
+  push:
+    branches: [ci-seed]
+    paths: [.github/workflows/seed.yml, ci/**, dataset/**, engines/**, bench.yaml]
+permissions:
+  contents: read
+jobs:
+  seed:
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [cartwright, saleor, medusa, vendure, evershop, woocommerce]
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+      - name: Docker volumes on tmpfs
+        run: |
+          sudo systemctl stop docker docker.socket
+          sudo mount -t tmpfs -o size=8g,mode=0710 tmpfs /var/lib/docker/volumes
+          sudo systemctl start docker
+      - name: Build, seed, snapshot, contract test
+        run: |
+          python3 -c 'import yaml' || pip install pyyaml
+          bash scripts/prepare.sh ${{ matrix.engine }} a knee
+      - name: Pack images and encrypted state
+        if: always()
+        env:
+          SEED_KEY: ${{ secrets.SEED_KEY }}
+        run: bash ci/pack.sh ${{ matrix.engine }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: seed-${{ matrix.engine }}
+          path: out/
+          retention-days: 30
+          compression-level: 0
+          if-no-files-found: warn
