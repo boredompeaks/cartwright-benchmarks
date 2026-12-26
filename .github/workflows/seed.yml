@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        engine: [cartwright, saleor, medusa, vendure, evershop, woocommerce]
+        engine: [medusa, woocommerce]
     runs-on: ubuntu-latest
     timeout-minutes: 355
     steps:
