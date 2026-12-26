@@ -146,7 +146,7 @@ async function main() {
   // collection contents and the search index are built by jobs: run them now and wait, so the snapshot holds them
   await g(SearchService).reindex(ctxc);
   const jq = g(JobQueueService);
-  for (let i = 0; i < 600; i++) {
+  for (let i = 0; i < 3 * 3600; i++) {   // a full-scale seed queues over 14,000 jobs
     const r = await conn.rawConnection.query(`select count(*)::int n from job_record where state in ('PENDING','RUNNING','RETRYING')`);
     if (r[0].n === 0 && i > 3) break;
     if (i % 30 === 0) log(`waiting for ${r[0].n} jobs`);
